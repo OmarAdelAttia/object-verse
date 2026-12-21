@@ -123,7 +123,7 @@ A test stops at its first difference, so later pictures in the same test may hav
 
 ## In CI
 
-[`ci.yml`](../../.github/workflows/ci.yml) runs the same commands for each pull request and each push to `main`, plus `pnpm audit`. Once a week it runs without any change, because vulnerabilities become known later. A failed browser test is repeated once, and the report with pictures and recording is kept as a download.
+[`ci.yml`](../../.github/workflows/ci.yml) runs the same commands for each pull request and each push to `main`, `develop`, `feature/**` and `fix/**`, plus `pnpm audit`. Once a week it runs without any change, because vulnerabilities become known later. A failed browser test is repeated once, and the report with pictures and recording is kept as a download.
 
 The comparison of pictures runs on an arm64 runner inside the Playwright image ([ADR 0019](../decisions/0019-reference-pictures.md)).
 

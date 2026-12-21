@@ -1,8 +1,9 @@
 name: CI
 
 on:
+  # Branches of features and fixes are checked before they are merged, also without a pull request.
   push:
-    branches: [main]
+    branches: [main, develop, 'feature/**', 'fix/**']
   pull_request:
   schedule:
     # A vulnerability can become known without any change in this repository.

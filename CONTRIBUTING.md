@@ -19,7 +19,7 @@ pnpm dev                       # http://localhost:5173
 ## A change from start to end
 
 1. **Pick something** from the [backlog](docs/product/backlog.md), or describe the problem first. Say what a learner will notice.
-2. **Create a branch from `develop`,** for example `feat/coffee-machine` or `fix/quiz-focus`. Work collects in `develop`, and `main` receives it when a version is ready.
+2. **Create a branch from `develop`:** `feature/<name>` for a feature, `fix/<name>` for a defect, for example `feature/vehicle-family` or `fix/quiz-focus`. CI runs on every push to such a branch, to `develop` and to `main`. Work collects in `develop`, and `main` receives it only after its checks pass.
 3. **Write the test with the code.** For a defect, write the test first and watch it fail.
 4. **Update the documents** that describe what you changed. `pnpm docs:check` finds broken links and quotations of code that no longer exists.
 5. **Run the checks:** `pnpm verify`. If something looks different, also compare the pictures: `pnpm test:visual` on a Mac with Apple silicon, `pnpm test:visual:linux` anywhere with Docker, Podman or nerdctl. [Look at every changed picture](docs/testing/strategy.md#reference-pictures).
