@@ -1,0 +1,16 @@
+packages:
+  - 'apps/*'
+  - 'packages/*'
+
+# Dependency install scripts stay blocked unless they are reviewed and allowed here.
+# @parcel/watcher is an optional native file watcher for Sass; prebuilt binaries are enough.
+allowBuilds:
+  '@parcel/watcher': false
+
+# A version must be a day old before pnpm installs it. Set explicitly, the rule is strict: pnpm
+# fails instead of falling back to a younger version. Most compromised releases are removed sooner.
+minimumReleaseAge: 1440
+
+# Refuses a version that was published with weaker evidence of its origin than an earlier one,
+# such as one without provenance after releases with it. That is what a stolen account looks like.
+trustPolicy: no-downgrade

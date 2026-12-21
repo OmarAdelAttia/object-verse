@@ -1,0 +1,309 @@
+{
+  "meta": {
+    "pageTitle": "{page} · ObjectVerse",
+    "landingTitle": "ObjectVerse: learn object-oriented programming by experiment",
+    "landingDescription": "Build two cars from one blueprint, start one, and see what the other does. A free interactive introduction to object-oriented programming in English and Arabic.",
+    "roadmapDescription": "The 19 modules of the ObjectVerse curriculum, from programming foundations to software architecture.",
+    "notFoundDescription": "This page does not exist."
+  },
+  "shell": {
+    "skip": "Skip to main content",
+    "mainNav": "Main",
+    "home": "ObjectVerse home",
+    "roadmap": "Roadmap",
+    "lesson": "Learn",
+    "language": "Language",
+    "display": "Display",
+    "footer": "A university project about object-oriented programming. Lesson texts are drafts and have not been reviewed by an instructor yet.",
+    "plannedLocale": "{language} is planned but not available yet. You are reading the English version.",
+    "dismiss": "Dismiss",
+    "loading": "Loading the page…"
+  },
+  "display": {
+    "title": "Display settings",
+    "theme": "Theme",
+    "themes": {
+      "system": "Match device",
+      "light": "Light",
+      "dark": "Dark"
+    },
+    "motion": "Animation",
+    "motions": {
+      "system": "Match device",
+      "full": "Full",
+      "reduced": "Reduced",
+      "off": "Off"
+    },
+    "motionHint": "Reduced keeps soft fades and removes movement. Off removes both. The lesson works the same in every setting.",
+    "textSize": "Text size",
+    "textSizes": {
+      "normal": "Normal",
+      "large": "Large",
+      "extra-large": "Extra large"
+    },
+    "reset": "Reset display settings",
+    "close": "Close"
+  },
+  "cars": {
+    "name": "Car {car}",
+    "paint": "{color, select, red {Red} yellow {Yellow} green {Green} blue {Blue} purple {Purple} white {White} other {{color}}}",
+    "fields": {
+      "color": "Color",
+      "engineOn": "Engine",
+      "speed": "Speed",
+      "fuel": "Fuel"
+    },
+    "engine": "{on, select, true {On} other {Off}}",
+    "speed": "{speed} km/h",
+    "fuel": "{fuel} of {max}",
+    "unchanged": "No change",
+    "picture": "{color, select, red {Red} yellow {Yellow} green {Green} blue {Blue} purple {Purple} white {White} other {{color}}} car seen from the side. Engine {on, select, true {on} other {off}}, {speed} km/h."
+  },
+  "blueprint": {
+    "title": "One blueprint",
+    "subtitle": "You cannot drive a drawing.",
+    "picture": "Line drawing of a car from the side, with its body, two wheels and an enlarged view of the engine. Labels point to the four things every car will have: a color, an engine that is on or off, a speed and some fuel. None of them has a value yet.",
+    "detail": "Detail A",
+    "fields": {
+      "color": "color",
+      "engine": "engine on or off",
+      "speed": "speed",
+      "fuel": "fuel"
+    }
+  },
+  "narration": {
+    "blueprint": "The blueprint is ready. No car has been built yet.",
+    "manufactured": "Car {car} was built. It is {color, select, red {red} yellow {yellow} green {green} blue {blue} purple {purple} white {white} other {{color}}}, parked and switched off.",
+    "removed": "Car {car} was removed.",
+    "started": "The engine of Car {car} started.",
+    "switched-off": "The engine of Car {car} was switched off.",
+    "color-changed": "Car {car} changed from {from, select, red {red} yellow {yellow} green {green} blue {blue} purple {purple} white {white} other {{from}}} to {to, select, red {red} yellow {yellow} green {green} blue {blue} purple {purple} white {white} other {{to}}}.",
+    "speed-changed": "Car {car} went from {from} to {to} km/h.",
+    "fuel-changed": "Car {car} now has {to} of {max} units of fuel.",
+    "unaffected": "{count, plural, one {Car {cars} did not change.} other {Cars {cars} did not change.}}",
+    "refused": {
+      "already-running": "Refused: the engine of Car {car} is already running.",
+      "already-off": "Refused: the engine of Car {car} is already off.",
+      "engine-off": "Refused: Car {car} cannot accelerate while its engine is off.",
+      "fuel-empty": "Refused: Car {car} cannot accelerate without fuel.",
+      "max-speed": "Refused: Car {car} is already at its top speed of {maxSpeed} km/h.",
+      "already-stopped": "Refused: Car {car} is already standing still.",
+      "same-color": "Refused: Car {car} already has that color.",
+      "not-parked": "Refused: Car {car} has to stand still for that.",
+      "tank-full": "Refused: the tank of Car {car} is already full.",
+      "lot-full": "Refused: there is room for {capacity} cars. Remove one to build another.",
+      "unknown-car": "Refused: that car does not exist any more."
+    }
+  },
+  "actions": {
+    "build": "Build a car",
+    "start": "Start engine",
+    "switch-off": "Switch off",
+    "accelerate": "Accelerate",
+    "brake": "Brake",
+    "refuel": "Refuel",
+    "paint": "Paint",
+    "paintWith": "Paint {color, select, red {red} yellow {yellow} green {green} blue {blue} purple {purple} white {white} other {{color}}}",
+    "remove": "Remove"
+  },
+  "workbench": {
+    "stage": "Choose the car to work on",
+    "controls": "Actions for Car {car}",
+    "noCar": "Build a car to see the actions you can use on it.",
+    "fullScreen": "Full screen",
+    "exitFullScreen": "Leave full screen",
+    "pauseMotion": "Pause movement",
+    "resumeMotion": "Resume movement",
+    "panels": "Details",
+    "state": "State",
+    "code": "Code",
+    "transcript": "Transcript",
+    "stateCaption": "State of every car at this step",
+    "field": "Attribute",
+    "changed": "changed",
+    "identity": "Identity",
+    "identityValue": "object #{serial}",
+    "emptyState": "There are no cars at this step, so there is no state to show.",
+    "executed": "Statement at this step",
+    "program": "The program so far",
+    "class": "The class",
+    "simulated": "This is a simulation of the code, not a live run. Our tests run both versions of the class and compare them with this animation."
+  },
+  "timeline": {
+    "title": "Timeline",
+    "restart": "Back to the start",
+    "previous": "Previous step",
+    "next": "Next step",
+    "play": "Play",
+    "pause": "Pause",
+    "position": "Step {current} of {total}",
+    "start": "Start",
+    "speed": "Playback speed",
+    "speedValue": "{rate}×"
+  },
+  "lesson": {
+    "module": "Module {number}",
+    "steps": "Lesson steps",
+    "progress": "{done} of {total} steps done",
+    "stepDone": "done",
+    "mode": "Explanation",
+    "modes": {
+      "realLife": "Real life",
+      "developer": "Developer"
+    },
+    "programmingLanguage": "Programming language",
+    "about": "About this lesson",
+    "minutes": "About {minutes} minutes",
+    "objectives": "What you will be able to do",
+    "prerequisites": "What you need to know",
+    "review": {
+      "draft": "Review status: draft. The text has been checked against its sources but not yet reviewed by an instructor.",
+      "technically-checked": "Review status: technically checked. An instructor has not reviewed the text yet.",
+      "human-reviewed": "Review status: reviewed by an instructor.",
+      "revision-required": "Review status: an instructor has asked for changes that are not finished yet."
+    },
+    "translation": {
+      "ai-translated": "The translation was made with AI and has not been reviewed by a translator yet.",
+      "human-reviewed": "The translation has been reviewed by a translator."
+    },
+    "notSaved": "This browser does not let the page store anything. Your progress lasts until you close the page.",
+    "tasks": "Try this",
+    "taskDone": "done",
+    "taskOpen": "to do",
+    "back": "Back",
+    "next": "Next: {step}",
+    "finish": "To the roadmap",
+    "previousLesson": "Previous lesson: {lesson}",
+    "nextLesson": "Next lesson: {lesson}",
+    "startOver": "Start the lesson over",
+    "startOverConfirm": "This clears the simulation, your answers and your progress in this lesson.",
+    "startOverYes": "Clear and start over",
+    "cancel": "Cancel",
+    "loadExample": "Load an example run",
+    "loadExampleHint": "There is nothing to replay yet. Load a short example, or go back and try something yourself."
+  },
+  "predict": {
+    "yourPrediction": "You predicted: {answer}",
+    "result": "What happened",
+    "retry": "Predict again"
+  },
+  "concepts": {
+    "formal": "Definition",
+    "here": "In this lesson",
+    "mixUp": "Easy to mix up",
+    "sources": "Sources",
+    "limits": "Where the comparison ends"
+  },
+  "code": {
+    "parts": "Choose a part of the class",
+    "lastRun": "Your last action ran this part.",
+    "output": "Prints",
+    "copy": "Copy code",
+    "copied": "Copied",
+    "copyFailed": "Copying is blocked in this browser",
+    "real": "A complete program",
+    "gains": "What you gain",
+    "costs": "What it costs",
+    "use": "A good choice when",
+    "avoid": "Better avoided when"
+  },
+  "transfer": {
+    "rule": "The rule",
+    "inCode": "The same thing in code"
+  },
+  "quiz": {
+    "question": "Question {number} of {total}",
+    "program": "Program of question {number}",
+    "submit": "Check my answers",
+    "missing": "{count, plural, one {Question {numbers} is still open. Answer it first} other {Questions {numbers} are still open. Answer them first}}, or check now and see every explanation.",
+    "checkAnyway": "Check now",
+    "result": "{correct} of {total} correct",
+    "review": "Worth another look:",
+    "retry": "Answer again",
+    "correctAnswer": "Correct answer",
+    "yourAnswer": "Your answer, not correct",
+    "notAnswered": "You did not answer this question.",
+    "recap": "What to remember",
+    "interview": "Questions you may hear in an interview or oral exam",
+    "interviewIntro": "Try to answer aloud before you open the answer."
+  },
+  "landing": {
+    "title": "Two identical cars. Start one. What does the other do?",
+    "lead": "Make a prediction, then try it. This one experiment is the idea that object-oriented programming is built on.",
+    "experiment": "The two-car experiment",
+    "question": "When you start Car A, Car B will…",
+    "options": {
+      "starts-too": "Start too",
+      "stays-off": "Stay off",
+      "not-sure": "I am not sure"
+    },
+    "resultTitle": "Car B stayed off.",
+    "resultText": "One blueprint describes both cars, but each car has its own engine. Programmers call the blueprint a **class** and each car an **object**.",
+    "startLesson": "Start the first lesson",
+    "continueLesson": "Continue the lesson",
+    "again": "Try it again",
+    "viewsTitle": "One event, four ways to see it",
+    "viewsText": "Press a button and watch the picture, the state, the code and the description change together. You can learn from whichever one makes sense to you.",
+    "views": {
+      "picture": "Picture",
+      "state": "State",
+      "code": "Code",
+      "words": "Words"
+    },
+    "reset": "Reset",
+    "pathTitle": "How a lesson works",
+    "path": {
+      "predict": {
+        "title": "Predict",
+        "text": "Commit to an answer before you see it."
+      },
+      "interact": {
+        "title": "Interact",
+        "text": "Press the buttons yourself."
+      },
+      "observe": {
+        "title": "Observe",
+        "text": "See what changed and what did not."
+      },
+      "understand": {
+        "title": "Understand",
+        "text": "Learn the names for what you saw."
+      },
+      "code": {
+        "title": "Code",
+        "text": "Read the idea in Python or TypeScript."
+      },
+      "apply": {
+        "title": "Apply",
+        "text": "Use it on an example that is new to you."
+      }
+    },
+    "curriculumTitle": "Two lessons are open, 17 modules are planned",
+    "curriculumText": "The curriculum runs from your first variable to software architecture. Start with classes and objects, the module that everything else builds on.",
+    "seeRoadmap": "See the full roadmap"
+  },
+  "roadmap": {
+    "title": "Roadmap",
+    "lead": "19 modules, from programming foundations to software architecture. Classes and objects and Encapsulation are open now. The rest are planned and not written yet.",
+    "status": {
+      "available": "Open",
+      "planned": "Planned"
+    },
+    "level": {
+      "beginner": "Beginner",
+      "intermediate": "Intermediate",
+      "advanced": "Advanced"
+    },
+    "buildsOn": "Builds on: {modules}",
+    "open": "Open the lesson",
+    "continue": "Continue the lesson"
+  },
+  "errors": {
+    "notFoundTitle": "This page does not exist",
+    "notFoundText": "The address may have a typo, or the page is part of a module that is not written yet.",
+    "unexpectedTitle": "Something went wrong",
+    "unexpectedText": "The page could not be shown. Reloading usually helps.",
+    "reload": "Reload the page",
+    "home": "Go to the start page"
+  }
+}

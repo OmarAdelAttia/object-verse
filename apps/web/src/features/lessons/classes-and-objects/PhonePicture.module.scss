@@ -1,0 +1,58 @@
+.phone {
+  inline-size: min(9.5rem, 34vw);
+  block-size: auto;
+}
+
+.call,
+.waves {
+  opacity: 0;
+}
+
+.waves {
+  fill: none;
+  stroke: var(--color-primary);
+  stroke-linecap: round;
+  stroke-width: 4;
+}
+
+.ringing {
+  .call,
+  .waves {
+    opacity: 1;
+  }
+
+  .idle {
+    opacity: 0;
+  }
+}
+
+// Rings for about three seconds. Movement that ends by itself needs no pause control.
+:global([data-motion='full']) .ringing {
+  .body {
+    transform-box: fill-box;
+    transform-origin: 50% 60%;
+    animation: shake 0.5s ease-in-out 5;
+  }
+
+  .waves {
+    animation: pulse 1s ease-in-out 3;
+  }
+}
+
+@keyframes shake {
+  20%,
+  60% {
+    rotate: -4deg;
+  }
+
+  40%,
+  80% {
+    rotate: 4deg;
+  }
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.25;
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "id": "encapsulation",
+  "steps": [
+    { "id": "machines", "kind": "workbench" },
+    { "id": "write", "kind": "workbench", "tasks": ["write-box", "write-account"] },
+    { "id": "predict", "kind": "predict" },
+    {
+      "id": "experiment",
+      "kind": "workbench",
+      "tasks": ["deposit", "withdraw", "too-much", "not-positive", "box-overdraw"]
+    },
+    { "id": "concepts", "kind": "concepts" },
+    { "id": "code", "kind": "code" },
+    { "id": "replay", "kind": "replay", "tasks": ["step-back", "step-forward"] },
+    { "id": "transfer", "kind": "transfer", "questions": ["weak-spot", "repair"] },
+    { "id": "quiz", "kind": "quiz" }
+  ]
+}

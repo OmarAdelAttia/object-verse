@@ -1,0 +1,77 @@
+@use './timing' as *;
+
+.slip {
+  justify-self: center;
+  max-inline-size: 100%;
+  padding: var(--space-1) var(--space-3);
+  border: 1.5px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  box-shadow: 0 1px 0 var(--color-border);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  overflow-wrap: anywhere;
+
+  code {
+    font-size: var(--text-xs);
+  }
+
+  &[data-refused] {
+    border-color: var(--color-danger);
+    background: var(--color-danger-soft);
+  }
+}
+
+// The slip arrives first. A refusal marks it once the checks are done.
+:global([data-motion='full']) .slip {
+  animation: arrive $arrive var(--ease-standard) backwards;
+
+  &[data-refused] {
+    animation:
+      arrive $arrive var(--ease-standard) backwards,
+      bounce 0.4s var(--ease-standard) var(--settle, #{$settle-machine}) backwards;
+  }
+}
+
+:global([data-motion='reduced']) .slip {
+  animation: appear $arrive linear backwards;
+
+  &[data-refused] {
+    animation:
+      appear $arrive linear backwards,
+      turnRefused 0.2s linear var(--settle, #{$settle-machine}) backwards;
+  }
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    translate: 0 -0.75rem;
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+// Turns red and is pushed back a little: the request did not get through.
+@keyframes bounce {
+  0% {
+    border-color: var(--color-border-strong);
+    background: var(--color-surface);
+  }
+
+  // `transform`, not `translate`, so that it adds to the arrival instead of replacing it.
+  40% {
+    transform: translateY(-0.3rem);
+  }
+}
+
+@keyframes turnRefused {
+  from {
+    border-color: var(--color-border-strong);
+    background: var(--color-surface);
+  }
+}

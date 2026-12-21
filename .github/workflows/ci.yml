@@ -1,0 +1,127 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    # A vulnerability can become known without any change in this repository.
+    - cron: '0 6 * * 1'
+  workflow_dispatch:
+    inputs:
+      create-visual-references:
+        description: Create the Linux reference images and offer them as a download
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+# Actions are pinned to a commit and the container image to a digest, because a version tag can be
+# moved to different code. "$/" is an action of this repository at the commit that is running.
+jobs:
+  checks:
+    name: Format, documents, lint, types, tests, translations
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: $/.github/actions/setup
+      - run: pnpm format:check
+      - run: pnpm docs:check
+      - run: pnpm lint
+      - run: pnpm lint:styles
+      - run: pnpm typecheck
+      # Also runs every code example of the lessons, with the python3 of the runner.
+      - run: pnpm test:coverage
+      - run: pnpm --silent i18n:report >> "$GITHUB_STEP_SUMMARY"
+      - run: pnpm --silent bundle:report >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: coverage
+          path: coverage
+
+  audit:
+    name: Known vulnerabilities
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: $/.github/actions/setup
+      - run: pnpm audit
+
+  browsers:
+    name: Journeys and accessibility in ${{ matrix.browser }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox, webkit]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: $/.github/actions/setup
+      - run: pnpm exec playwright install --with-deps "$BROWSER"
+        env:
+          BROWSER: ${{ matrix.browser }}
+      - run: pnpm exec playwright test --project="$BROWSER"
+        env:
+          BROWSER: ${{ matrix.browser }}
+      # The download size is the same in every browser, so one measurement is enough.
+      - if: matrix.browser == 'chromium'
+        run: pnpm budget
+      - if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: report-${{ matrix.browser }}
+          path: playwright-report
+
+  visual:
+    name: Visual comparison
+    # The reference images are drawn on Linux for arm64, in this container. A processor of another
+    # kind can smooth edges differently, so it would need images of its own.
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 20
+    # Pins the browsers and system fonts. Keep the version equal to that of @playwright/test, and
+    # take the digest of the image index, which covers both processor kinds.
+    container:
+      image: mcr.microsoft.com/playwright:v1.66.1-noble@sha256:6e51ecafc37cbc4a35e851b5610767561f89e7f0de7d2e91032b74a24f854199
+      options: --user 1001
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - id: references
+        run: |
+          if [ -d tests/visual/baselines/linux-arm64 ]; then
+            echo "found=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::There are no Linux reference images yet, so nothing was compared. Run this workflow by hand with create-visual-references to make them."
+          fi
+      - uses: $/.github/actions/setup
+      - if: steps.references.outputs.found == 'true' && !inputs.create-visual-references
+        run: pnpm test:visual
+      - if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: visual-differences
+          path: playwright-report
+      # Somebody has to look at the new images before committing them.
+      - if: inputs.create-visual-references
+        run: pnpm test:visual:update
+      - if: inputs.create-visual-references
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: linux-visual-references
+          path: tests/visual/baselines/linux-arm64
+          if-no-files-found: error

@@ -1,0 +1,149 @@
+@use './timing' as *;
+
+.picture {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-2);
+}
+
+// Keeps the place of the slip, so that the box does not move when a request arrives.
+.request {
+  display: grid;
+  align-content: end;
+  justify-items: center;
+  gap: var(--space-1);
+  min-block-size: 3.5rem;
+  max-inline-size: 100%;
+}
+
+.unchecked {
+  color: var(--color-warning);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  text-align: center;
+}
+
+.box {
+  position: relative;
+  inline-size: min(100%, 11rem);
+  block-size: 5.5rem;
+  margin-block-start: var(--space-5);
+}
+
+// The lid stands open: anybody can reach in.
+.lid {
+  position: absolute;
+  inset-block-end: calc(55% - 2px);
+  inset-inline: 0.4rem;
+  block-size: 2.4rem;
+  border: 2px solid var(--color-border-strong);
+  border-start-start-radius: var(--radius-md);
+  border-start-end-radius: var(--radius-md);
+  background: var(--color-surface-sunken);
+  transform: skewX(-14deg);
+  transform-origin: bottom;
+}
+
+.notes {
+  position: absolute;
+  inset-block-end: 2.55rem;
+  inset-inline: 1rem;
+  display: flex;
+  justify-content: center;
+
+  i {
+    inline-size: 3rem;
+    block-size: 1.5rem;
+    margin-inline: -0.75rem;
+    border: 1.5px solid var(--color-success);
+    border-radius: 3px;
+    background-color: var(--color-success-soft);
+    background-image: radial-gradient(circle, var(--color-success) 0 0.2rem, transparent 0.25rem);
+  }
+
+  i:nth-child(even) {
+    translate: 0 0.3rem;
+    rotate: 6deg;
+  }
+
+  i:nth-child(3n) {
+    rotate: -5deg;
+  }
+}
+
+// A note on its way in or out. It ends invisible, because the notes inside are counted already.
+.moving {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 0;
+  inline-size: 3rem;
+  block-size: 1.5rem;
+  margin-inline: auto;
+  border: 1.5px solid var(--color-success);
+  border-radius: 3px;
+  background: var(--color-success-soft);
+  opacity: 0;
+}
+
+// The open padlock answers the closed one of the cash machine.
+.front {
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline: 0;
+  display: grid;
+  place-items: center;
+  block-size: 55%;
+  border: 2px solid var(--color-border-strong);
+  border-end-start-radius: var(--radius-md);
+  border-end-end-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-text-muted);
+}
+
+:global([data-motion='full']) {
+  .moving[data-way='in'] {
+    animation: dropIn 0.55s var(--ease-standard) 0.25s backwards;
+  }
+
+  .moving[data-way='out'] {
+    animation: liftOut 0.55s var(--ease-standard) 0.25s backwards;
+  }
+
+  .unchecked {
+    animation: appear 0.25s linear $settle-box backwards;
+  }
+}
+
+:global([data-motion='reduced']) .unchecked {
+  animation: appear 0.25s linear $settle-box backwards;
+}
+
+@keyframes dropIn {
+  from {
+    opacity: 1;
+    translate: 0 -2.75rem;
+  }
+
+  to {
+    opacity: 0;
+    translate: 0 1rem;
+  }
+}
+
+@keyframes liftOut {
+  from {
+    opacity: 1;
+    translate: 0 1rem;
+  }
+
+  to {
+    opacity: 0;
+    translate: 0 -2.75rem;
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}

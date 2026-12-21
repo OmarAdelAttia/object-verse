@@ -1,0 +1,25 @@
+.workbench {
+  min-inline-size: 0;
+  border: 1.5px solid var(--color-text);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  overflow: clip;
+
+  :global([data-theme='dark']) & {
+    border-color: var(--color-border-strong);
+  }
+
+  // Full screen is meant for projectors: a large stage with the details beside it.
+  &:fullscreen {
+    border: 0;
+    border-radius: 0;
+    font-size: 1.15em;
+    overflow: auto;
+
+    --largest-unit: 0.9vh;
+
+    > :first-child {
+      min-block-size: 56vh;
+    }
+  }
+}

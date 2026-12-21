@@ -1,0 +1,14 @@
+@use '../../styles/breakpoints' as *;
+@use '../../styles/visually-hidden' as *;
+
+// Phones show the icon alone, so that the header stays in one row.
+.label {
+  @include below-medium {
+    @include visually-hidden;
+  }
+}
+
+.hint {
+  margin-block-start: var(--space-2);
+  color: var(--color-text-muted);
+}

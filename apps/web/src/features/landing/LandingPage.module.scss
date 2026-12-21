@@ -1,0 +1,149 @@
+@use 'sass:math';
+@use '../../styles/breakpoints' as *;
+
+.page {
+  inline-size: 100%;
+  max-inline-size: 84rem;
+  margin-inline: auto;
+  padding: var(--space-5) var(--space-4) var(--space-8);
+
+  @include from-medium {
+    padding: var(--space-7) var(--space-6) var(--space-8);
+  }
+}
+
+.hero {
+  display: grid;
+  gap: var(--space-4) var(--space-7);
+  margin-block-end: var(--space-6);
+
+  @include from-wide {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    align-items: end;
+  }
+
+  h1 {
+    font-size: var(--text-3xl);
+    letter-spacing: -0.028em;
+    line-height: 1.06;
+
+    &:lang(ar) {
+      font-size: var(--text-2xl);
+      font-weight: var(--weight-bold);
+      letter-spacing: normal;
+      line-height: 1.4;
+
+      @include from-medium {
+        font-size: 3.125rem;
+        line-height: 1.35;
+      }
+    }
+  }
+
+  p {
+    max-inline-size: 40ch;
+    color: var(--color-text-muted);
+    font-size: var(--text-md);
+  }
+}
+
+.sentence {
+  display: inline-block;
+}
+
+.section {
+  margin-block-start: var(--space-8);
+
+  @include from-medium {
+    margin-block-start: var(--space-9);
+  }
+
+  > h2 {
+    margin-block-end: var(--space-3);
+    font-size: var(--text-2xl);
+    letter-spacing: -0.02em;
+    line-height: var(--leading-tight);
+
+    &:lang(ar) {
+      letter-spacing: normal;
+      line-height: 1.4;
+    }
+  }
+
+  > p {
+    max-inline-size: 60ch;
+    margin-block-end: var(--space-5);
+    color: var(--color-text-muted);
+    font-size: var(--text-md);
+  }
+}
+
+.path {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: var(--space-5);
+  margin-block-start: var(--space-6);
+
+  // Starts as a drawing and is built a little further with every stage.
+  i {
+    display: block;
+    inline-size: 2.5rem;
+    block-size: 2.5rem;
+    margin-block-end: var(--space-3);
+    border: 2px dashed var(--color-primary);
+    border-radius: var(--radius-sm);
+    background: linear-gradient(to top, var(--color-primary) var(--built), transparent 0) border-box;
+  }
+
+  @for $stage from 1 through 6 {
+    li:nth-child(#{$stage}) i {
+      --built: #{math.percentage(math.div($stage, 6))};
+    }
+  }
+
+  li:last-child i {
+    border-style: solid;
+  }
+
+  h3 {
+    font-size: var(--text-md);
+  }
+
+  p {
+    color: var(--color-text-muted);
+  }
+}
+
+.curriculum {
+  columns: 17rem 4;
+  column-gap: var(--space-6);
+
+  li {
+    display: flex;
+    gap: var(--space-3);
+    align-items: baseline;
+    padding-block: var(--space-1);
+    break-inside: avoid;
+    color: var(--color-text-muted);
+
+    &[data-status='available'] {
+      color: var(--color-text);
+      font-weight: var(--weight-semibold);
+    }
+  }
+
+  span {
+    flex: none;
+    inline-size: 1.5em;
+    font-size: var(--text-sm);
+    font-variant-numeric: tabular-nums;
+    text-align: end;
+  }
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-block-start: var(--space-6);
+}

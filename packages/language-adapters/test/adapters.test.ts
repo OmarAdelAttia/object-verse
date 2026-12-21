@@ -1,0 +1,207 @@
+import {
+  CarFactoryEngine,
+  Timeline,
+  carCode,
+  phoneStatement,
+  type FactoryCommand,
+  type ReferenceLabCommand,
+} from '@objectverse/simulation-engine';
+import { describe, expect, it } from 'vitest';
+import {
+  PROGRAMMING_LANGUAGES,
+  extractRegion,
+  getLanguageAdapter,
+  isProgrammingLanguageId,
+  parseAnnotatedSource,
+  type ProgrammingLanguageId,
+} from '../src/index.ts';
+
+const session: FactoryCommand[] = [
+  { type: 'manufacture' },
+  { type: 'manufacture', color: 'blue' },
+  { type: 'start', carId: 'car-1' },
+  { type: 'accelerate', carId: 'car-1' },
+  { type: 'repaint', carId: 'car-2', color: 'green' },
+  { type: 'brake', carId: 'car-1' },
+  { type: 'switch-off', carId: 'car-1' },
+  { type: 'remove', carId: 'car-1' },
+];
+
+const statements = (language: ProgrammingLanguageId): string[] =>
+  Timeline.replay(new CarFactoryEngine(), session)
+    .steps.flatMap((step) => carCode(step).statements)
+    .map(getLanguageAdapter(language).write);
+
+describe('statements', () => {
+  it('reads like Python', () => {
+    expect(statements('python')).toEqual([
+      'car_a = Car("red")',
+      'car_b = Car("blue")',
+      'car_a.start()',
+      'car_a.accelerate()',
+      'car_b.repaint("green")',
+      'car_a.brake()',
+      'car_a.switch_off()',
+      'del car_a',
+    ]);
+  });
+
+  it('reads like TypeScript', () => {
+    expect(statements('typescript')).toEqual([
+      'const carA = new Car("red");',
+      'const carB = new Car("blue");',
+      'carA.start();',
+      'carA.accelerate();',
+      'carB.repaint("green");',
+      'carA.brake();',
+      'carA.switchOff();',
+      '// carA is not used from here on',
+    ]);
+  });
+
+  it('expresses calls and second names for the phone example', () => {
+    const write = (language: ProgrammingLanguageId, command: ReferenceLabCommand) => {
+      const statement = phoneStatement(command);
+      return statement && getLanguageAdapter(language).write(statement);
+    };
+    const bind = { type: 'bind', name: 'work-phone', sameAs: 'phone-a' } as const;
+    const call = { type: 'call', name: 'work-phone' } as const;
+    expect(write('python', bind)).toBe('work_phone = phone_a');
+    expect(write('python', call)).toBe('work_phone.ring()');
+    expect(write('typescript', bind)).toBe('const workPhone = phoneA;');
+    expect(write('typescript', call)).toBe('workPhone.ring();');
+    expect(write('python', { type: 'hang-up' })).toBeNull();
+  });
+});
+
+describe('assignments', () => {
+  const box = { kind: 'assign', name: 'box', field: 'balance', value: 1000 } as const;
+  const account = { ...box, name: 'account', isReadOnly: true } as const;
+
+  it('write a field from outside, as each language does', () => {
+    expect(getLanguageAdapter('python').write(box)).toBe('box.balance = 1000');
+    expect(getLanguageAdapter('typescript').write(box)).toBe('box.balance = 1000;');
+  });
+
+  it('say how each language refuses a field without a setter', () => {
+    expect(getLanguageAdapter('python').write(account)).toBe(
+      'account.balance = 1000  # raises AttributeError',
+    );
+    expect(getLanguageAdapter('typescript').write(account)).toBe(
+      'account.balance = 1000; // error TS2540: read-only property',
+    );
+  });
+});
+
+describe('names and literals', () => {
+  it('follows each language convention', () => {
+    const [python, typescript] = PROGRAMMING_LANGUAGES;
+    expect([python?.identifier('engineOn'), typescript?.identifier('engineOn')]).toEqual([
+      'engine_on',
+      'engineOn',
+    ]);
+    expect([python?.identifier('switch-off'), typescript?.identifier('switch-off')]).toEqual([
+      'switch_off',
+      'switchOff',
+    ]);
+    expect([python?.literal(false), typescript?.literal(false)]).toEqual(['False', 'false']);
+    expect([python?.literal(true), typescript?.literal(10)]).toEqual(['True', '10']);
+    expect(python?.literal('red')).toBe('"red"');
+  });
+
+  it('recognises supported languages only', () => {
+    expect(isProgrammingLanguageId('python')).toBe(true);
+    expect(isProgrammingLanguageId('cobol')).toBe(false);
+    expect(isProgrammingLanguageId('toString')).toBe(false);
+    expect(isProgrammingLanguageId(null)).toBe(false);
+  });
+});
+
+describe('annotated source', () => {
+  const text = '# @region one\na = 1\n# @end\n\n# @region two\nb = 2\nc = 3\n# @end\n';
+
+  it('removes markers and records zero-based line ranges', () => {
+    expect(parseAnnotatedSource(text)).toEqual({
+      lines: ['a = 1', '', 'b = 2', 'c = 3'],
+      regions: [
+        { name: 'one', start: 0, end: 0 },
+        { name: 'two', start: 2, end: 3 },
+      ],
+    });
+  });
+
+  it('extracts one region', () => {
+    expect(extractRegion(parseAnnotatedSource(text), 'two').lines).toEqual(['b = 2', 'c = 3']);
+    expect(() => extractRegion(parseAnnotatedSource(text), 'three')).toThrow(RangeError);
+  });
+
+  it.each(['# @end', '# @region a\nx', '# @region a\n# @region b\n# @end'])(
+    'rejects unbalanced markers in %j',
+    (broken) => {
+      expect(() => parseAnnotatedSource(broken)).toThrow(SyntaxError);
+    },
+  );
+});
+
+describe('syntax coloring', () => {
+  const kinds = (language: ProgrammingLanguageId, line: string) =>
+    getLanguageAdapter(language)
+      .tokenize(line)
+      .filter(({ text }) => text.trim() !== '')
+      .map(({ kind, text }) => `${kind}:${text}`);
+
+  it('classifies Python', () => {
+    expect(kinds('python', 'car_a = Car("red")  # new')).toEqual([
+      'plain:car_a',
+      'plain: = ',
+      'type:Car',
+      'plain:(',
+      'string:"red"',
+      'plain:)  ',
+      'comment:# new',
+    ]);
+    expect(kinds('python', 'def start(self):').slice(0, 2)).toEqual([
+      'keyword:def',
+      'function:start',
+    ]);
+  });
+
+  it('classifies TypeScript', () => {
+    expect(kinds('typescript', 'const carA = new Car();').slice(0, 5)).toEqual([
+      'keyword:const',
+      'plain:carA',
+      'plain: = ',
+      'keyword:new',
+      'type:Car',
+    ]);
+    expect(kinds('typescript', 'return 10 / 2; // half')).toContain('comment:// half');
+  });
+
+  it('knows the words of a class that guards its data', () => {
+    expect(kinds('typescript', 'get balance(): number {')).toEqual([
+      'keyword:get',
+      'function:balance',
+      'plain:(): ',
+      'plain:number',
+      'plain: {',
+    ]);
+    expect(kinds('typescript', 'return this.#balance;')).toEqual([
+      'keyword:return',
+      'constant:this',
+      'plain:.',
+      'plain:#',
+      'plain:balance',
+      'plain:;',
+    ]);
+    expect(kinds('python', 'raise ValueError("no")')[0]).toBe('keyword:raise');
+  });
+
+  it('keeps unusual characters intact', () => {
+    const line = `x = "don't" / 'a' # ف`;
+    const joined = getLanguageAdapter('python')
+      .tokenize(line)
+      .map(({ text }) => text)
+      .join('');
+    expect(joined).toBe(line);
+  });
+});

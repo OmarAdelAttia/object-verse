@@ -1,0 +1,111 @@
+$thumb: 1.25rem;
+
+.timeline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  border-block: 1px solid var(--color-border);
+}
+
+.buttons {
+  display: inline-flex;
+  gap: var(--space-1);
+}
+
+.track {
+  position: relative;
+  flex: 1 1 9rem;
+  block-size: 2.375rem;
+
+  input {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    margin: 0;
+    background: none;
+    cursor: pointer;
+    appearance: none;
+
+    &:disabled {
+      cursor: default;
+      opacity: 0.5;
+    }
+
+    &::-webkit-slider-runnable-track {
+      block-size: 2px;
+      background: var(--color-border-strong);
+    }
+
+    &::-moz-range-track {
+      block-size: 2px;
+      background: var(--color-border-strong);
+    }
+
+    &::-webkit-slider-thumb {
+      inline-size: $thumb;
+      block-size: $thumb;
+      margin-block-start: calc(1px - #{$thumb} / 2);
+      border: 3px solid var(--color-surface);
+      border-radius: var(--radius-sm);
+      background: var(--color-primary);
+      box-shadow: 0 0 0 2px var(--color-primary);
+      appearance: none;
+    }
+
+    &::-moz-range-thumb {
+      box-sizing: border-box;
+      inline-size: $thumb;
+      block-size: $thumb;
+      border: 3px solid var(--color-surface);
+      border-radius: var(--radius-sm);
+      background: var(--color-primary);
+      box-shadow: 0 0 0 2px var(--color-primary);
+    }
+  }
+}
+
+.marks {
+  position: absolute;
+  inset-block: 0;
+  inset-inline: calc(#{$thumb} / 2);
+
+  i {
+    position: absolute;
+    inset-block-start: calc(50% - 5px);
+    inline-size: 10px;
+    block-size: 10px;
+    margin-inline-start: -5px;
+    border: 1.5px solid var(--color-border-strong);
+    border-radius: 2px;
+    background: var(--color-surface);
+
+    &[data-past='true'] {
+      border-color: var(--color-primary);
+      background: var(--color-primary);
+    }
+
+    // Refused steps are diamonds, so they can be told apart by shape.
+    &[data-refused] {
+      rotate: 45deg;
+      scale: 0.85;
+    }
+  }
+}
+
+.position {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.rate select {
+  min-block-size: 2.375rem;
+  padding-inline: var(--space-2);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  font-size: var(--text-sm);
+}

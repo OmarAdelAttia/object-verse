@@ -1,0 +1,275 @@
+# Motion system and storyboards
+
+Movement in ObjectVerse explains something, or it is not there. This page holds the rules, the storyboards of everything that moves in versions 0.1 and 0.2, and the outlines for what comes next.
+
+## Rules
+
+1. **The simulation decides, the animation shows.** The engine calculates the new state at once. The picture then moves from the old state to the new one and never writes anything back.
+2. **Nothing has to be seen moving.** Each change is also a sentence, a row in the state table and a line of code. The lesson can be finished with animation switched off, and a test does it.
+3. **Everything that moves by itself can be stopped.** Movement that ends within five seconds needs no button. Driving does not end, so the workshop and the start page have _Pause movement_.
+4. **One element is moved by one tool**: CSS, or Motion, or the frame loop ([ADR 0006](../decisions/0006-animation.md)).
+5. **A parked car costs nothing.** Our script runs for a frame only while a car is driving. The trembling of a running engine is left to CSS.
+6. **Storyboard first.** New movement starts with a filled-in [template](#template).
+
+### Techniques
+
+| Technique | How we use it |
+| --- | --- |
+| Anticipation | The outline of a car appears before the body arrives. The nose of a car lifts while the speed is still building up |
+| Staging | One action at a time. The changed car moves, and the others say _No change_ |
+| Easing | One standard curve for fades and lines. Springs for everything with weight |
+| Follow-through | The body sinks a little too far and settles. After braking, the nose dips and swings back |
+| Secondary motion | Exhaust, a trembling body, lights. They show that the engine runs, also at 0 km/h |
+| Spatial continuity | The blueprint stays above the cars. A car keeps its place for as long as it exists |
+| Object permanence | A car that does not act stays visible. Stepping back brings the same car back, with the same letter |
+| Camera | Fixed, from the side. The world passes the car, so two cars can be compared at any speed |
+| Consistent timing | 120, 220 and 420 milliseconds for the interface, up to three seconds for a drawing |
+| Smooth transitions | A new speed grows out of the current one, also when the learner presses faster than the car reacts |
+
+### Three levels
+
+| Level | What happens | When |
+| --- | --- | --- |
+| Full | Cars drive, springs swing, lines are drawn | Default |
+| Reduced | Changes fade in 0.42 seconds. Nothing changes its place. Lines behind a car stand for its speed, one for every 10 km/h | The operating system asks for less movement, or the learner chooses it |
+| Off | Changes are immediate | The learner chooses it |
+
+### Controls
+
+| Control | Where |
+| --- | --- |
+| Play, pause, back to the start, previous step, next step, scrubbing, speed (0.5×, 1×, 2×) | Timeline under the workshop |
+| Pause movement, full screen, clear the workshop | Above the details |
+| Code at this step, transcript | Tabs _Code_ and _Transcript_ |
+| Reduced movement | Display settings |
+
+The browsers of iPhones cannot show part of a page in full screen. The button does not appear there.
+
+## Storyboards of version 0.1
+
+### 1. The blueprint draws itself
+
+| Field |  |
+| --- | --- |
+| Educational objective | A class describes what its objects will have. It says that every car has a speed, not which speed. No car exists yet |
+| Initial state | Empty drafting paper, no car, position 0 of the timeline |
+| Final state | Finished drawing with the labels _color_, _engine on or off_, _speed_ and _fuel_, all without a value |
+| Learner action | Opens step 1, or clears the workshop |
+| State transitions | None. That is the point: drawing changes nothing in the simulation |
+| Timeline | 0 to 1.3 s body, 0.9 to 1.6 s wheels, 1.4 to 2.0 s windows, door and hidden lines, 1.9 to 2.5 s enlarged engine, 2.3 to 2.9 s labels and measurement |
+| Camera direction | Fixed. The whole drawing is visible. On narrow screens the enlarged engine is left out, and the engine gets a label like the others |
+| Easing | Standard curve for lines, ease-out for fades |
+| Code synchronization | In Developer mode the labels are the names in the code, such as `engine_on` in Python and `engineOn` in TypeScript. The tab _Code_ shows the class, and the program is still empty |
+| Narration or captions | "The blueprint is ready. No car has been built yet." |
+| Text equivalent | The picture has a description that names the four attributes and says that none has a value yet |
+| Reduced-motion alternative | The finished drawing fades in |
+| Performance budget | CSS only, no script, no frames after 2.9 s |
+
+| 0.4 s | 1.0 s | 1.7 s | 2.5 s | 3.0 s |
+| --- | --- | --- | --- | --- |
+| ![The outline of the body is almost closed](../../tests/visual/baselines/darwin-arm64/blueprint-400ms.png) | ![The body is complete, and the wheels begin](../../tests/visual/baselines/darwin-arm64/blueprint-1000ms.png) | ![Windows, door and wheels are visible](../../tests/visual/baselines/darwin-arm64/blueprint-1700ms.png) | ![The enlarged engine is there, and the labels appear](../../tests/visual/baselines/darwin-arm64/blueprint-2500ms.png) | ![The finished drawing](../../tests/visual/baselines/darwin-arm64/blueprint-3000ms.png) |
+
+### 2. A car is built
+
+| Field |  |
+| --- | --- |
+| Educational objective | A constructor makes a new object with its own starting values. Two objects from one class start equal and are still two |
+| Initial state | The blueprint, or one to three cars |
+| Final state | One more car: red, parked, engine off, full tank, next letter |
+| Learner action | _Build a car_ |
+| State transitions | `manufacture` adds a car with a new serial number. A fifth car is refused with a reason |
+| Timeline | 0 to 0.6 s the outline is drawn, and it fades until 1.15 s, 0.42 to 1.04 s the body is lowered onto it, 0.7 to 1.2 s its shadow appears, 0.8 to 1.35 s the wheels roll in |
+| Camera direction | Fixed. With the second car the stage divides into two equal halves, so both stay in view |
+| Easing | Body and wheels go slightly past their place and settle |
+| Code synchronization | `car_a = Car("red")` joins the program, and the constructor lights up in the class |
+| Narration or captions | "Car A was built. It is red, parked and switched off." With more cars also "Car A did not change." |
+| Text equivalent | Description of the picture, new column in the state table, new line in the transcript |
+| Reduced-motion alternative | The finished car fades in |
+| Performance budget | CSS only, ends after 1.35 s |
+
+| 0.3 s | 0.6 s | 0.9 s | 1.1 s | 1.4 s |
+| --- | --- | --- | --- | --- |
+| ![The outline is being drawn](../../tests/visual/baselines/darwin-arm64/assembly-300ms.png) | ![The body has been lowered onto the outline](../../tests/visual/baselines/darwin-arm64/assembly-600ms.png) | ![The wheels roll in](../../tests/visual/baselines/darwin-arm64/assembly-900ms.png) | ![The wheels are in place](../../tests/visual/baselines/darwin-arm64/assembly-1100ms.png) | ![The finished car](../../tests/visual/baselines/darwin-arm64/assembly-1400ms.png) |
+
+### 3. One car drives, the other does not
+
+This is the center of the lesson.
+
+| Field |  |
+| --- | --- |
+| Educational objective | A method changes only the object it is called on |
+| Initial state | Two parked cars, Car A selected |
+| Final state | Car A drives. Car B is exactly as before |
+| Learner action | First answers the prediction. Then _Start engine_, _Accelerate_, _Brake_ |
+| State transitions | `start` switches the engine on. `accelerate` adds 10 km/h and uses one unit of fuel. `brake` removes 10 km/h. Every rule that forbids something is explained and recorded |
+| Timeline | 0.22 s lights, exhaust from the same moment, new speed to 95% within 0.74 s, nose lifts or dips for about 0.2 s and is quiet after 1.1 s |
+| Camera direction | Fixed. The road passes with 9 drawing units per second for every km/h, the skyline with 12% of that |
+| Easing | Speed: a spring without overshoot. Nose: a soft spring that swings back once |
+| Code synchronization | `car_a.start()` joins the program, and the method lights up. The state table marks the changed cells |
+| Narration or captions | "The engine of Car A started. Car B did not change." |
+| Text equivalent | "Red car seen from the side. Engine on, 10 km/h." |
+| Reduced-motion alternative | The car stands still. Lights show the engine, and lines behind the car show the speed |
+| Performance budget | Script for a frame only while a wheel turns. React is not involved. 60 frames per second with four cars in the laboratory ([results](../performance/budgets-and-results.md#movement)) |
+
+The wheels and the road use the same distance, so a wheel rolls exactly as far as the road passes beneath it.
+
+![Car A drives, and Car B carries the note "No change"](../../tests/visual/baselines/darwin-arm64/changed-state-desktop.png)
+
+### 4. Small changes
+
+| Field |  |
+| --- | --- |
+| Educational objective | Each object has its own values. A refused action changes nothing |
+| Initial state | Any car |
+| Final state | One value changed, or none |
+| Learner action | _Paint_, _Switch off_, _Refuel_, _Remove_ |
+| State transitions | `repaint`, `switch-off`, `refuel`, `remove`. Refused when the rules forbid it, for example refueling while driving |
+| Timeline | 0.42 s new paint, 0.22 s lights, about 0.3 s for a removed car to fade and shrink to 94% |
+| Camera direction | Fixed. The remaining cars take the free space at once |
+| Easing | Standard curve |
+| Code synchronization | The matching statement and method. `remove` is `del car_a` in Python and has no method in the class |
+| Narration or captions | "Car A changed from red to blue." or "Refused: Car A has to stand still for that." |
+| Text equivalent | The same sentences in the transcript. A refused action has its own mark on the timeline |
+| Reduced-motion alternative | Colors still fade, nothing shrinks |
+| Performance budget | CSS transitions, no frames afterwards |
+
+### 5. Back and forward in time
+
+| Field |  |
+| --- | --- |
+| Educational objective | The same statements in the same order always lead to the same state |
+| Initial state | A recording of everything the learner did |
+| Final state | Any position of that recording |
+| Learner action | Play, pause, step, scrub, change the speed |
+| State transitions | None. A position shows the snapshot that was recorded, and nothing is calculated again. A new action in the middle of the recording replaces what came after it |
+| Timeline | 2.2 s for each step at normal speed, long enough to read the caption. 1.1 s or 4.4 s at the other speeds |
+| Camera direction | Fixed |
+| Easing | Cars change their speed with the spring of storyboard 3 |
+| Code synchronization | The program shows only the statements up to this position, and the last one lights up |
+| Narration or captions | The caption of that step |
+| Text equivalent | The slider announces the position and the caption. The transcript marks the current line |
+| Reduced-motion alternative | Steps change without movement |
+| Performance budget | One timer. No frames while all cars are parked |
+
+### 6. A phone rings
+
+| Field |  |
+| --- | --- |
+| Educational objective | Two names can refer to one object. The idea has to work in a new situation |
+| Initial state | Two quiet phones with one name each. In the second part, Phone A has a second name |
+| Final state | The phone that was called rings, and the other one stays quiet |
+| Learner action | Chooses an answer. The call follows at once. _Call again_ repeats it |
+| State transitions | `bind` gives a phone another name and creates no phone. `call` makes one phone ring |
+| Timeline | 0 to 2.5 s the phone shakes, 0 to 3 s its waves pulse |
+| Camera direction | Fixed. Names stand above the phones, and an arrow leads from each name to its phone |
+| Easing | Ease-in-out |
+| Code synchronization | The statement that was run stands below the phones, for example `work_phone = phone_a` and then `work_phone.ring()`. The complete program with its output follows after both questions |
+| Narration or captions | _Ringing_ or _Quiet_ under each phone, and the explanation of the chosen answer |
+| Text equivalent | The same words. The picture itself is decoration |
+| Reduced-motion alternative | The call appears without moving |
+| Performance budget | CSS only. Ends by itself after 3 s |
+
+## Storyboards of version 0.2
+
+The lesson _Encapsulation_. Its pictures move with CSS keyframes that the recorded step starts, as [ADR 0015](../decisions/0015-animation.md) says, so the lesson loads no animation library. Each request ends by itself within two seconds, so the bank has no button that stops movement (rule 3).
+
+### 7. The cash machine checks a request
+
+| Field |  |
+| --- | --- |
+| Educational objective | An object that guards its data checks every request before it changes anything, and a refused request changes nothing |
+| Initial state | The cash machine holds 100, and its list holds only that 100. The screen says _Ready_, and the three lamps behind the window are empty |
+| Final state | Accepted: the notes come out of the slot or go in, and the balance and the list change together. Refused: the screen names the reason, the slip turns red, and balance and list stay as they were |
+| Learner action | Types an amount or picks one, then presses _Write as balance_, _Pay in_ or _Take out_. Every button stays enabled, because the refusal is what the lesson shows |
+| State transitions | `deposit` and `withdraw` of `BankAccount`. `withdraw` asks three checks in this order: above 0, at most 500 at once, covered by the balance. `deposit` asks only the first. A failed check ends the method, so later checks are not asked. `write` is refused as `read-only` before any check, because the balance has a getter and no setter |
+| Timeline | 0 to 0.35 s the slip arrives. _Checking…_ stays until 1.25 s. The checks light up at 0.45, 0.70 and 0.95 s, and a failed one shakes 0.25 s after it lights. A check that is not asked stays an empty lamp until its turn, then shows a dash. At 1.25 s the result appears on the screen, a refused slip turns red, the balance changes, and the notes move until 1.85 s. An assignment lights the lock at 0.45 s and shakes it |
+| Camera direction | Fixed, from the front. A window in the machine shows what a customer cannot reach: the slip, the checks and the lock |
+| Easing | The standard curve. The shake is ease-in-out |
+| Code synchronization | In developer mode the slip shows the call, such as `account.withdraw(600)`, and the code tab marks the part of the class that ran: `withdraw`, `deposit`, or `balance` for an assignment |
+| Narration or captions | The sentence of the step, for example _Refused: the cash machine pays at most 500 at once, and 600 is more. Its balance stays 100._ |
+| Text equivalent | The caption, the result of each check for screen readers (_passed_, _failed_, _not checked_), the state table and the transcript |
+| Reduced-motion alternative | The same order of events by fading only. The checks fade in one after another, and the notes appear or fade away without moving |
+| Performance budget | CSS only. Ends by itself after 1.85 s |
+
+### 8. The cash box takes everything
+
+| Field |  |
+| --- | --- |
+| Educational objective | Data that anybody may change keeps no rule. The open box does whatever it is asked, even what breaks its rules |
+| Initial state | The open cash box holds 100, one note lies inside, and its list holds only that 100. Below it: _Keeps its rules_ |
+| Final state | The new balance, also below zero. Paying in and taking out add to the list. Writing a balance does not, so the list no longer adds up to the balance. Each broken rule is named below the box |
+| Learner action | The same three buttons as at the cash machine |
+| State transitions | `write` sets the balance and leaves the list as it was. `deposit` and `withdraw` add the signed amount to both and check nothing. The notes inside stand for what the list adds up to, at most six of them, so a written balance adds no note |
+| Timeline | 0 to 0.35 s the slip arrives. 0.25 to 0.80 s a note drops in or lifts out. At 0.45 s _Nothing checked this_ appears, the balance changes like the digits of a counter, a new entry is printed on the list, and a broken rule appears with a short pulse until 1.05 s |
+| Camera direction | Fixed, from the front, beside the cash machine, so that both can be compared at every step. Lid and lock are open |
+| Easing | The standard curve |
+| Code synchronization | In developer mode the slip shows `box.balance = 1000`, `box.deposit(50)` or `box.withdraw(1200)`, and the code tab marks the class `CashBox`, which has no checks to show |
+| Narration or captions | For example _The balance of the cash box was overwritten, from 100 to 1,000. Nothing checked it, and its list stayed as it was._ and _The balance of the cash box is 1,000, but its list adds up to 100._ |
+| Text equivalent | The caption, the broken rules in words, and a third row of the state table: _The list adds up to_ |
+| Reduced-motion alternative | The label and the new values fade in. The note does not move |
+| Performance budget | CSS only. Ends by itself after 1.05 s |
+
+### 9. A meter with one careless method
+
+| Field |  |
+| --- | --- |
+| Educational objective | Private data is not enough. One operation that writes any value breaks a rule as easily as a public field |
+| Initial state | Credit 20, paid 20, used 0. _The rule holds: 20 = 20 − 0_ |
+| Final state | After _Set credit to 100_: credit 100, paid and used as before, _The rule is broken: 100 ≠ 20 − 0_. With the repair _Remove set credit_, no order of buttons breaks the rule |
+| Learner action | Presses _Top up 10_, _Use 5_, _Set credit to 100_ and _Start again_, then answers which operation breaks the rule. A second meter then works with the repair the learner chose, so it can be tried at once |
+| State transitions | `top-up` adds to credit and paid. `use` takes from the credit, adds to used, and refuses more than is left. `set-credit` writes any number. Only removing it takes its button away. The other three answers leave it, and the meter says so |
+| Timeline | A changed reading rises into its place in 0.4 s |
+| Camera direction | Fixed, from the front of the meter |
+| Easing | The standard curve |
+| Code synchronization | The statement that ran stands beside the buttons, such as `meter.set_credit(100)`. After both answers the complete program follows |
+| Narration or captions | The line of the rule. It is a status message, so a screen reader announces it while the focus stays on the button |
+| Text equivalent | The readings are a list of terms and values, and the rule is a sentence with an icon whose shape differs |
+| Reduced-motion alternative | The readings change without movement |
+| Performance budget | CSS only. Ends by itself after 0.4 s |
+
+## How the storyboards are checked
+
+| Question | Check |
+| --- | --- |
+| Does every frame look as planned? | Fifteen frames are reference pictures: five each of storyboards 1, 2 and 7. A test stops the animation at exactly that millisecond |
+| Does the picture show the right state? | One object feeds the picture, the table, the code and the sentence, and tests compare them |
+| Does it stop? | One test counts the frames that our script asks for with a parked, a driving and a paused car. Another one pauses both demonstrations on the start page and compares pictures |
+| Does the lesson work without it? | The complete journey of each lesson runs a second time with animation off |
+
+## Outlines of the planned experiences
+
+Each becomes a complete storyboard before it is built. The outline fixes the question, because a picture without one turns into decoration. The first outline, the bank machine, became storyboards 7 to 9.
+
+| Experience | Question of the learner | What the learner does | The moment that has to be visible |
+| --- | --- | --- | --- |
+| Inheritance, vehicles | What does a truck get from _Vehicle_, and what does it add? | Builds a car, a motorcycle and a truck, and starts them | The constructor of the base class runs before the rest of the subclass, and an overridden method replaces the inherited one |
+| Polymorphism, checkout | How does one line of code do four different things? | Pays the same bill by card, cash, wallet and transfer | The same call leads to a different method, depending on the object |
+| Abstraction, coffee machine | What do I have to know to use something? | Presses one button, then makes the housing transparent | The button stays the same while the inside is exchanged |
+| Object relationships, assembly laboratory | What happens to the parts when the whole disappears? | Dissolves a team, demolishes a house | The rooms go with the house, and the players stay |
+| Memory visualizer | Where does a variable point? | Assigns, copies and drops references | An arrow moves and the object does not. An object without arrows becomes unreachable |
+| SOLID refactoring | Why is this code hard to change? | Makes one change before and after the refactoring | The number of touched classes shrinks while the tests stay green |
+| Design patterns | Which problem does this pattern solve? | Adds a requirement to a program with and without the pattern | Which part changes, and which part does not have to |
+| Time travel debugging | When did this value become wrong? | Walks backward from the wrong output | Code, call stack, variables and output belong to the same step |
+
+Three-dimensional scenes start with Object City in phase 5. Rendering then adapts its quality to the device, and every scene gets the same text equivalents as the pictures here.
+
+## Template
+
+```text
+Number and name
+
+Educational objective:        one sentence the learner can say afterwards
+Initial state:
+Final state:
+Learner action:               what is predicted, what is pressed
+State transitions:            commands of the engine, including the refused ones
+Timeline:                     start and end of each part, in seconds
+Camera direction:
+Easing:
+Code synchronization:         which statement, which part of the class
+Narration or captions:        the exact sentence
+Text equivalent:              what somebody reads who does not see the picture
+Reduced-motion alternative:   what replaces the movement, without losing information
+Performance budget:           tool, size, when it stops
+Frames to record:             at least the first, the decisive and the last one
+```

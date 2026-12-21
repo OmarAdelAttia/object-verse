@@ -1,0 +1,135 @@
+[
+  {
+    "id": "programming-foundations",
+    "phase": 2,
+    "level": "beginner",
+    "requires": [],
+    "lessons": []
+  },
+  {
+    "id": "classes-and-objects",
+    "phase": 1,
+    "level": "beginner",
+    "requires": [],
+    "lessons": ["classes-and-objects"]
+  },
+  {
+    "id": "encapsulation",
+    "phase": 2,
+    "level": "beginner",
+    "requires": ["classes-and-objects"],
+    "lessons": ["encapsulation"]
+  },
+  {
+    "id": "abstraction",
+    "phase": 2,
+    "level": "beginner",
+    "requires": ["encapsulation"],
+    "lessons": []
+  },
+  {
+    "id": "inheritance",
+    "phase": 2,
+    "level": "beginner",
+    "requires": ["classes-and-objects"],
+    "lessons": []
+  },
+  {
+    "id": "polymorphism",
+    "phase": 2,
+    "level": "intermediate",
+    "requires": ["abstraction", "inheritance"],
+    "lessons": []
+  },
+  {
+    "id": "object-relationships",
+    "phase": 2,
+    "level": "intermediate",
+    "requires": ["classes-and-objects"],
+    "lessons": []
+  },
+  {
+    "id": "memory-and-lifecycle",
+    "phase": 2,
+    "level": "intermediate",
+    "requires": ["classes-and-objects"],
+    "lessons": []
+  },
+  {
+    "id": "solid",
+    "phase": 4,
+    "level": "intermediate",
+    "requires": ["polymorphism", "object-relationships"],
+    "lessons": []
+  },
+  {
+    "id": "design-principles",
+    "phase": 4,
+    "level": "intermediate",
+    "requires": ["solid"],
+    "lessons": []
+  },
+  {
+    "id": "design-patterns",
+    "phase": 4,
+    "level": "intermediate",
+    "requires": ["solid"],
+    "lessons": []
+  },
+  {
+    "id": "advanced-oop",
+    "phase": 7,
+    "level": "advanced",
+    "requires": ["polymorphism", "memory-and-lifecycle"],
+    "lessons": []
+  },
+  {
+    "id": "exceptions-and-resources",
+    "phase": 7,
+    "level": "intermediate",
+    "requires": ["memory-and-lifecycle"],
+    "lessons": []
+  },
+  {
+    "id": "uml-and-modeling",
+    "phase": 3,
+    "level": "intermediate",
+    "requires": ["object-relationships"],
+    "lessons": []
+  },
+  {
+    "id": "testing",
+    "phase": 7,
+    "level": "intermediate",
+    "requires": ["polymorphism"],
+    "lessons": []
+  },
+  {
+    "id": "code-smells",
+    "phase": 4,
+    "level": "intermediate",
+    "requires": ["design-principles"],
+    "lessons": []
+  },
+  {
+    "id": "architecture",
+    "phase": 7,
+    "level": "advanced",
+    "requires": ["design-patterns"],
+    "lessons": []
+  },
+  {
+    "id": "projects",
+    "phase": 7,
+    "level": "advanced",
+    "requires": ["design-patterns", "testing"],
+    "lessons": []
+  },
+  {
+    "id": "interview-and-exams",
+    "phase": 7,
+    "level": "intermediate",
+    "requires": ["polymorphism"],
+    "lessons": []
+  }
+]

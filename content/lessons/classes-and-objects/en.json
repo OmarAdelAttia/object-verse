@@ -1,0 +1,608 @@
+{
+  "schemaVersion": 2,
+  "id": "classes-and-objects",
+  "locale": "en",
+  "review": {
+    "content": "draft",
+    "translation": "original"
+  },
+  "title": "Classes and objects",
+  "question": "If we build two identical cars and start one, what happens to the other?",
+  "summary": "Build two cars from one blueprint, change one of them, and find out why the other one does not change.",
+  "minutes": 20,
+  "objectives": [
+    "Explain the difference between a class and an object.",
+    "Predict which object a method call changes.",
+    "Tell identity, state and behavior apart.",
+    "Read a small class in Python or TypeScript.",
+    "Recognize when two names refer to the same object."
+  ],
+  "prerequisites": [
+    "Real life view: none. You do not need to have programmed before.",
+    "Developer view: you have met variables and functions."
+  ],
+  "steps": {
+    "blueprint": {
+      "navLabel": "See the blueprint",
+      "title": "Start with a drawing",
+      "realLife": [
+        "This is the blueprint of a car. It shows the body, the wheels and the engine. It also lists what every car will have: a color, an engine that is on or off, a speed and some fuel.",
+        "You cannot drive a drawing. **No car exists yet.** The blueprint only describes what a car will be like once somebody builds one."
+      ],
+      "developer": [
+        "The blueprint plays the part of a **class**. It names the data every car will hold (its `color`, `speed`, `fuel` and whether the engine is on) and the operations every car will support, such as `start` and `accelerate`.",
+        "Writing a class does not create a car. The program now knows what a car is, and there are **zero instances** of it."
+      ]
+    },
+    "build": {
+      "navLabel": "Build two cars",
+      "title": "Build two cars",
+      "realLife": [
+        "Press **Build a car** twice. The factory follows the same blueprint both times, so the two cars come out looking exactly alike.",
+        "They are still two cars. Each has its own paint, its own engine and its own tank, and you could park them in different streets."
+      ],
+      "developer": [
+        "Press **Build a car** twice. Each press runs the **constructor**, which gives a new object its starting values.",
+        "Both objects begin with equal state: red, engine off, speed 0, fuel 10. They still have different **identities**. Being equal is not the same as being one and the same."
+      ],
+      "tasks": [
+        {
+          "id": "build-first",
+          "label": "Build Car A"
+        },
+        {
+          "id": "build-second",
+          "label": "Build Car B"
+        }
+      ]
+    },
+    "predict": {
+      "navLabel": "Predict",
+      "title": "Make a prediction",
+      "realLife": [
+        "You are about to start Car A. Both cars came from one blueprint, and right now they are exactly alike.",
+        "Decide before you touch anything. A wrong guess here is useful, because it shows you what to look for."
+      ],
+      "developer": [
+        "You are about to call `start` on Car A. Both objects were created from the same class, and their state is equal.",
+        "Decide before you run it: what will the state of Car B be afterwards?"
+      ]
+    },
+    "experiment": {
+      "navLabel": "Experiment",
+      "title": "Change one car",
+      "realLife": [
+        "Work on **Car A only**. Speed it up, then paint it. After each action, look at Car B.",
+        "Some actions are refused. Try to refuel a car while it is moving, and read the reason."
+      ],
+      "developer": [
+        "Call methods on **Car A only**. After each call, compare the two columns in the State tab.",
+        "A method can refuse. When the engine is off, `accelerate` reports failure and leaves the object exactly as it was."
+      ],
+      "tasks": [
+        {
+          "id": "start",
+          "label": "Start Car A"
+        },
+        {
+          "id": "accelerate",
+          "label": "Accelerate Car A"
+        },
+        {
+          "id": "repaint",
+          "label": "Give Car A a new color"
+        },
+        {
+          "id": "refused",
+          "label": "Find an action that is refused"
+        }
+      ]
+    },
+    "concepts": {
+      "navLabel": "Name the ideas",
+      "title": "Give the ideas their names",
+      "realLife": [
+        "You have already used every idea on this page. Here are the words programmers have for them."
+      ],
+      "developer": [
+        "Each term has a plain explanation, a formal definition and the place where it appears in this lesson."
+      ]
+    },
+    "code": {
+      "navLabel": "Read the code",
+      "title": "The same idea in code",
+      "realLife": [
+        "This is the blueprint again, written for a computer. You do not have to memorize it. Press an action on a car and see which lines light up."
+      ],
+      "developer": [
+        "The class is written once. Every call runs the same lines. `self` in Python and `this` in TypeScript stand for the one object that was called.",
+        "Switch between Python and TypeScript whenever you like. Your cars stay as they are."
+      ]
+    },
+    "replay": {
+      "navLabel": "Replay it",
+      "title": "Go back in time",
+      "realLife": [
+        "Everything you did was recorded. Press **Play** to watch it again, or move one step at a time.",
+        "Stop anywhere and look at both cars. In each step, one car changes and the others stay as they were."
+      ],
+      "developer": [
+        "The timeline keeps the complete state after every call. Moving through it does not undo or repeat anything. It only chooses which recorded state to show.",
+        "Try changing the language, the programming language or the theme while you are in the past. Your place is kept."
+      ],
+      "tasks": [
+        {
+          "id": "step-back",
+          "label": "Go back at least one step"
+        },
+        {
+          "id": "step-forward",
+          "label": "Move forward again"
+        }
+      ]
+    },
+    "transfer": {
+      "navLabel": "Try a new example",
+      "title": "The same idea with phones",
+      "realLife": [
+        "Two people buy the same phone model on the same day. The phones are identical, and each has its own number."
+      ],
+      "developer": [
+        "`Phone` is a new class. Its objects know whether they are `ringing`, and they have one method, `ring`. We create two of them."
+      ]
+    },
+    "quiz": {
+      "navLabel": "Check yourself",
+      "title": "Check yourself",
+      "realLife": [
+        "Six short questions. Afterwards you get an explanation for every answer, including the ones you did not choose. Repeat it as often as you like."
+      ],
+      "developer": [
+        "Six short questions, two of them about running code. Afterwards you get an explanation for every answer, including the ones you did not choose."
+      ]
+    }
+  },
+  "workbench": {
+    "title": "Car workshop",
+    "clear": "Clear the workshop",
+    "emptyProgram": "No statement has run yet. The class exists, but it has no instances."
+  },
+  "prediction": {
+    "question": "When Car A starts, Car B will…",
+    "options": [
+      {
+        "id": "starts-too",
+        "label": "Start too",
+        "feedback": "Car B stayed off. Both cars came from one blueprint, but a blueprint does not connect the cars built from it. Each car has its own engine."
+      },
+      {
+        "id": "stays-off",
+        "label": "Stay off",
+        "feedback": "You were right. Car B stayed off, because each car has its own engine."
+      },
+      {
+        "id": "not-sure",
+        "label": "I am not sure",
+        "feedback": "Car B stayed off. Each car has its own engine, so starting one leaves the other alone."
+      }
+    ],
+    "correct": "stays-off",
+    "reveal": "Start Car A and see"
+  },
+  "concepts": [
+    {
+      "id": "class",
+      "term": "Class",
+      "englishTerm": "Class",
+      "simple": "The blueprint. It describes what every car has and what every car can do.",
+      "formal": "A definition of a type of object: the data its instances hold and the operations they support.",
+      "here": "The drawing you started with.",
+      "mixUp": "A class is not a group of cars. It exists even when no car has been built.",
+      "sources": ["python-classes", "java-class"]
+    },
+    {
+      "id": "object",
+      "term": "Object",
+      "englishTerm": "Object",
+      "simple": "One actual car.",
+      "formal": "Something that exists while a program runs and has an identity, a state and a behavior.",
+      "here": "Car A is one object. Car B is another.",
+      "mixUp": "An object is not a copy of the class. It is built by following the class.",
+      "sources": ["python-identity", "java-object"]
+    },
+    {
+      "id": "instance",
+      "term": "Instance",
+      "englishTerm": "Instance",
+      "simple": "Another word for an object, used when you want to say which class it came from.",
+      "formal": "An object is an instance of the class it was created from.",
+      "here": "Car A and Car B are both instances of Car.",
+      "mixUp": "Object and instance name the same thing. One word stresses that it exists, the other where it came from.",
+      "sources": ["java-class", "python-classes"]
+    },
+    {
+      "id": "attribute",
+      "term": "Attribute",
+      "englishTerm": "Attribute",
+      "simple": "Something a car has, such as a color or an amount of fuel.",
+      "formal": "A named value stored in an object. TypeScript calls it a field or a property.",
+      "here": "The rows of the State tab.",
+      "mixUp": "The class says that every car has a color. Which color is up to each car.",
+      "sources": ["python-classes", "typescript-classes"]
+    },
+    {
+      "id": "method",
+      "term": "Method",
+      "englishTerm": "Method",
+      "simple": "Something you can ask a car to do.",
+      "formal": "An operation that is defined in a class and called on one object.",
+      "here": "The Start and Accelerate buttons each call a method.",
+      "mixUp": "A method is written once, in the class. Each call still works on one object only.",
+      "sources": ["python-classes", "typescript-classes"]
+    },
+    {
+      "id": "identity",
+      "term": "Identity",
+      "englishTerm": "Identity",
+      "simple": "What makes a car this car and not the one next to it, even when they look alike.",
+      "formal": "What distinguishes an object from every other object for as long as it exists, whatever its state.",
+      "here": "A repainted Car A is still Car A.",
+      "mixUp": "Having equal state does not turn two objects into one.",
+      "sources": ["python-identity", "mdn-comparing"]
+    },
+    {
+      "id": "state",
+      "term": "State",
+      "englishTerm": "State",
+      "simple": "How a car is right now.",
+      "formal": "The values of an object's attributes at a given moment.",
+      "here": "One column of the State tab.",
+      "mixUp": "State can change many times. Identity never does.",
+      "sources": ["java-object", "python-classes"]
+    },
+    {
+      "id": "behavior",
+      "term": "Behavior",
+      "englishTerm": "Behavior",
+      "simple": "What a car can do and how it responds.",
+      "formal": "The operations an object supports, and how they use and change its state.",
+      "here": "Accelerating raises the speed and uses fuel, unless the engine is off.",
+      "mixUp": "All cars behave by the same rules. The result still depends on the state of each one.",
+      "sources": ["java-object"]
+    },
+    {
+      "id": "constructor",
+      "term": "Constructor",
+      "englishTerm": "Constructor",
+      "simple": "The steps the factory follows to get a new car ready.",
+      "formal": "Code that runs when an object is created and gives it its starting state.",
+      "here": "It ran each time you pressed Build a car.",
+      "mixUp": "In Python the method is called `__init__`. Strictly speaking, it sets up an object that has just been created.",
+      "sources": ["python-classes", "typescript-classes"]
+    }
+  ],
+  "analogyLimits": {
+    "intro": "A car factory is a helpful picture, but it is not the whole truth.",
+    "points": [
+      "A real blueprint is only paper. In Python and JavaScript, a class is itself an object in the running program and can hold data of its own.",
+      "A factory uses up metal. Creating an object uses memory, which Python and JavaScript can free automatically once nothing refers to the object any more.",
+      "Our car follows simplified rules. A real car also uses fuel while it keeps a steady speed."
+    ]
+  },
+  "code": {
+    "parts": [
+      {
+        "id": "class",
+        "label": "Class",
+        "text": "Names the class. The indented lines (Python) or the lines inside the braces (TypeScript) belong to it."
+      },
+      {
+        "id": "shared",
+        "label": "Shared values",
+        "text": "Values that belong to the class itself. There is one of each, however many cars exist."
+      },
+      {
+        "id": "constructor",
+        "label": "Constructor",
+        "text": "Runs once for each new car and gives it starting values of its own."
+      },
+      {
+        "id": "start",
+        "label": "Start",
+        "text": "Turns the engine on. If it is already on, nothing changes."
+      },
+      {
+        "id": "switch-off",
+        "label": "Switch off",
+        "text": "Turns the engine off, but only when the car is parked."
+      },
+      {
+        "id": "accelerate",
+        "label": "Accelerate",
+        "text": "Checks the engine, the fuel and the speed limit first. Only then does it add 10 to the speed and take 1 from the fuel."
+      },
+      {
+        "id": "brake",
+        "label": "Brake",
+        "text": "Takes 10 from the speed. `max` makes sure the result never drops below zero."
+      },
+      {
+        "id": "repaint",
+        "label": "Repaint",
+        "text": "Replaces the color of this car. No other car is involved."
+      },
+      {
+        "id": "refuel",
+        "label": "Refuel",
+        "text": "Fills the tank, but only when the car is parked and the tank is not full."
+      }
+    ],
+    "example": {
+      "program": "two-cars",
+      "intro": "Two cars, one change. The output below was produced by running this program."
+    },
+    "pitfall": {
+      "title": "A common mistake: sharing by accident",
+      "intro": "Each car should remember its own trips. In the first version, Car B claims to have driven to Cairo, although only Car A went there.",
+      "wrong": {
+        "program": "shared-state-wrong",
+        "label": "One list for all cars"
+      },
+      "right": {
+        "program": "shared-state-right",
+        "label": "One list for each car"
+      },
+      "explanation": "In the first version the list is created once, so every car refers to the same list. The second version creates a list for each new car. Whatever belongs to one car has to be made when that car is made."
+    }
+  },
+  "whenToUse": {
+    "title": "When is a class worth it?",
+    "gains": [
+      "Data and the operations that belong to it stay in one place.",
+      "One definition serves any number of independent objects."
+    ],
+    "costs": [
+      "More to write and more names to invent than for a single calculation.",
+      "Things that change over time are harder to follow than a calculation that only gives a result."
+    ],
+    "use": [
+      "Several things of one kind exist side by side, and each has its own changing state, like our cars.",
+      "A rule has to hold after every change, such as a tank that never holds more than 10."
+    ],
+    "avoid": [
+      "Nothing has to be remembered. Converting kilometers to miles is one calculation, and a function is enough.",
+      "You only want to pass a few values around together. A simple record is enough."
+    ]
+  },
+  "transfer": {
+    "parts": [
+      {
+        "id": "independent",
+        "title": "Two phones",
+        "question": "Somebody calls the number of Phone A. Which phone rings?",
+        "options": [
+          {
+            "id": "phone-a",
+            "label": "Only Phone A",
+            "feedback": "Right. The call reaches one phone. The other is the same model, but it is a different object."
+          },
+          {
+            "id": "phone-b",
+            "label": "Only Phone B",
+            "feedback": "Phone B did not receive a call. Only the object that gets the call changes."
+          },
+          {
+            "id": "both",
+            "label": "Both phones",
+            "feedback": "They are the same model, but not the same phone. Only the one that was called rings."
+          }
+        ],
+        "correct": "phone-a"
+      },
+      {
+        "id": "shared",
+        "title": "Two names, one phone",
+        "intro": "Now you save the number of Phone A a second time, under the name Work phone. Your contacts show two names with the same number.",
+        "question": "You call Work phone. What rings?",
+        "options": [
+          {
+            "id": "phone-a",
+            "label": "Phone A",
+            "feedback": "Right. Work phone is a second name for Phone A. No third phone was ever made."
+          },
+          {
+            "id": "third",
+            "label": "A third phone",
+            "feedback": "Saving a contact does not make a phone. The new name refers to a phone that already exists, Phone A."
+          },
+          {
+            "id": "both",
+            "label": "Both phones",
+            "feedback": "Phone B has its own number, and this name has nothing to do with it. Both names lead to Phone A."
+          }
+        ],
+        "correct": "phone-a"
+      }
+    ],
+    "rule": "With **two objects**, a change to one leaves the other alone. With **two names for one object**, a change made through one name is visible through the other.",
+    "program": "phone-references"
+  },
+  "quiz": [
+    {
+      "id": "library-card",
+      "concept": "class",
+      "question": "A library uses one card design for all members. Sara and Karim each receive a printed card. Which part corresponds to the class?",
+      "options": [
+        {
+          "id": "library",
+          "label": "The library",
+          "feedback": "The library hands out cards but does not describe what a card is. It could be an object of another class."
+        },
+        {
+          "id": "card",
+          "label": "Sara's card",
+          "feedback": "This is one printed card with its own name and number, so it is an object."
+        },
+        {
+          "id": "design",
+          "label": "The card design",
+          "feedback": "Correct. The design says what every card has, such as a name and a number. The printed cards follow it."
+        },
+        {
+          "id": "all-cards",
+          "label": "All printed cards together",
+          "feedback": "That is a collection of objects. The design would exist even if no card had been printed."
+        }
+      ],
+      "correct": "design"
+    },
+    {
+      "id": "independent-state",
+      "concept": "state",
+      "question": "What does this program print?",
+      "program": "quiz-independent-state",
+      "options": [
+        {
+          "id": "zero",
+          "label": "0",
+          "feedback": "Correct. Every call went to the first car. The second one still has its starting speed."
+        },
+        {
+          "id": "ten",
+          "label": "10",
+          "feedback": "One acceleration would give 10, but the program prints the second car, which was never accelerated."
+        },
+        {
+          "id": "twenty",
+          "label": "20",
+          "feedback": "This is the speed of the first car. The program prints the speed of the second."
+        },
+        {
+          "id": "error",
+          "label": "An error, because the second car was never started",
+          "feedback": "The second car has a speed from the moment it is created, so reading it works. The value is 0."
+        }
+      ],
+      "correct": "zero"
+    },
+    {
+      "id": "equal-cars",
+      "concept": "identity",
+      "question": "Two cars have the same color, speed and fuel. Does that make them the same object?",
+      "options": [
+        {
+          "id": "yes",
+          "label": "Yes, nothing distinguishes them",
+          "feedback": "Equal state is not shared identity. You built two cars that were exactly alike, and they were still two."
+        },
+        {
+          "id": "no",
+          "label": "No, they are two objects with equal state",
+          "feedback": "Correct. Each has its own identity. Change one of them and the difference shows."
+        }
+      ],
+      "correct": "no"
+    },
+    {
+      "id": "second-name",
+      "concept": "identity",
+      "question": "What does this program print?",
+      "program": "quiz-alias",
+      "options": [
+        {
+          "id": "red",
+          "label": "red",
+          "feedback": "It would be red if the second line built a new car. It only gives the existing car a second name."
+        },
+        {
+          "id": "blue",
+          "label": "blue",
+          "feedback": "Correct. The second name refers to the car that already existed, so a change made through it is visible through the first name."
+        },
+        {
+          "id": "error",
+          "label": "An error, because a car cannot have two names",
+          "feedback": "Any number of names can refer to one object, and you can call methods through each of them."
+        }
+      ],
+      "correct": "blue"
+    },
+    {
+      "id": "constructor-time",
+      "concept": "constructor",
+      "question": "When does a constructor run?",
+      "options": [
+        {
+          "id": "definition",
+          "label": "Once, when the class is defined",
+          "feedback": "Defining a class only describes cars. As long as no car is built, no constructor has run."
+        },
+        {
+          "id": "method-call",
+          "label": "Each time a method is called",
+          "feedback": "Methods work with an object that already exists. They do not set it up again."
+        },
+        {
+          "id": "end",
+          "label": "When an object is no longer needed",
+          "feedback": "That is cleaning up, which some languages do with a destructor or a finalizer. A constructor works at the beginning."
+        },
+        {
+          "id": "creation",
+          "label": "Each time an object is created",
+          "feedback": "Correct. Every new object needs a starting state of its own, so the constructor runs once for each."
+        }
+      ],
+      "correct": "creation"
+    },
+    {
+      "id": "light-switch",
+      "concept": "behavior",
+      "question": "A light switch object remembers whether it is on, and you can flip it. Which statement is correct?",
+      "options": [
+        {
+          "id": "both-state",
+          "label": "Both are state",
+          "feedback": "Only being on or off is state. Flipping is something you ask the switch to do, so it is behavior."
+        },
+        {
+          "id": "behavior-state",
+          "label": "Being on is behavior, and flipping is state",
+          "feedback": "It is the other way round. Being on is a value the object holds. Flipping is something it does."
+        },
+        {
+          "id": "state-behavior",
+          "label": "Being on is state, and flipping is behavior",
+          "feedback": "Correct. State is how the object is now. Behavior is what it can do, and here it changes the state."
+        },
+        {
+          "id": "both-identity",
+          "label": "Both are identity",
+          "feedback": "Identity is what makes it this switch and not another. It stays the same whether the switch is on or off."
+        }
+      ],
+      "correct": "state-behavior"
+    }
+  ],
+  "praise": "Every answer is correct. You can explain the difference between a class and its objects.",
+  "interview": [
+    {
+      "question": "What is the difference between a class and an object?",
+      "answer": "A class is a definition. It says which data its instances hold and which operations they support. An object is one instance that exists while the program runs, with its own identity and its own state. A class can have any number of instances, including none."
+    },
+    {
+      "question": "Can two objects be equal without being the same object?",
+      "answer": "Yes. Identity asks whether two names refer to one object. Equality asks whether two values count as the same, by rules a class may define. In Python, `is` compares identity and `==` can be customized with `__eq__`. In TypeScript, `===` compares the identity of objects, so comparing by value takes code of your own."
+    },
+    {
+      "question": "You change one variable and another one seems to change too. What happened?",
+      "answer": "Both variables refer to the same object. The assignment copied the reference and not the object. If you need an independent object, you have to create or copy one."
+    }
+  ],
+  "recap": [
+    "A class describes. An object exists.",
+    "Each object has its own state, so changing one leaves the others alone.",
+    "Two objects can be equal and still be two objects.",
+    "Giving an object a second name does not create a second object."
+  ]
+}

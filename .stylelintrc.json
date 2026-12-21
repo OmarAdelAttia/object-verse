@@ -1,0 +1,55 @@
+{
+  "extends": "stylelint-config-standard-scss",
+  "rules": {
+    "selector-class-pattern": [
+      "^[a-z][a-zA-Z0-9]*$",
+      {
+        "message": "Class names are camelCase, because components read them as properties"
+      }
+    ],
+    "keyframes-name-pattern": "^[a-z][a-zA-Z0-9]*$",
+    "selector-pseudo-class-no-unknown": [
+      true,
+      {
+        "ignorePseudoClasses": ["global"]
+      }
+    ],
+    "color-no-hex": [
+      true,
+      {
+        "message": "Use a color token from packages/design-tokens"
+      }
+    ],
+    "property-disallowed-list": [
+      [
+        "left",
+        "right",
+        "margin-left",
+        "margin-right",
+        "padding-left",
+        "padding-right",
+        "border-left",
+        "border-right"
+      ],
+      {
+        "message": "Use a logical property, so that the layout also works from right to left"
+      }
+    ],
+    "declaration-property-value-disallowed-list": [
+      {
+        "text-align": ["left", "right"],
+        "float": ["left", "right"]
+      },
+      {
+        "message": "Use start or end, so that the layout also works from right to left"
+      }
+    ],
+    "no-descending-specificity": null,
+    "value-keyword-case": [
+      "lower",
+      {
+        "camelCaseSvgKeywords": true
+      }
+    ]
+  }
+}

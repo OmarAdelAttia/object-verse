@@ -1,0 +1,21 @@
+/// Layout changes happen at two widths. Components adapt within them with flexible grids.
+$wide: 72rem;
+$medium: 46rem;
+
+@mixin from-wide {
+  @media (width >= #{$wide}) {
+    @content;
+  }
+}
+
+@mixin from-medium {
+  @media (width >= #{$medium}) {
+    @content;
+  }
+}
+
+@mixin below-medium {
+  @media (width < #{$medium}) {
+    @content;
+  }
+}

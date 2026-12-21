@@ -1,0 +1,19 @@
+.program {
+  min-inline-size: 0;
+}
+
+.output {
+  display: flex;
+  gap: var(--space-4);
+  padding: var(--space-2) var(--space-4);
+  font-size: var(--text-sm);
+
+  span {
+    color: var(--color-text-muted);
+  }
+
+  samp {
+    font-weight: var(--weight-semibold);
+    white-space: pre;
+  }
+}

@@ -1,0 +1,114 @@
+@use '../../styles/breakpoints' as *;
+
+.layout {
+  display: grid;
+  gap: var(--space-5);
+  padding-block-end: var(--space-6);
+
+  @include from-medium {
+    padding-inline: var(--space-5);
+  }
+
+  @include from-wide {
+    grid-template:
+      'rail intro workbench' auto
+      'rail detail workbench' 1fr
+      / 15.5rem minmax(0, 1fr) minmax(0, 41.5rem);
+    gap: 0 var(--space-6);
+    padding-inline: 0 var(--space-5);
+    padding-block-end: 0;
+
+    &[data-workbench='none'] {
+      grid-template:
+        'rail intro' auto
+        'rail detail' 1fr
+        / 15.5rem minmax(0, 52rem);
+    }
+  }
+}
+
+.intro,
+.detail {
+  min-inline-size: 0;
+  padding-inline: var(--space-4);
+
+  @include from-medium {
+    padding-inline: 0;
+  }
+}
+
+.intro {
+  @include from-wide {
+    grid-area: intro;
+    padding-block-start: var(--space-5);
+  }
+
+  h1 {
+    margin-block: var(--space-5) var(--space-4);
+    font-size: var(--text-2xl);
+    letter-spacing: -0.02em;
+    line-height: var(--leading-tight);
+
+    &:lang(ar) {
+      letter-spacing: normal;
+      line-height: 1.4;
+    }
+  }
+
+  > p {
+    max-inline-size: 62ch;
+    margin-block-end: var(--space-4);
+  }
+}
+
+.intro > .notSaved {
+  margin-block-start: var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  border-inline-start: 4px solid var(--color-warning);
+  background: var(--color-warning-soft);
+  font-size: var(--text-sm);
+}
+
+.detail {
+  @include from-wide {
+    grid-area: detail;
+    padding-block-end: var(--space-6);
+  }
+}
+
+.modes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-3);
+}
+
+.workbench {
+  min-inline-size: 0;
+
+  // Stays in view while the text beside it scrolls.
+  @include from-wide {
+    position: sticky;
+    grid-area: workbench;
+    inset-block-start: 0;
+    align-self: start;
+    max-block-size: 100vh;
+    padding-block: var(--space-4);
+    overflow-y: auto;
+  }
+}
+
+.navigation {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-block-start: var(--space-6);
+}
+
+@media print {
+  .workbench,
+  .navigation,
+  .modes {
+    display: none;
+  }
+}

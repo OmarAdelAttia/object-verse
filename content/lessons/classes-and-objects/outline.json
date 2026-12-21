@@ -1,0 +1,18 @@
+{
+  "id": "classes-and-objects",
+  "steps": [
+    { "id": "blueprint", "kind": "workbench" },
+    { "id": "build", "kind": "workbench", "tasks": ["build-first", "build-second"] },
+    { "id": "predict", "kind": "predict" },
+    {
+      "id": "experiment",
+      "kind": "workbench",
+      "tasks": ["start", "accelerate", "repaint", "refused"]
+    },
+    { "id": "concepts", "kind": "concepts" },
+    { "id": "code", "kind": "code" },
+    { "id": "replay", "kind": "replay", "tasks": ["step-back", "step-forward"] },
+    { "id": "transfer", "kind": "transfer", "questions": ["independent", "shared"] },
+    { "id": "quiz", "kind": "quiz" }
+  ]
+}

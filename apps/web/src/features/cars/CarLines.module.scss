@@ -1,0 +1,70 @@
+.lines {
+  fill: none;
+  stroke: var(--color-blueprint-line);
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+
+  &[data-simple] {
+    stroke-width: 5;
+
+    .details {
+      stroke-width: 3;
+    }
+  }
+}
+
+.details {
+  stroke-width: 1.1;
+}
+
+.hidden {
+  stroke-width: 1;
+  stroke-dasharray: 4 3;
+  stroke-opacity: 0.85;
+}
+
+// The order of the drawing follows the order of the explanation: body, wheels, engine, labels.
+:global([data-draw='true']) {
+  .body,
+  .wheel {
+    stroke-dasharray: 1;
+    animation: drawLine 1.3s var(--ease-standard) both;
+  }
+
+  .wheel {
+    animation-duration: 0.7s;
+    animation-delay: 0.9s;
+  }
+
+  .details,
+  .hidden {
+    animation: appear 0.6s 1.4s ease-out both;
+  }
+}
+
+@keyframes drawLine {
+  from {
+    stroke-dashoffset: 1;
+  }
+
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+:global([data-motion='reduced'] [data-draw='true']) {
+  .body,
+  .wheel,
+  .details,
+  .hidden {
+    stroke-dashoffset: 0;
+    animation: appear var(--duration-slow) ease-out both;
+  }
+}

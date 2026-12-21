@@ -1,0 +1,82 @@
+.blueprint {
+  inline-size: 100%;
+  block-size: auto;
+  color: var(--color-blueprint-line);
+  font-family: var(--font-sans);
+  font-weight: var(--weight-medium);
+
+  text {
+    fill: var(--color-blueprint-text);
+    stroke: none;
+    text-anchor: middle;
+  }
+
+  &[data-code] .labels text,
+  &[data-code] .detail text:not(.detailTitle) {
+    font-family: var(--font-mono);
+    font-size: 0.94em;
+  }
+}
+
+.ground {
+  stroke: currentColor;
+  stroke-opacity: 0.6;
+}
+
+.dimension {
+  fill: none;
+  stroke: currentColor;
+  stroke-opacity: 0.65;
+  stroke-width: 0.9;
+}
+
+.leader {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1;
+}
+
+.labels circle {
+  fill: currentColor;
+}
+
+.detail {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.15;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.detailLeader {
+  stroke-dasharray: 5 3;
+}
+
+.detailTitle {
+  font-size: 0.88em;
+}
+
+.blueprint[data-draw='true'] {
+  .detail {
+    animation: appear 0.6s 1.9s ease-out both;
+  }
+
+  .labels,
+  .dimension {
+    animation: appear 0.6s 2.3s ease-out both;
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+:global([data-motion='reduced']) .blueprint[data-draw='true'] {
+  .detail,
+  .labels,
+  .dimension {
+    animation: appear var(--duration-slow) ease-out both;
+  }
+}

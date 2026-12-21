@@ -1,0 +1,69 @@
+# Demonstration in three minutes
+
+For a presentation at the university. One person speaks and clicks. Rehearse it twice with a clock.
+
+**The one thing the audience should remember:** Two objects from one class are two things. Change one, and the other stays as it is.
+
+## Before you start
+
+- [ ] Run the production version: `pnpm build`, then `pnpm preview`. Without an installed pnpm, write `npx pnpm build` and `npx pnpm preview`. Once the packages are installed, the app needs no internet. Open `http://localhost:4173/en`.
+- [ ] Use a private window, so that the workshop is empty.
+- [ ] Make the window as large as the screen. In the lesson, zoom out until you see the table below the cars, usually 80%.
+- [ ] _Display_: light theme for a bright room, _Animation_ on _Full_.
+- [ ] Switch off notifications.
+- [ ] Keep the [pictures](#if-something-goes-wrong) open in a second window.
+
+## Script
+
+| Time | Do | Say |
+| --- | --- | --- |
+| 0:00 | Show the start page. Do not click yet | "One factory, one blueprint, two identical cars. In a moment I will start Car A. What will Car B do? Who thinks that it starts too?" |
+| 0:20 | Press _Start too_, the wrong answer | "Car B stayed off. The app does not say 'wrong'. It shows what happens and explains why. The blueprint is a **class**. Each car is an **object**, with a state of its own. That is the whole idea, and it is easy to get wrong." |
+| 0:45 | _Learn_, then the step _Experiment_. Press _Build a car_ twice, _Start engine_, _Accelerate_ twice | "Now I do it myself. Watch four things at once: the picture, the sentence, the table and the code. Car A drives at 20. Every time, the app also says what did **not** change." |
+| 1:15 | Press _Refuel_ | "A moving car refuses to be refueled, and it says why. An object protects its own state. That is the next lesson." |
+| 1:30 | Press _Previous step_ four times, then _Next step_ three times | "I can go back in time. This is no film. Each step is the real state at that moment, so I can stop wherever a student has a question." |
+| 1:50 | Choose _Developer_, then the tab _Code_, then _TypeScript_ | "The same cars, now for programmers. These are the statements behind my clicks, in Python, and here in TypeScript. The idea stays, the spelling changes." |
+| 2:10 | Press _العربية_ | "And the same moment in Arabic, from right to left. My cars are still here, and the English terms stand next to the Arabic ones." |
+| 2:25 | Leave the page as it is | "How do we know that the animation tells the truth? A test runs the Python class, the TypeScript class and this simulation with the same actions, and compares every result. If one of them differed, the test would fail." |
+| 2:45 | Open _Roadmap_ | "This is the first of two open lessons, in a course with nineteen modules. An instructor has not reviewed the texts yet. That is our next step, and you are invited to help. Thank you." |
+
+## Three more minutes: the second lesson
+
+**The one thing to remember:** An object that keeps its own rules cannot be pushed into a wrong state, whatever the code outside does.
+
+| Time | Do | Say |
+| --- | --- | --- |
+| 0:00 | On the roadmap, open the lesson of module 3, _Encapsulation_ | "Two places hold the same 100: a cash box and a cash machine. Only one of them can protect itself." |
+| 0:20 | _Write directly_: write 1000 into the cash box | "Anybody can write into the cash box. It says 1,000 now, but its list of changes still adds up to 100. The object contradicts itself." |
+| 0:40 | Write 1000 into the cash machine | "The cash machine has no setter for its balance. The language refuses before any rule is asked." |
+| 1:00 | _Experiment_: ask the cash machine for 600 | "Watch the three lamps. Above 0: passed. At most 500 at once: failed. The third is not asked any more. Refused, and nothing changed." |
+| 1:25 | Type 1200 and take it out of the cash box | "The cash box pays out more than it holds and goes below zero, to −200. Nobody asked." |
+| 1:45 | Choose _Developer_, then _Read the code_ | "The balance is private, and deposit and withdraw check every request before they change anything. Python refuses the assignment with an `AttributeError` while the program runs. TypeScript refuses it before the program runs." |
+| 2:15 | _Try a new example_: press _Set credit to 100_ on the meter | "One careless method is enough to break the rule again. Private fields alone protect nothing. The methods decide." |
+| 2:40 | Leave the page as it is | "A test gives the same requests to the classes in Python and TypeScript and to this simulation. It checks that the cash box breaks both rules and the cash machine none." |
+
+## Questions that are likely
+
+| Question | Answer |
+| --- | --- |
+| Is code really executed? | Not in the browser. The page shows the code that belongs to each action. The tests run it for real. Running code of learners needs an isolated server and comes last |
+| Why cars? | Everybody knows that two cars from one factory are two cars. The lesson also says where the comparison ends, in the step _Name the ideas_ |
+| Why a cash machine? | Everybody knows that nobody can type a new balance into it. The lesson says where the comparison ends: a real cash machine is only a window to an account that a bank keeps elsewhere, and the rules are simplified, without overdraft, fees or daily limits |
+| Does it teach better than a lecture? | We do not know. The material for testing it with students is ready, but no test has taken place |
+| What did AI do? | Say it openly. The texts and the review so far were made with AI, and the app marks them as drafts |
+| Can blind students use it? | Every event exists as a sentence, as a table and as a transcript, and everything works with the keyboard. A person who uses a screen reader has not tested it yet |
+| What was the hardest part? | That picture, text, state and code never contradict each other. All of them read the same recorded step |
+| How is it built? | React and TypeScript, without a server. The rules of the cars and of the bank are a package of their own that knows nothing about the screen |
+
+## If something goes wrong
+
+| Problem | Do |
+| --- | --- |
+| Another website opens | Another program uses port 4173. Open the address that the terminal shows |
+| The cars do not move | _Display_, _Animation_, _Full_. The device probably asks for reduced movement |
+| The workshop or the bank is not as at the start | _Start the lesson over_ on the left |
+| Nothing works | Show the pictures and say the same sentences: [start](../tests/visual/baselines/darwin-arm64/start-desktop.png), [changed state](../tests/visual/baselines/darwin-arm64/changed-state-desktop.png), [refusal](../tests/visual/baselines/darwin-arm64/refused.png), [developer view](../tests/visual/baselines/darwin-arm64/developer.png), [Arabic](../tests/visual/baselines/darwin-arm64/changed-state-ar-dark-desktop.png). For the bank: [cash box below zero and a refused request](../tests/visual/baselines/darwin-arm64/bank-desktop.png), [the checks of the cash machine](../tests/visual/baselines/darwin-arm64/cash-machine-1500ms.png), [the meter](../tests/visual/baselines/darwin-arm64/meter.png) |
+
+## With one minute only
+
+Start page, _Start too_, the explanation, and the sentence about the test that compares animation and code.

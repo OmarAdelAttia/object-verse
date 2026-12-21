@@ -1,0 +1,147 @@
+@use '../../styles/breakpoints' as *;
+
+.rail {
+  min-inline-size: 0;
+  background: var(--color-surface);
+
+  @include from-medium {
+    margin-inline: calc(-1 * var(--space-5));
+  }
+
+  @include from-wide {
+    grid-area: rail;
+    margin-inline: 0;
+    padding: var(--space-5) var(--space-3);
+    border-inline-end: 1px solid var(--color-border);
+  }
+}
+
+.module,
+.progress {
+  margin-inline: var(--space-3);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.title {
+  margin: 0 var(--space-3) var(--space-4);
+  font-size: var(--text-md);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-snug);
+}
+
+.progress {
+  margin-block: var(--space-4) var(--space-2);
+}
+
+.steps {
+  display: grid;
+  gap: 2px;
+
+  a {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    min-block-size: 2.625rem;
+    padding: var(--space-1) var(--space-3);
+    border-radius: var(--radius-md);
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+    font-weight: var(--weight-medium);
+    line-height: 1.4;
+    text-decoration: none;
+
+    &:hover {
+      background: var(--color-surface-sunken);
+      color: var(--color-text);
+    }
+
+    &[aria-current] {
+      background: var(--color-primary-soft);
+      color: var(--color-text);
+      font-weight: var(--weight-semibold);
+
+      i:not([data-done='true']) {
+        border: 2px solid var(--color-primary);
+      }
+    }
+  }
+
+  // Dashed like the blueprint until the step is done, then solid like a finished car.
+  i {
+    flex: none;
+    inline-size: 0.9rem;
+    block-size: 0.9rem;
+    border: 1.5px dashed var(--color-border-strong);
+    border-radius: 2px;
+
+    &[data-done='true'] {
+      border: 0;
+      background: var(--color-primary);
+    }
+  }
+}
+
+.disclosure {
+  border-block-end: 1px solid var(--color-border);
+
+  summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    padding: var(--space-2) var(--space-4);
+    cursor: pointer;
+    list-style: none;
+
+    @include from-medium {
+      padding-inline: var(--space-5);
+    }
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    &:focus-visible {
+      outline-offset: -3px;
+    }
+  }
+
+  b {
+    display: block;
+    font-weight: var(--weight-semibold);
+    line-height: 1.5;
+  }
+
+  small {
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+  }
+
+  svg {
+    flex: none;
+    transition: rotate var(--duration-base) var(--ease-standard);
+  }
+
+  &[open] {
+    padding-block-end: var(--space-3);
+
+    svg {
+      rotate: 180deg;
+    }
+  }
+
+  > div {
+    padding-inline: var(--space-1);
+
+    @include from-medium {
+      padding-inline: var(--space-3);
+    }
+  }
+}
+
+@media print {
+  .rail {
+    display: none;
+  }
+}

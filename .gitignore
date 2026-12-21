@@ -1,0 +1,32 @@
+# Installed and built
+node_modules/
+dist/
+*.tsbuildinfo
+.vite/
+
+# Results of checks. Reference pictures in tests/visual/baselines are kept.
+coverage/
+reports/
+test-results/
+playwright-report/
+blob-report/
+
+# Secrets and local settings. A template may be committed as .env.example.
+.env
+.env.*
+!.env.example
+*.local
+.claude/settings.local.json
+
+# Logs and caches of tools
+*.log
+.eslintcache
+.stylelintcache
+
+# Editors and operating systems
+.idea/
+.vscode/*
+!.vscode/extensions.json
+.DS_Store
+Thumbs.db
+__pycache__/

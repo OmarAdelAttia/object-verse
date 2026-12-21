@@ -1,0 +1,7 @@
+/// One request plays once and ends by itself in under two seconds, so it needs no pause button. The
+/// cash box does at once what it is asked. The cash machine first checks, one rule after another.
+$arrive: 0.35s;
+$settle-box: 0.45s;
+$first-check: 0.45s;
+$check-gap: 0.25s;
+$settle-machine: 1.25s;

@@ -1,0 +1,12 @@
+{
+  "phones": {
+    "names": {
+      "phone-a": "Phone A",
+      "phone-b": "Phone B",
+      "work-phone": "Work phone"
+    },
+    "ringing": "Ringing",
+    "quiet": "Quiet",
+    "callAgain": "Call again"
+  }
+}

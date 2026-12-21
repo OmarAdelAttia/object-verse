@@ -1,0 +1,38 @@
+name: Something does not work
+description: A page, a control or a check behaves differently than it should.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: >
+        Please do not describe a security problem here. SECURITY.md says how to report it privately.
+        Leave out names, e-mail addresses and anything else that identifies a person.
+  - type: textarea
+    id: happened
+    attributes:
+      label: What happened
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to see it again
+      placeholder: "1. Open …\n2. Press …"
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Browser, device and language of the page
+      placeholder: Firefox 150 on Windows 11, Arabic
+  - type: input
+    id: settings
+    attributes:
+      label: Display settings, if you changed them
+      placeholder: Theme dark, animation off, text extra large

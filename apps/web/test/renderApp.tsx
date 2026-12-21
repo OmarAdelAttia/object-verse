@@ -1,0 +1,35 @@
+import { render, screen, waitFor } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { I18nextProvider } from 'react-i18next';
+import { createMemoryRouter } from 'react-router';
+import { RouterProvider } from 'react-router/dom';
+import { expect } from 'vitest';
+import { createRoutes } from '@/app/router.tsx';
+import { createI18n } from '@/i18n/i18n.ts';
+
+/**
+ * Does something that opens a page and waits until it has arrived. The heading appears first. The
+ * title, the focus and the progress follow together, so the title says when all of them are done.
+ */
+async function arriveAfter(open: () => unknown): Promise<void> {
+  document.title = '';
+  await open();
+  await waitFor(() => expect(document.title).not.toBe(''));
+}
+
+/** Opens an address in the whole application: real routes, dictionaries, content and stores. */
+export async function renderApp(address: string) {
+  const i18n = await createI18n();
+  const router = createMemoryRouter(createRoutes(i18n), { initialEntries: [address] });
+  const user = userEvent.setup();
+  await arriveAfter(() =>
+    render(
+      <I18nextProvider i18n={i18n}>
+        <RouterProvider router={router} />
+      </I18nextProvider>,
+    ),
+  );
+  const follow = (link: string) =>
+    arriveAfter(() => user.click(screen.getByRole('link', { name: link })));
+  return { router, user, follow };
+}

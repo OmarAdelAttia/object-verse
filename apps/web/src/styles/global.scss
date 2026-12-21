@@ -1,0 +1,171 @@
+@use './tokens.generated.css';
+@use './fonts';
+@use './visually-hidden' as *;
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+html {
+  font-size: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-block-start: 5rem;
+
+  &[data-text-size='large'] {
+    font-size: 115%;
+  }
+
+  &[data-text-size='extra-large'] {
+    font-size: 135%;
+  }
+}
+
+#root {
+  display: flex;
+  flex-direction: column;
+  min-block-size: 100vh;
+}
+
+// The logo from index.html, until the first page is ready. It waits for a moment, so that nothing
+// flickers on a fast connection.
+#splash {
+  display: none;
+}
+
+#root:empty {
+  display: none;
+
+  + #splash {
+    display: grid;
+    place-content: center;
+    place-items: center;
+    gap: var(--space-3);
+    min-block-size: 100vh;
+    padding: var(--space-4);
+    font-size: var(--text-lg);
+    text-align: center;
+    animation: appearLate 0s 0.4s both;
+  }
+}
+
+@keyframes appearLate {
+  from {
+    opacity: 0;
+  }
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  line-height: var(--leading-normal);
+  -webkit-font-smoothing: antialiased;
+}
+
+// Arabic letters carry marks above and below, so lines need more room. This is set where the
+// language starts and inherited from there, so that headings can still choose their own value.
+body:lang(ar),
+[lang='ar'] {
+  line-height: var(--leading-loose);
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-snug);
+  text-wrap: balance;
+
+  &:lang(ar) {
+    line-height: 1.5;
+  }
+}
+
+p,
+li,
+dd {
+  text-wrap: pretty;
+}
+
+ul,
+ol {
+  padding: 0;
+
+  // An empty marker, because with `none` VoiceOver in Safari no longer calls them lists.
+  list-style: '';
+}
+
+button,
+input,
+select {
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+}
+
+// The typeface for code is wider than the one for text, so it is set a little smaller. Ligatures are
+// off because beginners should see the characters they have to type.
+code,
+samp {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+  font-variant-ligatures: none;
+}
+
+svg {
+  display: block;
+}
+
+a {
+  color: var(--color-primary);
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+
+  &:hover {
+    color: var(--color-primary-hover);
+    text-decoration-thickness: 2px;
+  }
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+// Headings receive focus after navigation, to tell assistive technology where the reader is.
+[tabindex='-1']:focus {
+  outline: none;
+}
+
+::selection {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.visuallyHidden {
+  @include visually-hidden;
+}
+
+// "Reduced" and "Off" come from the resolved motion level, not only from the media query, so the
+// setting inside the app always wins.
+[data-motion='off'] *,
+[data-motion='off'] *::before,
+[data-motion='off'] *::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+
+@media print {
+  body {
+    background: none;
+  }
+}

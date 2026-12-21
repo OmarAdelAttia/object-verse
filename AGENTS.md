@@ -1,0 +1,125 @@
+# For AI assistants
+
+How to continue this project in a new session. People find their rules in [CONTRIBUTING.md](CONTRIBUTING.md). Those rules apply to you as well.
+
+## Read first
+
+| # | File | Why |
+| --- | --- | --- |
+| 1 | [PROGRESS.md](PROGRESS.md) | Where the last session stopped, what is open, what comes next |
+| 2 | [PROJECT_SPEC.md](PROJECT_SPEC.md) | The brief of the owner, 42 chapters. Read at least the ones your task touches. Never change this file |
+| 3 | [ROADMAP.md](ROADMAP.md) and [backlog](docs/product/backlog.md) | What belongs to which phase |
+| 4 | [Architecture](docs/architecture/overview.md) | How it is built, and where to change what |
+| 5 | [CONTRIBUTING.md](CONTRIBUTING.md) | Rules for code and texts |
+
+All other documents are listed in [`docs/`](docs/README.md).
+
+## Limits set by the owner
+
+These come from the brief. A task never overrides them, only the owner does.
+
+**Ask before you**
+
+- publish, deploy, push, upload or buy anything. This includes sending code or texts to an online service.
+- invite, contact or record people.
+
+**Never**
+
+- invent a source, quotation, DOI, number, measurement, test result or participant.
+- call an AI review a human review. Reviews by people stay _pending_ until a person is named with a date.
+- claim conformance with WCAG because the automated checks are green.
+- present simulated or recorded output as real execution, or unfinished work as finished.
+- show unfinished features in the navigation.
+- execute code of learners on the server of the app. That needs a security design and a review first.
+- collect personal data, or send anything about learners to another server. External analytics stay off.
+- put credentials into the repository or the browser.
+- use a font, picture or sound without a clear license. Add new ones to [ATTRIBUTION.md](ATTRIBUTION.md).
+
+**If two goals conflict,** the order is: correct teaching, working functions, look, meaningful movement, accessibility, clean architecture, maintainability, tests, speed, languages.
+
+## Commands
+
+| Command | Purpose |
+| --- | --- |
+| `pnpm install` | Once, and after a change of `package.json` |
+| `pnpm dev` | App with live updates on port 5173 |
+| `pnpm test` | Fast tests while you work |
+| `pnpm verify` | All checks except pictures. Port 4173 must be free |
+| `pnpm test:visual` | Compares pictures, on a Mac with Apple silicon |
+| `pnpm test:visual:linux` | Compares pictures in the Linux container of CI. Needs Docker, Podman or nerdctl |
+| `pnpm tokens:build` | After a change of a color, size or time in `packages/design-tokens` |
+| `pnpm format` | Formats everything |
+
+More are in the [testing strategy](docs/testing/strategy.md#commands).
+
+## A phase from start to end
+
+**Before**
+
+1. Read the files above and look at the code as it is.
+2. List what the phase depends on. Read the official documentation of every tool you will use, in the version that is installed.
+3. Write acceptance criteria that can be checked, and name the risks.
+4. Cut the work into items of the [backlog](docs/product/backlog.md).
+
+**During**
+
+5. Keep the app running. Write tests, both languages and documents together with the code, not afterwards.
+6. Look at the result in a real browser: phone and desktop, light and dark, English and Arabic, keyboard only, without movement.
+7. Prove that a new test can fail. Break the code once and watch.
+
+**After**
+
+8. Review the code from the points of view of the [last review](docs/reviews/phase-2-encapsulation-review.md). Repair everything critical and high.
+9. Run `pnpm verify`, `pnpm test:visual`, `pnpm test:visual:linux` and `pnpm audit`. Keep the numbers.
+10. Write a report like the [last one](docs/reviews/phase-2-encapsulation-report.md): features, decisions, files, commands, tests, coverage, accessibility, speed, pictures, review, human reviews, limits, remaining work, next phase.
+11. Update [PROGRESS.md](PROGRESS.md), [ROADMAP.md](ROADMAP.md), the backlog and the [changelog](CHANGELOG.md).
+
+## Traps
+
+Each of these has cost time once.
+
+### When you change content or rules
+
+| If you | then |
+| --- | --- |
+| change ids of steps, tasks or answers, or a rule of a simulation (cars, bank) | raise `VERSION` in `apps/web/src/services/progressRepository.ts`. Otherwise saved actions are replayed under other rules. A new lesson needs no new version, because each lesson stores its own entry |
+| record a human review | change the status in both lesson files, the test in `content.test.ts` that forbids it, and the footer (`shell.footer`), which says that texts are drafts |
+| add a lesson | follow [adding a lesson](docs/curriculum/lesson-format.md#adding-a-lesson). Three shared places need it: the types of the dictionaries in `i18n.ts`, the reset of its session in `apps/web/test/setup.ts`, and its module in `content/curriculum/modules.json` |
+| switch on Chinese | `negotiateLocale` needs a rule, because `zh-HK` has to lead to `zh-TW` |
+| change the small script in `index.html` | its hash in the security policy changes by itself, but not in a host configuration that was copied by hand |
+| use a library that writes inline styles | the security policy refuses them. Only one empty style element of Motion is allowed, by its hash in `responseHeaders.ts` |
+
+### When you write code
+
+| Trap | What to do |
+| --- | --- |
+| A selector of Zustand that returns a new list renders without end | `useShallow`, as in `LessonRail.tsx` |
+| `motion.div` breaks, because `MotionProvider` gives only the features we use | Use `m.div` inside `MotionProvider` |
+| Motion's features are loaded lazily | Do not. A file that fails to arrive leaves new objects invisible. They come with the lesson ([ADR 0015](docs/decisions/0015-animation.md)) |
+| The start page imports `motion/react` | It has a spring of its own. `pnpm budget` fails above 170 KiB |
+| The React Compiler lint calls `timeline.current` a ref inside `useMemo` | Compute it in a function outside the component |
+| Safari does not focus a button that is clicked | Never ask which element has the focus. Use `useContinueAt` |
+| High contrast removes background colors | Draw with borders or system colors, and check the picture `forced-colors` |
+| An optional property does not accept `undefined` (`exactOptionalPropertyTypes`) | Leave the property out |
+| TypeScript 6, Sass 1 and intl-messageformat 12 look outdated | Their peers forbid the newer ones, see [ADR 0018](docs/decisions/0018-versions-and-supply-chain.md) |
+| A package is younger than a day | pnpm refuses it (`minimumReleaseAge`). Wait, or let one version through with `minimumReleaseAgeExclude` and remove it afterwards |
+| pnpm refuses a tool because of a "trust downgrade" | `trustPolicy: no-downgrade` does that on purpose. Do not override it without the owner. It stopped Lighthouse 13.9.0 on December 21, 2026 ([results](docs/performance/budgets-and-results.md#lighthouse)) |
+| You build a lesson | Read [what the second lesson taught](docs/curriculum/lesson-format.md#what-the-second-lesson-taught) first: numbers in messages, direction marks, animations started by a step, labels on frames, text twice the usual size, status messages |
+
+### When you test
+
+| Trap | What to do |
+| --- | --- |
+| Playwright builds the app into the same folder as `pnpm preview` | Stop the preview first, and never run two test runs at once |
+| The next run deletes `test-results` | Copy what you still need |
+| A picture test stops at its first difference, and an update also rewrites later pictures | Look at **every** changed file before you keep it |
+| Pictures differ between systems | Each has a folder `<platform>-<arch>`. Renew both: `pnpm test:visual:update` on a Mac and `pnpm test:visual:linux:update` |
+| Playwright gets a new version | The image in `ci.yml` (tag and digest) and both sets of pictures change with it. Dependabot proposes it alone for that reason |
+| actionlint reports `ref is missing` for `$/` | It does not know the prefix yet. Run it with `-ignore 'ref is missing'` |
+| Two tabs | The browser tells the other tab later, never the tab that wrote. Test with two pages in one context, as in `tabs.spec.ts` |
+| A page change goes on after the click, and a removed car fades out first | Use `follow` from `apps/web/test/renderApp.tsx`, or `waitFor`. Repeat a new test under load, for example four runs at once |
+| Links such as "Lesson" also match longer names | Ask for `exact: true` |
+| Chromium emulates `forced-colors: active` | It only answers the media query and keeps every color. Judge high contrast in Firefox with `browser.display.document_color_use` set to 2, as `forced-colors.spec.ts` does |
+| A picture looks fine at 390 pixels | The accessibility test also tries text twice the usual size on a phone, on every page of every lesson. Lay out in `rem`, so that columns stack when the text grows |
+| An animation that a step starts needs reference frames | Wait until the first frame exists, then freeze it with `freezeAt` from `visual.spec.ts`, and look at every frame |
+| WebKit reports an error of the security policy after a screenshot | Playwright causes it. Two groups of tests switch the policy off for that reason, all others must not |

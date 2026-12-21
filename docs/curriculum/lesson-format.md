@@ -1,0 +1,140 @@
+# Lesson format
+
+How a lesson is stored, what the app does with it, and how to write or translate one.
+
+## The files of a lesson
+
+| File | Content | Checked by |
+| --- | --- | --- |
+| `content/lessons/<lesson>/outline.json` | The steps in their order, their kinds and their tasks. The same in every language | [`outlineSchema`](../../packages/educational-content/src/outline.ts) |
+| `content/lessons/<lesson>/<locale>.json` | All texts of the lesson in one language | [`lessonSchema`](../../packages/educational-content/src/lesson-schema.ts) |
+| `content/references/<lesson>.json` | Sources, one per page that was opened | `referenceSchema` in the same file |
+| `content/code-examples/<lesson>/` | Example programs in each programming language, with their expected output in `manifest.json` | Tests run every program |
+| `content/curriculum/modules.json` | Position, prerequisites and lessons of each module | [`curriculumSchema`](../../packages/educational-content/src/curriculum.ts) |
+| `apps/web/src/locales/<locale>/<lesson>.json` | Words that only the pictures of this lesson need, such as the labels of a machine | The tests of the dictionaries |
+| `apps/web/src/features/lessons/<lesson>/` | The simulation of the lesson and what it draws ([ADR 0016](../decisions/0016-lesson-architecture.md)) | Unit, component and browser tests |
+
+The schemas run in the tests and not in the browser. A lesson that does not fit the schema therefore never reaches a visitor, and visitors do not download a validator.
+
+## What a lesson contains
+
+| Part | Purpose |
+| --- | --- |
+| `review` | Review status of the content and of the translation. The app shows it to learners |
+| `question`, `summary`, `minutes`, `objectives`, `prerequisites` | What the lesson is about and whom it suits |
+| `steps` | The texts of each step in the outline, by its id. Each has the same text twice, as `realLife` and `developer`, and the labels of its tasks |
+| `workbench` | The name of the workbench, its button that clears it, and what it shows before anything has happened |
+| `prediction` | The question asked before the experiment |
+| `concepts` | Terms with `simple`, `formal`, `here` (where it appeared), `mixUp` (a common confusion) and `sources` |
+| `analogyLimits` | Where the everyday situation stops being true |
+| `code` | One explanation for each marked part of the class, an example program, and one mistake with its repair |
+| `whenToUse` | What the idea gains and costs, when to use it and when not |
+| `transfer` | The same idea in another situation, in one or more parts, and the rule that they share |
+| `quiz` | Questions with feedback for every option. A question can show a program |
+| `praise`, `interview`, `recap` | The words after a quiz without a mistake, questions with model answers, and sentences to remember |
+
+Texts may contain `**important**` and `` `code` ``. Nothing else is interpreted, so a content file can never inject markup into the page.
+
+**Version 2 fits every lesson.** The ids of steps, tasks and marked parts come from the outline and the programs of each lesson. A test checks that every language has the same ids, and that each lesson has exactly one step of each kind except the workbench.
+
+## The lesson template
+
+The brief lists 31 elements that every lesson should support. This is where each one is in the first lesson.
+
+| # | Element | Where in lesson 2.1 |
+| --- | --- | --- |
+| 1 | Lesson title | Heading, page title |
+| 2 | Learning objectives | "About this lesson" in step 1 |
+| 3 | Prerequisites | "About this lesson", one line per mode |
+| 4 | Difficulty level | Roadmap |
+| 5 | Estimated completion time | "About this lesson" |
+| 6 | Real-world problem | "We build two identical cars and start one. What happens to the other?" |
+| 7 | Everyday analogy | Car factory, then phones |
+| 8 | Interactive animation | Blueprint, assembly, driving |
+| 9 | Simple explanation | `simple` for each of nine terms |
+| 10 | Formal academic definition | `formal`, open in Developer mode and one click away in Real life mode |
+| 11 | Interactive diagram | The blueprint with labels. **A UML diagram follows in phase 3** |
+| 12 | Code implementation | Step 6 |
+| 13 | Line-by-line explanation | Nine marked parts. Each is explained and highlighted |
+| 14 | Execution visualization | The executed part lights up, and the program so far is written out |
+| 15 | Expected output | Under every program, confirmed by running it |
+| 16 | Language comparison | Switch between Python and TypeScript. **Side by side follows in phase 3** |
+| 17 | Common mistakes | "Easy to mix up" for each term, and the shared list |
+| 18 | Incorrect implementation | One list for all cars |
+| 19 | Correct implementation | One list for each car |
+| 20 | Advantages | "When is a class worth it?" in step 6 |
+| 21 | Disadvantages | Same section |
+| 22 | Appropriate use cases | Same section |
+| 23 | Situations to avoid | Same section |
+| 24 | Knowledge-check questions | Prediction, two transfer questions, six quiz questions |
+| 25 | Practical exercises | Eight tasks in the workshop. **Writing code follows in phase 2** |
+| 26 | Interview questions | Three, after the quiz |
+| 27 | Summary | "What to remember", after the quiz |
+| 28 | Flashcards | **Phase 2.** The concepts already hold both sides of a card |
+| 29 | Academic references | "Sources" in step 5 |
+| 30 | Further reading | The same list. **A graded reading list follows in phase 2** |
+| 31 | Previous and next lesson | Previous and next step. **Between lessons as soon as there are two** |
+
+## Writing a lesson
+
+1. **Start with the question.** Which wrong expectation does the lesson repair? Write the prediction and the transfer question first. The rest of the lesson has to make the second one answerable.
+2. **Choose the situation** from [the analogies](analogies.md) and write down where it ends.
+3. **Write the rules as a simulation** in `packages/simulation-engine`, without React, and test every boundary.
+4. **Draw the storyboard** ([format](../animations/storyboards.md)) before animating anything.
+5. **Write the example programs**, run them and put their real output in the manifest. Mark the parts with comments:
+
+   ```python
+   # @region start
+   def start(self):
+       ...
+   # @end
+   ```
+
+   The markers are removed before the code is shown. Every language has to mark the same parts.
+
+6. **Write both explanations.** Real life mode uses no word that the lesson has not introduced. Developer mode may use the vocabulary listed under its prerequisites.
+7. **Explain every answer**, also the wrong ones. Good feedback names the idea behind the mistake and never only says "wrong".
+8. **Open every source** and add it to the references. A source counts only after its passage was read (`check: "confirmed"`). Unconfirmed sources never appear in the app.
+9. **Set the review status** to `draft`. Only a person who reviewed the lesson can change it. A test rejects `human-reviewed` until that has happened.
+
+## Adding a lesson
+
+The name of the folder is the id of the lesson, written like `encapsulation`, and it is the same in every place below. Nothing has to be registered.
+
+1. **The rules:** an engine in `packages/simulation-engine` with tests for every boundary, a function that describes each step as statements for the code panel (like [`bank-code.ts`](../../packages/simulation-engine/src/bank-code.ts)), and one that describes it as messages with values, which the app phrases (like [`bank-narration.ts`](../../packages/simulation-engine/src/bank-narration.ts)).
+2. **The programs:** the class and the example programs in `content/code-examples/<lesson>/`, in every programming language, with their real output in `manifest.json`. A parity test runs the programs and the engine with the same actions, like [`bank-parity.test.ts`](../../packages/language-adapters/test/bank-parity.test.ts). The TypeScript programs are also type-checked (`content/code-examples/tsconfig.json`). A line that must not compile carries `// @ts-expect-error`, so the compiler proves the refusal that the lesson shows.
+3. **The content:** `outline.json`, `en.json` and the other languages in `content/lessons/<lesson>/`, the sources in `content/references/<lesson>.json`, and the id in the `lessons` of its module in `content/curriculum/modules.json`.
+4. **The words of the pictures:** `apps/web/src/locales/<locale>/<lesson>.json` for every available language. Add the file to `CustomTypeOptions` in [`i18n.ts`](../../apps/web/src/i18n/i18n.ts), so that keys are checked.
+5. **The page:** a folder `apps/web/src/features/lessons/<lesson>/` with
+   - `session.ts`: a `LessonSimulation` (engine, tasks, example run, prediction) and `createLessonSession(simulation)`,
+   - `examples.ts` with `createCodeExamples`, and a hook that phrases the messages of the engine, like [`useBankNarration.ts`](../../apps/web/src/features/lessons/encapsulation/useBankNarration.ts),
+   - the components that the shared page asks for: `Stage`, `Controls`, `ObjectState` and `TransferPicture`,
+   - `<Name>Lesson.tsx`, whose default export passes them to `<Lesson>`, as the [car lesson](../../apps/web/src/features/lessons/classes-and-objects/ClassesAndObjectsLesson.tsx) does.
+6. **The tests:** reset the new session in [`setup.ts`](../../apps/web/test/setup.ts). The tests over all lessons (content, dictionaries, programs, accessibility of every step, layout at 320 pixels and with large text) include the new one by themselves. Add a journey through the lesson, a way through it with the keyboard alone, accessibility checks for states that only appear after an action, its states and decisive frames for the reference pictures, and the lesson in `LESSONS` of [`budget.spec.ts`](../../tests/budget/budget.spec.ts).
+7. **The documents:** the storyboard, the claims and sources, the analogy and its limits, the status in the [curriculum](curriculum.md), and the review packages.
+8. **Two sentences that count the lessons:** `landing.curriculumTitle` and `roadmap.lead` in `ui.json` of every language name how many lessons are open and which. A test checks only the number of modules in them, so a lesson in a module that is open already leaves them wrong without a failing test.
+
+Lessons link to each other by themselves: the first step leads to the lesson before, the last step to the lesson after, in the order of `modules.json`.
+
+### What the second lesson taught
+
+Each of these cost time while the bank was built.
+
+| Trap | What to do |
+| --- | --- |
+| A number in a message is written as `String` writes it, without separators | Format numbers in code with `Intl.NumberFormat(formattingLocale(locale))` before they go into a message, as [`amounts.ts`](../../apps/web/src/features/lessons/encapsulation/amounts.ts) does |
+| A value of the state table that starts with a number takes the direction of the number | In a right-to-left language, start it with a right-to-left mark, and wrap each number of a list in an isolate. Only there: in English the invisible marks stop the search of the browser from finding the list |
+| An animation that starts with a step does not start again on the next step | Give the element a `key` that contains the index of the step. The final state is the normal style, and each animation fills `backwards`, so without movement the end appears at once |
+| A label on a frame overlapped its content when it needed two lines on a phone | A `fieldset` with a `legend` keeps the border running through the label, whatever its height |
+| Two objects side by side did not fit with text twice the usual size | `repeat(auto-fit, minmax(min(100%, 9rem), 1fr))`. Measured in `rem`, the columns stack when the text grows |
+| A picture changes after a button, and a screen reader hears nothing | The focus stays on the button, so the sentence that changes is a status message (`role="status"`) |
+
+## Translating a lesson
+
+1. Copy `en.json` to `<locale>.json`, change `locale` and set `review.translation` to `ai-translated`. It becomes `human-reviewed` only when a bilingual person has read the text.
+2. Translate the texts only. Ids, the order of options and the correct answers have to stay the same. A test compares the structure of all languages.
+3. Give every concept the term used in textbooks of that language and keep `englishTerm`.
+4. Do not translate code, names of variables or program output.
+5. Read it aloud once without looking at the English. Sentences that only make sense beside the original need to be rewritten.
+
+How a new language is switched on is described in [internationalization](../architecture/internationalization.md).

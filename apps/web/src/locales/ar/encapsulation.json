@@ -1,0 +1,97 @@
+{
+  "objects": {
+    "box": "صندوق النقود",
+    "account": "الصرّاف الآلي"
+  },
+  "stage": {
+    "balance": "الرصيد",
+    "history": "قائمة التغييرات",
+    "opening": "{amount} في البداية",
+    "earlier": "{count, plural, one {تغيير واحد سابق} two {تغييران سابقان} few {{shown} تغييرات سابقة} many {{shown} تغييرًا سابقًا} other {{shown} تغيير سابق}}",
+    "kept": "يحافظ على قواعده",
+    "broken": {
+      "below-zero": "تحت الصفر",
+      "history": "مجموع القائمة {total}"
+    },
+    "request": "{type, select, deposit {إيداع {amount}} withdraw {سحب {amount}} other {كتابة {amount} رصيدًا}}",
+    "unchecked": "لم يتحقّق أحد من هذا",
+    "inside": "داخل الصرّاف الآلي",
+    "check": {
+      "positive": "أكبر من 0",
+      "limit": "{limit} على الأكثر في المرة الواحدة",
+      "covered": "يغطّيه الرصيد"
+    },
+    "result": {
+      "pass": "نجح",
+      "fail": "فشل",
+      "skip": "لم يُفحص"
+    },
+    "locked": "لا أحد يستطيع أن يكتب الرصيد",
+    "lockedCode": "له دالة قراءة (getter) بلا دالة كتابة (setter)",
+    "screen": {
+      "checking": "جارٍ التحقّق…",
+      "ready": "جاهز",
+      "deposit": "أُودِع {amount}",
+      "withdraw": "صُرِف {amount}",
+      "refused": "مرفوض"
+    },
+    "reason": {
+      "read-only": "لا يمكن كتابة الرصيد",
+      "invalid-amount": "المبالغ الأكبر من 0 فقط",
+      "over-limit": "{limit} على الأكثر في المرة الواحدة",
+      "insufficient": "المال لا يكفي"
+    }
+  },
+  "controls": {
+    "amount": "المبلغ",
+    "amounts": "مبالغ للتجربة",
+    "invalid": "أدخل عددًا صحيحًا من {min} إلى {max}.",
+    "write": "اكتبه رصيدًا",
+    "deposit": "أودِع",
+    "withdraw": "اسحب"
+  },
+  "state": {
+    "caption": "حالة صندوق النقود والصرّاف الآلي في هذه الخطوة",
+    "fields": {
+      "balance": "الرصيد",
+      "history": "قائمة التغييرات",
+      "total": "مجموع القائمة"
+    },
+    "totalDiffers": "{total}، وليس {balance}",
+    "separator": "، "
+  },
+  "narration": {
+    "opened": "يبدأ صندوق النقود والصرّاف الآلي كلاهما بـ{balance}، وتبدأ القائمتان بهذا المبلغ.",
+    "written": "كُتب فوق رصيد صندوق النقود، فتغيّر من {from} إلى {to}. لم يتحقّق منه شيء، وبقيت قائمته كما كانت.",
+    "deposited": "{target, select, box {استلم صندوق النقود} other {استلم الصرّاف الآلي}} {amount}. وتغيّر رصيده من {from} إلى {to}.",
+    "withdrawn": "{target, select, box {صرف صندوق النقود} other {صرف الصرّاف الآلي}} {amount}. وتغيّر رصيده من {from} إلى {to}.",
+    "refused": {
+      "read-only": "مرفوض: لا أحد يستطيع أن يكتب رصيد الصرّاف الآلي. ويبقى {balance}.",
+      "invalid-amount": "مرفوض: لا يقبل الصرّاف الآلي إلا المبالغ الأكبر من 0، و{amount} ليس كذلك. ويبقى رصيده {balance}.",
+      "over-limit": "مرفوض: لا يصرف الصرّاف الآلي أكثر من {limit} في المرة الواحدة، و{amount} أكثر من ذلك. ويبقى رصيده {balance}.",
+      "insufficient": "مرفوض: في الصرّاف الآلي {balance} فقط، وهذا لا يغطّي {amount}. لم يتغيّر شيء."
+    },
+    "unchecked": "قبِل صندوق النقود {amount} دون أن يسأل هل لهذا معنى.",
+    "below-zero": "صار صندوق النقود الآن تحت الصفر، عند {balance}.",
+    "history-differs": "رصيد صندوق النقود {balance}، لكن مجموع قائمته {total}."
+  },
+  "meter": {
+    "label": "عدّاد مسبق الدفع",
+    "credit": "الرصيد",
+    "paid": "المدفوع",
+    "used": "المستهلَك",
+    "holds": "القاعدة صادقة: {credit} = {paid} − {used}",
+    "broken": "القاعدة مكسورة: {credit} ≠ {paid} − {used}",
+    "operations": "أزرار العدّاد",
+    "top-up": "اشحن {amount}",
+    "use": "استهلك {amount}",
+    "set-credit": "عيّن الرصيد {amount}",
+    "again": "ابدأ من جديد",
+    "changed": {
+      "remove": "لم يعد تعيين الرصيد موجودًا. لا يغيّر الرصيدَ إلا الشحنُ والاستهلاك.",
+      "positive": "صار تعيين الرصيد يرفض الأعداد السالبة. جرّبه بـ100.",
+      "private-name": "صار للرصيد اسم خاص. لكن تعيين الرصيد ما زال جزءًا من العدّاد.",
+      "read": "صار العدّاد يستطيع أيضًا أن يخبر برصيده. لكن تعيين الرصيد ما زال موجودًا."
+    }
+  }
+}

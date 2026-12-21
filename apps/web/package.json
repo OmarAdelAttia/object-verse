@@ -1,0 +1,39 @@
+{
+  "name": "@objectverse/web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@fontsource-variable/ibm-plex-sans": "^5.3.1",
+    "@fontsource-variable/jetbrains-mono": "^5.3.1",
+    "@fontsource/ibm-plex-sans-arabic": "^5.3.1",
+    "@objectverse/design-tokens": "workspace:*",
+    "@objectverse/educational-content": "workspace:*",
+    "@objectverse/language-adapters": "workspace:*",
+    "@objectverse/simulation-engine": "workspace:*",
+    "i18next": "^27.2.15",
+    "i18next-icu": "^2.7.1",
+    "intl-messageformat": "^12.2.2",
+    "lucide-react": "^1.94.0",
+    "motion": "^15.0.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-i18next": "^18.0.4",
+    "react-router": "^8.5.5",
+    "zustand": "^5.1.0"
+  },
+  "devDependencies": {
+    "@formatjs/icu-messageformat-parser": "3.5.23",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "sass": "1.109.0",
+    "vite": "^8.4.4"
+  }
+}

@@ -1,0 +1,84 @@
+# Backlog
+
+What to do next, in order. The [roadmap](../../ROADMAP.md) describes all phases. This list breaks down the next ones and keeps the things that were put off on purpose.
+
+**Priority:** 1 = blocks the phase, 2 = belongs to the phase, 3 = useful when there is time. **Size:** S = up to a day, M = up to a week, L = longer.
+
+Pick the first open item. If it is blocked, say why here and take the next one.
+
+## Before phase 2
+
+The stabilization milestone of December 20 and 21, 2026 worked on this list. Finished items stay here until the next phase report, with their result.
+
+| ID | Item | Why | Done when | Priority, size | State |
+| --- | --- | --- | --- | --- | --- |
+| B-01 | Generalize the lesson schema together with the second lesson | Version 1 fits exactly one lesson ([format](../curriculum/lesson-format.md)) | Two different lessons pass one schema, and no lesson id is written into the code (`router.tsx`, `content.ts`, `LessonRail.tsx`) | 1, M | Done: schema 2, one lesson page and routes by file name ([ADR 0016](../decisions/0016-lesson-architecture.md)). Since December 21 the second lesson passes the same schema, and the header link "Learn" opens the lesson that was open last. Lesson ids remain only in the types of the dictionaries, one of the three shared places of a new lesson |
+| B-02 | Make room in the script budget of the start page | 98% of the 200 KiB are used ([results](../performance/budgets-and-results.md)) | The start page needs at most 170 KiB, or the owner accepts a new budget with a reason | 1, M | Done: 158.8 KiB, checked by `pnpm budget`. 160.2 KiB with the second lesson |
+| B-03 | Review by an instructor and by a bilingual reader | All texts are drafts | Both [review packages](../curriculum/review-academic.md) are signed, and the status in the lesson files is changed | 1, S for us | Open, needs people. The packages cover the lessons 2.1 and 3.1 |
+| B-04 | Manual accessibility checks | Automated checks find only part of the barriers | The [checklists](../accessibility/manual-checklists.md) are filled in, and serious findings are repaired | 1, M | Open, needs people |
+| B-05 | First round of student research | We do not know yet whether the lesson teaches | Five sessions, one findings report | 1, M | Open, needs the owner's permission and participants |
+| B-06 | Repository, first CI run, Linux reference images | The workflow has never run on GitHub | All jobs are green, and the images from the manual job are reviewed and committed | 1, S | Linux pictures are made in the pinned container, reviewed and committed. Every check passed on Linux in that container. Left: the repository and the [first run](../deployment/github.md#the-first-run), which wait for the owner |
+| B-07 | License and hosting | Others cannot use or see the project | The owner has decided, `LICENSE` exists, and the [hosting checklist](../deployment/hosting.md) is done | 1, S | Open, the owner decides ([options](../deployment/github.md#license)) |
+| B-08 | Automatic dependency updates | Updates are done by hand | Dependabot is configured with a weekly group and respects the pinned versions in [ADR 0002](../decisions/0002-versions.md) | 2, S | Done: `.github/dependabot.yml`, valid against its schema ([ADR 0018](../decisions/0018-versions-and-supply-chain.md)) |
+| B-09 | Leave ESLint 9 | Its authors no longer support it, but the accessibility rules for JSX accept no newer version yet ([ADR 0002](../decisions/0002-versions.md)) | Either `eslint-plugin-jsx-a11y` accepts ESLint 10, or another maintained package offers the same rules. `pnpm lint` is green without the notice | 2, S | Done: ESLint 10 with `eslint-plugin-jsx-a11y-x` ([ADR 0018](../decisions/0018-versions-and-supply-chain.md)) |
+
+## Phase 2: core concepts
+
+| ID | Item | Done when | Priority, size | State |
+| --- | --- | --- | --- | --- |
+| B-10 | Lessons 2.2 to 2.6, module 1 | Each meets the [Definition of Done](definition-of-done.md) | 2, L | Open |
+| B-11 | Encapsulation with the ATM | Deposits, withdrawals, refusals and history run on a tested engine | 1, L | Built on December 21, 2026 as lesson 3.1, a draft. Deposits, withdrawals, refusals and history run on `BankEngine`, and a parity test compares it with the classes in Python and TypeScript ([report](../reviews/phase-2-encapsulation-report.md)). Waits for the reviews of B-03 |
+| B-12 | Abstraction with the coffee machine | The inside can be shown and hidden | 1, L | Open |
+| B-13 | Inheritance with the vehicle family | Constructor order and overriding are visible | 1, L | Open |
+| B-14 | Polymorphism with the checkout | Four payment methods, one call, visible dispatch | 1, L | Open |
+| B-15 | Object relationships in the assembly laboratory | Ownership and lifetime can be tried out | 1, L | Open |
+| B-16 | Memory visualizer | Names, references, call frames, reachability. Simplifications are labelled | 1, L | Open |
+| B-17 | Java, C++, C# and JavaScript | One adapter each. Every example is compiled or run in CI. A compatibility matrix shows read-only, verified, compiled, executed, editable and traced examples | 1, L | Open |
+| B-18 | Practical exercises | The learner orders, completes or repairs code without running it on our side | 1, L | Open |
+| B-19 | Curriculum navigation | The left panel shows modules and lessons, and lessons link to each other | 1, M | Partly: every lesson links to the previous and the next one. Left: modules and lessons in the left panel |
+| B-20 | "Explain more simply" | One sentence, for children, everyday example, animated example, beginner and advanced version | 2, M | Open |
+| B-21 | French, German, Spanish, Japanese, Simplified and Traditional Chinese | Every text exists, text expansion and line breaking are tested, and the review status is shown | 2, L | Open |
+| B-22 | Terminology preference | Native terms, native with English, or English with native explanation | 2, M | Open |
+| B-23 | Nine more themes | AMOLED, Terminal, Midnight, Sepia, Forest, Ocean, Sakura, Cyberpunk and High Contrast pass the contrast tests | 2, M | Open |
+| B-24 | Theme comfort | Live preview, scheduled switching, own accent color with contrast check | 3, M | Open |
+| B-25 | Reading options | Font, line height, letter spacing, text width, color vision support, reading mode, focus mode, Zen mode, low performance, data saver, print | 2, L | Open |
+| B-26 | Flashcards and spaced repetition | Cards come from the concepts. The schedule is stored on the device | 2, M | Open |
+| B-27 | Questions before and after a lesson, concept mastery | Shown by concept. Learning results and engagement stay separate | 2, M | Open |
+| B-28 | Local analytics adapter | Events stay on the device, are off by default and can be deleted ([design](../architecture/data-models.md#learning-events)) | 2, M | Open |
+| B-29 | Glossary, references, quiz center, accessibility statement, about, privacy | Each page exists in every available language | 2, M | Open |
+| B-30 | Search, command palette, breadcrumbs | Usable with the keyboard | 2, M | Open |
+| B-31 | Optional onboarding | Can be skipped at any point and changed later | 3, M | Open |
+| B-32 | Flexible lesson layout | Panels can be resized and folded, with the keyboard too | 3, M | Open |
+| B-33 | Graded reading list for every lesson | Beginner, intermediate, advanced | 3, S | Open |
+| B-34 | Figma library | Variables for both themes, the components of the [design system](../design/design-system.md#components) and tablet screens exist in the file. Useful once somebody designs there first | 3, M | Open |
+| B-35 | Whole numbers in the code line of the caption | With text twice the usual size on a phone, the line breaks between words and never inside a number such as `withdraw(600)` | 3, S | Open, found in the [phase 2 review](../reviews/phase-2-encapsulation-review.md) |
+| B-36 | Lessons 3.2 to 3.4, the rest of module 3 | Each meets the [Definition of Done](definition-of-done.md). They can build on the bank of lesson 3.1 | 2, L | Open |
+
+## Phase 3: programming laboratory
+
+| ID | Item | Done when | Priority, size |
+| --- | --- | --- | --- |
+| B-40 | Editor for code (Monaco) | Loaded only on its page, at most 2 MiB, with a plain text alternative for screen readers | 1, L |
+| B-41 | Languages side by side | Same parts are highlighted in both | 1, M |
+| B-42 | Time travel with call stack, variables and output | Works with recorded traces, which are labelled as recorded | 1, L |
+| B-43 | UML drawings next to the code | Class diagram of every example, readable as a list as well | 1, L |
+| B-44 | Debugging and refactoring exercises | Automatic feedback with reasons | 2, L |
+| B-45 | Component catalog (Storybook) | Useful once several people work on components | 3, M |
+
+## Put off on purpose
+
+| Item | Reason | Comes back |
+| --- | --- | --- |
+| Docker and Docker Compose | A static website needs no container | With the API, phase 6 |
+| TanStack Query, React Hook Form, Mock Service Worker | There is no server to talk to and no large form | Phase 6 |
+| GSAP | CSS and Motion cover every movement so far | If a timeline becomes too complex for them |
+| Three.js, React Three Fiber, Drei | No 3D scene yet | Phase 5 |
+| React Flow | No diagram to edit yet | Phase 3 |
+| Error monitoring | It would send data from visitors | Phase 9, with consent |
+| Pages rendered in advance | Title, description and language links are set by script. Search engines that do not run scripts see only the English basics | Before the public launch |
+| A page "Architecture of ObjectVerse" inside the app | The [text](../architecture/patterns.md) exists. The page needs the code viewer for several files | Phase 3 |
+| Engineering case study | Needs results from real learners | Phase 9 |
+
+## Finished
+
+The [changelog](../../CHANGELOG.md) lists what is done.

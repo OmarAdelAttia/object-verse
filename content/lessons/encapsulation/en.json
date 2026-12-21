@@ -1,0 +1,623 @@
+{
+  "schemaVersion": 2,
+  "id": "encapsulation",
+  "locale": "en",
+  "review": {
+    "content": "draft",
+    "translation": "original"
+  },
+  "title": "Encapsulation",
+  "question": "If anybody may change a balance, who makes sure that it is right?",
+  "summary": "Try to break the rules of an open cash box and of a cash machine, and find out why only the machine keeps them.",
+  "minutes": 20,
+  "objectives": [
+    "Explain how an object protects its rules by being the only one that changes its data.",
+    "Name the invariant of a class and the operations that could break it.",
+    "Tell validation, business rules and invariants apart.",
+    "Read a class with private data and checked methods in Python or TypeScript.",
+    "Say what hiding data protects against, and what it does not."
+  ],
+  "prerequisites": [
+    "Real life view: none. The lesson Classes and objects helps.",
+    "Developer view: classes, objects and methods, as in the lesson Classes and objects."
+  ],
+  "steps": {
+    "machines": {
+      "navLabel": "Meet the two",
+      "title": "Two places for money",
+      "realLife": [
+        "Here are two places for money: a cash box and a cash machine. Each holds 100 and keeps a list of every change, which starts with that 100.",
+        "The difference is who may touch what. Anybody can open the box, take notes out or write a new number on its list. **Nobody can open the cash machine.** You can only ask it for something, and it decides."
+      ],
+      "developer": [
+        "Two classes with the same data: a `balance` and a `history` of signed amounts, which starts with the opening balance. In `CashBox` both are **public**, so any code can read and change them.",
+        "`BankAccount` keeps both **private**. Other code can read the balance and a copy of the history, and it can call `deposit` and `withdraw`. Nothing else, so the class decides what happens to its data."
+      ]
+    },
+    "write": {
+      "navLabel": "Write directly",
+      "title": "Write a new balance",
+      "realLife": [
+        "Try the obvious shortcut: write 1000 as the new balance, first in the cash box, then in the cash machine.",
+        "The box shows 1000 at once, but its list still adds up to 100. Now the box says two different things, and nobody can tell which one is true. The cash machine has no place where you could write a number."
+      ],
+      "developer": [
+        "Assign `balance = 1000` to both objects. For `CashBox` it is an ordinary assignment that nothing checks. Its `history` still adds up to 100, so the object now contradicts itself.",
+        "`BankAccount` has a getter for `balance` and no setter. Python refuses the assignment while the program runs, with an `AttributeError`. TypeScript reports an error before the program runs, and in strict mode JavaScript refuses it again with a `TypeError`."
+      ],
+      "tasks": [
+        {
+          "id": "write-box",
+          "label": "Write 1000 into the cash box"
+        },
+        {
+          "id": "write-account",
+          "label": "Try the same with the cash machine"
+        }
+      ]
+    },
+    "predict": {
+      "navLabel": "Predict",
+      "title": "Make a prediction",
+      "realLife": [
+        "The cash machine holds 100. Somebody asks it for 150.",
+        "Decide before you watch. A wrong guess is useful too, because it shows you what to look for."
+      ],
+      "developer": [
+        "`account.balance` is 100, and the program calls `account.withdraw(150)`.",
+        "Decide before you run it: what will the balance be afterwards?"
+      ]
+    },
+    "experiment": {
+      "navLabel": "Experiment",
+      "title": "Try to break the rules",
+      "realLife": [
+        "Use both. Pay money in and take money out. Then try what should not work: more than the machine holds, more than 500 at once, nothing at all, or a negative amount.",
+        "After each request, look at the balance and the list. The cash machine refuses some requests and says why. The cash box does whatever you ask, even when the result makes no sense."
+      ],
+      "developer": [
+        "Call `deposit` and `withdraw` on both objects. In the State tab, the total of the `history` has to equal the `balance`, and the `balance` must never be below 0.",
+        "A refused call returns `False` in Python and `false` in TypeScript, and the object stays exactly as it was."
+      ],
+      "tasks": [
+        {
+          "id": "deposit",
+          "label": "Pay money in at the cash machine"
+        },
+        {
+          "id": "withdraw",
+          "label": "Take money out of the cash machine"
+        },
+        {
+          "id": "too-much",
+          "label": "Ask the cash machine for more than it allows"
+        },
+        {
+          "id": "not-positive",
+          "label": "Give the cash machine an amount of 0 or less"
+        },
+        {
+          "id": "box-overdraw",
+          "label": "Take more out of the cash box than it holds"
+        }
+      ]
+    },
+    "concepts": {
+      "navLabel": "Name the ideas",
+      "title": "Give the ideas their names",
+      "realLife": [
+        "You have already used every idea on this page. Here are the words programmers have for them."
+      ],
+      "developer": [
+        "Each term has a plain explanation, a formal definition and the place where it appears in this lesson."
+      ]
+    },
+    "code": {
+      "navLabel": "Read the code",
+      "title": "The same idea in code",
+      "realLife": [
+        "Here are both of them, written for a computer. You do not have to memorize anything. Make a request and see which lines light up."
+      ],
+      "developer": [
+        "`CashBox` checks nothing, so every request lights up the whole class. `BankAccount` keeps its data in `_balance` and `_history` in Python and in `#balance` and `#history` in TypeScript. Every change goes through a method that checks first.",
+        "Switch between Python and TypeScript whenever you like. Both objects stay as they are."
+      ]
+    },
+    "replay": {
+      "navLabel": "Replay it",
+      "title": "Go back in time",
+      "realLife": [
+        "Everything you did was recorded. Press **Play** to watch it again, or move one step at a time.",
+        "Stop at a refused request and look at the cash machine: nothing changed. Then find the moment when the cash box began to contradict itself."
+      ],
+      "developer": [
+        "The timeline keeps the complete state after every call. Moving through it does not undo or repeat anything. It only chooses which recorded state to show.",
+        "Find the first step after which the `history` of the cash box no longer adds up to its `balance`."
+      ],
+      "tasks": [
+        {
+          "id": "step-back",
+          "label": "Go back at least one step"
+        },
+        {
+          "id": "step-forward",
+          "label": "Move forward again"
+        }
+      ]
+    },
+    "transfer": {
+      "navLabel": "Try a new example",
+      "title": "The same idea with a meter",
+      "realLife": [
+        "A prepaid electricity meter shows how much credit is left. Its rule: credit only grows when somebody pays, so it always equals what was paid minus what was used.",
+        "The meter has three buttons: top up, use electricity and set credit. Try all three and watch the rule."
+      ],
+      "developer": [
+        "`PrepaidMeter` keeps `credit`, `paid` and `used`. Its invariant: the credit equals what was paid minus what was used.",
+        "It offers three operations. Top up and use check their amount. Set credit writes any number as the credit. Try all three and watch the invariant."
+      ]
+    },
+    "quiz": {
+      "navLabel": "Check yourself",
+      "title": "Check yourself",
+      "realLife": [
+        "Seven short questions. Afterwards you get an explanation for every answer, including the ones you did not choose. Repeat it as often as you like."
+      ],
+      "developer": [
+        "Seven short questions, two of them about running code. Afterwards you get an explanation for every answer, including the ones you did not choose."
+      ]
+    }
+  },
+  "workbench": {
+    "title": "Bank",
+    "clear": "Start again with 100 each",
+    "emptyProgram": "No request has been made yet. Both objects were created with 100."
+  },
+  "prediction": {
+    "question": "When somebody asks the cash machine for 150, it…",
+    "options": [
+      {
+        "id": "pays-all",
+        "label": "Pays 150, and the balance becomes −50",
+        "feedback": "The machine refused. A balance below zero breaks one of its rules, so it never pays more than it holds. The cash box would have paid. Try it in the next step."
+      },
+      {
+        "id": "pays-part",
+        "label": "Pays the 100 it holds",
+        "feedback": "The machine refused the whole request. It does not change what somebody asked for. It does all of it or nothing."
+      },
+      {
+        "id": "refuses",
+        "label": "Refuses, and the balance stays 100",
+        "feedback": "You were right. The machine checks a request before it changes anything. 150 is more than it holds, so nothing changed."
+      },
+      {
+        "id": "not-sure",
+        "label": "I am not sure",
+        "feedback": "The machine refused and kept its 100. It checks every request before it changes anything."
+      }
+    ],
+    "correct": "refuses",
+    "reveal": "Ask for 150 and see"
+  },
+  "concepts": [
+    {
+      "id": "encapsulation",
+      "term": "Encapsulation",
+      "englishTerm": "Encapsulation",
+      "simple": "Keeping data together with the only operations that may change it, so that the object can keep its own rules.",
+      "formal": "Hiding the internal state of an object and requiring all interaction to go through its methods.",
+      "here": "You never touch the money in the cash machine. You ask, and the machine decides.",
+      "mixUp": "Encapsulation is more than private fields. One public method that accepts any value breaks the rules as easily as a public field.",
+      "sources": ["java-object", "java-access"]
+    },
+    {
+      "id": "data-hiding",
+      "term": "Data hiding",
+      "englishTerm": "Data hiding",
+      "simple": "Keeping the data of an object out of reach of other code.",
+      "formal": "Preventing code outside a class from reading or writing its fields directly.",
+      "here": "`_balance` in Python and `#balance` in TypeScript.",
+      "mixUp": "Languages hide with different strength. In Python an underscore is only a convention. TypeScript checks `private` only while it compiles. A `#` field stays private while the program runs.",
+      "sources": ["python-private", "typescript-classes", "mdn-private"]
+    },
+    {
+      "id": "information-hiding",
+      "term": "Information hiding",
+      "englishTerm": "Information hiding",
+      "simple": "Keeping to yourself how something works, so that it can change without anybody noticing.",
+      "formal": "Designing each module to hide a design decision, especially one that is likely to change, behind an interface that reveals as little as possible.",
+      "here": "No code outside the account knows how it stores its history. It only hands out copies, so it could store the history differently tomorrow.",
+      "mixUp": "Data hiding hides values. Information hiding hides decisions, such as how the history is stored.",
+      "sources": ["parnas-1972", "java-object"]
+    },
+    {
+      "id": "invariant",
+      "term": "Invariant",
+      "englishTerm": "Invariant",
+      "simple": "Something that is true of an object whenever other code can look at it.",
+      "formal": "A condition on the state of an object that every constructor establishes and every public operation keeps.",
+      "here": "The balance is never below 0, and it always equals the total of the history.",
+      "mixUp": "An invariant is not one check in one method. It is a promise about every state, so every operation that changes the data has to keep it.",
+      "sources": ["eiffel-contracts"]
+    },
+    {
+      "id": "business-rule",
+      "term": "Business rule",
+      "englishTerm": "Business rule",
+      "simple": "A rule of the business that the program has to follow, such as a limit on withdrawals.",
+      "formal": "A statement that defines or constrains some aspect of the business. In a program, it decides which changes of data are allowed.",
+      "here": "No withdrawal of more than 500, and none of more than the balance.",
+      "mixUp": "The rules of this lesson are invented. Real banks have rules that differ by country, bank and account.",
+      "sources": ["brg-business-rules"]
+    },
+    {
+      "id": "validation",
+      "term": "Validation",
+      "englishTerm": "Validation",
+      "simple": "Checking a request before acting on it, and refusing it if it makes no sense.",
+      "formal": "Checking that the arguments of an operation meet the conditions under which it is defined, before any state changes.",
+      "here": "`deposit` and `withdraw` refuse 0 and negative amounts.",
+      "mixUp": "Not every design checks inside the method. Design by Contract states such a condition as a precondition, which the caller has to meet and the method may rely on.",
+      "sources": ["eiffel-contracts"]
+    },
+    {
+      "id": "controlled-change",
+      "term": "Controlled state change",
+      "englishTerm": "Controlled state change",
+      "simple": "Changing an object only in the ways that it allows.",
+      "formal": "A change of state that only an operation of the object can make, after it has checked that the change is allowed.",
+      "here": "A deposit adds to the balance and to the history together. A refused request changes neither.",
+      "mixUp": "Controlled does not mean rare. The account changes often, but always through its own methods.",
+      "sources": ["java-object"]
+    },
+    {
+      "id": "read-only-property",
+      "term": "Read-only property",
+      "englishTerm": "Read-only property",
+      "simple": "A value that other code may look at but not change.",
+      "formal": "A property with a getter and no setter. Assigning it raises an `AttributeError` in Python, is an error for the TypeScript compiler and throws a `TypeError` in strict JavaScript.",
+      "here": "The `balance` of the cash machine.",
+      "mixUp": "It is read-only for other code, not for the object. Its own methods still change the value behind it.",
+      "sources": ["python-property", "python-descriptor", "typescript-classes", "mdn-getter-only"]
+    }
+  ],
+  "analogyLimits": {
+    "intro": "A cash machine is a helpful picture, but it is not the whole truth.",
+    "points": [
+      "Steel protects a cash machine from thieves. Private data only protects an object from careless code. It is no security measure: in Python, for example, hiding is just a naming convention.",
+      "A real cash machine is only a window to an account that the bank keeps elsewhere. Here the machine stands for the account itself.",
+      "The rules are simplified. Real accounts can have overdrafts, fees, daily limits and transfers that take time."
+    ]
+  },
+  "code": {
+    "parts": [
+      {
+        "id": "cash-box",
+        "label": "Cash box",
+        "text": "A class with public data and no checks. Any code can set `balance` to any number, and `deposit` and `withdraw` accept every amount."
+      },
+      {
+        "id": "account",
+        "label": "Account",
+        "text": "Names the class and its business rule: no withdrawal may take more than 500. The limit belongs to the class, so every account has the same one."
+      },
+      {
+        "id": "constructor",
+        "label": "Constructor",
+        "text": "Stores the data under private names. It refuses to open an account below zero, so the rules hold from the first moment. A constructor cannot refuse by returning false, so it stops with an error instead: `raise` in Python, `throw` in TypeScript. No account is created."
+      },
+      {
+        "id": "balance",
+        "label": "Balance",
+        "text": "A getter without a setter. Other code can read the balance, but it cannot assign one."
+      },
+      {
+        "id": "deposit",
+        "label": "Deposit",
+        "text": "Checks the amount first. Only a positive amount changes anything, and then the balance and the history change together."
+      },
+      {
+        "id": "withdraw",
+        "label": "Withdraw",
+        "text": "Checks the amount, the limit and the balance. If any check fails, it returns false and nothing has changed."
+      },
+      {
+        "id": "history",
+        "label": "History",
+        "text": "Hands out a copy. Code that changes the copy changes nothing in the account."
+      }
+    ],
+    "example": {
+      "program": "account-rules",
+      "intro": "One account, three requests. The output below was produced by running this program."
+    },
+    "pitfall": {
+      "title": "A common mistake: handing out the list itself",
+      "intro": "The balance is read-only, and still a caller adds 1000 to the history from outside. Afterwards the history adds up to 1100, while the balance is 100.",
+      "wrong": {
+        "program": "history-leak-wrong",
+        "label": "Hands out its own list"
+      },
+      "right": {
+        "program": "history-leak-right",
+        "label": "Hands out a copy"
+      },
+      "explanation": "A getter that returns a list returns the list itself, not a copy. Whoever receives it can change it, and the object never notices. Hand out a copy, or something that cannot be changed, whenever the data belongs to the object."
+    }
+  },
+  "whenToUse": {
+    "title": "When is encapsulation worth it?",
+    "gains": [
+      "Rules are checked in one place, so no caller can forget them.",
+      "The inside can change, for example how the history is stored, without breaking the code that uses the class."
+    ],
+    "costs": [
+      "More code: methods instead of plain assignments.",
+      "Tests and debugging cannot look inside as easily."
+    ],
+    "use": [
+      "An object has a rule that has to hold after every change, like a balance that equals its history.",
+      "Other people's code uses your class, and you want to be free to change its inside later."
+    ],
+    "avoid": [
+      "Data without rules, such as the two coordinates of a point, can stay a simple record with public fields.",
+      "A getter and a setter for every field, without checks, add code and protect nothing."
+    ]
+  },
+  "transfer": {
+    "parts": [
+      {
+        "id": "weak-spot",
+        "title": "Find the weak spot",
+        "intro": "Try the three buttons of the meter, then answer.",
+        "question": "Which operation can break the rule of the meter?",
+        "options": [
+          {
+            "id": "top-up",
+            "label": "Top up",
+            "feedback": "Topping up raises the credit and what was paid by the same amount, so the rule still holds."
+          },
+          {
+            "id": "use",
+            "label": "Use electricity",
+            "feedback": "Using electricity lowers the credit and raises what was used by the same amount. It also refuses to use more than is left."
+          },
+          {
+            "id": "set-credit",
+            "label": "Set credit",
+            "feedback": "Right. It writes any number as the credit without a payment, so the credit no longer equals what was paid minus what was used."
+          }
+        ],
+        "correct": "set-credit"
+      },
+      {
+        "id": "repair",
+        "title": "Repair the meter",
+        "intro": "After your answer, the meter below works with your change. Try to break the rule again.",
+        "question": "Which change makes sure that no order of operations can break the rule?",
+        "options": [
+          {
+            "id": "remove",
+            "label": "Remove set credit, so that only top up and use change the credit",
+            "feedback": "Right. Every change of the credit now comes with a payment or with use, so no order of calls can break the rule."
+          },
+          {
+            "id": "positive",
+            "label": "Let set credit refuse negative numbers",
+            "feedback": "Setting the credit to 100 without paying still breaks the rule. A positive number can be just as wrong."
+          },
+          {
+            "id": "private-name",
+            "label": "Give the credit a private name",
+            "feedback": "A private name stops other code from writing the credit directly. Set credit belongs to the meter, though, and it can still write any number."
+          },
+          {
+            "id": "read",
+            "label": "Add an operation that reads the credit",
+            "feedback": "Reading never breaks a rule, and set credit still can."
+          }
+        ],
+        "correct": "remove"
+      }
+    ],
+    "rule": "An object keeps its rule only if **every operation that changes its data** keeps the rule. Private data is not enough: one careless method is enough to break it.",
+    "program": "prepaid-meter"
+  },
+  "quiz": [
+    {
+      "id": "purpose",
+      "concept": "encapsulation",
+      "question": "What does encapsulation mainly protect an object from?",
+      "options": [
+        {
+          "id": "attackers",
+          "label": "Attackers who want to steal its data",
+          "feedback": "Private data is no security measure. In Python it is only a convention, and the `private` of TypeScript is gone when the program runs. It protects against mistakes."
+        },
+        {
+          "id": "mistakes",
+          "label": "Code that changes its data in a way that breaks its rules",
+          "feedback": "Correct. Only the methods of the object change its data, and they check every request first."
+        },
+        {
+          "id": "speed",
+          "label": "Programs that read its data too often",
+          "feedback": "Encapsulation is about who may change data and how, not about speed."
+        },
+        {
+          "id": "copies",
+          "label": "Being copied",
+          "feedback": "Encapsulation does not prevent copies. It decides how the data of each object may change."
+        }
+      ],
+      "correct": "mistakes"
+    },
+    {
+      "id": "open-setters",
+      "concept": "validation",
+      "question": "Every field of a class is private, and each one has a getter and a setter that accept any value. Is its data protected?",
+      "options": [
+        {
+          "id": "yes",
+          "label": "Yes, because the fields are private",
+          "feedback": "Private fields with setters that accept anything are public fields with extra steps. Any code can still write any value."
+        },
+        {
+          "id": "no",
+          "label": "No, because any code can still set any value",
+          "feedback": "Correct. Protection comes from the checks, not from the word private. A setter only helps if it refuses what would break a rule."
+        }
+      ],
+      "correct": "no"
+    },
+    {
+      "id": "which-invariant",
+      "concept": "invariant",
+      "question": "Which of these is an invariant of the account?",
+      "options": [
+        {
+          "id": "total",
+          "label": "Its balance always equals the total of its history",
+          "feedback": "Correct. It is true after the constructor and after every call, accepted or refused."
+        },
+        {
+          "id": "hundred",
+          "label": "Its balance is 100",
+          "feedback": "That is only true at the start. An invariant holds in every state."
+        },
+        {
+          "id": "returns-true",
+          "label": "A withdrawal returns true",
+          "feedback": "That depends on the request. An invariant is about the state, and it holds whatever was asked."
+        },
+        {
+          "id": "limit",
+          "label": "Nobody may take out more than 500 at once",
+          "feedback": "That is a business rule about a single request. It helps to keep the invariant, but it says nothing about the state."
+        }
+      ],
+      "correct": "total"
+    },
+    {
+      "id": "refused-withdrawal",
+      "concept": "business-rule",
+      "question": "What happens in this program?",
+      "program": "quiz-refused-withdrawal",
+      "options": [
+        {
+          "id": "refused-70",
+          "label": "The second withdrawal is refused, and 70 is left",
+          "feedback": "Correct. After taking 30, the account holds 70, and 80 is more than that. The refused call changes nothing."
+        },
+        {
+          "id": "below-zero",
+          "label": "The second withdrawal works, and −10 is left",
+          "feedback": "The account never goes below zero. It checks the balance before it pays out."
+        },
+        {
+          "id": "refused-100",
+          "label": "The second withdrawal is refused, and 100 is left",
+          "feedback": "The first withdrawal of 30 worked, so 70 was left before the second request."
+        },
+        {
+          "id": "pays-rest",
+          "label": "The account pays out the 70 it holds, and 0 is left",
+          "feedback": "A refused request changes nothing. The account does all of it or nothing."
+        }
+      ],
+      "correct": "refused-70"
+    },
+    {
+      "id": "inside-changes",
+      "concept": "information-hiding",
+      "question": "The account changes how it stores its history inside. Its methods still give the same answers. What has to change in the code that uses the account?",
+      "options": [
+        {
+          "id": "nothing",
+          "label": "Nothing",
+          "feedback": "Correct. Other code never saw how the history was stored, so it does not depend on it."
+        },
+        {
+          "id": "readers",
+          "label": "Every line that reads the history",
+          "feedback": "Other code only receives a copy of the history from the account. How the account stores it was never visible."
+        },
+        {
+          "id": "names",
+          "label": "Every line that uses a name of a field",
+          "feedback": "Other code never used the private names, so renaming them affects nobody."
+        }
+      ],
+      "correct": "nothing"
+    },
+    {
+      "id": "run-time-privacy",
+      "concept": "data-hiding",
+      "question": "Which way of hiding the balance does the language still enforce while the program runs?",
+      "options": [
+        {
+          "id": "underscore",
+          "label": "`_balance` in Python",
+          "feedback": "An underscore is only a convention. Any code can still read and write the attribute."
+        },
+        {
+          "id": "private",
+          "label": "`private balance` in TypeScript",
+          "feedback": "TypeScript checks `private` only while it compiles. In the running JavaScript it is an ordinary property."
+        },
+        {
+          "id": "hash",
+          "label": "`#balance` in TypeScript and JavaScript",
+          "feedback": "Correct. JavaScript itself enforces `#` fields. Code outside the class cannot even name them."
+        }
+      ],
+      "correct": "hash"
+    },
+    {
+      "id": "write-balance",
+      "concept": "read-only-property",
+      "question": "What happens when this program runs?",
+      "program": "write-refused",
+      "options": [
+        {
+          "id": "refused",
+          "label": "The language refuses the assignment, and the balance stays 100",
+          "feedback": "Correct. The balance has a getter and no setter. Python stops the assignment with an `AttributeError` and JavaScript with a `TypeError`. The program catches the error, prints its name and then 100."
+        },
+        {
+          "id": "thousand",
+          "label": "The balance becomes 1000",
+          "feedback": "Only a setter could change the balance from outside, and there is none."
+        },
+        {
+          "id": "nothing-printed",
+          "label": "The program stops before it prints anything",
+          "feedback": "The program catches the error and goes on. It prints the name of the error and then 100."
+        }
+      ],
+      "correct": "refused"
+    }
+  ],
+  "praise": "Every answer is correct. You can explain how an object keeps its own rules.",
+  "interview": [
+    {
+      "question": "What is encapsulation, and why does it matter?",
+      "answer": "Encapsulation keeps the data of an object together with the operations on it and makes those operations the only way to change the data. The class can then check every change and keep its invariants. Other code depends only on what the class offers, so the inside can change later."
+    },
+    {
+      "question": "Is a class with a getter and a setter for every field encapsulated?",
+      "answer": "Not really, if the setters accept any value. The fields are hidden, but any code can still put the object into any state. Encapsulation means operations that keep the rules, such as `deposit` and `withdraw`, instead of a setter for the balance."
+    },
+    {
+      "question": "How do Python and TypeScript hide data?",
+      "answer": "Python does not enforce privacy. A leading underscore marks a name as internal by convention, and two underscores only change the name to avoid accidents. TypeScript checks `private` while it compiles, and the check is gone when the program runs. JavaScript enforces `#` fields while the program runs."
+    }
+  ],
+  "recap": [
+    "An object protects its rules by being the only one that changes its data.",
+    "A rule that has to hold after every change is an invariant. Every public operation has to keep it.",
+    "Validation refuses requests that make no sense. Business rules refuse requests that are not allowed.",
+    "Private data is not enough. A method that accepts anything, or a getter that hands out its own list, breaks the rules just as well."
+  ]
+}

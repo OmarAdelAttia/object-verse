@@ -1,0 +1,69 @@
+.scene {
+  position: relative;
+  container-type: inline-size;
+  overflow: clip;
+  background: var(--color-stage-wall);
+
+  // A car always points the way it drives, in every reading direction.
+  direction: ltr;
+
+  // Layout and drawing share one unit: the picture of a car is always 100 units wide. A wide
+  // scene shows more road instead of an ever larger car.
+  > * {
+    --unit: min(1cqw, var(--largest-unit, 0.315rem));
+  }
+}
+
+// Object City in the distance. The shape comes from a mask, the color from the theme.
+.skyline {
+  position: absolute;
+  inset-block-end: calc(8.5 * var(--unit));
+  inset-inline-start: 0;
+  inline-size: calc(100cqw + 100 * var(--unit));
+  block-size: calc(24 * var(--unit));
+  background: var(--color-stage-floor);
+  mask: url('./skyline.svg') 0 100% / calc(100 * var(--unit)) 100% repeat-x;
+}
+
+.road {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 0;
+  block-size: calc(8.5 * var(--unit));
+  background: var(--color-stage-road);
+  overflow: clip;
+}
+
+.dashes {
+  position: absolute;
+  inset-block-end: calc(1.9 * var(--unit));
+  inset-inline-start: 0;
+  inline-size: calc(100cqw + 10 * var(--unit));
+  block-size: calc(0.7 * var(--unit));
+  background: repeating-linear-gradient(
+    90deg,
+    var(--color-stage-road-line) 0 calc(5 * var(--unit)),
+    transparent calc(5 * var(--unit)) calc(10 * var(--unit))
+  );
+}
+
+.car {
+  position: relative;
+  inline-size: calc(100 * var(--unit));
+  margin-inline: auto;
+  padding: calc(2 * var(--unit)) calc(3 * var(--unit)) calc(2.8 * var(--unit));
+}
+
+.speedLines {
+  position: absolute;
+  inset: 0;
+
+  i {
+    position: absolute;
+    inset-inline-start: var(--unit);
+    block-size: calc(0.7 * var(--unit));
+    border-radius: var(--unit);
+    background: var(--color-text-muted);
+    opacity: 0.75;
+  }
+}

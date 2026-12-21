@@ -1,0 +1,166 @@
+@use '../styles/breakpoints' as *;
+@use '../styles/visually-hidden' as *;
+
+.skip {
+  position: fixed;
+  inset-block-start: var(--space-2);
+  inset-inline-start: var(--space-2);
+  z-index: 20;
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  font-weight: var(--weight-semibold);
+
+  &:not(:focus) {
+    @include visually-hidden;
+  }
+
+  &:hover {
+    color: var(--color-on-primary);
+  }
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  padding: var(--space-2) var(--space-4);
+  border-block-end: 1px solid var(--color-border);
+  background: var(--color-surface);
+
+  @include from-medium {
+    column-gap: var(--space-5);
+    min-block-size: 4rem;
+    padding-inline: var(--space-6);
+  }
+
+  // Keeps the navigation in the first row and pushes the tools to the far side.
+  > :nth-child(3) {
+    margin-inline-start: auto;
+  }
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-block-size: 2.75rem;
+  color: var(--color-text);
+  font-size: var(--text-md);
+  font-weight: var(--weight-bold);
+  letter-spacing: -0.01em;
+  text-decoration: none;
+
+  &:hover {
+    color: var(--color-primary);
+  }
+}
+
+.nav {
+  display: flex;
+  gap: var(--space-4);
+
+  a {
+    display: grid;
+    place-items: center;
+    min-block-size: 2.75rem;
+    border-block: 2px solid var(--color-surface);
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+    font-weight: var(--weight-medium);
+    text-decoration: none;
+
+    &:hover {
+      color: var(--color-text);
+    }
+
+    &[aria-current='page'] {
+      border-block-end-color: var(--color-primary);
+      color: var(--color-text);
+    }
+  }
+
+  @include below-medium {
+    order: 1;
+    inline-size: 100%;
+    gap: var(--space-5);
+  }
+}
+
+.languages {
+  display: inline-flex;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+
+  a {
+    display: grid;
+    place-items: center;
+    min-block-size: 2.25rem;
+    padding-inline: var(--space-3);
+    color: var(--color-text);
+    font-size: var(--text-sm);
+    font-weight: var(--weight-medium);
+    line-height: 1.4;
+    text-decoration: none;
+
+    &:hover {
+      background: var(--color-primary-soft);
+    }
+
+    &[aria-current] {
+      background: var(--color-primary);
+      color: var(--color-on-primary);
+      font-weight: var(--weight-semibold);
+
+      // Phones only have room for the language a reader can switch to.
+      @include below-medium {
+        display: none;
+      }
+    }
+
+    // One word in the other script should not trigger the download of a whole font.
+    &[data-foreign] {
+      font-family: system-ui, sans-serif;
+    }
+  }
+}
+
+// Floats above the page, so that nothing moves when it appears.
+.progress {
+  position: fixed;
+  inset-block-end: var(--space-5);
+  inset-inline: 0;
+  z-index: 10;
+  inline-size: fit-content;
+  margin-inline: auto;
+  padding: var(--space-2) var(--space-4);
+  border: 1.5px solid var(--color-text);
+  border-radius: var(--radius-full);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-floating);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+}
+
+.main {
+  display: grid;
+  flex: 1;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.footer {
+  padding: var(--space-5) var(--space-4);
+  border-block-start: 1px solid var(--color-border);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+
+  @include from-medium {
+    padding-inline: var(--space-6);
+  }
+
+  p {
+    max-inline-size: 70ch;
+  }
+}

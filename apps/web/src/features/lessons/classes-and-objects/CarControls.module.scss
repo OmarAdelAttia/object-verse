@@ -1,0 +1,59 @@
+.controls,
+.empty {
+  min-block-size: 3.75rem;
+  padding: var(--space-3);
+}
+
+.empty {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+
+  code {
+    font-weight: var(--weight-medium);
+  }
+}
+
+.paints {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  padding-inline: var(--space-2);
+}
+
+.paint {
+  inline-size: 1.75rem;
+  block-size: 1.75rem;
+  padding: 0;
+  border: 1.5px solid var(--color-border-strong);
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  transition: scale var(--duration-fast) var(--ease-standard);
+
+  &:hover {
+    scale: 1.1;
+  }
+
+  // The ring is a second signal besides the color of the car itself.
+  &[aria-pressed='true'] {
+    box-shadow:
+      0 0 0 2px var(--color-surface),
+      0 0 0 4.5px var(--color-primary);
+  }
+
+  &:focus-visible {
+    outline-offset: 5px;
+  }
+}
+
+@media (forced-colors: active) {
+  .paint {
+    forced-color-adjust: none;
+  }
+}

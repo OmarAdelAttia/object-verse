@@ -1,0 +1,31 @@
+.caption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-4);
+
+  // Two lines of text fit without moving the controls below.
+  min-block-size: 4.25rem;
+  padding: var(--space-2) var(--space-3);
+  border-block: 1px solid var(--color-border);
+  background: var(--color-primary-soft);
+
+  &[data-status='refused'] {
+    background: var(--color-warning-soft);
+  }
+}
+
+.words {
+  flex: 1 1 16rem;
+  font-size: var(--text-sm);
+  line-height: 1.5;
+
+  span:first-child {
+    font-weight: var(--weight-semibold);
+  }
+}
+
+.code {
+  min-inline-size: 0;
+}
