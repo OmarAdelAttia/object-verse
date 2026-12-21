@@ -8,13 +8,20 @@ import { createRoutes } from '@/app/router.tsx';
 import { createI18n } from '@/i18n/i18n.ts';
 
 /**
+ * The first page of a test file also loads and transforms its modules. With coverage that took up to
+ * 0.9 seconds on a Mac, close to the one second that `waitFor` allows, and a runner of GitHub needed
+ * longer on December 22, 2026. Four seconds stay below the five that a test may take.
+ */
+const ARRIVAL_MS = 4000;
+
+/**
  * Does something that opens a page and waits until it has arrived. The heading appears first. The
  * title, the focus and the progress follow together, so the title says when all of them are done.
  */
 async function arriveAfter(open: () => unknown): Promise<void> {
   document.title = '';
   await open();
-  await waitFor(() => expect(document.title).not.toBe(''));
+  await waitFor(() => expect(document.title).not.toBe(''), { timeout: ARRIVAL_MS });
 }
 
 /** Opens an address in the whole application: real routes, dictionaries, content and stores. */
