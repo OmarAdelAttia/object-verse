@@ -14,7 +14,7 @@ Take the newest stable version, except where another tool rules it out:
 
 | Tool               | Used  | Newer | Reason                                                |
 | ------------------ | ----- | ----- | ----------------------------------------------------- |
-| TypeScript         | 6.0.3 | 7.1   | `typescript-eslint` 8.76 requires a version below 6.1 |
+| TypeScript         | 6.0.3 | 7.1.2 | `typescript-eslint` 8.77 requires a version below 6.1 |
 | Sass               | 1.109 | 2.2   | Vite 8.4 declares `sass` 1.70 or a later 1.x          |
 | intl-messageformat | 12.2  | 13.0  | `i18next-icu` 2.7 requires a version below 13         |
 
@@ -39,4 +39,4 @@ pnpm also takes the dependencies of dependencies only from the registry (`blockE
 
 - A repair that is younger than a day cannot be installed. If it is urgent, `minimumReleaseAgeExclude` lets that one version through. Remove the entry afterwards.
 - The plugin is young (version 0.2). If the old one supports ESLint 10 again, we compare both and choose.
-- This record is replaced when TypeScript 7 becomes possible.
+- This record is replaced when TypeScript 7 becomes possible. Until then Dependabot ignores TypeScript 6.1 and later (`.github/dependabot.yml`). It had proposed 7.0.2 on December 21, 2026, and `typescript-eslint` 8.77.0, the newest version on December 22, still accepted only versions below 6.1.
