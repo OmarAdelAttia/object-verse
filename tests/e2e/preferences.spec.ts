@@ -44,8 +44,14 @@ test.describe('before the app has loaded', () => {
 });
 
 test('a slow connection shows the logo first and then answers every click', async ({ page }) => {
+  // After the click, scripts wait until the answer has been seen. With a fixed delay alone, WebKit on
+  // a runner of GitHub missed the answer twice in one run, probably because the test then depended
+  // on the speed of the machine.
+  const arrival = Promise.withResolvers<undefined>();
+  let isHeld = false;
   await page.route('**/*.js', async (route) => {
     await new Promise((resolve) => setTimeout(resolve, 900));
+    if (isHeld) await arrival.promise;
     await route.continue();
   });
   await page.goto('/en', { waitUntil: 'commit' });
@@ -55,9 +61,14 @@ test('a slow connection shows the logo first and then answers every click', asyn
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
   await expect(logo).toBeHidden();
 
+  isHeld = true;
   await page.getByRole('link', { name: 'Learn', exact: true }).click();
   const answer = page.getByText('Loading the page…');
-  await expect(answer).toBeVisible();
+  try {
+    await expect(answer).toBeVisible();
+  } finally {
+    arrival.resolve(undefined);
+  }
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Start with a drawing');
   await expect(page.getByRole('heading', { level: 1 })).toBeFocused();
   await expect(answer).toHaveCount(0);
