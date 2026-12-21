@@ -1,0 +1,83 @@
+# Academic review packages: lessons 2.1 and 3.1
+
+For an instructor who teaches object-oriented programming. Each lesson has its own package and can be reviewed alone.
+
+**Status: pending for both lessons.** Nobody has reviewed them yet. Until that happens, the app calls their texts drafts.
+
+**Time needed:** about 60 minutes for each lesson. **Not needed:** any knowledge of the project or of web development.
+
+## What we ask for
+
+Please answer one question: _May students learn from this lesson?_ Wrong, misleading or missing statements matter most. Remarks on wording or design are welcome, but second.
+
+How to start the app is described in the [README](../../README.md#run-it).
+
+## Lesson 2.1: Classes and objects
+
+### What to look at
+
+1. Open the lesson as a student would: start page → _Start the first lesson_. It takes about 20 minutes. Use _Real life_ for the first half and _Developer_ for the second.
+2. Answer two quiz questions wrongly on purpose and read the feedback.
+3. Read its part of the [claim table](claims-and-sources.md#lesson-21-classes-and-objects). Rows 3, 7, 25 and 26 have open points.
+4. Look at the [rubrics](rubrics.md), especially "Independent object state".
+
+### Questions
+
+| # | Question | Answer |
+| --- | --- | --- |
+| 1 | Is the definition of each of the nine terms correct and precise enough for a first course? |  |
+| 2 | Does the lesson create a misconception that has to be corrected later? |  |
+| 3 | Is it right to introduce identity before equality and to leave hashing for later? |  |
+| 4 | Is the simplified explanation of `this` acceptable in a first lesson? |  |
+| 5 | Are the three limits of the factory analogy the important ones? Is one missing? |  |
+| 6 | Does each quiz question test the concept it names? Can a wrong option be defended as correct? |  |
+| 7 | Is the advice in "When is a class worth it?" sound? |  |
+| 8 | Do the phone questions show transfer, or can they be answered by memory? |  |
+| 9 | Does the lesson fit your course? Which terms do you use differently? |  |
+
+## Lesson 3.1: Encapsulation
+
+### What to look at
+
+1. Open the lesson as a student would: start page → module 3, _Encapsulation_. It takes about 20 minutes. Use _Real life_ for the first half and _Developer_ for the second.
+2. In the experiment, try to break the cash machine: 0, −50, 600, more than it holds, and a new balance written directly. Do the same with the cash box.
+3. Answer two quiz questions wrongly on purpose and read the feedback.
+4. Read its part of the [claim table](claims-and-sources.md#lesson-31-encapsulation). Rows 3, 7 and 18 have open points.
+
+### Questions
+
+| # | Question | Answer |
+| --- | --- | --- |
+| 1 | Are the eight terms correct, and kept apart well enough for a first course: encapsulation, data hiding, information hiding, invariant, business rule, validation, controlled state change, read-only property? |  |
+| 2 | Is it right to define encapsulation by the rules that an object keeps, and not by private fields? |  |
+| 3 | Are validation, business rules and invariants told apart correctly? Is the remark on preconditions in Design by Contract fair? |  |
+| 4 | Is the open cash box a fair picture of data without encapsulation, or does it exaggerate? |  |
+| 5 | Are the three limits of the cash machine analogy the important ones? Is one missing? |  |
+| 6 | Is it acceptable that a refused withdrawal returns false instead of raising an exception? Module 13 compares both |  |
+| 7 | Does each quiz question test the concept it names? Can a wrong option be defended as correct? Question 5 assumes that no other code used the private names, which Python does not enforce |  |
+| 8 | Do the meter questions show transfer, or can they be answered by memory? |  |
+| 9 | Is the advice in "When is encapsulation worth it?" sound? |  |
+| 10 | Does the lesson fit your course? Which terms do you use differently? |  |
+
+## Record a finding
+
+| # | Lesson, step and text | Problem | Severity (wrong, misleading, unclear, wish) | Suggested text | Source |
+| --- | --- | --- | --- | --- | --- |
+|  |  |  |  |  |  |
+
+## Decision
+
+| Lesson | Correct | Correct after the listed changes | Has to be revised and reviewed again |
+| --- | --- | --- | --- |
+| 2.1 Classes and objects | [ ] | [ ] | [ ] |
+| 3.1 Encapsulation | [ ] | [ ] | [ ] |
+
+| Name | Position and institution | Date |
+| ---- | ------------------------ | ---- |
+|      |                          |      |
+
+Name and institution appear in the project only if the reviewer agrees: yes / no.
+
+## What happens with the result
+
+The author changes the lesson, updates the claim table and sets `review.content` in the lesson files. A test in [`content.test.ts`](../../packages/educational-content/test/content.test.ts) currently rejects the status `human-reviewed`, so that nobody sets it by accident. It is changed together with this document. The sentence in the footer of the app changes at the same time.

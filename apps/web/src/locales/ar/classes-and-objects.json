@@ -1,0 +1,12 @@
+{
+  "phones": {
+    "names": {
+      "phone-a": "الهاتف A",
+      "phone-b": "الهاتف B",
+      "work-phone": "هاتف العمل"
+    },
+    "ringing": "يرن",
+    "quiet": "صامت",
+    "callAgain": "اتصل مرة أخرى"
+  }
+}

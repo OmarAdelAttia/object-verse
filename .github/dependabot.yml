@@ -1,0 +1,33 @@
+# Pull requests with newer versions, once a week. Each one has to pass CI, and somebody reads what
+# changed before merging. Security updates do not wait for the cooldown.
+version: 2
+updates:
+  # Reads package.json, pnpm-workspace.yaml and pnpm-lock.yaml.
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    # Most compromised releases are found and removed within days. pnpm waits one day as well.
+    cooldown:
+      default-days: 7
+    groups:
+      tools:
+        dependency-type: development
+        update-types: [minor, patch]
+        # Comes alone, because the image of the visual job and the reference pictures change with it.
+        exclude-patterns: ['@playwright/test']
+      app:
+        dependency-type: production
+        update-types: [patch]
+    open-pull-requests-limit: 5
+
+  # The workflow and the setup action that it uses. Updates keep the pin to a commit.
+  - package-ecosystem: github-actions
+    directories: [/, /.github/actions/setup]
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    groups:
+      actions:
+        patterns: ['*']

@@ -1,0 +1,126 @@
+# ObjectVerse
+
+**Learn object-oriented programming by experiment.** Build two cars from one blueprint, start one, and see what the other one does.
+
+![Start page: one blueprint, two identical cars, and the question what Car B will do when Car A starts](tests/visual/baselines/linux-arm64/start-desktop.png)
+
+ObjectVerse shows every event in four ways at once: as a picture, as a sentence, as a table and as code. Learners predict first, then try it, then go back in time to see why. It works in English and Arabic, with the keyboard alone, and without any movement.
+
+> **State: version 0.2, in progress.** Two lessons are complete, _Classes and objects_ and _Encapsulation_. Their texts are drafts: no instructor and no translator has reviewed them yet, and the app says so. The project is not online.
+
+## What works today
+
+- **Two complete lessons** of nine steps each: prediction, experiment, terms, code, time travel, a new example and a quiz with explanations. Each one links to the next
+- **_Classes and objects_** with a car workshop: up to four independent cars, refusals that give a reason, and a new example with phones
+- **_Encapsulation_** with a bank: a cash box whose balance anybody can write, a cash machine that checks every request before it pays out, and a prepaid meter as a new example
+- **A timeline** in both lessons that goes back to every moment
+- **Two kinds of explanation,** _Real life_ and _Developer_, and code in Python and TypeScript
+- **English and Arabic,** including the layout from right to left
+- **Light and dark theme,** three text sizes, full, reduced or no animation
+- **Progress** that stays on the device, without an account and without tracking
+
+| The workshop after Car A has changed | The same moment in Arabic and dark |
+| --- | --- |
+| ![Car A drives at 20 kilometers per hour, Car B is marked with "No change"](tests/visual/baselines/linux-arm64/changed-state-desktop.png) | ![The workshop in Arabic, mirrored, in the dark theme](tests/visual/baselines/linux-arm64/changed-state-ar-dark-desktop.png) |
+
+| The cash box went below zero, the cash machine refused 600 | The same moment in Arabic and dark |
+| --- | --- |
+| ![The cash box shows a balance of −1,100 and the rule it breaks: below zero. The cash machine refused to pay out 600: of its three checks, the first passed, the second failed, and the third was not asked](tests/visual/baselines/linux-arm64/bank-desktop.png) | ![The bank in Arabic, mirrored, in the dark theme](tests/visual/baselines/linux-arm64/bank-ar-dark-desktop.png) |
+
+**Not there yet:** the other lessons of modules 2 and 3, the other 17 modules, accounts, more languages, a code editor, 3D. See the [roadmap](ROADMAP.md).
+
+## Run it
+
+You need [Node.js](https://nodejs.org) 24 or newer and [pnpm](https://pnpm.io). No account, no key and no environment variable.
+
+```sh
+npm install --global pnpm   # only once, if pnpm is missing
+pnpm install
+pnpm dev
+```
+
+Open <http://localhost:5173>.
+
+**If the first command says `EACCES` or `permission denied`,** your account may not install programs for everybody. Skip it and write `npx pnpm` instead of `pnpm`, for example `npx pnpm install` and `npx pnpm dev`.
+
+To see the fast production version, for example for a presentation:
+
+```sh
+pnpm build
+pnpm preview                # http://localhost:4173
+```
+
+## Check it
+
+```sh
+pnpm exec playwright install   # only once, downloads the test browsers
+pnpm verify                    # everything except pictures, one to two minutes
+pnpm test:visual               # compares pictures, on a Mac with Apple silicon
+pnpm test:visual:linux         # the same in the Linux container of CI, with Docker, Podman or nerdctl
+```
+
+The tests also run the example programs of the lessons, so they need `python3`. Single commands are listed in the [testing strategy](docs/testing/strategy.md#commands).
+
+## How it is built
+
+```mermaid
+flowchart LR
+  action["Learner presses<br>Accelerate"] --> engine["Simulation<br>decides what happens"]
+  engine --> step["One recorded step"]
+  step --> picture["Picture"]
+  step --> sentence["Sentence"]
+  step --> table["State table"]
+  step --> code["Code"]
+```
+
+One simulation decides, and every view only shows the recorded step. The views cannot contradict each other.
+
+- React 19, TypeScript, Vite, Sass, Zustand, i18next, Motion. No server.
+- The rules of the cars and the bank are a package without any screen code: [`packages/simulation-engine`](packages/simulation-engine/src)
+- The lessons are data, not code: [`content/lessons`](content/lessons)
+- Read more in the [architecture overview](docs/architecture/overview.md), in the 19 [decisions](docs/decisions/README.md), and in [how this code uses the ideas it teaches](docs/architecture/patterns.md)
+
+## Four hard problems
+
+| Problem | Solution |
+| --- | --- |
+| An animation can look right and teach something false | The same actions run in the simulation, in the Python class and in the TypeScript class. A test for the [cars](packages/language-adapters/test/parity.test.ts) and one for the [bank](packages/language-adapters/test/bank-parity.test.ts) compare every result |
+| Time travel must show what really was, not a guess | Each step keeps a complete, frozen state. Saving stores only the actions and replays them ([decision](docs/decisions/0004-timeline.md)) |
+| A picture excludes people who cannot see it | Every step is also a sentence, a table and a transcript. The [keyboard test](tests/e2e/keyboard.spec.ts) completes the whole first lesson and uses the bank without a pointer |
+| Arabic runs from right to left, code from left to right | The layout follows the language, code and timeline keep their direction ([how](docs/architecture/internationalization.md)) |
+
+## Quality, measured
+
+On December 21, 2026, on one Mac, and the pictures also in the Linux container of CI. Details and limits are in the [report of phase 2](docs/reviews/phase-2-encapsulation-report.md).
+
+|  | Result |
+| --- | --- |
+| Unit and component tests | 469, with 99.6% of all lines and 96.1% of all branches |
+| Browser tests | 127 in Chromium, Firefox and WebKit |
+| Pictures compared | 54 on macOS and 54 on Linux |
+| Lighthouse | 100 in all four categories, in the laboratory, for the start page and the first lesson. Not measured for the bank |
+| Size of the first page | 255 KiB in English, 343 KiB in Arabic |
+| Accessibility | Automatic checks for WCAG 2.2 AA find nothing. Tests by people are [still open](docs/accessibility/manual-checklists.md) |
+
+## Find your way
+
+| You are | Start with |
+| --- | --- |
+| an instructor | [Review package](docs/curriculum/review-academic.md), [sources of every statement](docs/curriculum/claims-and-sources.md), [curriculum](docs/curriculum/curriculum.md) |
+| a developer | [Contributing](CONTRIBUTING.md), [architecture](docs/architecture/overview.md), [backlog](docs/product/backlog.md) |
+| a designer | [Design system](docs/design/design-system.md), [storyboards](docs/animations/storyboards.md), [Figma file](docs/design/figma-handoff.md) |
+| a presenter | [Demonstration in three minutes](docs/demo-script.md) |
+| an AI assistant | [AGENTS.md](AGENTS.md), [PROGRESS.md](PROGRESS.md) |
+
+All documents are listed in [`docs/`](docs/README.md).
+
+## Known limits
+
+- Nobody outside the project has tested the app. Reviews and tests with students are [prepared](docs/research/plan.md), not done.
+- Progress stays in one browser. Two open tabs of it share their progress.
+- The first page loads in JavaScript only. Without it, there is just a notice.
+- Nobody has checked yet whether the workflow ran on GitHub.
+
+## License
+
+No license has been chosen yet, so all rights stay with the owner. Fonts, icons and libraries of others keep their own licenses, see [attribution](ATTRIBUTION.md).

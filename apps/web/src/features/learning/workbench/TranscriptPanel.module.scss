@@ -1,0 +1,38 @@
+.transcript {
+  max-block-size: 20rem;
+  overflow-y: auto;
+
+  button {
+    display: grid;
+    grid-template-columns: 4rem minmax(0, 1fr);
+    gap: var(--space-2);
+    inline-size: 100%;
+    padding: var(--space-2) var(--space-3);
+    border: 0;
+    border-inline-start: 4px solid var(--color-surface);
+    background: none;
+    font-size: var(--text-sm);
+    line-height: 1.5;
+    text-align: start;
+    cursor: pointer;
+
+    &:hover {
+      background: var(--color-surface-sunken);
+    }
+
+    &:focus-visible {
+      outline-offset: -3px;
+    }
+
+    &[aria-current] {
+      border-inline-start-color: var(--color-primary);
+      background: var(--color-primary-soft);
+    }
+  }
+
+  b {
+    color: var(--color-text-muted);
+    font-weight: var(--weight-semibold);
+    font-variant-numeric: tabular-nums;
+  }
+}

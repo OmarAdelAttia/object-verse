@@ -1,0 +1,44 @@
+# Installed and built
+node_modules/
+dist/
+*.tsbuildinfo
+.vite/
+
+# Python: virtual environments and caches of the example programs
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Results of checks. Reference pictures in tests/visual/baselines are kept.
+coverage/
+reports/
+test-results/
+playwright-report/
+blob-report/
+
+# Secrets and local settings. A template may be committed as .env.example.
+.env
+.env.*
+!.env.example
+*.local
+.claude/settings.local.json
+
+# Logs, caches and temporary files of tools
+*.log
+.eslintcache
+.stylelintcache
+.cache/
+*.tmp
+*.swp
+*~
+
+# Editors and operating systems
+.idea/
+.vscode/*
+!.vscode/extensions.json
+.DS_Store
+Thumbs.db

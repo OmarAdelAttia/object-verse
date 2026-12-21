@@ -1,0 +1,64 @@
+.readout {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-5);
+  padding: var(--space-2) var(--space-3) var(--space-3);
+  border-block-start: 1px solid var(--color-border);
+  background: var(--color-surface);
+  font-size: var(--text-sm);
+
+  dt {
+    color: var(--color-text-muted);
+    font-size: var(--text-xs);
+    line-height: 1.5;
+  }
+
+  dd {
+    font-weight: var(--weight-semibold);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.5;
+
+    &[data-on='true'] {
+      color: var(--color-success);
+    }
+  }
+}
+
+.gauge {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  block-size: 1.4em;
+
+  i {
+    inline-size: 0.42rem;
+    block-size: 0.82rem;
+    border: 1px solid var(--color-border-strong);
+    border-radius: 1px;
+    transition: background-color var(--duration-base) var(--ease-standard);
+
+    &[data-filled='true'] {
+      border-color: var(--color-secondary);
+      background: var(--color-secondary);
+    }
+  }
+}
+
+// In a narrow bay each value gets a row of its own, with the label beside it.
+@container bay (max-width: 15rem) {
+  .readout {
+    flex-flow: column nowrap;
+
+    > div {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0 var(--space-2);
+    }
+  }
+
+  .gauge i {
+    inline-size: 0.3rem;
+  }
+}

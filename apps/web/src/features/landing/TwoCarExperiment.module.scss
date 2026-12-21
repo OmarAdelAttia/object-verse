@@ -1,0 +1,119 @@
+@use '../../styles/breakpoints' as *;
+@use '../../styles/paper' as *;
+
+.experiment {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border: 1.5px solid var(--color-text);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  overflow: clip;
+
+  :global([data-theme='dark']) & {
+    border-color: var(--color-border-strong);
+  }
+
+  @include from-wide {
+    grid-template-columns: minmax(0, 1.12fr) repeat(2, minmax(0, 1fr));
+  }
+}
+
+.class,
+.object {
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+
+  > p {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0 var(--space-3);
+    min-block-size: 3rem;
+    padding: var(--space-2) var(--space-3);
+  }
+
+  b {
+    font-weight: var(--weight-semibold);
+  }
+}
+
+.class {
+  @include blueprint-paper;
+
+  grid-column: 1 / -1;
+  padding-block-end: var(--space-3);
+
+  @include from-wide {
+    grid-column: auto;
+  }
+
+  > svg {
+    max-block-size: 13rem;
+    margin-block: auto;
+
+    @include from-medium {
+      max-block-size: 18rem;
+    }
+  }
+
+  span {
+    font-size: var(--text-sm);
+  }
+}
+
+.object {
+  container: bay / inline-size;
+  background: var(--color-stage-wall);
+
+  + .object {
+    border-inline-start: 1px solid var(--color-border);
+  }
+
+  > [role='img'] {
+    display: grid;
+    flex: 1;
+    align-items: end;
+  }
+}
+
+.strip {
+  display: grid;
+  grid-column: 1 / -1;
+  gap: var(--space-3) var(--space-5);
+  align-items: center;
+
+  // The result is longer than the question. Reserving its space keeps the page still.
+  min-block-size: 7.5rem;
+  padding: var(--space-3);
+  border-block-start: 1.5px solid var(--color-text);
+
+  :global([data-theme='dark']) & {
+    border-color: var(--color-border-strong);
+  }
+
+  // On a tablet the buttons may take two rows, so that the explanation keeps its width.
+  @include from-medium {
+    grid-template-columns: minmax(0, 1fr) fit-content(24rem);
+  }
+
+  @include from-wide {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  p {
+    max-inline-size: 62ch;
+  }
+}
+
+.question {
+  font-size: var(--text-md);
+  font-weight: var(--weight-semibold);
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}

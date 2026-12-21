@@ -1,0 +1,28 @@
+name: A statement in a lesson is wrong or unclear
+description: A text, an example program or a translation teaches something that is not right.
+labels: [content]
+body:
+  - type: input
+    id: place
+    attributes:
+      label: Lesson, step and language
+      placeholder: Classes and objects, step "The same idea in code", English
+    validations:
+      required: true
+  - type: textarea
+    id: statement
+    attributes:
+      label: The statement, copied from the page
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is wrong or unclear about it
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: A source that supports the correction
+      description: A link to documentation or a book with the page. It decides faster than opinions.

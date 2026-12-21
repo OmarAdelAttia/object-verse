@@ -1,0 +1,97 @@
+{
+  "objects": {
+    "box": "Cash box",
+    "account": "Cash machine"
+  },
+  "stage": {
+    "balance": "Balance",
+    "history": "List of changes",
+    "opening": "{amount} at the start",
+    "earlier": "{count, plural, one {{shown} earlier change} other {{shown} earlier changes}}",
+    "kept": "Keeps its rules",
+    "broken": {
+      "below-zero": "Below zero",
+      "history": "The list adds up to {total}"
+    },
+    "request": "{type, select, deposit {Pay in {amount}} withdraw {Take out {amount}} other {Write {amount} as balance}}",
+    "unchecked": "Nothing checked this",
+    "inside": "Inside the cash machine",
+    "check": {
+      "positive": "Above 0",
+      "limit": "At most {limit} at once",
+      "covered": "Covered by the balance"
+    },
+    "result": {
+      "pass": "passed",
+      "fail": "failed",
+      "skip": "not checked"
+    },
+    "locked": "Nobody can write the balance",
+    "lockedCode": "has a getter and no setter",
+    "screen": {
+      "checking": "Checking…",
+      "ready": "Ready",
+      "deposit": "Paid in {amount}",
+      "withdraw": "Paid out {amount}",
+      "refused": "Refused"
+    },
+    "reason": {
+      "read-only": "The balance cannot be written",
+      "invalid-amount": "Only amounts above 0",
+      "over-limit": "At most {limit} at once",
+      "insufficient": "Not enough money"
+    }
+  },
+  "controls": {
+    "amount": "Amount",
+    "amounts": "Amounts to try",
+    "invalid": "Enter a whole number from {min} to {max}.",
+    "write": "Write as balance",
+    "deposit": "Pay in",
+    "withdraw": "Take out"
+  },
+  "state": {
+    "caption": "State of the cash box and the cash machine at this step",
+    "fields": {
+      "balance": "Balance",
+      "history": "List of changes",
+      "total": "The list adds up to"
+    },
+    "totalDiffers": "{total}, not {balance}",
+    "separator": ", "
+  },
+  "narration": {
+    "opened": "The cash box and the cash machine both start with {balance}, and both lists start with that amount.",
+    "written": "The balance of the cash box was overwritten, from {from} to {to}. Nothing checked it, and its list stayed as it was.",
+    "deposited": "{target, select, box {The cash box} other {The cash machine}} took in {amount}. Its balance went from {from} to {to}.",
+    "withdrawn": "{target, select, box {The cash box} other {The cash machine}} paid out {amount}. Its balance went from {from} to {to}.",
+    "refused": {
+      "read-only": "Refused: nobody can write the balance of the cash machine. It stays {balance}.",
+      "invalid-amount": "Refused: the cash machine only takes amounts above 0, and {amount} is not. Its balance stays {balance}.",
+      "over-limit": "Refused: the cash machine pays at most {limit} at once, and {amount} is more. Its balance stays {balance}.",
+      "insufficient": "Refused: the cash machine holds only {balance}, which does not cover {amount}. Nothing changed."
+    },
+    "unchecked": "The cash box accepted {amount} without asking whether it makes sense.",
+    "below-zero": "The cash box is now below zero, at {balance}.",
+    "history-differs": "The balance of the cash box is {balance}, but its list adds up to {total}."
+  },
+  "meter": {
+    "label": "Prepaid meter",
+    "credit": "Credit",
+    "paid": "Paid",
+    "used": "Used",
+    "holds": "The rule holds: {credit} = {paid} − {used}",
+    "broken": "The rule is broken: {credit} ≠ {paid} − {used}",
+    "operations": "Buttons of the meter",
+    "top-up": "Top up {amount}",
+    "use": "Use {amount}",
+    "set-credit": "Set credit to {amount}",
+    "again": "Start again",
+    "changed": {
+      "remove": "Set credit no longer exists. Only top up and use change the credit.",
+      "positive": "Set credit now refuses negative numbers. Try it with 100.",
+      "private-name": "The credit now has a private name. Set credit is still part of the meter.",
+      "read": "The meter can now also report its credit. Set credit is still there."
+    }
+  }
+}

@@ -1,0 +1,174 @@
+# Manual accessibility checklists
+
+Ten checks that need a person. Each takes 10 to 30 minutes.
+
+**State:** None of them has been done yet. An AI wrote this page and tested with scripts, which is not the same. Please do not fill in a result that nobody has observed.
+
+## Before you start
+
+1. Run the production version: `pnpm build`, then `pnpm preview`. Open `http://localhost:4173/en`.
+2. Delete the saved progress: _Start the lesson over_ in each of the two lessons.
+3. Note the version, device, browser and assistive technology in the [record](#record).
+4. For each step, write **pass**, **problem** or **could not check**, and one sentence about what happened.
+
+**How bad is a problem?** _Critical_: somebody cannot finish the lesson. _Serious_: possible, but only with a detour or with help. _Minor_: annoying.
+
+### The main path
+
+Several checklists use the same way through the lesson:
+
+1. Open the start page, answer the question and start the first lesson.
+2. Build two cars.
+3. Predict, start Car A and read the explanation.
+4. Accelerate Car A, paint it and try to refuel while it moves.
+5. Find out what Car B looks like now.
+6. Go back in time to the moment when both cars were parked.
+7. Answer the quiz and find out which answers were wrong.
+
+### The path through the bank
+
+The lesson _Encapsulation_ has a path of its own:
+
+1. Open _Encapsulation_ from the roadmap.
+2. In _Write directly_, write 1000 into the cash box, then try the same with the cash machine.
+3. In _Experiment_, ask the cash machine for 600 and find out which check refused it.
+4. Take more out of the cash box than it holds, and find out which rule it breaks now.
+5. In _Try a new example_, press _Set credit to 100_ on the meter, then _Start again_.
+6. Answer the quiz.
+
+## 1. NVDA
+
+Windows, Firefox and Chrome. Best done by somebody who uses NVDA every day.
+
+| # | Step | Expected |
+| --- | --- | --- |
+| 1 | Open the start page | Title and language are announced. The voice matches the language |
+| 2 | List headings and landmarks (`Insert+F7`) | The list makes sense without seeing the page |
+| 3 | Follow _Next_ | The new heading is read |
+| 4 | Press _Start engine_ | "The engine of Car A started. Car B did not change.", once, and the focus stays |
+| 5 | Press _Refuel_ while the car moves | The reason for the refusal is read |
+| 6 | Read the state table by cells | Row and column headers are read. "Changed" is read for changed cells |
+| 7 | Move the timeline with the arrow keys | Position and caption are read |
+| 8 | Read the code | Line by line, with punctuation if that is switched on |
+| 9 | Follow the main path without looking | Possible without help |
+| 10 | Switch to Arabic | The Arabic voice is used. English terms are understandable |
+| 11 | In the bank, ask the cash machine for 600 | "Refused: the cash machine pays at most 500 at once, and 600 is more. Its balance stays 100." is read once, and the focus stays |
+| 12 | Press _Set credit to 100_ on the meter | "The rule is broken: 100 ≠ 20 − 0" is read |
+| 13 | Follow the path through the bank without looking | Possible without help |
+
+## 2. VoiceOver on macOS
+
+Safari. Turn it on with `Command+F5`.
+
+| # | Step | Expected |
+| --- | --- | --- |
+| 1 | Open the rotor (`VO+U`) | Headings, landmarks and controls have meaningful names |
+| 2 | Steps 3 to 9 of checklist 1 | Same results |
+| 3 | Open _Display_ | The dialog is announced and keeps the focus inside |
+| 4 | Close it with Escape | The focus returns to _Display_ |
+| 5 | Read the roadmap and the transcript | Both are announced as lists with the number of their entries |
+
+## 3. Keyboard only
+
+Any browser. Put the mouse away. In Safari, use `Option+Tab`, or allow Tab for all controls in the settings.
+
+| # | Step | Expected |
+| --- | --- | --- |
+| 1 | Press Tab once on the start page | "Skip to main content" appears and works |
+| 2 | Go through a complete lesson page | The focus is always visible, and its order follows the reading order |
+| 3 | Choose a car, change tabs, move the timeline with the arrow keys | All three work |
+| 4 | Follow the main path | Possible. You never have to start again from the top |
+| 5 | Open and close _Display_ and _Start the lesson over_ | The focus returns to the button that opened the dialog |
+| 6 | Press Enter and Space on links and buttons | Enter works for both, Space for buttons |
+
+## 4. Browser zoom
+
+| # | Step | Expected |
+| --- | --- | --- |
+| 1 | Window of 1280 pixels, zoom 200% | Everything is there, nothing overlaps |
+| 2 | Zoom 400% | One column. Only code and wide tables scroll sideways |
+| 3 | Follow steps 2 to 4 of the main path at 400% | The result of an action is easy to find |
+| 4 | Browser set to a larger standard font, or Firefox with _Zoom text only_ | Text grows and is not cut off |
+
+## 5. Reduced motion
+
+| # | Step | Expected |
+| --- | --- | --- |
+| 1 | Switch on reduced motion in the operating system, then open the lesson | Nothing moves across the screen. Soft fades are fine |
+| 2 | Accelerate a car | The speed is visible as lines, as a number and in the caption |
+| 3 | Set _Animation_ to _Off_ | Changes are immediate |
+| 4 | Set _Animation_ to _Full_, let a car drive and press _Pause movement_ | Everything stops, also the exhaust |
+| 5 | Follow the main path with _Off_ | No information is missing |
+| 6 | Ask the cash machine for 600 with _Off_ | The checks, the result and the slip appear at once, and nothing is missing |
+
+## 6. High contrast
+
+Windows, with _Settings, Accessibility, Contrast themes_. Edge and Firefox.
+
+| # | Step | Expected |
+| --- | --- | --- |
+| 1 | Each of the four themes of Windows | All texts and edges of controls are visible |
+| 2 | Selected car, selected tab, pressed paint | The selection can be recognized |
+| 3 | Fuel gauge and timeline | Readable |
+| 4 | Answers of the quiz | Right and wrong can be told apart without color |
+| 5 | Lamps of the cash machine, the slip and the meter | Passed, failed and not checked can be told apart without color. A refused slip is recognizable |
+| 6 | Focus | Always visible |
+
+## 7. Screen readers on phones
+
+VoiceOver with Safari on iOS, TalkBack with Chrome on Android.
+
+| # | Step | Expected |
+| --- | --- | --- |
+| 1 | Swipe through the start page | Order and names make sense |
+| 2 | Choose Car B | Name and state are read |
+| 3 | Press an action | The change is announced |
+| 4 | Change the timeline | By swiping up and down, or with the buttons beside it |
+| 5 | Open the steps of the lesson | The row says whether it is open, and the current step is announced |
+| 6 | Follow the main path | Possible without help |
+
+## 8. Right-to-left languages
+
+By somebody who reads Arabic.
+
+| # | Step | Expected |
+| --- | --- | --- |
+| 1 | Open `/ar` | The page is mirrored. Cars, code and the timeline are not |
+| 2 | Read a sentence with "Car A", a number or an English term | The words are in the right order |
+| 3 | Look for the end of each sentence | The period is on the left |
+| 4 | Use the arrow keys in tabs | Left goes to the next tab |
+| 5 | Switch to English in the middle of the lesson | Same step, same cars |
+| 6 | Read the list of changes of the cash box after a withdrawal | The amounts stay in the order in which they happened, and a minus stays with its number |
+| 6 | Read all texts of one step | Natural Arabic. Please use the [translation review](../curriculum/review-translation-ar.md) for texts |
+
+## 9. Touch devices
+
+A phone and a tablet.
+
+| # | Step | Expected |
+| --- | --- | --- |
+| 1 | Follow the main path with one thumb | No button is missed or hit by accident |
+| 2 | Turn the device | Nothing is lost, the step stays |
+| 3 | Drag the timeline, then use its buttons | Both work |
+| 4 | Scroll across the workshop | The page scrolls and no car is selected by accident |
+| 5 | Press _Accelerate_ several times quickly | Each tap counts, and the page does not zoom |
+
+## 10. Reflow at 320 pixels
+
+A window of 1280 pixels at 400% zoom, or 320 pixels in the developer tools.
+
+| # | Step | Expected |
+| --- | --- | --- |
+| 1 | All nine steps in English and Arabic | No scrolling sideways, except inside code and tables |
+| 2 | Four cars in the workshop | All four can be chosen. The table scrolls, also with the keyboard |
+| 3 | Settings dialog | Fits or scrolls, and can be closed |
+| 4 | Quiz after checking | The marks belong clearly to their answers |
+| 5 | Cash box and cash machine | Both are complete, side by side or one above the other. The amount field fits |
+
+## Record
+
+Copy one row for each run. A problem also becomes an issue, with the checklist and step in its title.
+
+| Date | Version | Checklist | Person | Device, browser, assistive technology | Result | Problems |
+| --- | --- | --- | --- | --- | --- | --- |
+| – | 0.1.0, 0.2.0 | 1 to 10 | – | – | **Pending** | – |

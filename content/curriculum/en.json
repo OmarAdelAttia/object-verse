@@ -1,0 +1,84 @@
+{
+  "programming-foundations": {
+    "title": "Programming foundations",
+    "summary": "Variables, conditions, loops and functions, and why objects were invented."
+  },
+  "classes-and-objects": {
+    "title": "Classes and objects",
+    "summary": "One blueprint, many cars. Identity, state, behavior and constructors.",
+    "lessons": {
+      "classes-and-objects": "Classes and objects"
+    }
+  },
+  "encapsulation": {
+    "title": "Encapsulation",
+    "summary": "A cash machine that protects the balance behind a few safe operations.",
+    "lessons": {
+      "encapsulation": "Encapsulation"
+    }
+  },
+  "abstraction": {
+    "title": "Abstraction",
+    "summary": "A coffee machine with one button. Interfaces and abstract classes."
+  },
+  "inheritance": {
+    "title": "Inheritance",
+    "summary": "What cars, trucks and motorcycles share, and where sharing goes wrong."
+  },
+  "polymorphism": {
+    "title": "Polymorphism",
+    "summary": "Pay by card, cash or wallet through one and the same call."
+  },
+  "object-relationships": {
+    "title": "Object relationships",
+    "summary": "A house owns its rooms. A team does not own its players."
+  },
+  "memory-and-lifecycle": {
+    "title": "Memory and object lifecycle",
+    "summary": "References, copies and what happens to objects nobody needs."
+  },
+  "solid": {
+    "title": "SOLID principles",
+    "summary": "Five principles, each shown by repairing code that breaks it."
+  },
+  "design-principles": {
+    "title": "More design principles",
+    "summary": "DRY, KISS, YAGNI, the Law of Demeter and the nine GRASP principles."
+  },
+  "design-patterns": {
+    "title": "Design patterns",
+    "summary": "The 23 Gang of Four patterns and the newer ones you will meet at work."
+  },
+  "advanced-oop": {
+    "title": "Advanced object-oriented programming",
+    "summary": "Generics, variance, reflection, value objects and concurrency."
+  },
+  "exceptions-and-resources": {
+    "title": "Exceptions and resources",
+    "summary": "Failing clearly, and always giving back what you opened."
+  },
+  "uml-and-modeling": {
+    "title": "UML and system modeling",
+    "summary": "Draw a design, read somebody else's, and move between diagram and code."
+  },
+  "testing": {
+    "title": "Testing object-oriented programs",
+    "summary": "Testing behavior and rules, with doubles where they help."
+  },
+  "code-smells": {
+    "title": "Code smells and refactoring",
+    "summary": "Spotting trouble early and repairing it in small, safe steps."
+  },
+  "architecture": {
+    "title": "Software architecture",
+    "summary": "Layers, hexagons, domains and events, with the trade-offs of each."
+  },
+  "projects": {
+    "title": "Real-world projects",
+    "summary": "Twenty guided systems, from a bank account to a delivery app."
+  },
+  "interview-and-exams": {
+    "title": "Interviews and exams",
+    "summary": "Questions at every level, with model answers and timed practice."
+  }
+}

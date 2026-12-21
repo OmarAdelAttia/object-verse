@@ -1,0 +1,9 @@
+# Line endings stay LF on every system, as .editorconfig says.
+* text=auto eol=lf
+
+*.png binary
+*.woff2 binary
+
+# Collapsed in the diffs of pull requests, but still shown when opened.
+pnpm-lock.yaml linguist-generated=true
+apps/web/src/styles/tokens.generated.css linguist-generated=true

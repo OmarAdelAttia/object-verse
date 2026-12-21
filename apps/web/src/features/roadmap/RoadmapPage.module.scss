@@ -1,0 +1,144 @@
+@use '../../styles/breakpoints' as *;
+
+.page {
+  inline-size: 100%;
+  max-inline-size: 64rem;
+  margin-inline: auto;
+  padding: var(--space-5) var(--space-4) var(--space-7);
+
+  @include from-medium {
+    padding: var(--space-7) var(--space-6);
+  }
+
+  h1 {
+    margin-block-end: var(--space-3);
+    font-size: var(--text-2xl);
+    letter-spacing: -0.02em;
+
+    &:lang(ar) {
+      letter-spacing: normal;
+    }
+  }
+}
+
+.lead {
+  max-inline-size: 60ch;
+  margin-block-end: var(--space-6);
+  color: var(--color-text-muted);
+  font-size: var(--text-md);
+}
+
+.modules {
+  container: modules / inline-size;
+}
+
+.modules > li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 2.25rem minmax(0, 1fr);
+  gap: var(--space-1) var(--space-4);
+  padding-block-end: var(--space-6);
+
+  @include from-medium {
+    grid-template-columns: 2.25rem minmax(0, 1fr) 9rem;
+  }
+
+  // The way from one module to the next. It is drawn, because it has not been built yet.
+  &:not(:last-child)::before {
+    content: '';
+    position: absolute;
+    inset-block: 2.5rem 0.25rem;
+    inset-inline-start: 1.125rem;
+    border-inline-start: 1.5px dashed var(--color-border-strong);
+  }
+}
+
+.number {
+  display: grid;
+  place-items: center;
+  block-size: 2.25rem;
+  border: 1.5px dashed var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--color-bg);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--weight-semibold);
+
+  [data-status='available'] > & {
+    border: 0;
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+  }
+}
+
+.text {
+  h2 {
+    font-size: var(--text-lg);
+    line-height: 2.25rem;
+  }
+
+  p {
+    max-inline-size: 58ch;
+  }
+}
+
+.note {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.open {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+  margin-block-start: var(--space-3);
+  font-size: var(--text-sm);
+}
+
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  grid-column: 2;
+  gap: 0 var(--space-3);
+  font-size: var(--text-sm);
+
+  @include from-medium {
+    flex-direction: column;
+    grid-column: auto;
+    gap: 0;
+    padding-block-start: var(--space-1);
+  }
+
+  b {
+    font-weight: var(--weight-semibold);
+  }
+
+  span {
+    color: var(--color-text-muted);
+  }
+
+  [data-status='available'] > & b {
+    color: var(--color-success);
+  }
+}
+
+// With very large text on a phone, the number stands above the title instead of beside it.
+@container modules (max-width: 15rem) {
+  .modules > li {
+    grid-template-columns: minmax(0, 1fr);
+
+    &:not(:last-child)::before {
+      display: none;
+    }
+  }
+
+  .number {
+    inline-size: 2.25rem;
+  }
+
+  .facts {
+    grid-column: auto;
+  }
+}

@@ -1,0 +1,98 @@
+# Translation review package: Arabic
+
+For a reader who speaks Arabic as a first language, reads English well and knows programming terms.
+
+**Status: pending.** The Arabic texts were translated with AI. No person has reviewed them, and the app says so in the lesson.
+
+**Time needed:** about 90 minutes for lesson 2.1 with the interface, and about 60 more for lesson 3.1.
+
+## What to read
+
+| Text | Where in the app | File |
+| --- | --- | --- |
+| Lesson 2.1 | `/ar/learn/classes-and-objects` | `content/lessons/classes-and-objects/ar.json` and `apps/web/src/locales/ar/classes-and-objects.json` |
+| Lesson 3.1 | `/ar/learn/encapsulation` | `content/lessons/encapsulation/ar.json` and `apps/web/src/locales/ar/encapsulation.json` |
+| Interface | Everywhere under `/ar` | `apps/web/src/locales/ar/ui.json` |
+| Roadmap | `/ar/roadmap` | `content/curriculum/ar.json` |
+| Information for study participants | – | [`participant-sheets.ar.md`](../research/participant-sheets.ar.md) |
+
+Every file has an English version with the same structure beside it. In the app, the language switch shows the same page in the other language and keeps the cars or the bank as they are.
+
+## Terms
+
+The lesson shows the English term beside the Arabic one. Please confirm the term or write the one your students know.
+
+| English | Used here | Also in use | Decision |
+| --- | --- | --- | --- |
+| object-oriented programming | البرمجة كائنية التوجّه | البرمجة الشيئية، البرمجة غرضية التوجّه |  |
+| class | الصنف | الفئة، الفصيلة |  |
+| object | الكائن | الغرض |  |
+| instance | المثيل | النسخة |  |
+| attribute | السمة | الخاصية، الصفة |  |
+| field, property | الحقل، الخاصية |  |  |
+| method | الطريقة | الدالة، التابع |  |
+| constructor | المُنشئ | الباني، دالة البناء |  |
+| destructor, finalizer | هادم، مُنهٍ | المدمّر |  |
+| identity | الهوية |  |  |
+| state | الحالة |  |  |
+| behavior | السلوك |  |  |
+| encapsulation | التغليف | الكبسلة |  |
+| data hiding | إخفاء البيانات |  |  |
+| information hiding | إخفاء المعلومات |  |  |
+| invariant | اللامتغيّر |  |  |
+| business rule | قاعدة العمل | قاعدة الأعمال |  |
+| validation | التحقّق من الصحة | التحقّق |  |
+| controlled state change | تغيير الحالة المضبوط |  |  |
+| read-only property | خاصية للقراءة فقط |  |  |
+| getter, setter | دالة قراءة، دالة كتابة |  |  |
+| balance | الرصيد |  |  |
+| cash machine, ATM | الصرّاف الآلي | جهاز الصرف الآلي |  |
+| cash box | صندوق النقود |  |  |
+| abstraction | التجريد |  |  |
+| inheritance | الوراثة |  |  |
+| polymorphism | تعدد الأشكال |  |  |
+| reference | المرجع | المؤشّر (معنى مختلف) |  |
+| assignment | الإسناد | التعيين |  |
+| statement | التعليمة | العبارة |  |
+| code | الشيفرة | الكود، الرماز |  |
+| output | الخرج | الناتج، المخرجات |  |
+| blueprint | المخطّط |  |  |
+
+## Points we are unsure about
+
+1. The lesson addresses the reader directly in the masculine singular (اصنع، شغّل). Is that the usual form in teaching material, or is there a better neutral form?
+2. "Parked" is sometimes واقفة and "engine off" is متوقف. Can a learner confuse the two?
+3. Is أخلِ الورشة natural on a button for "clear the workshop"?
+4. Numbers use Western digits (0–9), so that they match the code beside them. Is that acceptable for school students as well?
+5. The timeline runs from left to right in Arabic too, because it belongs to the code. Does that irritate?
+6. Lesson 3.1 uses الرصيد for the balance of the bank and also for the credit of the prepaid meter. Is that clear, or should the meter say something else?
+7. A list of changes reads, for example, «100، ‎-30». Does a list of signed numbers read naturally from right to left?
+8. Is اكتبه رصيدًا natural on a button for "write as balance"?
+
+## Checks
+
+- [ ] The meaning matches the English text. Nothing was added or left out.
+- [ ] The text sounds like Arabic teaching material and not like a translation.
+- [ ] Terms are used consistently in the lesson, the interface and the quiz.
+- [ ] Singular, dual and plural are right, for example in "two cars did not change" and "3 earlier changes".
+- [ ] Sentences with English words, code or car names read in the right order.
+- [ ] Vowel marks stand where they prevent a misreading, and nowhere else.
+- [ ] The feedback in the quiz sounds friendly.
+
+## Record a finding
+
+| #   | File and text | Problem | Suggested text |
+| --- | ------------- | ------- | -------------- |
+|     |               |         |                |
+
+## Decision
+
+- [ ] Correct. The translation may be marked as human reviewed.
+- [ ] Correct after the listed changes.
+- [ ] Has to be revised and reviewed again.
+
+| Name | Date | Name may be mentioned in the project: yes / no |
+| ---- | ---- | ---------------------------------------------- |
+|      |      |                                                |
+
+Afterwards the author applies the changes, sets `review.translation` to `human-reviewed` and adapts the test that currently rejects this value.

@@ -1,0 +1,141 @@
+# Performance: budgets and results
+
+Downloads measured on December 21, 2026, with the second lesson, _Encapsulation_. Lighthouse was measured after the stabilization milestone, movement and memory with version 0.1.0, and each table says so. The bank moves with CSS only and starts no frame loop, so the measurements of movement still describe the only loop of the app.
+
+**These are laboratory results.** They come from one computer (a Mac with an Apple processor) and a local copy of the production build. Nobody has used a public version yet, so there are no results from real visitors.
+
+## Downloads
+
+Compressed KiB, first visit with an empty cache, counted in Chromium. `pnpm budget` repeats the measurement and fails when a limit is exceeded.
+
+| Budget | Limit | English | Arabic | Stabilization, English | 0.1.0, English |
+| --- | --- | --- | --- | --- | --- |
+| Start page: scripts | 170 (the brief allows 200) | 160.2 | 161.6 | 158.8 | 194.1 |
+| Start page: everything | 1,024 | 255.3 | 343.1 | 253.5 | 288.8 |
+| Lesson _Classes and objects_ after the start page: scripts | 150 | 57.6 | 58.8 | 56.9 | 22.5 |
+| Lesson _Encapsulation_ after the start page: scripts | 150 | 29.8 | 31.7 | – | – |
+| Either lesson after the start page: pictures | 500 | 0 | 0 | 0 | 0 |
+| Texts of the interface, all dictionaries of a language | 60 | 5.1 | 6.4 | 4.0 | 4.2 |
+
+- **The start page grew by 1.4 KiB of scripts,** because it lists two open lessons and the interface has new texts. Since the stabilization milestone it moves its car with a small spring of our own instead of the animation library ([ADR 0015](../decisions/0015-animation.md)), which saved 35 KiB.
+- **Room:** 39.8 KiB to the limit of the brief, 9.8 KiB to our own. We set our own limit lower so that the build fails long before the brief is broken. The difference is reserved for features that we do not know yet. Whoever needs it writes the reason here.
+- **The bank costs about half as much as the workshop.** Its pictures move with CSS, so it needs no animation library. Both lessons share the lesson page and the code view, which arrive with whichever lesson comes first.
+- **No pictures:** Cars, blueprint, cash machine and city are drawings inside the scripts and styles. They cost almost nothing and stay sharp on every screen.
+- **Arabic is larger** because its font comes in two files in addition to the Latin one.
+- **A lesson that is opened by a link** loads everything it needs at once. _Classes and objects_: 274.2 KiB in English and 363.2 KiB in Arabic (stabilization: 270.1 and 358.8). _Encapsulation_: 277.6 KiB in English and 367.2 KiB in Arabic. The bank shows its amounts in the code font from the first step, so its 39.5 KiB arrive at once. The workshop needs that font only later.
+- **The texts of the interface** are counted by `pnpm i18n:report`, which includes the dictionary of every lesson.
+
+### What the scripts contain
+
+`pnpm bundle:report` prints the current table. The first three files are loaded with every page:
+
+| File | KiB | Contents |
+| --- | --- | --- |
+| `index` | 80.8 | React DOM (83%), parser for messages with plural forms (6%), the app frame |
+| `usePageMeta` | 53.9 | Router (63%), translation library (26%) |
+| `useMotionLevel` | 4.4 | Icons, rules of the simulation, settings |
+| `ClassesAndObjectsLesson` | 40.0 | Only with the car lesson. Animation library (86%) |
+| `EncapsulationLesson` | 8.6 | Only with the bank. Its pictures, the meter and the programs it shows |
+| `createCodeExamples` | 9.3 | The lesson page and the code view, which both lessons share. The bundler names a shared file after one of its parts |
+| `CarReadout` | 7.9 | Cars and their rules, which the start page and the car lesson share |
+
+**Where we could save next,** estimated from the report: messages that are read during the build, so that the browser does not need the parser (about 5 KiB). It is not needed while the room above is large enough.
+
+## Lighthouse
+
+Version 13.9.0 with its standard settings. Phone means a slowed processor (4 times) and a simulated slow mobile network. Measured after the stabilization milestone, with the same commands as for 0.1.0.
+
+**Not measured for the bank.** On December 21, 2026, pnpm refused to install Lighthouse 13.9.0, because one of its dependencies, `chromium-bidi` 157.0.8090-0, showed a trust downgrade that pnpm rates as a possible takeover of the package. The setting `trustPolicy: no-downgrade` of this project asks for exactly that ([ADR 0018](../decisions/0018-versions-and-supply-chain.md)), and we did not override it. The package is not part of the app. Measure again when a version without the warning is available.
+
+| Page | Performance | Accessibility | Best practices | SEO | LCP | TBT | CLS |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| **Target** | 95 | 100 | 95 | 95 | 2.5 s | – | 0.1 |
+| Start, English, phone (3 runs) | 100, 100, 100 | 100 | 100 | 100 | 0.9 s | 0 ms | 0 |
+| Start, Arabic, phone (3 runs) | 100, 100, 100 | 100 | 100 | 100 | 0.9 s | 0 to 50 ms | 0.024 |
+| Start, English, desktop | 100 | 100 | 100 | 100 | 0.2 s | 0 ms | 0 |
+| Lesson _Classes and objects_, English, phone | 100 | 100 | 100 | 100 | 0.9 s | 0 ms | 0 |
+| Lesson _Classes and objects_, Arabic, phone | 100 | 100 | 100 | 100 | 0.9 s | 0 ms | 0.001 |
+| Lesson _Classes and objects_, English, desktop | 100 | 100 | 100 | 100 | 0.2 s | 0 ms | 0 |
+| Roadmap, English, phone | 100 | 100 | 100 | 100 | 0.9 s | 0 ms | 0 |
+
+- **The same scores as 0.1.0.** They were already at their maximum, so the smaller start page cannot show there. It shows in the downloads above.
+- **LCP** is the time until the largest element is visible, **TBT** the time in which the page cannot react while it loads, **CLS** how much the layout jumps.
+- The small jump in Arabic happens when the font arrives and the introduction gets another height.
+- 100 for accessibility means that the automatic checks found nothing. It is [not a proof](../accessibility/strategy.md).
+- Lighthouse also has a category for AI agents, which is not part of our targets. It shows 50, because the site offers no `llms.txt` and no description for agents.
+- An earlier version reached 90, 100 and 100 in three runs. The first run included the cold start of the browser. This is why we never rely on a single run.
+
+## Movement
+
+Measured with version 0.1.0. Target: 60 frames per second. Measured in Chromium while two and four cars drive at full speed, at 1440 pixels and in a phone window with three times the pixel density.
+
+| Measure | Result |
+| --- | --- |
+| Frames per second | 60.0 |
+| Time between frames | 16.8 ms in 95% of all cases and also at worst |
+| Work for one frame | 3.4 to 4.0 ms of 16.7 ms |
+| With a processor slowed 4 and 6 times | Still 60.0 |
+| Frames requested while nothing moves, or after _Pause movement_ | 0. `pnpm budget` checks this |
+
+The slowdown affects scripts and layout, but not the part of the browser that draws. A weak phone can therefore be slower than these numbers suggest.
+
+## Memory
+
+Measured with version 0.1.0. A script worked in the lesson and measured after each clean-up of the browser. One round is eight actions: build two cars, start, accelerate twice, brake twice, clear.
+
+| After                            | Memory of the scripts | Elements in the page |
+| -------------------------------- | --------------------- | -------------------- |
+| 1 round                          | 5.4 MiB               | 567                  |
+| 101 rounds                       | 6.9 MiB               | 567                  |
+| 201 rounds                       | 6.9 MiB               | 567                  |
+| and 279 changes of the page      | 8.0 MiB               | 605                  |
+| and 549 changes of the page      | 8.2 MiB               | 605                  |
+| and one recording with 500 steps | 9.1 MiB               | 1,057                |
+
+Elements and event listeners do not pile up, so nothing is left behind when a car or a page disappears. In the recording with 500 steps, going back one step took 5.6 ms.
+
+## What we do for speed
+
+| Measure | Where |
+| --- | --- |
+| Every page, language and lesson is a separate file that is loaded when needed | [`router.tsx`](../../apps/web/src/app/router.tsx), [`content.ts`](../../apps/web/src/services/content.ts), [`i18n.ts`](../../apps/web/src/i18n/i18n.ts) |
+| The start page moves its car with a spring of our own. The animation library comes only with the lesson _Classes and objects_, and only the parts we use. The bank moves with CSS keyframes ([ADR 0015](../decisions/0015-animation.md)) | [`spring.ts`](../../apps/web/src/features/visualizer/spring.ts), [`MotionProvider.tsx`](../../apps/web/src/features/visualizer/MotionProvider.tsx), [`CashMachine.module.scss`](../../apps/web/src/features/lessons/encapsulation/CashMachine.module.scss) |
+| Wheels and road move without rendering React again. The loop ends when the last car stops | [`useDrive.ts`](../../apps/web/src/features/cars/useDrive.ts) |
+| Movement uses transformations and transparency, which do not change the layout | [Storyboards](../animations/storyboards.md) |
+| Fonts come from our own address, only with the needed characters, and text is visible before they arrive | [Design system](../design/design-system.md#tokens) |
+| Drawings instead of photos | [`cars`](../../apps/web/src/features/cars), [`encapsulation`](../../apps/web/src/features/lessons/encapsulation) |
+| Files with a hash in their name are kept for a year, `index.html` is checked each time | [`responseHeaders.ts`](../../apps/web/responseHeaders.ts), [hosting](../deployment/hosting.md) |
+| The theme is set before the first paint. On slow connections a logo appears after 0.4 seconds, and every click gets an answer | [`index.html`](../../apps/web/index.html), [`Late.tsx`](../../apps/web/src/components/Late.tsx) |
+
+**Not needed yet:** Web Workers, freeing graphics memory, lower graphics quality on weak devices, pausing hidden scenes. They come with the code editor and the 3D city.
+
+## Not measured
+
+| Question | Why not | When |
+| --- | --- | --- |
+| Reaction to input (INP, target 200 ms) | It is defined for real visits. The laboratory value closest to it is TBT | With visitors who agree to a measurement, phase 9 |
+| A cheap Android phone | No device was available | Before the public launch, with the [touch checklist](../accessibility/manual-checklists.md#9-touch-devices) |
+| A real mobile network | The site is not online | After the first launch |
+| Lighthouse for the lesson _Encapsulation_ | pnpm refused Lighthouse 13.9.0 because of a trust downgrade of one of its dependencies ([Lighthouse](#lighthouse)) | When a version without the warning is available |
+| Frames and memory in the bank | Its pictures move with CSS keyframes. No code of the bank asks for animation frames, and each request ends after 1.85 seconds ([storyboard 7](../animations/storyboards.md#7-the-cash-machine-checks-a-request)) | With the next lesson that has a frame loop |
+
+## Budgets for later parts
+
+| Part | Limit | Frames per second |
+| --- | --- | --- |
+| Code editor | 2 MiB including its first worker, only on its own page | – |
+| Object City | 5 MiB for the first scene, more districts as needed | 60 on a desktop, 30 on a phone |
+| Each new lesson | 150 KiB of scripts and 500 KiB of pictures in addition | 60 |
+
+A budget may change if there is a reason. The reason is then written here, next to the old and the new value.
+
+## How to measure again
+
+```sh
+pnpm budget            # downloads and idle frames
+pnpm bundle:report     # contents of the script files
+pnpm build && pnpm preview
+pnpm dlx lighthouse http://localhost:4173/en --view   # pnpm may refuse it, see Lighthouse above
+```
+
+Run Lighthouse at least three times, close other programs, and write down version, date and device.

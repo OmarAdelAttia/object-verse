@@ -1,0 +1,129 @@
+# Design system
+
+The look of ObjectVerse: ideas, tokens, components and states. The values live in the code and are not repeated here, so that this page cannot become wrong. Links lead to them.
+
+## The idea
+
+**What is drawn does not exist yet. What is painted exists.**
+
+A class appears as a technical drawing: thin lines on dark blue drafting paper, with names but without values. An object appears as a painted car with a color, light and a road. The logo says the same with a dashed and a solid square. So do the roadmap, where planned modules are dashed and the open one is solid, and the stages on the start page, which fill up step by step.
+
+Everything else stays quiet, because the drawing and the cars have to be the loudest things on the page.
+
+| We use | We avoid |
+| --- | --- |
+| One accent color, for things that can be pressed | Gradients and glow as decoration |
+| Lines and spacing to separate areas | Cards inside cards, glass effects |
+| Crisp corners, like drafting tools | Large empty areas without a purpose |
+| Pictures that answer a question | Stock pictures, invented numbers, placeholder text |
+| Movement that shows a change | Movement that only looks nice |
+
+## Tokens
+
+The source is [`packages/design-tokens`](../../packages/design-tokens/src). `pnpm tokens:build` writes `tokens.generated.css`, and components use only its variables. Stylelint refuses a color that is written directly in a style.
+
+### Colors
+
+A theme gives a value to each of 36 roles ([`theme.ts`](../../packages/design-tokens/src/theme.ts)). Names describe the purpose and never the color.
+
+| Group | Roles | Used for |
+| --- | --- | --- |
+| Page | `bg`, `surface`, `surfaceSunken`, `text`, `textMuted`, `border`, `borderStrong` | Background, areas, text, decorative lines, edges of controls |
+| Interaction | `primary`, `primaryHover`, `onPrimary`, `primarySoft`, `secondary`, `focus` | Buttons, links, selection, focus |
+| Feedback | `success`, `warning`, `danger`, each with a `Soft` background | Right answers, refused actions, errors |
+| Drawn things | `blueprint`, `blueprintGrid`, `blueprintLine`, `blueprintText` | The class |
+| Built things | `stageWall`, `stageFloor`, `stageRoad`, `stageRoadLine` | The surroundings of the objects |
+| Code | `codeBg`, `codeText`, `codeHighlight` and seven kinds of words | Source code |
+
+The paint of a car belongs to the car and not to the theme. Red stays red in the dark.
+
+**Contrast:** [`contrast.ts`](../../packages/design-tokens/src/contrast.ts) lists the 60 combinations that the interface uses, with 4.5:1 for text and 3:1 for edges of controls and the focus. A test checks every theme. The lowest values today are 5.0:1 for text (comments in highlighted code, light theme) and 3.4:1 for edges.
+
+### Typography
+
+| Purpose | Typeface | Reason |
+| --- | --- | --- |
+| Text, headings | IBM Plex Sans | Technical character without looking cold. Clear difference between I, l and 1 |
+| Arabic | IBM Plex Sans Arabic | Drawn to match the Latin letters |
+| Code | JetBrains Mono, without ligatures | Beginners have to see the characters they type |
+
+Seven sizes from 13 to 58 pixels. The two largest grow with the window. All sizes use `rem`, so they follow the browser and the text size in our settings (100, 115, 135 percent).
+
+Arabic lines are higher, Arabic headings are a little smaller, and letters are never spaced apart, because they are connected.
+
+### Space, shape, depth, time
+
+The values are in [`scale.ts`](../../packages/design-tokens/src/scale.ts).
+
+| Token | Rule |
+| --- | --- |
+| `space-1` to `space-9` | From 4 to 112 pixels. Distances always come from this list |
+| `radius-sm`, `md`, `lg` | 3, 6 and 10 pixels. `full` only for round things: the buttons for the paint and the loading message |
+| `shadow-floating` | Only for things that really float: the dialog and the loading message |
+| `duration-fast`, `base`, `slow` | 120, 220 and 420 milliseconds. Longer movements belong to a [storyboard](../animations/storyboards.md) |
+
+## Layout
+
+| Width | Lesson | Start page, roadmap |
+| --- | --- | --- |
+| Below 736 px | One column: steps, text, workshop, details | One column, navigation in a second row |
+| From 736 px | One column with more space | Columns where they fit |
+| From 1152 px | Three columns: steps, text, workshop. The workshop stays visible while the text scrolls | Two columns at the top |
+
+The smallest supported width is 320 pixels. Components adapt to the space they get and not to the device: a car is drawn in units of its container.
+
+## Components
+
+| Component | Purpose | States |
+| --- | --- | --- |
+| [`Button`, `ButtonLink`](../../apps/web/src/components/Button.tsx) | Actions and links that look like actions. `primary` at most once in an area | Normal, hover, pressed, focus |
+| [`IconButton`](../../apps/web/src/components/IconButton.tsx) | Known symbols of media players. The name is the tooltip and the text for screen readers | Also unavailable, but still reachable with the keyboard |
+| [`SegmentedControl`](../../apps/web/src/components/SegmentedControl.tsx) | Two to four choices that exclude each other | Selected, hover, focus |
+| [`Tabs`](../../apps/web/src/components/Tabs.tsx) | Views of the same thing | Selected, hover, focus |
+| [`Dialog`](../../apps/web/src/components/Dialog.tsx) | Settings, questions before something is deleted | Open, closed |
+| [`RichText`](../../apps/web/src/components/RichText.tsx) | Emphasis and code inside lesson texts | – |
+| [`Late`](../../apps/web/src/components/Late.tsx) | Content that appears only when somebody has waited | – |
+| [`AnswerChoices`](../../apps/web/src/features/learning/AnswerChoices.tsx) | Questions in prediction, transfer and quiz, in every lesson | Open, chosen, right, wrong, missing |
+| [`CodeView`](../../apps/web/src/features/code/CodeView.tsx) | Code with a highlighted part and a copy button | Normal, highlighted, copied |
+| [`StateTable`](../../apps/web/src/features/visualizer/StateTable.tsx) | Attributes of several objects side by side. Each lesson gives its own rows | Changed, unchanged |
+| `Blueprint`, `CarScene`, `CarReadout` in [`features/cars`](../../apps/web/src/features/cars) | The views of the car simulation, on the start page and in the first lesson | Each state of a car |
+| `CashBox`, `CashMachine`, `RequestSlip`, `MeterLab` in [`features/lessons/encapsulation`](../../apps/web/src/features/lessons/encapsulation) | The views of the bank and the meter in the second lesson. They move with CSS only | Rules kept or broken. A check that passed, failed or was not asked. Paid out or refused |
+
+Small buttons are 38 pixels high and normal ones 44. That is more than the 24 pixels that WCAG 2.2 AA asks for.
+
+**Information never depends on color alone.** A wrong answer has a symbol and the words "Your answer, not correct", a changed value has a mark and the text "changed", and the active lines of code have a bar at the side. A check of the cash machine shows a tick, a cross or a dash, and a broken rule of the cash box has a warning symbol and a sentence.
+
+## States
+
+| State | Design | Reference picture |
+| --- | --- | --- |
+| Loading, first page | The logo on an empty page, after 0.4 seconds | [`loading-first`](../../tests/visual/baselines/darwin-arm64/loading-first.png) |
+| Loading, next page | The old page stays, and a short message appears at the bottom | [`loading-next`](../../tests/visual/baselines/darwin-arm64/loading-next.png) |
+| Empty | The workshop shows the blueprint. Table and code say what will appear there | [`blueprint-desktop`](../../tests/visual/baselines/darwin-arm64/blueprint-desktop.png) |
+| Refused action | Yellow caption with the reason. Buttons are never switched off, because the refusal teaches something | [`refused`](../../tests/visual/baselines/darwin-arm64/refused.png) |
+| Refused request | The failed check shakes, the slip turns red, and the screen of the cash machine says _Refused_ and why | [`cash-machine-1500ms`](../../tests/visual/baselines/darwin-arm64/cash-machine-1500ms.png) |
+| Broken rule | The cash box names each rule that it breaks, with a warning symbol | [`bank-desktop`](../../tests/visual/baselines/darwin-arm64/bank-desktop.png) |
+| Error | Red edge, what happened, one button that helps | [`page-error`](../../tests/visual/baselines/darwin-arm64/page-error.png) |
+| Focus | Three pixels in the focus color with a gap | [`focus-button`](../../tests/visual/baselines/darwin-arm64/focus-button.png), [`paint`](../../tests/visual/baselines/darwin-arm64/focus-paint.png), [`car`](../../tests/visual/baselines/darwin-arm64/focus-car.png), [`mode`](../../tests/visual/baselines/darwin-arm64/focus-mode.png) |
+| Finished | Steps with a check mark, result with concepts to review, recap | [`quiz-feedback`](../../tests/visual/baselines/darwin-arm64/quiz-feedback.png) |
+| Colors of the system | Only system colors, with the same shapes | [`forced-colors`](../../tests/visual/baselines/darwin-arm64/forced-colors.png) |
+
+Arabic, dark and narrow versions of the pages are in the [same folder](../../tests/visual/baselines/darwin-arm64).
+
+## Themes
+
+Version 0.1 has _Light_ and _Dark_. _Match device_ follows the setting of the operating system. The page is never shown in the wrong colors first: a small script applies the saved theme before anything is drawn, and a test proves it without the rest of the app.
+
+### Adding a theme
+
+1. Copy `packages/design-tokens/src/themes/dark.ts` and change the 36 values. The compiler complains if one is missing.
+2. Add the theme at the end of `THEMES` in [`registry.ts`](../../packages/design-tokens/src/registry.ts).
+3. Give it a name under `display.themes` in every dictionary.
+4. Run `pnpm tokens:build` and `pnpm test`. The test names every pair of colors that is too weak.
+5. Look at the workshop, the code and the quiz in the new theme, and add a reference picture.
+
+Nine more appearances are planned for phase 2 ([backlog](../product/backlog.md#phase-2-core-concepts), B-23).
+
+## Differences from the first design
+
+The app is compared with the Figma file in [Figma and handoff](figma-handoff.md).

@@ -1,0 +1,58 @@
+import { useTranslation } from 'react-i18next';
+import { CodeView } from '@/features/code/CodeView.tsx';
+import { LanguageSwitch } from '@/features/code/LanguageSwitch.tsx';
+import { collectStatements } from '@/features/code/collectStatements.ts';
+import { useLanguageAdapter } from '@/hooks/useLanguageAdapter.ts';
+import { usePreferences } from '@/stores/preferences.ts';
+import { useLesson, useRecording } from '../lessonContext.ts';
+import styles from './CodePanel.module.scss';
+
+interface CodePanelProps {
+  /** Shown instead of the program while no statement has run. */
+  readonly emptyProgram: string;
+}
+
+/** The statements run so far, and the class with the lines that the current one executed. */
+export function CodePanel({ emptyProgram }: CodePanelProps) {
+  const { t } = useTranslation();
+  const mode = usePreferences((state) => state.mode);
+  const adapter = useLanguageAdapter();
+  const { fileName, source } = useLesson().examples.classFile(adapter.id);
+  const { steps, current } = useRecording();
+  const statements = steps.map(({ code }) => code.statements);
+  const program = collectStatements(statements, current.index, adapter);
+
+  return (
+    <div className={styles.panel}>
+      {/* Developer mode has this switch next to the explanation already. */}
+      {mode === 'realLife' && <LanguageSwitch />}
+      <section>
+        <h3 className={styles.heading}>{t('workbench.program')}</h3>
+        {program.lines.length === 0 ? (
+          <p className={styles.note}>{emptyProgram}</p>
+        ) : (
+          <CodeView
+            adapter={adapter}
+            source={program}
+            label={t('workbench.program')}
+            highlight={program.highlight}
+            maxHeight="11rem"
+          />
+        )}
+      </section>
+      <section>
+        <h3 className={styles.heading}>{t('workbench.class')}</h3>
+        <CodeView
+          adapter={adapter}
+          source={source}
+          label={`${t('workbench.class')}: ${fileName}`}
+          fileName={fileName}
+          highlight={source.regions.find(({ name }) => name === current.code.region)}
+          maxHeight="18rem"
+          canCopy
+        />
+      </section>
+      <p className={styles.note}>{t('workbench.simulated')}</p>
+    </div>
+  );
+}

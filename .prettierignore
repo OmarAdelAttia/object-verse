@@ -1,0 +1,11 @@
+dist
+coverage
+playwright-report
+test-results
+pnpm-lock.yaml
+# Kept exactly as the owner wrote it.
+PROJECT_SPEC.md
+# Programs shown to learners keep the style of their own language.
+content/code-examples
+docs/design/prototype
+apps/web/src/styles/tokens.generated.css

@@ -1,0 +1,243 @@
+import AxeBuilder from '@axe-core/playwright';
+import type { Page } from '@playwright/test';
+import {
+  expect,
+  LESSON,
+  LESSON_CHUNK,
+  LESSON_PAGES,
+  openPage,
+  test,
+  withPreferences,
+} from '../support/app.ts';
+
+// Automated checks find only a part of all barriers. The manual checklists in
+// docs/accessibility cover the rest, so a green run here is not a claim of conformance.
+
+const RULES = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'];
+const PAGES = ['', 'roadmap', ...LESSON_PAGES, 'nowhere'];
+
+/** An empty workshop is the easy case, so pages are measured with cars in it. */
+async function buildTwoCars(page: Page): Promise<void> {
+  await openPage(page, `/en/${LESSON}/build`);
+  const build = page.getByRole('button', { name: 'Build a car' });
+  await build.click();
+  await build.click();
+}
+
+async function violations(page: Page): Promise<string[]> {
+  const { violations: found } = await new AxeBuilder({ page }).withTags(RULES).analyze();
+  return found.flatMap(({ id, nodes }) => nodes.map(({ target }) => `${id}: ${target.join(' ')}`));
+}
+
+/**
+ * Texts and controls that reach beyond the edge of the page or of a frame that cuts them off.
+ * Content inside an area that can be scrolled, such as a program, is fine.
+ */
+const cutOffContent = (page: Page) =>
+  page.evaluate(() => {
+    const selector =
+      'a, button, input, select, label, legend, summary, p, h1, h2, h3, li, dt, dd, th, td';
+    const edgeOf = (element: Element): DOMRect | null => {
+      for (let parent = element.parentElement; parent; parent = parent.parentElement) {
+        const { overflowX } = getComputedStyle(parent);
+        if (overflowX === 'auto' || overflowX === 'scroll') return null;
+        if (overflowX !== 'visible') return parent.getBoundingClientRect();
+      }
+      return new DOMRect(0, 0, document.documentElement.clientWidth);
+    };
+    const tolerance = 1;
+    return [...document.querySelectorAll(selector)]
+      .filter((element) => {
+        const box = element.getBoundingClientRect();
+        const edge = edgeOf(element);
+        // Texts that are meant for screen readers only are hidden with a clip path.
+        const isHidden =
+          element.closest('.visuallyHidden') ?? getComputedStyle(element).clipPath !== 'none';
+        if (!edge || isHidden) return false;
+        const overflowsItself =
+          element.clientWidth > 0 && element.scrollWidth > element.clientWidth + tolerance;
+        return (
+          overflowsItself || box.left < edge.left - tolerance || box.right > edge.right + tolerance
+        );
+      })
+      .map((element) => `${element.tagName} "${element.textContent.trim().slice(0, 40)}"`);
+  });
+
+test.describe('axe finds no problem', () => {
+  test.skip(({ browserName }) => browserName !== 'chromium', 'The rules do not depend on it.');
+
+  for (const { locale, theme } of [
+    { locale: 'en', theme: 'light' },
+    { locale: 'en', theme: 'dark' },
+    { locale: 'ar', theme: 'light' },
+    { locale: 'ar', theme: 'dark' },
+  ] as const) {
+    test(`on any page in ${locale}, ${theme}`, async ({ page }) => {
+      await withPreferences(page, { theme, motion: 'off' });
+      for (const path of PAGES) {
+        await openPage(page, `/${locale}/${path}`);
+        expect.soft(await violations(page), path || 'start page').toEqual([]);
+      }
+    });
+  }
+
+  for (const theme of ['light', 'dark'] as const) {
+    test(`in states that only appear after an action, ${theme}`, async ({ page, lesson }) => {
+      await withPreferences(page, { theme, motion: 'off' });
+      await openPage(page, '/en');
+      await lesson.press('Start too');
+      expect.soft(await violations(page), 'answered prediction').toEqual([]);
+
+      await lesson.press('Display');
+      expect.soft(await violations(page), 'settings dialog').toEqual([]);
+      await lesson.press('Close');
+
+      await lesson.open('predict');
+      await lesson.choose('Stay off');
+      await lesson.press('Start Car A and see');
+      expect.soft(await violations(page), 'revealed prediction').toEqual([]);
+
+      await lesson.open('experiment');
+      await lesson.press('Accelerate');
+      expect.soft(await violations(page), 'two cars').toEqual([]);
+      await lesson.press('Refuel');
+      expect.soft(await violations(page), 'refused action').toEqual([]);
+      await page.getByRole('tab', { name: 'Transcript' }).click();
+      expect.soft(await violations(page), 'transcript').toEqual([]);
+      await lesson.choose('Developer');
+      await page.getByRole('tab', { name: 'Code' }).click();
+      expect.soft(await violations(page), 'developer mode').toEqual([]);
+
+      await lesson.open('transfer');
+      await page.getByRole('radio', { name: 'Both phones' }).first().check();
+      await page.getByRole('radio', { name: 'Phone A' }).last().check();
+      expect.soft(await violations(page), 'phones').toEqual([]);
+
+      await lesson.open('quiz');
+      await page.getByRole('radio', { name: 'The library' }).check();
+      await lesson.press('Check my answers', 'Check now');
+      expect.soft(await violations(page), 'quiz result').toEqual([]);
+    });
+  }
+
+  for (const theme of ['light', 'dark'] as const) {
+    test(`in states of the bank that only appear after an action, ${theme}`, async ({
+      page,
+      bank,
+    }) => {
+      await withPreferences(page, { theme, motion: 'off' });
+      await bank.open('write');
+      await bank.ask('Cash box', 'Write as balance', '1000');
+      expect.soft(await violations(page), 'overwritten cash box').toEqual([]);
+      await bank.ask('Cash machine', 'Write as balance', '1000');
+      expect.soft(await violations(page), 'refused write').toEqual([]);
+
+      await bank.open('predict');
+      await bank.choose('Refuses, and the balance stays 100');
+      await bank.press('Ask for 150 and see');
+      expect.soft(await violations(page), 'revealed prediction').toEqual([]);
+
+      await bank.open('experiment');
+      await bank.ask('Cash machine', 'Take out', '600');
+      expect.soft(await violations(page), 'failed check').toEqual([]);
+      await bank.ask('Cash box', 'Take out', '5000');
+      expect.soft(await violations(page), 'cash box below zero').toEqual([]);
+      await bank.ask('Cash machine', 'Pay in', '12.5');
+      expect.soft(await violations(page), 'amount that cannot be read').toEqual([]);
+      await bank.choose('Developer');
+      expect.soft(await violations(page), 'developer mode, code').toEqual([]);
+      await page.getByRole('tab', { name: 'State' }).click();
+      expect.soft(await violations(page), 'developer mode, state').toEqual([]);
+      await bank.choose('Real life');
+
+      await bank.open('transfer');
+      const meters = page.getByRole('group', { name: 'Buttons of the meter' });
+      await meters.first().getByRole('button', { name: 'Set credit to 100' }).click();
+      await bank.choose('Set credit');
+      await bank.choose('Give the credit a private name');
+      expect.soft(await violations(page), 'meters').toEqual([]);
+
+      await bank.open('quiz');
+      await page.getByRole('radio', { name: 'Nothing', exact: true }).check();
+      await bank.press('Check my answers', 'Check now');
+      expect.soft(await violations(page), 'quiz result').toEqual([]);
+    });
+  }
+
+  test.describe('when something fails', () => {
+    test.use({ expectsProblems: true });
+
+    for (const colorScheme of ['light', 'dark'] as const) {
+      test(`to load or to save, ${colorScheme}`, async ({ page, lesson }) => {
+        await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' });
+        await page.addInitScript(() => {
+          Storage.prototype.setItem = () => {
+            throw new DOMException('Full', 'QuotaExceededError');
+          };
+        });
+        await page.route(LESSON_CHUNK, (route) => route.abort());
+        await lesson.open('build');
+        await expect(page.getByRole('alert')).toBeVisible();
+        expect.soft(await violations(page), 'error page').toEqual([]);
+
+        await page.unrouteAll();
+        await lesson.press('Reload the page', 'Build a car');
+        await expect(page.getByText(/does not let the page store anything/)).toBeVisible();
+        expect.soft(await violations(page), 'lesson that is not saved').toEqual([]);
+      });
+    }
+  });
+});
+
+test.describe('the page adapts', () => {
+  test.use({ bypassCSP: true });
+
+  for (const locale of ['en', 'ar'] as const) {
+    test(`to 320 pixels without cutting anything off, ${locale}`, async ({ page }) => {
+      await page.setViewportSize({ width: 320, height: 640 });
+      await withPreferences(page, { motion: 'off' });
+      await buildTwoCars(page);
+      for (const path of PAGES) {
+        await openPage(page, `/${locale}/${path}`);
+        expect.soft(await cutOffContent(page), path || 'start page').toEqual([]);
+      }
+    });
+
+    test(`to text twice the usual size on a phone, ${locale}`, async ({ page }) => {
+      await page.setViewportSize({ width: 390, height: 844 });
+      await withPreferences(page, { motion: 'off' });
+      await buildTwoCars(page);
+      for (const path of PAGES) {
+        await openPage(page, `/${locale}/${path}`);
+        await page.addStyleTag({ content: 'html { font-size: 200% !important; }' });
+        expect.soft(await cutOffContent(page), path || 'start page').toEqual([]);
+      }
+    });
+
+    test(`to wider text spacing and extra large text, ${locale}`, async ({ page }) => {
+      await page.setViewportSize({ width: 390, height: 844 });
+      await withPreferences(page, { motion: 'off', textSize: 'extra-large' });
+      await buildTwoCars(page);
+      for (const path of PAGES) {
+        await openPage(page, `/${locale}/${path}`);
+        // The values of WCAG 2.2, success criterion 1.4.12.
+        await page.addStyleTag({
+          content: `
+            * { line-height: 1.5 !important; letter-spacing: 0.12em !important;
+                word-spacing: 0.16em !important; }
+            p { margin-block-end: 2em !important; }`,
+        });
+        expect.soft(await cutOffContent(page), path || 'start page').toEqual([]);
+      }
+    });
+  }
+});
+
+test('changes are announced without moving the focus', async ({ page, lesson }) => {
+  await withPreferences(page, { motion: 'off' });
+  await lesson.open('experiment');
+  await lesson.press('Build a car', 'Build a car');
+  await page.getByRole('button', { name: 'Start engine' }).press('Enter');
+  await expect(lesson.caption).toHaveText('The engine of Car A started. Car B did not change.');
+  await expect(page.getByRole('button', { name: 'Start engine' })).toBeFocused();
+});

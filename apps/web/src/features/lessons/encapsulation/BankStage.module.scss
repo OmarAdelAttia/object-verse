@@ -1,0 +1,242 @@
+@use '../../../styles/breakpoints' as *;
+@use './timing' as *;
+
+// The parts of both bays share rows, so that the two balances stand at the same height. A bay
+// needs about 9rem. With large text on a phone, that is more than half of the width, so the bays
+// stand one above the other, divided by the gap.
+.stage {
+  display: grid;
+  grid-template-rows: auto 1fr auto auto;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+  gap: 1px;
+  background: var(--color-border);
+}
+
+.bay {
+  // When the request has been dealt with. Balance, list and rules change then.
+  --settle: #{$settle-machine};
+
+  display: grid;
+  grid-row: span 4;
+  grid-template-rows: subgrid;
+  gap: var(--space-3);
+  min-inline-size: 0;
+  padding: var(--space-3) var(--space-2);
+  background: var(--color-stage-wall);
+
+  &[data-object='box'] {
+    --settle: #{$settle-box};
+  }
+
+  @include from-medium {
+    padding: var(--space-3);
+  }
+}
+
+.plate {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-2);
+  min-block-size: 1.75rem;
+}
+
+.name {
+  font-weight: var(--weight-semibold);
+
+  code {
+    font-size: var(--text-sm);
+  }
+}
+
+.picture {
+  display: grid;
+  align-content: end;
+}
+
+.ledger {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+
+  @include from-medium {
+    padding: var(--space-2) var(--space-3);
+  }
+}
+
+.balance {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 var(--space-2);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+// The new balance replaces the old one in the same place, like the digits of a counter.
+.amount {
+  display: inline-grid;
+  overflow: clip;
+  color: var(--color-text);
+  font-family: var(--font-mono);
+  font-size: var(--text-lg);
+  font-weight: var(--weight-bold);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.35;
+
+  > * {
+    grid-area: 1 / 1;
+    justify-self: end;
+  }
+
+  &[data-negative] {
+    color: var(--color-danger);
+  }
+}
+
+.before {
+  opacity: 0;
+}
+
+.history {
+  display: grid;
+  gap: var(--space-1);
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+
+  ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1);
+  }
+
+  li {
+    padding: 0 var(--space-2);
+    border: 1px solid var(--color-border-strong);
+    border-radius: var(--radius-sm);
+    background: var(--color-surface);
+    color: var(--color-text);
+    line-height: 1.6;
+  }
+
+  bdi {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.rules {
+  display: grid;
+  gap: var(--space-1);
+  min-block-size: 1.5rem;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-snug);
+
+  &[data-kept='true'] {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    color: var(--color-success);
+  }
+
+  &[data-kept='false'] {
+    color: var(--color-danger);
+  }
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  svg {
+    flex: none;
+  }
+}
+
+:global([data-motion='full']) {
+  .before {
+    animation: leave 0.3s var(--ease-standard) var(--settle) backwards;
+  }
+
+  .before + .after {
+    animation: enter 0.3s var(--ease-standard) var(--settle) backwards;
+  }
+
+  .history li[data-new] {
+    animation: print 0.35s var(--ease-standard) var(--settle) backwards;
+  }
+
+  .rules[data-new] {
+    animation: alarm 0.6s var(--ease-standard) var(--settle) backwards;
+  }
+}
+
+:global([data-motion='reduced']) {
+  .before {
+    animation: fadeOut 0.3s linear var(--settle) backwards;
+  }
+
+  .before + .after,
+  .history li[data-new],
+  .rules[data-new] {
+    animation: fadeIn 0.3s linear var(--settle) backwards;
+  }
+}
+
+@keyframes leave {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+    translate: 0 -0.8em;
+  }
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    translate: 0 0.8em;
+  }
+}
+
+@keyframes print {
+  from {
+    opacity: 0;
+    scale: 0.6;
+  }
+}
+
+@keyframes alarm {
+  0% {
+    opacity: 0;
+  }
+
+  40% {
+    scale: 1.04;
+  }
+}
+
+@keyframes fadeOut {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+}

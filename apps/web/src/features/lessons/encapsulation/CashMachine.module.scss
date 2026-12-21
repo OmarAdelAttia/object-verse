@@ -1,0 +1,391 @@
+@use './timing' as *;
+
+.machine {
+  display: grid;
+  inline-size: min(100%, 18rem);
+  margin-inline: auto;
+  border: 2px solid var(--color-border-strong);
+  border-block-end: 0;
+  border-start-start-radius: var(--radius-lg);
+  border-start-end-radius: var(--radius-lg);
+  background: var(--color-surface-sunken);
+  overflow: clip;
+}
+
+// The sign of the bank above the screen.
+.sign {
+  display: block;
+  block-size: 0.375rem;
+  background: var(--color-primary);
+}
+
+// High enough for a refusal and its reason, so that the machine keeps its size.
+.screen {
+  display: grid;
+  place-items: center;
+  min-block-size: 3.75rem;
+  margin: var(--space-2) var(--space-2) 0;
+  padding: var(--space-1) var(--space-2);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--color-primary-soft);
+  font-size: var(--text-sm);
+  line-height: var(--leading-snug);
+  text-align: center;
+
+  // The message of the step and "Checking…" share one place.
+  > * {
+    grid-area: 1 / 1;
+  }
+
+  strong {
+    font-weight: var(--weight-semibold);
+  }
+
+  &[data-kind='deposit'] .message strong,
+  &[data-kind='withdraw'] .message strong {
+    color: var(--color-success);
+  }
+
+  &[data-kind='refused'] .message strong {
+    color: var(--color-danger);
+  }
+}
+
+.message {
+  display: grid;
+  gap: 0.125rem;
+
+  span {
+    font-size: var(--text-xs);
+  }
+}
+
+// Only visible while the checks run.
+.checking {
+  opacity: 0;
+}
+
+// A window cut into the machine. Whoever uses it cannot reach what is behind it.
+.inside {
+  display: grid;
+  gap: var(--space-2);
+  min-inline-size: 0;
+  margin: var(--space-1) var(--space-2) var(--space-2);
+  padding: var(--space-1) var(--space-2) var(--space-2);
+  border: 1.5px dashed var(--color-border-strong);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+// The border runs through the middle of the legend, whether it has one line or two.
+.insideLabel {
+  padding: 0 var(--space-1);
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  line-height: 1.4;
+}
+
+// Keeps the place of the slip, so that the checks below do not move when it arrives.
+.request {
+  display: grid;
+  min-block-size: 1.875rem;
+}
+
+.checks {
+  display: grid;
+  gap: var(--space-1);
+  font-size: var(--text-xs);
+  line-height: var(--leading-snug);
+}
+
+.check {
+  --order: 0;
+
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-text-muted);
+
+  &:nth-child(2) {
+    --order: 1;
+  }
+
+  &:nth-child(3) {
+    --order: 2;
+  }
+
+  &[data-result='pass'] {
+    color: var(--color-text);
+  }
+
+  &[data-result='fail'] {
+    color: var(--color-danger);
+    font-weight: var(--weight-semibold);
+  }
+}
+
+// The shape of the icon tells the result, not only its color.
+.lamp {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+  border: 1.5px solid var(--color-border-strong);
+  border-radius: var(--radius-full);
+  background: var(--color-surface);
+
+  [data-result='pass'] > & {
+    border-color: var(--color-success);
+    background: var(--color-success-soft);
+    color: var(--color-success);
+  }
+
+  [data-result='fail'] > & {
+    border-color: var(--color-danger);
+    background: var(--color-danger-soft);
+    color: var(--color-danger);
+  }
+
+  [data-result='skip'] > & {
+    border-style: dashed;
+    color: var(--color-text-muted);
+  }
+}
+
+.lock {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding-block-start: var(--space-2);
+  border-block-start: 1px solid var(--color-border);
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+  line-height: var(--leading-snug);
+
+  svg {
+    flex: none;
+  }
+
+  &[data-tried] {
+    color: var(--color-danger);
+    font-weight: var(--weight-semibold);
+  }
+}
+
+// The slot where notes come out and go in.
+.slot {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  block-size: 2.75rem;
+  margin-inline: var(--space-2);
+
+  &::before {
+    content: '';
+    inline-size: 62%;
+    block-size: 0.4rem;
+    margin-block-start: var(--space-1);
+    border-radius: var(--radius-full);
+    background: var(--color-border-strong);
+  }
+}
+
+// Notes that hang out of the slot below it.
+.cash {
+  position: absolute;
+  inset-block-start: 0.5rem;
+  inset-inline: 0;
+  display: flex;
+  justify-content: center;
+
+  i {
+    inline-size: 3rem;
+    block-size: 1.6rem;
+    margin-inline: -0.75rem;
+    border: 1.5px solid var(--color-success);
+    border-radius: 3px;
+    background-color: var(--color-success-soft);
+    background-image: radial-gradient(circle, var(--color-success) 0 0.2rem, transparent 0.25rem);
+  }
+
+  i:nth-child(2) {
+    translate: 0 0.15rem;
+  }
+
+  // Notes that were paid in have gone into the machine.
+  &[data-way='in'] {
+    opacity: 0;
+  }
+}
+
+// Each check lights up after the one before it.
+$check-delay: calc(#{$first-check} + var(--order) * #{$check-gap});
+
+:global([data-motion='full']) {
+  // "Checking…" until the checks are done, then the result. Only a request has both.
+  .checking {
+    animation: holdUntilSettled $settle-machine linear backwards;
+  }
+
+  .checking + .message {
+    animation: appear 0.25s linear $settle-machine backwards;
+  }
+
+  .check[data-result='pass'],
+  .check[data-result='fail'] {
+    animation: textUp 0.25s var(--ease-standard) $check-delay backwards;
+
+    .lamp {
+      animation: lightUp 0.25s var(--ease-standard) $check-delay backwards;
+    }
+  }
+
+  .check[data-result='fail'] .lamp {
+    animation:
+      lightUp 0.25s var(--ease-standard) $check-delay backwards,
+      shake 0.35s ease-in-out calc(#{$check-delay} + 0.25s);
+  }
+
+  .check[data-result='skip'] .lamp {
+    animation:
+      lightUp 0.25s var(--ease-standard) $check-delay backwards,
+      notAsked 0.25s linear $check-delay backwards;
+  }
+
+  // An assignment does not get as far as the checks. The lock stops it.
+  .lock[data-tried] {
+    animation:
+      textUp 0.25s var(--ease-standard) $first-check backwards,
+      shake 0.35s ease-in-out calc(#{$first-check} + 0.25s);
+  }
+
+  .cash[data-way='out'] {
+    animation: dispense 0.5s var(--ease-standard) $settle-machine backwards;
+  }
+
+  .cash[data-way='in'] {
+    animation: takeIn 0.6s var(--ease-standard) $settle-machine backwards;
+  }
+}
+
+// With reduced movement the same order of events remains, shown by fading only.
+:global([data-motion='reduced']) {
+  .checking {
+    animation: holdUntilSettled $settle-machine linear backwards;
+  }
+
+  .checking + .message {
+    animation: appear 0.25s linear $settle-machine backwards;
+  }
+
+  .check[data-result='pass'],
+  .check[data-result='fail'] {
+    animation: fadeUp 0.25s linear $check-delay backwards;
+  }
+
+  .check[data-result='skip'] .lamp {
+    animation: notAsked 0.25s linear $check-delay backwards;
+  }
+
+  .lock[data-tried] {
+    animation: fadeUp 0.25s linear $first-check backwards;
+  }
+
+  .cash[data-way='out'] {
+    animation: appear 0.3s linear $settle-machine backwards;
+  }
+
+  .cash[data-way='in'] {
+    animation: fadeAway 0.4s linear $settle-machine backwards;
+  }
+}
+
+@keyframes holdUntilSettled {
+  from,
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes fadeAway {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+  }
+}
+
+// Until it is asked, a check looks like the empty lamp of a machine that waits.
+@keyframes lightUp {
+  from {
+    border-color: var(--color-border-strong);
+    background-color: var(--color-surface);
+    color: transparent;
+    scale: 0.7;
+  }
+}
+
+// A check that is not asked looks like any other empty lamp until its turn has passed. Then the
+// border turns dashed and the dash appears.
+@keyframes notAsked {
+  from {
+    border-style: solid;
+    color: transparent;
+  }
+}
+
+@keyframes textUp {
+  from {
+    color: var(--color-text-muted);
+    font-weight: normal;
+  }
+}
+
+@keyframes fadeUp {
+  from {
+    color: var(--color-text-muted);
+    font-weight: normal;
+    opacity: 0.4;
+  }
+}
+
+@keyframes shake {
+  25%,
+  75% {
+    transform: translateX(-0.2rem);
+  }
+
+  50% {
+    transform: translateX(0.2rem);
+  }
+}
+
+@keyframes dispense {
+  from {
+    opacity: 0;
+    translate: 0 -0.7rem;
+  }
+}
+
+@keyframes takeIn {
+  from {
+    opacity: 1;
+    translate: 0 0.9rem;
+  }
+
+  to {
+    opacity: 0;
+    translate: 0 -0.2rem;
+  }
+}

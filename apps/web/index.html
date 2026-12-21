@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ObjectVerse</title>
+    <meta
+      name="description"
+      content="Learn object-oriented programming by experiment: build cars from one blueprint, change one, and see why the other stays the same."
+    />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script>
+      // Applies the saved theme before the first paint, so the page never flashes in the wrong
+      // colors. The key and the shape belong to src/stores/preferences.ts.
+      try {
+        var saved = JSON.parse(localStorage.getItem('objectverse.preferences') || '{}');
+        var isDark = matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.dataset.theme =
+          saved.theme && saved.theme !== 'system' ? saved.theme : isDark ? 'dark' : 'light';
+      } catch (error) {
+        // Without storage the stylesheet follows the system preference.
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <!-- Visible as long as #root is empty. See global.scss. -->
+    <div id="splash">
+      <img src="/favicon.svg" width="56" height="56" alt="" />
+      <strong>ObjectVerse</strong>
+      <noscript>
+        <p>This interactive lesson needs JavaScript.</p>
+        <p lang="ar" dir="rtl">يحتاج هذا الدرس التفاعلي إلى JavaScript.</p>
+      </noscript>
+    </div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

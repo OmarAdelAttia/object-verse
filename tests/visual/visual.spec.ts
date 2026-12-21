@@ -1,0 +1,238 @@
+import type { Locator, Page } from '@playwright/test';
+import {
+  BankDriver,
+  changeOneCar,
+  expect,
+  LESSON,
+  LESSON_CHUNK,
+  openPage,
+  test,
+  withPreferences,
+} from '../support/app.ts';
+
+const WIDTHS = { phone: 390, tablet: 768, desktop: 1440 } as const;
+type Size = keyof typeof WIDTHS;
+
+const setSize = (page: Page, size: Size) =>
+  page.setViewportSize({ width: WIDTHS[size], height: size === 'desktop' ? 900 : 844 });
+
+test.describe('pages', () => {
+  for (const size of ['phone', 'tablet', 'desktop'] as const) {
+    test(`in a ${size} window`, async ({ page }) => {
+      await setSize(page, size);
+      await withPreferences(page, { theme: 'light', motion: 'off' });
+      await openPage(page, '/en');
+      await expect(page).toHaveScreenshot(`start-${size}.png`, { fullPage: true });
+      await openPage(page, '/en/roadmap');
+      await expect(page).toHaveScreenshot(`roadmap-${size}.png`, { fullPage: true });
+      await openPage(page, `/en/${LESSON}/blueprint`);
+      await expect(page).toHaveScreenshot(`blueprint-${size}.png`, { fullPage: true });
+      await changeOneCar(page);
+      await expect(page).toHaveScreenshot(`changed-state-${size}.png`, { fullPage: true });
+    });
+  }
+
+  for (const size of ['phone', 'desktop'] as const) {
+    test(`in dark Arabic in a ${size} window`, async ({ page }) => {
+      await setSize(page, size);
+      await withPreferences(page, { theme: 'dark', motion: 'off' });
+      await openPage(page, '/ar');
+      await expect(page).toHaveScreenshot(`start-ar-dark-${size}.png`, { fullPage: true });
+      await changeOneCar(page, 'ar');
+      await expect(page).toHaveScreenshot(`changed-state-ar-dark-${size}.png`, { fullPage: true });
+      await openPage(page, `/ar/${LESSON}/concepts`);
+      await expect(page).toHaveScreenshot(`concepts-ar-dark-${size}.png`, { fullPage: true });
+    });
+  }
+
+  // The cash box below zero, then a request that the cash machine refuses at its second check.
+  for (const size of ['phone', 'tablet', 'desktop'] as const) {
+    test(`the bank in a ${size} window`, async ({ page, bank }) => {
+      await setSize(page, size);
+      await withPreferences(page, { theme: 'light', motion: 'off' });
+      await bank.open('experiment');
+      await bank.ask('Cash box', 'Take out', '1200');
+      await bank.ask('Cash machine', 'Take out', '600');
+      await expect(page).toHaveScreenshot(`bank-${size}.png`, { fullPage: true });
+    });
+  }
+
+  for (const size of ['phone', 'desktop'] as const) {
+    test(`the bank in dark Arabic in a ${size} window`, async ({ page }) => {
+      const bank = new BankDriver(page, 'ar');
+      await setSize(page, size);
+      await withPreferences(page, { theme: 'dark', motion: 'off' });
+      await bank.open('experiment', 'ar');
+      await bank.ask('صندوق النقود', 'اسحب', '1200');
+      await bank.ask('الصرّاف الآلي', 'اسحب', '600');
+      await expect(page).toHaveScreenshot(`bank-ar-dark-${size}.png`, { fullPage: true });
+    });
+  }
+});
+
+test.describe('states', () => {
+  // Tall enough to show the whole workshop, which otherwise scrolls inside its column.
+  test.use({ viewport: { width: 1360, height: 1180 } });
+
+  test('a refused action', async ({ page, lesson }) => {
+    await withPreferences(page, { theme: 'light', motion: 'off' });
+    await changeOneCar(page);
+    await lesson.press('Refuel');
+    await expect(lesson.workshop).toHaveScreenshot('refused.png');
+  });
+
+  test('speed without movement', async ({ page, lesson }) => {
+    await withPreferences(page, { theme: 'light', motion: 'reduced' });
+    await changeOneCar(page);
+    await expect(lesson.workshop).toHaveScreenshot('reduced-motion.png');
+  });
+
+  test('developer mode with the program so far', async ({ page, lesson }) => {
+    await withPreferences(page, { theme: 'dark', motion: 'off' });
+    await changeOneCar(page);
+    await lesson.choose('Developer');
+    await page.getByRole('tab', { name: 'Code' }).click();
+    await expect(lesson.workshop).toHaveScreenshot('developer.png');
+  });
+
+  test('the code and its highlighted part', async ({ page, lesson }) => {
+    await withPreferences(page, { theme: 'light', motion: 'off' });
+    await lesson.open('code');
+    await lesson.press('Accelerate');
+    await expect(page).toHaveScreenshot('code.png', { fullPage: true });
+  });
+
+  test('quiz feedback', async ({ page, lesson }) => {
+    await setSize(page, 'phone');
+    await withPreferences(page, { theme: 'light', motion: 'off' });
+    await lesson.open('quiz');
+    await lesson.choose('The card design');
+    await lesson.choose('Yes, nothing distinguishes them');
+    await lesson.press('Check my answers', 'Check now');
+    await expect(page).toHaveScreenshot('quiz-feedback.png', { fullPage: true });
+  });
+
+  test('the focus indicators', async ({ page }) => {
+    await withPreferences(page, { theme: 'light', motion: 'off' });
+    await changeOneCar(page);
+    const picture = async (target: Locator, name: string, frame = target) => {
+      // The ring appears only after a key press, as for a keyboard user.
+      await page.keyboard.press('Shift');
+      await target.focus();
+      await expect(frame).toHaveScreenshot(`focus-${name}.png`);
+    };
+    const actions = page.getByRole('group', { name: 'Actions for Car A' });
+    await picture(actions.getByRole('button', { name: 'Brake' }), 'button', actions);
+    await picture(actions.getByRole('button', { name: 'Paint green' }), 'paint', actions);
+    const cars = page.getByRole('radiogroup', { name: 'Choose the car to work on' });
+    await picture(page.getByRole('radio', { name: 'Car A' }), 'car', cars);
+    const modes = page.getByRole('group', { name: 'Explanation' });
+    await picture(page.getByRole('radio', { name: 'Real life' }), 'mode', modes);
+  });
+
+  test('a balance that cannot be written, in developer mode', async ({ page, bank }) => {
+    // The program and the class make the bank taller than the workshop.
+    await page.setViewportSize({ width: 1360, height: 1700 });
+    await withPreferences(page, { theme: 'dark', motion: 'off', mode: 'developer' });
+    await bank.open('experiment');
+    await bank.ask('Cash box', 'box.withdraw(1200)', '1200');
+    await bank.ask('Cash machine', 'account.balance = 75', '75');
+    await expect(bank.workshop).toHaveScreenshot('bank-developer.png');
+  });
+
+  test('a meter that breaks its rule, and one that is repaired', async ({ page, bank }) => {
+    await withPreferences(page, { theme: 'light', motion: 'off' });
+    await bank.open('transfer');
+    const meters = page.getByRole('group', { name: 'Buttons of the meter' });
+    await meters.first().getByRole('button', { name: 'Set credit to 100' }).click();
+    await bank.choose('Set credit');
+    await bank.choose('Remove set credit, so that only top up and use change the credit');
+    await meters.last().getByRole('button', { name: 'Use 5' }).click();
+    await expect(page).toHaveScreenshot('meter.png', { fullPage: true });
+  });
+
+  test('the display settings', async ({ page, lesson }) => {
+    await withPreferences(page, { theme: 'light', motion: 'off' });
+    await openPage(page, '/en/roadmap');
+    await lesson.press('Display');
+    await expect(page.getByRole('dialog')).toHaveScreenshot('settings.png');
+  });
+});
+
+test.describe('loading', () => {
+  test.beforeEach(({ page }) => withPreferences(page, { theme: 'light', motion: 'off' }));
+
+  test('the first page', async ({ page }) => {
+    await page.route('**/*.js', () => undefined);
+    await page.goto('/en', { waitUntil: 'commit' });
+    await expect(page.locator('#splash')).toHaveCSS('opacity', '1');
+    await expect(page).toHaveScreenshot('loading-first.png');
+  });
+
+  test('the next page', async ({ page }) => {
+    await setSize(page, 'phone');
+    await openPage(page, '/en/roadmap');
+    await page.route(LESSON_CHUNK, () => undefined);
+    await page.getByRole('link', { name: 'Learn', exact: true }).click();
+    await expect(page.getByText('Loading the page…')).toBeVisible();
+    await expect(page).toHaveScreenshot('loading-next.png');
+  });
+});
+
+test.describe('failure', () => {
+  test.use({ expectsProblems: true });
+
+  test('a page that cannot be loaded', async ({ page }) => {
+    await page.route(LESSON_CHUNK, (route) => route.abort());
+    await withPreferences(page, { theme: 'light', motion: 'off' });
+    await page.goto(`/en/${LESSON}/build`);
+    await expect(page.getByRole('alert')).toBeVisible();
+    await expect(page).toHaveScreenshot('page-error.png');
+  });
+});
+
+/** Stops every animation at one moment, so that each run draws exactly the same frame. */
+const freezeAt = (page: Page, milliseconds: number) =>
+  page.evaluate((time) => {
+    for (const animation of document.getAnimations()) {
+      animation.pause();
+      animation.currentTime = time;
+    }
+  }, milliseconds);
+
+test.describe('storyboard', () => {
+  test.beforeEach(({ page }) => withPreferences(page, { theme: 'light', motion: 'full' }));
+
+  test('the blueprint is drawn', async ({ page, lesson }) => {
+    await lesson.open('blueprint');
+    const drawing = page.getByRole('img', { name: /^Line drawing of a car/ });
+    for (const time of [400, 1000, 1700, 2500, 3000]) {
+      await freezeAt(page, time);
+      await expect(drawing).toHaveScreenshot(`blueprint-${time}ms.png`, { animations: 'allow' });
+    }
+  });
+
+  test('a car is assembled', async ({ page, lesson }) => {
+    await lesson.open('build');
+    await lesson.press('Build a car');
+    const car = page.getByRole('img', { name: /^Red car seen from the side/ });
+    for (const time of [300, 600, 900, 1100, 1400]) {
+      await freezeAt(page, time);
+      await expect(car).toHaveScreenshot(`assembly-${time}ms.png`, { animations: 'allow' });
+    }
+  });
+
+  test('the cash machine checks a request and refuses it', async ({ page, bank }) => {
+    await bank.open('experiment');
+    await bank.ask('Cash machine', 'Take out', '600');
+    const machine = bank.workshop
+      .getByRole('group', { name: 'Cash machine', exact: true })
+      .filter({ hasNot: page.getByRole('button') });
+    // The slip is drawn with the step, so every animation of the step exists from here on.
+    await expect(machine.getByText('Take out 600')).toBeVisible();
+    for (const time of [300, 700, 1100, 1500, 2000]) {
+      await freezeAt(page, time);
+      await expect(machine).toHaveScreenshot(`cash-machine-${time}ms.png`, { animations: 'allow' });
+    }
+  });
+});

@@ -1,0 +1,141 @@
+.car {
+  inline-size: 100%;
+  block-size: auto;
+  overflow: visible;
+}
+
+// The body leans around the middle of its lower edge. useDrive.ts turns it.
+.body {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+
+.paint {
+  transition: fill var(--duration-slow) var(--ease-standard);
+}
+
+.lit {
+  opacity: 0;
+  transition: opacity var(--duration-base) var(--ease-standard);
+
+  &[data-on='true'] {
+    opacity: 1;
+  }
+}
+
+.exhaust circle {
+  fill: var(--color-text-muted);
+  opacity: 0;
+  animation: puff 1.5s ease-out infinite;
+
+  &:nth-child(2) {
+    animation-delay: 0.5s;
+  }
+
+  &:nth-child(3) {
+    animation-delay: 1s;
+  }
+}
+
+@keyframes puff {
+  0% {
+    opacity: 0.45;
+    transform: translate(0, 0) scale(0.5);
+    transform-origin: 30px 157px;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(-30px, -14px) scale(2.4);
+    transform-origin: 30px 157px;
+  }
+}
+
+.idling {
+  animation: idle 0.16s ease-in-out infinite alternate;
+}
+
+@keyframes idle {
+  to {
+    transform: translateY(0.6px);
+  }
+}
+
+// Assembly, in the order of the storyboard: the outline from the blueprint appears, the body is
+// lowered onto it, the wheels roll in, and the shadow shows that the car now stands on the ground.
+.outline {
+  stroke: var(--color-primary);
+  stroke-width: 2.5;
+  stroke-dasharray: 1;
+  animation: draw 1.15s var(--ease-standard) both;
+}
+
+@keyframes draw {
+  0% {
+    opacity: 1;
+    stroke-dashoffset: 1;
+  }
+
+  55% {
+    opacity: 1;
+    stroke-dashoffset: 0;
+  }
+
+  100% {
+    opacity: 0;
+    stroke-dashoffset: 0;
+  }
+}
+
+.assembling .chassis {
+  animation: lower 0.62s 0.42s cubic-bezier(0.3, 1.35, 0.5, 1) both;
+}
+
+@keyframes lower {
+  0% {
+    opacity: 0;
+    transform: translateY(-34px);
+  }
+
+  60% {
+    opacity: 1;
+  }
+}
+
+.assembling .wheel {
+  animation: rollIn 0.55s 0.8s cubic-bezier(0.2, 1.1, 0.4, 1) both;
+}
+
+@keyframes rollIn {
+  0% {
+    opacity: 0;
+    transform: translateX(-70px) rotate(-120deg);
+  }
+
+  40% {
+    opacity: 1;
+  }
+}
+
+.assembling .shadow {
+  animation: settle 0.5s 0.7s ease-out both;
+}
+
+@keyframes settle {
+  from {
+    opacity: 0;
+  }
+}
+
+// Without movement, the finished car simply fades in.
+:global([data-motion='reduced']) {
+  .outline {
+    display: none;
+  }
+
+  .assembling .chassis,
+  .assembling .wheel,
+  .assembling .shadow {
+    animation: settle var(--duration-slow) ease-out both;
+  }
+}
