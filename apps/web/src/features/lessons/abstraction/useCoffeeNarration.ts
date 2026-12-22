@@ -5,8 +5,8 @@ import {
 } from '@objectverse/simulation-engine';
 import { useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
+import { numberFormat } from '@/i18n/numbers.ts';
 import { useLocale } from '@/i18n/useLocale.ts';
-import { numberFormat } from './numbers.ts';
 
 /** Phrases a recorded step of the coffee machines in the language of the page, one sentence each. */
 export function useCoffeeNarration(): (step: CoffeeStep) => readonly string[] {

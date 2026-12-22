@@ -16,7 +16,7 @@ import {
   screenOf,
   stepCode,
 } from '@/features/lessons/abstraction/coffeePicture.ts';
-import { numberFormat } from '@/features/lessons/abstraction/numbers.ts';
+import { numberFormat } from '@/i18n/numbers.ts';
 import { coffeeSimulation, tasksAchievedBy } from '@/features/lessons/abstraction/session.ts';
 
 const engine = new CoffeeEngine();

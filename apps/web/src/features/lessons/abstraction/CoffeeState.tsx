@@ -3,9 +3,9 @@ import { useTranslation } from 'react-i18next';
 import { StateTable } from '@/features/visualizer/StateTable.tsx';
 import { useLanguageAdapter } from '@/hooks/useLanguageAdapter.ts';
 import { LOCALES } from '@/i18n/locales.ts';
+import { useNumberFormat } from '@/i18n/numbers.ts';
 import { useLocale } from '@/i18n/useLocale.ts';
 import { usePreferences } from '@/stores/preferences.ts';
-import { useNumberFormat } from './numbers.ts';
 import { useCoffeeSession } from './session.ts';
 
 /**

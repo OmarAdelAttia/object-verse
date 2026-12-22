@@ -12,12 +12,12 @@ import { useId, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { UnchangedTag } from '@/features/visualizer/UnchangedTag.tsx';
 import { useLanguageAdapter } from '@/hooks/useLanguageAdapter.ts';
+import { useNumberFormat } from '@/i18n/numbers.ts';
 import { useLocale } from '@/i18n/useLocale.ts';
 import { usePreferences } from '@/stores/preferences.ts';
 import { CoffeeMachine } from './CoffeeMachine.tsx';
 import styles from './CoffeeStage.module.scss';
 import { keysOf, missingStepOf, stepCode, type StepResult } from './coffeePicture.ts';
-import { useNumberFormat } from './numbers.ts';
 import { useCoffeeSession } from './session.ts';
 import { StepResultIcon } from './StepResultIcon.tsx';
 
