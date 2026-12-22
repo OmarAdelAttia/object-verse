@@ -8,6 +8,7 @@ import {
   LESSON_CHUNK,
   openPage,
   test,
+  VehicleDriver,
   withPreferences,
 } from '../support/app.ts';
 
@@ -94,6 +95,36 @@ test.describe('pages', () => {
       await coffee.seeInside.click();
       await coffee.use('آلة الحبوب', 'حضّر', 4);
       await expect(page).toHaveScreenshot(`coffee-ar-dark-${size}.png`, { fullPage: true });
+    });
+  }
+
+  // The whole family is built, the truck carries a crate, and its horn calls the one of Vehicle.
+  for (const size of ['phone', 'tablet', 'desktop'] as const) {
+    test(`the vehicle family in a ${size} window`, async ({ page, vehicles }) => {
+      await setSize(page, size);
+      await withPreferences(page, { theme: 'light', motion: 'off' });
+      await vehicles.open('experiment');
+      for (const object of ['The car', 'The motorcycle', 'The truck']) {
+        await vehicles.use(object, 'Build');
+      }
+      await vehicles.use('The car', 'Accelerate');
+      await vehicles.use('The truck', 'Load');
+      await vehicles.use('The truck', 'Honk');
+      await expect(page).toHaveScreenshot(`vehicles-${size}.png`, { fullPage: true });
+    });
+  }
+
+  // A call that no class answers: the car asked to load a crate.
+  for (const size of ['phone', 'desktop'] as const) {
+    test(`the vehicle family in dark Arabic in a ${size} window`, async ({ page }) => {
+      const vehicles = new VehicleDriver(page, 'ar');
+      await setSize(page, size);
+      await withPreferences(page, { theme: 'dark', motion: 'off' });
+      await vehicles.open('experiment', 'ar');
+      await vehicles.use('السيارة', 'ابنِ');
+      await vehicles.use('الشاحنة', 'ابنِ');
+      await vehicles.use('السيارة', 'حمِّل');
+      await expect(page).toHaveScreenshot(`vehicles-ar-dark-${size}.png`, { fullPage: true });
     });
   }
 });
@@ -211,6 +242,27 @@ test.describe('states', () => {
     await expect(page).toHaveScreenshot('switch.png', { fullPage: true });
   });
 
+  // The own accelerate of the motorcycle runs, and the one of Vehicle is crossed out.
+  test('the vehicle family in developer mode', async ({ page, vehicles }) => {
+    // The blueprints in code make the family taller than the workshop.
+    await page.setViewportSize({ width: 1360, height: 2200 });
+    await withPreferences(page, { theme: 'dark', motion: 'off', mode: 'developer' });
+    await vehicles.open('experiment');
+    await vehicles.use('The motorcycle', 'Motorcycle()');
+    await vehicles.use('The truck', 'Truck()');
+    await vehicles.use('The motorcycle', 'motorcycle.accelerate()');
+    await page.mouse.move(0, 0);
+    await expect(vehicles.workshop).toHaveScreenshot('vehicles-developer.png');
+  });
+
+  test('a new fare in Ticket, and a call that climbs two levels', async ({ page, vehicles }) => {
+    await withPreferences(page, { theme: 'light', motion: 'off' });
+    await vehicles.open('transfer');
+    await page.getByRole('button', { name: '14', exact: true }).click();
+    await page.getByRole('button', { name: 'Student ticket', exact: true }).click();
+    await expect(page).toHaveScreenshot('tickets.png', { fullPage: true });
+  });
+
   test('the display settings', async ({ page, lesson }) => {
     await withPreferences(page, { theme: 'light', motion: 'off' });
     await openPage(page, '/en/roadmap');
@@ -310,6 +362,34 @@ test.describe('storyboard', () => {
       });
     }
   });
+
+  // Storyboard 13: the constructor of Truck starts, hands over to Vehicle, and then adds the bed.
+  test('the truck is built in two parts', async ({ page, vehicles }) => {
+    await page.setViewportSize({ width: 1360, height: 1400 });
+    await vehicles.open('family');
+    await vehicles.use('The truck', 'Build');
+    const family = vehicles.blueprintOf('Vehicle').locator('xpath=..');
+    // The readings are drawn with the step, so every animation of the step exists from here on.
+    await expect(vehicles.bayOf('The truck').getByText('Crates: 0 of 3')).toBeAttached();
+    for (const time of [200, 500, 800, 1100, 1400]) {
+      await freezeAt(page, time);
+      await expect(family).toHaveScreenshot(`truck-built-${time}ms.png`, { animations: 'allow' });
+    }
+  });
+
+  // Storyboard 14: the call of the car looks in Car, climbs to Vehicle, and the car honks.
+  test('a call climbs from Car to Vehicle', async ({ page, vehicles }) => {
+    await page.setViewportSize({ width: 1360, height: 1400 });
+    await vehicles.open('shared');
+    await vehicles.use('The car', 'Build');
+    await vehicles.use('The car', 'Honk');
+    const family = vehicles.blueprintOf('Vehicle').locator('xpath=..');
+    await expect(vehicles.bayOf('The car').getByRole('listitem')).toBeAttached();
+    for (const time of [200, 500, 800, 1100, 1500]) {
+      await freezeAt(page, time);
+      await expect(family).toHaveScreenshot(`car-honk-${time}ms.png`, { animations: 'allow' });
+    }
+  });
 });
 
 // With reduced movement, every lamp stays empty until its turn, as it does with full movement. The
@@ -341,6 +421,21 @@ test.describe('storyboard with reduced movement', () => {
     for (const time of [200, 800]) {
       await freezeAt(page, time);
       await expect(machine).toHaveScreenshot(`coffee-machine-reduced-${time}ms.png`, {
+        animations: 'allow',
+      });
+    }
+  });
+
+  test('a call climbs from Car to Vehicle in the same order', async ({ page, vehicles }) => {
+    await page.setViewportSize({ width: 1360, height: 1400 });
+    await vehicles.open('shared');
+    await vehicles.use('The car', 'Build');
+    await vehicles.use('The car', 'Honk');
+    const family = vehicles.blueprintOf('Vehicle').locator('xpath=..');
+    await expect(vehicles.bayOf('The car').getByRole('listitem')).toBeAttached();
+    for (const time of [500, 1100]) {
+      await freezeAt(page, time);
+      await expect(family).toHaveScreenshot(`car-honk-reduced-${time}ms.png`, {
         animations: 'allow',
       });
     }
