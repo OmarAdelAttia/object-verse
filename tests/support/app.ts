@@ -20,13 +20,29 @@ export const COFFEE_LESSON = 'learn/abstraction';
 
 const lessons = resolve(import.meta.dirname, '../../content/lessons');
 
-/** The address of every step of every lesson, without the language. */
-export const LESSON_PAGES: readonly string[] = readdirSync(lessons).flatMap((lesson) => {
+export interface PageGroup {
+  readonly name: string;
+  /** Addresses without the language. */
+  readonly pages: readonly string[];
+}
+
+/** The pages around the lessons: start, roadmap, and an address that does not exist. */
+const SHELL: PageGroup = { name: 'the shell', pages: ['', 'roadmap', 'nowhere'] };
+
+/** The address of every step of each lesson, one group for each lesson. */
+const LESSON_GROUPS: readonly PageGroup[] = readdirSync(lessons).map((lesson) => {
   const outline = JSON.parse(readFileSync(resolve(lessons, lesson, 'outline.json'), 'utf8')) as {
     readonly steps: readonly { readonly id: string }[];
   };
-  return outline.steps.map(({ id }) => `learn/${lesson}/${id}`);
+  return { name: lesson, pages: outline.steps.map(({ id }) => `learn/${lesson}/${id}`) };
 });
+
+/**
+ * Every page, in groups that do not grow when a lesson is added. One test that visited all pages
+ * grew by nine pages with each lesson, and reached its time limit on a runner of GitHub when there
+ * were three lessons.
+ */
+export const PAGE_GROUPS: readonly PageGroup[] = [SHELL, ...LESSON_GROUPS];
 
 /** The file with the page of the car lesson. Tests hold it back or lose it. */
 export const LESSON_CHUNK = /ClassesAndObjectsLesson-.*\.js/;
