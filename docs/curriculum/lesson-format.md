@@ -110,7 +110,7 @@ The name of the folder is the id of the lesson, written like `encapsulation`, an
    - `examples.ts` with `createCodeExamples`, and a hook that phrases the messages of the engine, like [`useBankNarration.ts`](../../apps/web/src/features/lessons/encapsulation/useBankNarration.ts),
    - the components that the shared page asks for: `Stage`, `Controls`, `ObjectState` and `TransferPicture`,
    - `<Name>Lesson.tsx`, whose default export passes them to `<Lesson>`, as the [car lesson](../../apps/web/src/features/lessons/classes-and-objects/ClassesAndObjectsLesson.tsx) does.
-6. **The tests:** reset the new session in [`setup.ts`](../../apps/web/test/setup.ts). The tests over all lessons (content, dictionaries, programs, accessibility of every step, layout at 320 pixels and with large text) include the new one by themselves. Add a journey through the lesson, a way through it with the keyboard alone, accessibility checks for states that only appear after an action, its states and decisive frames for the reference pictures, and the lesson in `LESSONS` of [`budget.spec.ts`](../../tests/budget/budget.spec.ts).
+6. **The tests:** reset the new session in [`setup.ts`](../../apps/web/test/setup.ts), and every store of its own, such as the choice of a view. The tests over all lessons (content, dictionaries, programs, accessibility of every step, layout at 320 pixels and with large text) include the new one by themselves. Add a journey through the lesson, a way through it with the keyboard alone, accessibility checks for states that only appear after an action, its states and decisive frames for the reference pictures, and the lesson in `LESSONS` of [`budget.spec.ts`](../../tests/budget/budget.spec.ts).
 7. **The documents:** the storyboard, the claims and sources, the analogy and its limits, the status in the [curriculum](curriculum.md), and the review packages.
 8. **Two sentences that count the lessons:** `landing.curriculumTitle` and `roadmap.lead` in `ui.json` of every language name how many lessons are open and which. A test checks only the number of modules in them, so a lesson in a module that is open already leaves them wrong without a failing test.
 
@@ -128,6 +128,21 @@ Each of these cost time while the bank was built.
 | A label on a frame overlapped its content when it needed two lines on a phone | A `fieldset` with a `legend` keeps the border running through the label, whatever its height |
 | Two objects side by side did not fit with text twice the usual size | `repeat(auto-fit, minmax(min(100%, 9rem), 1fr))`. Measured in `rem`, the columns stack when the text grows |
 | A picture changes after a button, and a screen reader hears nothing | The focus stays on the button, so the sentence that changes is a status message (`role="status"`) |
+
+### What the third lesson taught
+
+Each of these cost time while the coffee machines were built.
+
+| Trap | What to do |
+| --- | --- |
+| An attribute selector alone in a CSS module, such as `[data-away]`, applies to the whole page | Put a class of the module in front of it, as in `.housing > [data-away]` |
+| A choice of the view, such as a transparent housing, is no action of the learner | Keep it out of the session, in a store of its own like [`housing.ts`](../../apps/web/src/features/lessons/abstraction/housing.ts). It records nothing and completes no task |
+| Two components imported each other for one shared piece | Move the piece into a file of its own, like [`StepResultIcon.tsx`](../../apps/web/src/features/lessons/abstraction/StepResultIcon.tsx) |
+| Without movement, a step that fades in from 40 % showed its result before its turn | Keep the part that carries the result, such as a tick, at its empty look until the delay has passed (`lampWaits` in `CoffeeMachine.module.scss`). The bank had the same fault and has the same fix now, and frames with reduced movement keep both in place |
+| stylelint refuses `from` beside percentages in one rule of keyframes | Write `0%` instead of `from` |
+| A test that asks for all status messages also finds the empty ones of other parts | Look inside the part, or filter for the text |
+| With text twice the usual size, a long word such as "Implementation" or a row with a file name and a button reached out of its box | Headings break a word that is longer than the line (`overflow-wrap` in `global.scss`), and a row of a label and a button wraps |
+| A click that changes the layout leaves the pointer over another button, which then looks hovered in a reference picture | Move the pointer away before the picture |
 
 ## Translating a lesson
 

@@ -1,8 +1,8 @@
-# Academic review packages: lessons 2.1 and 3.1
+# Academic review packages: lessons 2.1, 3.1 and 4.1
 
 For an instructor who teaches object-oriented programming. Each lesson has its own package and can be reviewed alone.
 
-**Status: pending for both lessons.** Nobody has reviewed them yet. Until that happens, the app calls their texts drafts.
+**Status: pending for all three lessons.** Nobody has reviewed them yet. Until that happens, the app calls their texts drafts.
 
 **Time needed:** about 60 minutes for each lesson. **Not needed:** any knowledge of the project or of web development.
 
@@ -59,6 +59,31 @@ How to start the app is described in the [README](../../README.md#run-it).
 | 9 | Is the advice in "When is encapsulation worth it?" sound? |  |
 | 10 | Does the lesson fit your course? Which terms do you use differently? |  |
 
+## Lesson 4.1: Abstraction
+
+### What to look at
+
+1. Open the lesson as a student would: start page → module 4, _Abstraction_. It takes about 20 minutes. Use _Real life_ for the first half and _Developer_ for the second.
+2. In the steps _Look inside_ and _Test the promise_, press _See inside_, then _By hand_ on both machines. Brew until both tanks are empty, and fill one.
+3. Answer two quiz questions wrongly on purpose and read the feedback.
+4. Read its part of the [claim table](claims-and-sources.md#lesson-41-abstraction). Rows 16 and 17 are our own judgment, and rows 7 and 9 were checked in scanned copies.
+
+### Questions
+
+| # | Question | Answer |
+| --- | --- | --- |
+| 1 | Are the seven terms correct, and kept apart well enough for a first course: abstraction, interface, contract, implementation, implementation hiding, client, level of abstraction? |  |
+| 2 | Is it right to show abstraction with two machines that keep one contract, instead of with one machine and its hidden inside? |  |
+| 3 | Is "abstraction decides what users see, encapsulation keeps the data and rules behind it safe" a fair distinction for a first course, or does it oversimplify? |  |
+| 4 | The bean machine keeps the contract and still shows its steps. Is it right to present a program that calls those steps as depending on one implementation? |  |
+| 5 | Is it fair to call a `Protocol` in Python and an `interface` in TypeScript named contracts, although Python checks nothing while the program runs? |  |
+| 6 | Are the three limits of the coffee machine analogy the important ones? Is one missing? |  |
+| 7 | Is it acceptable that `brew()` returns false with an empty tank instead of raising an exception? Module 13 compares both |  |
+| 8 | Does each quiz question test the concept it names? Can a wrong option be defended as correct? Question 4 has one correct option for Python and TypeScript, which refuse the call at different times |  |
+| 9 | Is the smart bulb a fair first look at substitution, before the lesson names Liskov's principle? |  |
+| 10 | Is the advice in "When is an abstraction worth it?" sound? |  |
+| 11 | Does the lesson fit your course? Which terms do you use differently? |  |
+
 ## Record a finding
 
 | # | Lesson, step and text | Problem | Severity (wrong, misleading, unclear, wish) | Suggested text | Source |
@@ -71,6 +96,7 @@ How to start the app is described in the [README](../../README.md#run-it).
 | --- | --- | --- | --- |
 | 2.1 Classes and objects | [ ] | [ ] | [ ] |
 | 3.1 Encapsulation | [ ] | [ ] | [ ] |
+| 4.1 Abstraction | [ ] | [ ] | [ ] |
 
 | Name | Position and institution | Date |
 | ---- | ------------------------ | ---- |

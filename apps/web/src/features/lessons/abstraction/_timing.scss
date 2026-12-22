@@ -1,0 +1,8 @@
+/// One request plays once and ends by itself in under two seconds, so it needs no pause button.
+/// Brewing runs the steps of the machine one after another, and the cup fills at the end. Filling
+/// the tank runs no step.
+$arrive: 0.35s;
+$first-step: 0.45s;
+$step-gap: 0.25s;
+$settle: 1.25s;
+$fill-cup: 0.6s;

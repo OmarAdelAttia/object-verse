@@ -59,6 +59,7 @@ resources: {
   ui: typeof ui;
   'classes-and-objects': typeof classesAndObjects;
   encapsulation: typeof encapsulation;
+  abstraction: typeof abstraction;
 };
 ```
 

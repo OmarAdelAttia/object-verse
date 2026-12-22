@@ -47,6 +47,7 @@ The free Figma plan limits automatic changes, and the limit was reached before t
 | --- | --- |
 | Tablet screens, loading, empty, error, focus and finished states, frames of the animations | [Reference pictures](design-system.md#states) and [storyboards](../animations/storyboards.md) |
 | The lesson _Encapsulation_: cash box, cash machine, request slip and meter | [Reference pictures](../../tests/visual/baselines/darwin-arm64/bank-desktop.png) of the bank, the meter and five frames of the cash machine, and [storyboards 7 to 9](../animations/storyboards.md#storyboards-of-version-02). The bank was built after the call limit of the Figma plan was reached |
+| The lesson _Abstraction_: coffee machines and light switch | [Reference pictures](../../tests/visual/baselines/darwin-arm64/coffee-desktop.png) of the coffee machines and the light switch, five frames of the bean machine and two more with reduced movement, and [storyboards 10 to 12](../animations/storyboards.md#storyboards-of-version-03). Designed in the code, like the bank, without a Figma frame |
 | Figma variables and components | Tokens and [components](design-system.md#components) in the code. A Figma library pays off as soon as somebody designs there first ([backlog](../product/backlog.md), B-34) |
 | IBM Plex Sans Arabic | Figma does not offer it. Noto Sans Arabic stands in and is slightly wider |
 

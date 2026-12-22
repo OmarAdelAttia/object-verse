@@ -1,0 +1,18 @@
+{
+  "id": "abstraction",
+  "steps": [
+    { "id": "machines", "kind": "workbench", "tasks": ["brew-beans", "brew-capsules"] },
+    { "id": "inside", "kind": "workbench", "tasks": ["by-hand-beans"] },
+    { "id": "predict", "kind": "predict" },
+    {
+      "id": "experiment",
+      "kind": "workbench",
+      "tasks": ["empty-beans", "empty-capsules", "refill"]
+    },
+    { "id": "concepts", "kind": "concepts" },
+    { "id": "code", "kind": "code" },
+    { "id": "replay", "kind": "replay", "tasks": ["step-back", "step-forward"] },
+    { "id": "transfer", "kind": "transfer", "questions": ["swap", "promise"] },
+    { "id": "quiz", "kind": "quiz" }
+  ]
+}

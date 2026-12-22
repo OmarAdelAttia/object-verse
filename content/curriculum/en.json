@@ -19,7 +19,10 @@
   },
   "abstraction": {
     "title": "Abstraction",
-    "summary": "A coffee machine with one button. Interfaces and abstract classes."
+    "summary": "A coffee machine with one button. Interfaces and abstract classes.",
+    "lessons": {
+      "abstraction": "Abstraction"
+    }
   },
   "inheritance": {
     "title": "Inheritance",

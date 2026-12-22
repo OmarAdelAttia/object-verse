@@ -5,7 +5,7 @@ import { tokenizeLine, type Grammar } from './tokenizer.ts';
 const grammar: Grammar = {
   comment: /\/\/.*/y,
   keywords: new Set(
-    'catch class const constructor else export for from get if import let new private readonly return set static throw try while'.split(
+    'catch class const constructor else export for from get if implements import interface let new private readonly return set static throw try while'.split(
       ' ',
     ),
   ),
@@ -30,8 +30,11 @@ export const typescriptAdapter: LanguageAdapter = {
     switch (statement.kind) {
       case 'create':
         return `const ${name} = new ${statement.type}(${list(statement.values)});`;
-      case 'call':
-        return `${name}.${camelCase(statement.method)}(${list(statement.values)});`;
+      case 'call': {
+        const line = `${name}.${camelCase(statement.method)}(${list(statement.values)});`;
+        // The type of the object has no such method, so the compiler stops the program.
+        return statement.isMissing ? `${line} // error TS2339: property does not exist` : line;
+      }
       case 'alias':
         return `const ${name} = ${camelCase(statement.sameAs)};`;
       case 'assign': {

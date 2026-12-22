@@ -14,13 +14,13 @@ import {
   type LedgerSnapshot,
   type Statement,
 } from '@objectverse/simulation-engine';
-import ts from 'typescript';
 import { describe, expect, it } from 'vitest';
 import {
   BankAccount as LessonAccount,
   CashBox,
 } from '../../../content/code-examples/encapsulation/typescript/bank.ts';
 import { getLanguageAdapter } from '../src/index.ts';
+import { typeCheck } from './type-check.ts';
 
 /**
  * The encapsulation lesson shows the cash box and the account three times: in the engine of the
@@ -152,7 +152,7 @@ describe('what the code panel says about writing a balance', () => {
       typescript.write(writes('box')),
       typescript.write(writes('account')),
     ];
-    const errors = typeCheck(lines.join('\n'));
+    const errors = typeCheck(lines.join('\n'), resolve(examples, 'typescript'));
     expect(errors).toHaveLength(1);
     const [error] = errors;
     expect(error?.line).toBe(lines.length - 1);
@@ -198,34 +198,6 @@ function useAccount(account: LessonAccount, type: BankOperation, amount: number)
   // runs, where a getter without a setter refuses it again, and reports that as false.
   if (type === 'write') return Reflect.set(account, 'balance', amount);
   return account[type](amount);
-}
-
-/** Type-checks one program next to the TypeScript class of the lesson, with the strict rules. */
-function typeCheck(source: string): { line: number; code: number }[] {
-  const file = resolve(examples, 'typescript', 'code-panel.ts');
-  const options: ts.CompilerOptions = {
-    strict: true,
-    noEmit: true,
-    target: ts.ScriptTarget.ES2023,
-    module: ts.ModuleKind.ESNext,
-    moduleResolution: ts.ModuleResolutionKind.Bundler,
-    allowImportingTsExtensions: true,
-    lib: ['lib.es2023.d.ts'],
-    types: [],
-  };
-  const host = ts.createCompilerHost(options);
-  const fileExists = host.fileExists.bind(host);
-  const getSourceFile = host.getSourceFile.bind(host);
-  host.fileExists = (name) => name === file || fileExists(name);
-  host.getSourceFile = (name, version, ...rest) =>
-    name === file
-      ? ts.createSourceFile(name, source, version)
-      : getSourceFile(name, version, ...rest);
-  const program = ts.createProgram({ rootNames: [file], options, host });
-  return ts.getPreEmitDiagnostics(program).map((diagnostic) => ({
-    line: diagnostic.file?.getLineAndCharacterOfPosition(diagnostic.start ?? 0).line ?? -1,
-    code: diagnostic.code,
-  }));
 }
 
 function request(target: BankObject, type: BankOperation, amount: number): BankCommand {

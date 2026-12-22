@@ -1,0 +1,65 @@
+{
+  "objects": {
+    "beans": "آلة الحبوب",
+    "capsules": "آلة الكبسولات"
+  },
+  "steps": {
+    "grind": "الطحن",
+    "heat": "التسخين",
+    "pump": "الضخ",
+    "pierce": "الثقب"
+  },
+  "stage": {
+    "water": "{count, plural, =0 {الخزّان فارغ} one {ماء لكوب واحد} two {ماء لكوبين} few {ماء لـ{shown} أكواب} many {ماء لـ{shown} كوبًا} other {ماء لـ{shown} كوب}}",
+    "inside": "{object, select, beans {داخل آلة الحبوب} other {داخل آلة الكبسولات}}",
+    "result": {
+      "pass": "نُفِّذت",
+      "fail": "فشلت",
+      "skip": "لم تُنفَّذ"
+    },
+    "screen": {
+      "brewing": "جارٍ التحضير…",
+      "ready": "جاهزة",
+      "coffee": "قهوتك",
+      "no-water": "الخزّان فارغ",
+      "no-such-step": "لا توجد خطوة اسمها {step, select, grind {الطحن} heat {التسخين} pump {الضخ} other {الثقب}}",
+      "filled": "الخزّان ممتلئ"
+    },
+    "publicSteps": "خطوات يستطيع أي أحد استدعاءها",
+    "privateSteps": "خطواتها خاصة",
+    "missing": "غير موجودة"
+  },
+  "controls": {
+    "seeInside": "انظر إلى الداخل",
+    "brew": "حضّر",
+    "fill": "املأ",
+    "by-hand": "يدويًّا"
+  },
+  "state": {
+    "caption": "الماء في آلتَي القهوة في هذه الخطوة",
+    "water": "الماء",
+    "cups": "{count, plural, =0 {لا شيء} one {كوب واحد} two {كوبان} few {{shown} أكواب} many {{shown} كوبًا} other {{shown} كوب}}"
+  },
+  "narration": {
+    "opened": "تبدأ الآلتان كلتاهما بخزّان ممتلئ: ماء {count, plural, one {لكوب واحد} two {لكوبين} few {لـ{shown} أكواب} many {لـ{shown} كوبًا} other {لـ{shown} كوب}} في كلٍّ منهما.",
+    "brewed": "{target, select, beans {حضّرت آلة الحبوب} other {حضّرت آلة الكبسولات}} كوب قهوة. {count, plural, =0 {وصار خزّانها الآن فارغًا.} one {وبقي ماء لكوب واحد.} two {وبقي ماء لكوبين.} few {وبقي ماء لـ{shown} أكواب.} many {وبقي ماء لـ{shown} كوبًا.} other {وبقي ماء لـ{shown} كوب.}}",
+    "empty": "{target, select, beans {لم تحضّر آلة الحبوب} other {لم تحضّر آلة الكبسولات}} قهوة، لأن خزّانها فارغ.",
+    "by-hand": "نفّذ البرنامج خطوات {target, select, beans {آلة الحبوب} other {آلة الكبسولات}} الثلاث بنفسه: الطحن ثم التسخين ثم الضخ.",
+    "no-such-step": "توقّف البرنامج عند سطره الأول: ليس في {target, select, beans {آلة الحبوب} other {آلة الكبسولات}} خطوة اسمها {step, select, grind {الطحن} heat {التسخين} pump {الضخ} other {الثقب}}. لم يتغيّر شيء.",
+    "filled": "مُلئ خزّان {target, select, beans {آلة الحبوب} other {آلة الكبسولات}}، وصار فيه من جديد ماء {count, plural, one {لكوب واحد} two {لكوبين} few {لـ{shown} أكواب} many {لـ{shown} كوبًا} other {لـ{shown} كوب}}.",
+    "full-already": "كان خزّان {target, select, beans {آلة الحبوب} other {آلة الكبسولات}} ممتلئًا بالفعل. لم يتغيّر شيء."
+  },
+  "switch": {
+    "label": "مفتاح الإضاءة والمصباح",
+    "switch": "المفتاح",
+    "bulbs": "المصباح المركّب",
+    "bulb": {
+      "filament": "مصباح متوهّج",
+      "led": "مصباح LED",
+      "smart": "مصباح ذكي"
+    },
+    "off": "الضوء مطفأ.",
+    "lit": "المفتاح مُشغَّل، و{bulb, select, filament {المصباح المتوهّج} led {مصباح LED} other {المصباح الذكي}} يضيء.",
+    "broken": "المفتاح مُشغَّل، لكن المصباح الذكي لا يضيء. إنه يخلف وعد المفتاح."
+  }
+}

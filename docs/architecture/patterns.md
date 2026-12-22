@@ -7,12 +7,12 @@ It is written for students who know classes and objects and want to see what the
 | Idea | Where to look |
 | --- | --- |
 | [Encapsulation](#encapsulation) | `Car`, `BankAccount` |
-| [Abstraction](#abstraction) | `SimulationEngine` |
+| [Abstraction](#abstraction) | `SimulationEngine`, `CoffeeMachine` |
 | [Composition](#composition-instead-of-inheritance) | `Timeline` |
 | [Dependency injection](#dependency-injection) | `createLessonSession` |
 | [Command](#command) | `FactoryCommand` |
 | [Memento](#memento) | `Car.snapshot`, `BankAccount.snapshot`, `Timeline` |
-| [Strategy](#strategy) | Three engines, one timeline |
+| [Strategy](#strategy) | Four engines, one timeline |
 | [Observer](#observer) | The lesson store |
 | [Adapter](#adapter) | `JsonStorage`, `LanguageAdapter` |
 | [Factory](#factory) | `Car.restore`, `BankAccount.restore`, `JsonStorage.forBrowser` |
@@ -64,7 +64,19 @@ export interface SimulationEngine<State, Command, Outcome> {
 }
 ```
 
-**What it gives us:** Cars, phones and the bank use the same timeline, and so the same time travel, saving and merging of tabs.
+**What it gives us:** Cars, phones, the bank and the coffee machines use the same timeline, and so the same time travel, saving and merging of tabs.
+
+**The third lesson is about this idea.** Two coffee machines keep one contract and work differently inside, and a program that uses only the contract works with both. From the class of the lesson, [`coffee.ts`](../../content/code-examples/abstraction/typescript/coffee.ts):
+
+```ts content/code-examples/abstraction/typescript/coffee.ts
+export interface CoffeeMachine {
+  readonly water: number;
+  brew(): boolean;
+  fill(): void;
+}
+```
+
+The bean machine shows its steps, and the capsule machine keeps them private. A program that calls the steps of the bean machine itself works there and stops at its first line on the capsule machine. A parity test checks that both classes behave like the animation.
 
 ## Composition instead of inheritance
 
@@ -165,8 +177,9 @@ The same timeline works with different rules. Which rules apply is decided by th
 | `CarFactoryEngine` | build, drive and paint cars | Steps 1 to 7 of _Classes and objects_, start page |
 | `ReferenceLabEngine` | call phones and give them names | Step 8 |
 | `BankEngine` | ask a cash box and a cash machine for money | The lesson _Encapsulation_ |
+| `CoffeeEngine` | brew with two machines that keep one contract | The lesson _Abstraction_ |
 
-`Timeline` contains no `if` that asks which of the three it has. That is the core of the Strategy pattern: one place that needs an answer, and interchangeable ways to find it.
+`Timeline` contains no `if` that asks which of the four it has. That is the core of the Strategy pattern: one place that needs an answer, and interchangeable ways to find it.
 
 ## Observer
 
@@ -204,11 +217,14 @@ An adapter gives an existing thing the interface that we need.
 ```ts packages/language-adapters/src/python.ts
       case 'create':
         return `${name} = ${statement.type}(${list(statement.values)})`;
-      case 'call':
-        return `${name}.${snakeCase(statement.method)}(${list(statement.values)})`;
+      case 'call': {
+        const line = `${name}.${snakeCase(statement.method)}(${list(statement.values)})`;
+        // Python looks the method up when the line runs, and stops the program there.
+        return statement.isMissing ? `${line}  # raises AttributeError` : line;
+      }
 ```
 
-A new language needs one new adapter and its example programs. The engines and the lessons do not change.
+A new language needs one new adapter and its example programs. The engines and the lessons do not change. Each adapter also says how its language refuses what the lesson shows: Python while the line runs, TypeScript before the program runs.
 
 **Difference from the textbook:** The classic pattern wraps an object. `LanguageAdapter` wraps a set of rules for writing. And because the learner chooses between the adapters while the app runs, it is also a Strategy. Patterns describe intentions, and one piece of code can have two.
 
@@ -276,7 +292,7 @@ We took the rule about the direction of dependencies and left the rest. Use case
 
 Structure pays off when you test. Because the rules need no browser, a test can try six thousand random actions in a fraction of a second. Because the repository is injected, a test can fill up the storage with one line.
 
-One test is special for a teaching project. It runs the Python class, the TypeScript class and the simulation with the same actions and compares every state ([`parity.test.ts`](../../packages/language-adapters/test/parity.test.ts)). The code that a learner reads behaves like the car that a learner sees. The bank has the same test for its cash box and its account ([`bank-parity.test.ts`](../../packages/language-adapters/test/bank-parity.test.ts)). More in the [testing strategy](../testing/strategy.md).
+One test is special for a teaching project. It runs the Python class, the TypeScript class and the simulation with the same actions and compares every state ([`parity.test.ts`](../../packages/language-adapters/test/parity.test.ts)). The code that a learner reads behaves like the car that a learner sees. The bank has the same test for its cash box and its account ([`bank-parity.test.ts`](../../packages/language-adapters/test/bank-parity.test.ts)), and the coffee machines for both of their classes ([`coffee-parity.test.ts`](../../packages/language-adapters/test/coffee-parity.test.ts)). More in the [testing strategy](../testing/strategy.md).
 
 ## Accessibility
 

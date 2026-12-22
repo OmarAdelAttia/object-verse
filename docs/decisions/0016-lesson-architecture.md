@@ -30,4 +30,4 @@ What is the same in every lesson is written once. What differs is in the folder 
 
 - Pages, addresses, the roadmap, progress and the tests over all lessons pick up a new folder by themselves. What a new lesson needs is listed in the [lesson format](../curriculum/lesson-format.md#adding-a-lesson).
 - The kinds of steps are fixed: workbench, predict, concepts, code, replay, transfer and quiz. A new kind changes the shared page.
-- Two lessons are still few. Whatever turns out to differ in the third one moves into the folders then.
+- Two lessons are still few. Whatever turns out to differ in the third one moves into the folders then. The third lesson, _Abstraction_, changed only the styles of the shared page on December 22, 2026, so that long words fit with large text. Its choice of the view lives in its own folder, and a call of a method that does not exist became one field of the shared statements ([what it taught](../curriculum/lesson-format.md#what-the-third-lesson-taught)).

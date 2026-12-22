@@ -13,11 +13,16 @@ export type Statement =
       readonly type: string;
       readonly values: readonly Literal[];
     }
+  /**
+   * Calls a method of an object. `isMissing` marks a method that the object does not offer to other
+   * code, which each language refuses in its own way. An adapter says which way in a comment.
+   */
   | {
       readonly kind: 'call';
       readonly name: string;
       readonly method: string;
       readonly values: readonly Literal[];
+      readonly isMissing?: true;
     }
   /** Gives an object that exists already a second name. */
   | { readonly kind: 'alias'; readonly name: string; readonly sameAs: string }

@@ -4,7 +4,7 @@ For a reader who speaks Arabic as a first language, reads English well and knows
 
 **Status: pending.** The Arabic texts were translated with AI. No person has reviewed them, and the app says so in the lesson.
 
-**Time needed:** about 90 minutes for lesson 2.1 with the interface, and about 60 more for lesson 3.1.
+**Time needed:** about 90 minutes for lesson 2.1 with the interface, and about 60 more for each of lessons 3.1 and 4.1.
 
 ## What to read
 
@@ -12,11 +12,12 @@ For a reader who speaks Arabic as a first language, reads English well and knows
 | --- | --- | --- |
 | Lesson 2.1 | `/ar/learn/classes-and-objects` | `content/lessons/classes-and-objects/ar.json` and `apps/web/src/locales/ar/classes-and-objects.json` |
 | Lesson 3.1 | `/ar/learn/encapsulation` | `content/lessons/encapsulation/ar.json` and `apps/web/src/locales/ar/encapsulation.json` |
+| Lesson 4.1 | `/ar/learn/abstraction` | `content/lessons/abstraction/ar.json` and `apps/web/src/locales/ar/abstraction.json` |
 | Interface | Everywhere under `/ar` | `apps/web/src/locales/ar/ui.json` |
 | Roadmap | `/ar/roadmap` | `content/curriculum/ar.json` |
 | Information for study participants | – | [`participant-sheets.ar.md`](../research/participant-sheets.ar.md) |
 
-Every file has an English version with the same structure beside it. In the app, the language switch shows the same page in the other language and keeps the cars or the bank as they are.
+Every file has an English version with the same structure beside it. In the app, the language switch shows the same page in the other language and keeps the cars, the bank or the coffee machines as they are.
 
 ## Terms
 
@@ -49,6 +50,16 @@ The lesson shows the English term beside the Arabic one. Please confirm the term
 | cash machine, ATM | الصرّاف الآلي | جهاز الصرف الآلي |  |
 | cash box | صندوق النقود |  |  |
 | abstraction | التجريد |  |  |
+| interface | الواجهة |  |  |
+| protocol (Python) | البروتوكول |  |  |
+| contract | العقد |  |  |
+| implementation | التنفيذ | التطبيق |  |
+| implementation hiding | إخفاء التنفيذ |  |  |
+| client | العميل |  |  |
+| level of abstraction | مستوى التجريد |  |  |
+| bean machine, capsule machine | آلة الحبوب، آلة الكبسولات |  |  |
+| tank | الخزّان |  |  |
+| light switch, bulb | مفتاح الإضاءة، المصباح |  |  |
 | inheritance | الوراثة |  |  |
 | polymorphism | تعدد الأشكال |  |  |
 | reference | المرجع | المؤشّر (معنى مختلف) |  |
@@ -68,6 +79,10 @@ The lesson shows the English term beside the Arabic one. Please confirm the term
 6. Lesson 3.1 uses الرصيد for the balance of the bank and also for the credit of the prepaid meter. Is that clear, or should the meter say something else?
 7. A list of changes reads, for example, «100، ‎-30». Does a list of signed numbers read naturally from right to left?
 8. Is اكتبه رصيدًا natural on a button for "write as balance"?
+9. Lesson 4.1 names the steps of the machines with nouns on the keys and lamps (الطحن، التسخين، الضخ، الثقب), while the code calls them as verbs, such as `grind()`. Does that read naturally?
+10. Is يدويًّا clear on a button for "By hand", which means that the program calls the steps itself?
+11. Are the forms of the cups right, such as «ماء لكوبين» and «ماء لـ3 أكواب», including the tatweel in لـ before a digit?
+12. Is «إنه يخلف وعد المفتاح» natural for a bulb that breaks the promise of the switch?
 
 ## Checks
 

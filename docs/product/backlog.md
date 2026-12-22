@@ -28,14 +28,14 @@ The stabilization milestone of December 20 and 21, 2026 worked on this list. Fin
 | --- | --- | --- | --- | --- |
 | B-10 | Lessons 2.2 to 2.6, module 1 | Each meets the [Definition of Done](definition-of-done.md) | 2, L | Open |
 | B-11 | Encapsulation with the ATM | Deposits, withdrawals, refusals and history run on a tested engine | 1, L | Built on December 21, 2026 as lesson 3.1, a draft. Deposits, withdrawals, refusals and history run on `BankEngine`, and a parity test compares it with the classes in Python and TypeScript ([report](../reviews/phase-2-encapsulation-report.md)). Waits for the reviews of B-03 |
-| B-12 | Abstraction with the coffee machine | The inside can be shown and hidden | 1, L | Open |
+| B-12 | Abstraction with the coffee machine | The inside can be shown and hidden | 1, L | Built on December 22, 2026 as lesson 4.1, a draft. Two machines keep one contract, the housings can be made transparent, and a program that calls a hidden step is refused. `CoffeeEngine` runs it, and a parity test compares it with the classes in Python and TypeScript ([report](../reviews/phase-2-abstraction-report.md)). Waits for the reviews of B-03 |
 | B-13 | Inheritance with the vehicle family | Constructor order and overriding are visible | 1, L | Open |
 | B-14 | Polymorphism with the checkout | Four payment methods, one call, visible dispatch | 1, L | Open |
 | B-15 | Object relationships in the assembly laboratory | Ownership and lifetime can be tried out | 1, L | Open |
 | B-16 | Memory visualizer | Names, references, call frames, reachability. Simplifications are labelled | 1, L | Open |
 | B-17 | Java, C++, C# and JavaScript | One adapter each. Every example is compiled or run in CI. A compatibility matrix shows read-only, verified, compiled, executed, editable and traced examples | 1, L | Open |
 | B-18 | Practical exercises | The learner orders, completes or repairs code without running it on our side | 1, L | Open |
-| B-19 | Curriculum navigation | The left panel shows modules and lessons, and lessons link to each other | 1, M | Partly: every lesson links to the previous and the next one. Left: modules and lessons in the left panel |
+| B-19 | Curriculum navigation | The left panel shows modules and lessons, and lessons link to each other | 1, M | Partly: every lesson links to the previous and the next one. Left: modules and lessons in the left panel, which three lessons now need |
 | B-20 | "Explain more simply" | One sentence, for children, everyday example, animated example, beginner and advanced version | 2, M | Open |
 | B-21 | French, German, Spanish, Japanese, Simplified and Traditional Chinese | Every text exists, text expansion and line breaking are tested, and the review status is shown | 2, L | Open |
 | B-22 | Terminology preference | Native terms, native with English, or English with native explanation | 2, M | Open |
@@ -53,6 +53,9 @@ The stabilization milestone of December 20 and 21, 2026 worked on this list. Fin
 | B-34 | Figma library | Variables for both themes, the components of the [design system](../design/design-system.md#components) and tablet screens exist in the file. Useful once somebody designs there first | 3, M | Open |
 | B-35 | Whole numbers in the code line of the caption | With text twice the usual size on a phone, the line breaks between words and never inside a number such as `withdraw(600)` | 3, S | Open, found in the [phase 2 review](../reviews/phase-2-encapsulation-review.md) |
 | B-36 | Lessons 3.2 to 3.4, the rest of module 3 | Each meets the [Definition of Done](definition-of-done.md). They can build on the bank of lesson 3.1 | 2, L | Open |
+| B-37 | Lessons 4.2 to 4.4, the rest of module 4 | Each meets the [Definition of Done](definition-of-done.md). Abstract classes in lesson 4.3 only make sense with subclasses, which module 5 teaches, so the instructor decides where it goes | 2, L | Open |
+| B-38 | Keys that cannot be pressed | Learners understand that the keys below the bean machine show public steps and that _By hand_ presses them. A usability test shows whether they try to press the keys | 3, S | Open, found in the [review of lesson 4.1](../reviews/phase-2-abstraction-review.md) |
+| B-39 | Buttons that stay in place | After a request, the buttons below the caption stay where they were, also when its sentences need more than the two lines it reserves, as after _By hand_ in lesson 4.1. Every reference picture is looked at again | 3, M | Open, found in the [review of lesson 4.1](../reviews/phase-2-abstraction-review.md) |
 
 ## Phase 3: programming laboratory
 

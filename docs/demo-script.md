@@ -25,7 +25,7 @@ For a presentation at the university. One person speaks and clicks. Rehearse it 
 | 1:50 | Choose _Developer_, then the tab _Code_, then _TypeScript_ | "The same cars, now for programmers. These are the statements behind my clicks, in Python, and here in TypeScript. The idea stays, the spelling changes." |
 | 2:10 | Press _العربية_ | "And the same moment in Arabic, from right to left. My cars are still here, and the English terms stand next to the Arabic ones." |
 | 2:25 | Leave the page as it is | "How do we know that the animation tells the truth? A test runs the Python class, the TypeScript class and this simulation with the same actions, and compares every result. If one of them differed, the test would fail." |
-| 2:45 | Open _Roadmap_ | "This is the first of two open lessons, in a course with nineteen modules. An instructor has not reviewed the texts yet. That is our next step, and you are invited to help. Thank you." |
+| 2:45 | Open _Roadmap_ | "This is the first of three open lessons, in a course with nineteen modules. An instructor has not reviewed the texts yet. That is our next step, and you are invited to help. Thank you." |
 
 ## Three more minutes: the second lesson
 
@@ -42,6 +42,21 @@ For a presentation at the university. One person speaks and clicks. Rehearse it 
 | 2:15 | _Try a new example_: press _Set credit to 100_ on the meter | "One careless method is enough to break the rule again. Private fields alone protect nothing. The methods decide." |
 | 2:40 | Leave the page as it is | "A test gives the same requests to the classes in Python and TypeScript and to this simulation. It checks that the cash box breaks both rules and the cash machine none." |
 
+## Three more minutes: the third lesson
+
+**The one thing to remember:** Whoever uses an object needs its promise, not its inside. Two objects can keep the same promise in different ways.
+
+| Time | Do | Say |
+| --- | --- | --- |
+| 0:00 | On the roadmap, open the lesson of module 4, _Abstraction_ | "Two coffee machines with the same buttons. From the outside you cannot tell them apart." |
+| 0:15 | _Meet the two_: press _Brew_ for both machines | "Both made a cup, and both tanks lost one cup of water. That is their contract: _Brew_ gives a cup, or says no when the tank is empty. _Fill_ fills the tank." |
+| 0:40 | _Look inside_: press _See inside_, then _By hand_ for the bean machine | "Now the housings are transparent. The bean machine grinds, heats and pumps, and anybody may call these steps. A program that does them itself works here." |
+| 1:05 | _Predict_: choose an answer, then _Try it on the capsule machine_ | "The capsule machine pierces a capsule instead of grinding, and its steps are private. The same program stops at its first line: there is no step called grind. Nothing changed. Whoever relied on the inside of one machine cannot use the other one." |
+| 1:35 | _Experiment_: brew with the bean machine until it makes no coffee, then press _Fill_ | "An empty tank is part of the promise. The machine says no, and its button stays enabled, because the refusal belongs to the contract." |
+| 1:55 | Choose _Developer_, then _Read the code_ | "Python names the contract with a `Protocol`, TypeScript with an `interface`. Calling `grind` on the capsule machine fails in Python while the program runs, and TypeScript refuses it before it runs." |
+| 2:20 | _Try a new example_: change the bulb, then try the smart bulb | "Whoever presses a light switch does not know which bulb is in the lamp, and does not need to. A smart bulb that lights only every second time breaks that promise." |
+| 2:45 | Leave the page as it is | "A test gives the same requests to both machines in Python, in TypeScript and in this simulation. It also asks Python and the TypeScript compiler how they refuse a missing step, so that the code panel says what really happens." |
+
 ## Questions that are likely
 
 | Question | Answer |
@@ -49,11 +64,12 @@ For a presentation at the university. One person speaks and clicks. Rehearse it 
 | Is code really executed? | Not in the browser. The page shows the code that belongs to each action. The tests run it for real. Running code of learners needs an isolated server and comes last |
 | Why cars? | Everybody knows that two cars from one factory are two cars. The lesson also says where the comparison ends, in the step _Name the ideas_ |
 | Why a cash machine? | Everybody knows that nobody can type a new balance into it. The lesson says where the comparison ends: a real cash machine is only a window to an account that a bank keeps elsewhere, and the rules are simplified, without overdraft, fees or daily limits |
+| Why coffee machines? | Everybody has used one without knowing what happens inside. The lesson says where the comparison ends: one machine has one inside, while one interface can have many implementations at the same time, and the steps only stand for real work, because the classes only count the water |
 | Does it teach better than a lecture? | We do not know. The material for testing it with students is ready, but no test has taken place |
 | What did AI do? | Say it openly. The texts and the review so far were made with AI, and the app marks them as drafts |
 | Can blind students use it? | Every event exists as a sentence, as a table and as a transcript, and everything works with the keyboard. A person who uses a screen reader has not tested it yet |
 | What was the hardest part? | That picture, text, state and code never contradict each other. All of them read the same recorded step |
-| How is it built? | React and TypeScript, without a server. The rules of the cars and of the bank are a package of their own that knows nothing about the screen |
+| How is it built? | React and TypeScript, without a server. The rules of the cars, the bank and the coffee machines are a package of their own that knows nothing about the screen |
 
 ## If something goes wrong
 
@@ -61,8 +77,8 @@ For a presentation at the university. One person speaks and clicks. Rehearse it 
 | --- | --- |
 | Another website opens | Another program uses port 4173. Open the address that the terminal shows |
 | The cars do not move | _Display_, _Animation_, _Full_. The device probably asks for reduced movement |
-| The workshop or the bank is not as at the start | _Start the lesson over_ on the left |
-| Nothing works | Show the pictures and say the same sentences: [start](../tests/visual/baselines/darwin-arm64/start-desktop.png), [changed state](../tests/visual/baselines/darwin-arm64/changed-state-desktop.png), [refusal](../tests/visual/baselines/darwin-arm64/refused.png), [developer view](../tests/visual/baselines/darwin-arm64/developer.png), [Arabic](../tests/visual/baselines/darwin-arm64/changed-state-ar-dark-desktop.png). For the bank: [cash box below zero and a refused request](../tests/visual/baselines/darwin-arm64/bank-desktop.png), [the checks of the cash machine](../tests/visual/baselines/darwin-arm64/cash-machine-1500ms.png), [the meter](../tests/visual/baselines/darwin-arm64/meter.png) |
+| The workshop, the bank or the coffee machines are not as at the start | _Start the lesson over_ on the left |
+| Nothing works | Show the pictures and say the same sentences: [start](../tests/visual/baselines/darwin-arm64/start-desktop.png), [changed state](../tests/visual/baselines/darwin-arm64/changed-state-desktop.png), [refusal](../tests/visual/baselines/darwin-arm64/refused.png), [developer view](../tests/visual/baselines/darwin-arm64/developer.png), [Arabic](../tests/visual/baselines/darwin-arm64/changed-state-ar-dark-desktop.png). For the bank: [cash box below zero and a refused request](../tests/visual/baselines/darwin-arm64/bank-desktop.png), [the checks of the cash machine](../tests/visual/baselines/darwin-arm64/cash-machine-1500ms.png), [the meter](../tests/visual/baselines/darwin-arm64/meter.png). For the coffee machines: [a missing step](../tests/visual/baselines/darwin-arm64/coffee-desktop.png), [steps called from outside](../tests/visual/baselines/darwin-arm64/coffee-developer.png), [the light switch](../tests/visual/baselines/darwin-arm64/switch.png) |
 
 ## With one minute only
 

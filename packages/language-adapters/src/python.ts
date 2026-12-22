@@ -35,8 +35,11 @@ export const pythonAdapter: LanguageAdapter = {
     switch (statement.kind) {
       case 'create':
         return `${name} = ${statement.type}(${list(statement.values)})`;
-      case 'call':
-        return `${name}.${snakeCase(statement.method)}(${list(statement.values)})`;
+      case 'call': {
+        const line = `${name}.${snakeCase(statement.method)}(${list(statement.values)})`;
+        // Python looks the method up when the line runs, and stops the program there.
+        return statement.isMissing ? `${line}  # raises AttributeError` : line;
+      }
       case 'alias':
         return `${name} = ${snakeCase(statement.sameAs)}`;
       case 'assign': {

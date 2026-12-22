@@ -1,6 +1,7 @@
 import { createInstance, type i18n as I18n } from 'i18next';
 import ICU from 'i18next-icu';
 import { initReactI18next } from 'react-i18next';
+import type abstraction from '@/locales/en/abstraction.json';
 import type classesAndObjects from '@/locales/en/classes-and-objects.json';
 import type encapsulation from '@/locales/en/encapsulation.json';
 import type ui from '@/locales/en/ui.json';
@@ -13,6 +14,7 @@ declare module 'i18next' {
       ui: typeof ui;
       'classes-and-objects': typeof classesAndObjects;
       encapsulation: typeof encapsulation;
+      abstraction: typeof abstraction;
     };
   }
 }

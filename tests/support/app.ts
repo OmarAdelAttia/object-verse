@@ -1,17 +1,22 @@
 import { expect, test as base, type Locator, type Page } from '@playwright/test';
 import { readFileSync, readdirSync } from 'node:fs';
 import { resolve } from 'node:path';
+import arabicCoffee from '../../apps/web/src/locales/ar/abstraction.json' with { type: 'json' };
 import arabicBank from '../../apps/web/src/locales/ar/encapsulation.json' with { type: 'json' };
 import arabic from '../../apps/web/src/locales/ar/ui.json' with { type: 'json' };
+import englishCoffee from '../../apps/web/src/locales/en/abstraction.json' with { type: 'json' };
 import englishBank from '../../apps/web/src/locales/en/encapsulation.json' with { type: 'json' };
 import english from '../../apps/web/src/locales/en/ui.json' with { type: 'json' };
+import arabicCoffeeLesson from '../../content/lessons/abstraction/ar.json' with { type: 'json' };
 import arabicBankLesson from '../../content/lessons/encapsulation/ar.json' with { type: 'json' };
+import englishCoffeeLesson from '../../content/lessons/abstraction/en.json' with { type: 'json' };
 import englishBankLesson from '../../content/lessons/encapsulation/en.json' with { type: 'json' };
 
 export { expect };
 
 export const LESSON = 'learn/classes-and-objects';
 export const BANK_LESSON = 'learn/encapsulation';
+export const COFFEE_LESSON = 'learn/abstraction';
 
 const lessons = resolve(import.meta.dirname, '../../content/lessons');
 
@@ -33,6 +38,14 @@ const BANK_TEXTS = {
   ar: { workbench: arabicBankLesson.workbench.title, amount: arabicBank.controls.amount },
 };
 
+const COFFEE_TEXTS = {
+  en: {
+    workbench: englishCoffeeLesson.workbench.title,
+    seeInside: englishCoffee.controls.seeInside,
+  },
+  ar: { workbench: arabicCoffeeLesson.workbench.title, seeInside: arabicCoffee.controls.seeInside },
+};
+
 /** The preferences a test starts with, as a returning visitor would have them. */
 interface SavedPreferences {
   readonly theme?: 'system' | 'light' | 'dark';
@@ -49,6 +62,7 @@ interface Fixtures {
   readonly expectsProblems: boolean;
   readonly lesson: LessonDriver;
   readonly bank: BankDriver;
+  readonly coffee: CoffeeDriver;
 }
 
 export const test = base.extend<Fixtures>({
@@ -76,6 +90,9 @@ export const test = base.extend<Fixtures>({
   },
   bank: async ({ page }, use) => {
     await use(new BankDriver(page));
+  },
+  coffee: async ({ page }, use) => {
+    await use(new CoffeeDriver(page));
   },
 });
 
@@ -105,7 +122,7 @@ export async function changeOneCar(page: Page, locale: keyof typeof TEXTS = 'en'
 export class LessonDriver {
   readonly page: Page;
   readonly path: string;
-  /** The workbench of the lesson: the car workshop, or the bank. */
+  /** The workbench of the lesson: the car workshop, the bank or the coffee machines. */
   readonly workshop: Locator;
   readonly caption: Locator;
   readonly program: Locator;
@@ -163,5 +180,37 @@ export class BankDriver extends LessonDriver {
   async ask(object: string, action: string, amount: string): Promise<void> {
     await this.amount.fill(amount);
     await this.controlsOf(object).getByRole('button', { name: action, exact: true }).click();
+  }
+}
+
+/** The coffee machines of the abstraction lesson: the same buttons for both machines. */
+export class CoffeeDriver extends LessonDriver {
+  /** The button that makes both housings transparent, and closes them again. */
+  readonly seeInside: Locator;
+
+  constructor(page: Page, locale: keyof typeof COFFEE_TEXTS = 'en') {
+    super(page, COFFEE_LESSON, COFFEE_TEXTS[locale].workbench);
+    this.seeInside = this.workshop.getByRole('button', { name: COFFEE_TEXTS[locale].seeInside });
+  }
+
+  /** The buttons of one machine. Its picture is a group with the same name, without buttons. */
+  controlsOf(machine: string): Locator {
+    return this.workshop
+      .getByRole('group', { name: machine, exact: true })
+      .filter({ has: this.page.getByRole('button') });
+  }
+
+  /** The picture of one machine, with its gauge and the plate of its steps. */
+  pictureOf(machine: string): Locator {
+    return this.workshop
+      .getByRole('group', { name: machine, exact: true })
+      .filter({ hasNot: this.page.getByRole('button') });
+  }
+
+  /** Presses a button of one machine, as often as asked. */
+  async use(machine: string, button: string, times = 1): Promise<void> {
+    for (let time = 0; time < times; time++) {
+      await this.controlsOf(machine).getByRole('button', { name: button, exact: true }).click();
+    }
   }
 }

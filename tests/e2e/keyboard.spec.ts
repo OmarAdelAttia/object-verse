@@ -149,6 +149,52 @@ test('the bank can be used with the keyboard alone', async ({ page, bank, browse
   await expect(quickAmount).toHaveAttribute('aria-pressed', 'true');
 });
 
+test('the coffee machines and the light switch can be used with the keyboard alone', async ({
+  page,
+  coffee,
+  browserName,
+}) => {
+  const tab = keyFor(browserName);
+  await withPreferences(page, { motion: 'off' });
+  await coffee.open('experiment');
+
+  const brew = coffee.controlsOf('Bean machine').getByRole('button', { name: 'Brew', exact: true });
+  await tabTo(page, brew, tab);
+  expect(await hasVisibleFocus(brew), 'focus on "Brew"').toBe(true);
+  await page.keyboard.press('Enter');
+  await expect(coffee.caption).toHaveText(
+    'The bean machine made a cup of coffee. Water for 2 more cups is left.',
+  );
+  await expect(brew).toBeFocused();
+
+  // The view is a toggle. Space opens both housings, and the focus stays where it was.
+  await tabTo(page, coffee.seeInside, `Shift+${tab}`);
+  expect(await hasVisibleFocus(coffee.seeInside), 'focus on "See inside"').toBe(true);
+  await page.keyboard.press('Space');
+  await expect(coffee.seeInside).toHaveAttribute('aria-pressed', 'true');
+  await expect(coffee.seeInside).toBeFocused();
+
+  // The lamps and keys inside are pictures, so the next stop is a button again.
+  const byHand = coffee
+    .controlsOf('Capsule machine')
+    .getByRole('button', { name: 'By hand', exact: true });
+  await tabTo(page, byHand, tab);
+  await page.keyboard.press('Enter');
+  await expect(coffee.caption).toContainText('has no step called grind');
+  await expect(byHand).toBeFocused();
+
+  await coffee.open('transfer');
+  const lightSwitch = page.getByRole('button', { name: 'Switch', exact: true }).first();
+  await tabTo(page, lightSwitch, tab);
+  expect(await hasVisibleFocus(lightSwitch), 'focus on the switch').toBe(true);
+  await page.keyboard.press('Space');
+  await expect(lightSwitch).toHaveAttribute('aria-pressed', 'true');
+  await expect(lightSwitch).toBeFocused();
+  await expect(
+    page.getByRole('status').filter({ hasText: 'and the filament bulb gives light.' }),
+  ).toBeVisible();
+});
+
 test('a state table that is too wide can be scrolled with the keyboard', async ({
   page,
   lesson,

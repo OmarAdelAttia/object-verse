@@ -164,6 +164,54 @@ test.describe('axe finds no problem', () => {
     });
   }
 
+  for (const theme of ['light', 'dark'] as const) {
+    test(`in states of the coffee machines that only appear after an action, ${theme}`, async ({
+      page,
+      coffee,
+    }) => {
+      await withPreferences(page, { theme, motion: 'off' });
+      await coffee.open('inside');
+      await coffee.seeInside.click();
+      expect.soft(await violations(page), 'open housings').toEqual([]);
+      await coffee.use('Bean machine', 'By hand');
+      await expect(coffee.caption).toContainText('did the three steps of the bean machine');
+      expect.soft(await violations(page), 'steps by hand').toEqual([]);
+
+      await coffee.open('predict');
+      await coffee.choose(
+        'Stop at the first step, because the capsule machine has no step called grind',
+      );
+      await coffee.press('Try it on the capsule machine');
+      await expect(coffee.caption).toContainText('has no step called grind');
+      expect.soft(await violations(page), 'missing step').toEqual([]);
+
+      await coffee.open('experiment');
+      await coffee.use('Capsule machine', 'Brew', 4);
+      await expect(coffee.caption).toContainText('because its tank is empty');
+      expect.soft(await violations(page), 'empty tank').toEqual([]);
+      await coffee.use('Capsule machine', 'Fill');
+      await expect(coffee.caption).toContainText('was filled');
+      expect.soft(await violations(page), 'filled tank').toEqual([]);
+      await coffee.choose('Developer');
+      expect.soft(await violations(page), 'developer mode, code').toEqual([]);
+      await page.getByRole('tab', { name: 'State' }).click();
+      expect.soft(await violations(page), 'developer mode, state').toEqual([]);
+      await coffee.choose('Real life');
+
+      await coffee.open('transfer');
+      await page.getByRole('button', { name: 'Switch', exact: true }).first().click();
+      await page.getByRole('button', { name: 'Smart bulb', exact: true }).click();
+      await page.getByRole('button', { name: 'Switch', exact: true }).last().click();
+      await expect(page.getByText('It breaks the promise of the switch.')).toBeVisible();
+      expect.soft(await violations(page), 'light switches').toEqual([]);
+
+      await coffee.open('quiz');
+      await page.getByRole('group', { name: 'Question 1 of 7' }).getByRole('radio').first().check();
+      await coffee.press('Check my answers', 'Check now');
+      expect.soft(await violations(page), 'quiz result').toEqual([]);
+    });
+  }
+
   test.describe('when something fails', () => {
     test.use({ expectsProblems: true });
 

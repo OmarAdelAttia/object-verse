@@ -1,0 +1,423 @@
+@use './timing' as *;
+
+.machine {
+  display: grid;
+  inline-size: min(100%, 16rem);
+  margin-inline: auto;
+  border: 2px solid var(--color-border-strong);
+  border-radius: var(--radius-lg) var(--radius-lg) var(--radius-sm) var(--radius-sm);
+  background: var(--color-surface-sunken);
+  overflow: clip;
+}
+
+// The coloured strip on top of the machine.
+.top {
+  display: block;
+  block-size: 0.375rem;
+  background: var(--color-warning);
+}
+
+// High enough for the longest message, so that the machine keeps its size.
+.screen {
+  display: grid;
+  place-items: center;
+  min-block-size: 3rem;
+  margin: var(--space-2) var(--space-2) 0;
+  padding: var(--space-1) var(--space-2);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--color-primary-soft);
+  font-size: var(--text-sm);
+  line-height: var(--leading-snug);
+  text-align: center;
+
+  // The message of the step and what the machine says while it works share one place.
+  > * {
+    grid-area: 1 / 1;
+  }
+
+  strong {
+    font-weight: var(--weight-semibold);
+  }
+
+  &[data-kind='coffee'] .message {
+    color: var(--color-success);
+  }
+
+  &[data-kind='no-water'] .message,
+  &[data-kind='no-such-step'] .message {
+    color: var(--color-danger);
+  }
+}
+
+// Only visible while the machine works.
+.wait {
+  opacity: 0;
+}
+
+// The closed housing and the window take the same place.
+.housing {
+  display: grid;
+  margin: var(--space-2) var(--space-2) 0;
+
+  > * {
+    grid-area: 1 / 1;
+  }
+}
+
+// What users of the machine see: a closed front with vents.
+.panel {
+  display: block;
+  min-block-size: 4rem;
+  border: 1.5px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  background:
+    repeating-linear-gradient(
+        to bottom,
+        transparent 0 0.6rem,
+        var(--color-border-strong) 0.6rem 0.7rem
+      )
+      center / 55% 60% no-repeat,
+    var(--color-surface);
+}
+
+// A window cut into the housing. It shows the steps, and nobody can reach them through it.
+.inside {
+  display: grid;
+  min-inline-size: 0;
+  padding: var(--space-1) var(--space-2) var(--space-2);
+  border: 1.5px dashed var(--color-border-strong);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+// The layer that the view does not show keeps its place and is not read out.
+.housing > [data-away] {
+  visibility: hidden;
+}
+
+.insideLabel {
+  padding: 0 var(--space-1);
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  line-height: 1.4;
+}
+
+.lamps {
+  display: grid;
+  gap: var(--space-1);
+  font-size: var(--text-xs);
+  line-height: var(--leading-snug);
+
+  code {
+    font-size: var(--text-xs);
+  }
+}
+
+.step {
+  --order: 0;
+
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-text-muted);
+
+  &:nth-child(2) {
+    --order: 1;
+  }
+
+  &:nth-child(3) {
+    --order: 2;
+  }
+
+  &[data-result='pass'] {
+    color: var(--color-text);
+  }
+
+  &[data-result='fail'] {
+    color: var(--color-danger);
+    font-weight: var(--weight-semibold);
+  }
+}
+
+// The shape of the icon tells the result, not only its color.
+.lamp {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+  border: 1.5px solid var(--color-border-strong);
+  border-radius: var(--radius-full);
+  background: var(--color-surface);
+
+  [data-result='pass'] > & {
+    border-color: var(--color-success);
+    background: var(--color-success-soft);
+    color: var(--color-success);
+  }
+
+  [data-result='fail'] > & {
+    border-color: var(--color-danger);
+    background: var(--color-danger-soft);
+    color: var(--color-danger);
+  }
+
+  [data-result='skip'] > & {
+    border-style: dashed;
+    color: var(--color-text-muted);
+  }
+}
+
+// The spout above the drip tray, where the cup stands.
+.spout {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  block-size: 3.25rem;
+  margin-inline: var(--space-2);
+
+  // The nozzle.
+  &::before {
+    content: '';
+    inline-size: 1.75rem;
+    block-size: 0.5rem;
+    border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+    background: var(--color-border-strong);
+  }
+
+  // The drip tray.
+  &::after {
+    content: '';
+    position: absolute;
+    inset-block-end: 0.25rem;
+    inline-size: 70%;
+    block-size: 0.35rem;
+    border-radius: var(--radius-full);
+    background: var(--color-border-strong);
+  }
+}
+
+// Coffee that runs into the cup. Only visible while it runs.
+.stream {
+  position: absolute;
+  inset-block: 0.5rem 1rem;
+  inline-size: 0.25rem;
+  border-radius: var(--radius-full);
+  background: var(--color-warning);
+  opacity: 0;
+}
+
+.cup {
+  position: absolute;
+  inset-block-end: 0.6rem;
+  inline-size: 1.9rem;
+  block-size: 1.9rem;
+  border: 2px solid var(--color-text-muted);
+  border-block-start: 0;
+  border-radius: 0 0 0.6rem 0.6rem;
+  background: var(--color-surface);
+
+  // The coffee in the cup.
+  i {
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: 0;
+    block-size: 80%;
+    border-radius: 0 0 0.45rem 0.45rem;
+    background: var(--color-warning);
+    transform-origin: bottom;
+  }
+
+  // The handle.
+  &::after {
+    content: '';
+    position: absolute;
+    inset-block-start: 0.3rem;
+    inset-inline-end: -0.6rem;
+    inline-size: 0.55rem;
+    block-size: 0.85rem;
+    border: 2px solid var(--color-text-muted);
+    border-inline-start: 0;
+    border-radius: 0 0.4rem 0.4rem 0;
+  }
+}
+
+// Each step lights up after the one before it.
+$step-delay: calc(#{$first-step} + var(--order) * #{$step-gap});
+
+:global([data-motion='full']) {
+  // "Brewing…" comes within the first 0.35 s and stays until the result. Only a request has both.
+  .wait {
+    animation: working $settle linear backwards;
+  }
+
+  .wait + .message {
+    animation: appear 0.25s linear $settle backwards;
+  }
+
+  .screen[data-kind='filled'] .message {
+    animation: appear 0.25s linear $arrive backwards;
+  }
+
+  .step[data-result='pass'],
+  .step[data-result='fail'] {
+    animation: textUp 0.25s var(--ease-standard) $step-delay backwards;
+
+    .lamp {
+      animation: lightUp 0.25s var(--ease-standard) $step-delay backwards;
+    }
+  }
+
+  .step[data-result='fail'] .lamp {
+    animation:
+      lightUp 0.25s var(--ease-standard) $step-delay backwards,
+      shake 0.35s ease-in-out calc(#{$step-delay} + 0.25s);
+  }
+
+  .step[data-result='skip'] .lamp {
+    animation:
+      lightUp 0.25s var(--ease-standard) $step-delay backwards,
+      notReached 0.25s linear $step-delay backwards;
+  }
+
+  .cup {
+    animation: arrive 0.3s var(--ease-standard) $settle backwards;
+  }
+
+  .cup i {
+    animation: fill $fill-cup linear $settle backwards;
+  }
+
+  .stream {
+    animation: pour $fill-cup linear $settle;
+  }
+}
+
+// With reduced movement the same order of events remains, shown by fading only. The cup appears
+// full and nothing runs into it.
+:global([data-motion='reduced']) {
+  .wait {
+    animation: working $settle linear backwards;
+  }
+
+  .wait + .message {
+    animation: appear 0.25s linear $settle backwards;
+  }
+
+  .screen[data-kind='filled'] .message {
+    animation: appear 0.25s linear $arrive backwards;
+  }
+
+  // Until its turn, a lamp stays empty, so that the result does not show early.
+  .step[data-result='pass'],
+  .step[data-result='fail'] {
+    animation: fadeUp 0.25s linear $step-delay backwards;
+
+    .lamp {
+      animation: lampWaits 0.25s linear $step-delay backwards;
+    }
+  }
+
+  .step[data-result='skip'] .lamp {
+    animation:
+      lampWaits 0.25s linear $step-delay backwards,
+      notReached 0.25s linear $step-delay backwards;
+  }
+
+  .cup {
+    animation: appear 0.3s linear $settle backwards;
+  }
+}
+
+@keyframes working {
+  0% {
+    opacity: 0;
+  }
+
+  28%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+// Until its turn, a step looks like the empty lamp of a machine that waits.
+@keyframes lightUp {
+  from {
+    border-color: var(--color-border-strong);
+    background-color: var(--color-surface);
+    color: transparent;
+    scale: 0.7;
+  }
+}
+
+// The same empty lamp, without the movement.
+@keyframes lampWaits {
+  from {
+    border-color: var(--color-border-strong);
+    background-color: var(--color-surface);
+    color: transparent;
+  }
+}
+
+// A step that the machine did not get to looks like any other empty lamp until its turn has passed.
+// Then the border turns dashed and the dash appears.
+@keyframes notReached {
+  from {
+    border-style: solid;
+    color: transparent;
+  }
+}
+
+@keyframes textUp {
+  from {
+    color: var(--color-text-muted);
+    font-weight: normal;
+  }
+}
+
+@keyframes fadeUp {
+  from {
+    color: var(--color-text-muted);
+    font-weight: normal;
+    opacity: 0.4;
+  }
+}
+
+@keyframes shake {
+  25%,
+  75% {
+    transform: translateX(-0.2rem);
+  }
+
+  50% {
+    transform: translateX(0.2rem);
+  }
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    translate: 0 0.4rem;
+  }
+}
+
+@keyframes fill {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+@keyframes pour {
+  from,
+  to {
+    opacity: 1;
+  }
+}

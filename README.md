@@ -6,14 +6,15 @@
 
 ObjectVerse shows every event in four ways at once: as a picture, as a sentence, as a table and as code. Learners predict first, then try it, then go back in time to see why. It works in English and Arabic, with the keyboard alone, and without any movement.
 
-> **State: version 0.2, in progress.** Two lessons are complete, _Classes and objects_ and _Encapsulation_. Their texts are drafts: no instructor and no translator has reviewed them yet, and the app says so. The project is not online.
+> **State: version 0.3, in progress.** Three lessons are complete: _Classes and objects_, _Encapsulation_ and _Abstraction_. Their texts are drafts: no instructor and no translator has reviewed them yet, and the app says so. The project is not online.
 
 ## What works today
 
-- **Two complete lessons** of nine steps each: prediction, experiment, terms, code, time travel, a new example and a quiz with explanations. Each one links to the next
+- **Three complete lessons** of nine steps each: prediction, experiment, terms, code, time travel, a new example and a quiz with explanations. Each one links to the next
 - **_Classes and objects_** with a car workshop: up to four independent cars, refusals that give a reason, and a new example with phones
 - **_Encapsulation_** with a bank: a cash box whose balance anybody can write, a cash machine that checks every request before it pays out, and a prepaid meter as a new example
-- **A timeline** in both lessons that goes back to every moment
+- **_Abstraction_** with two coffee machines: a bean machine and a capsule machine with the same buttons, housings that can be made transparent, a program that breaks when the machine changes, and a light switch with three bulbs as a new example
+- **A timeline** in every lesson that goes back to every moment
 - **Two kinds of explanation,** _Real life_ and _Developer_, and code in Python and TypeScript
 - **English and Arabic,** including the layout from right to left
 - **Light and dark theme,** three text sizes, full, reduced or no animation
@@ -27,7 +28,11 @@ ObjectVerse shows every event in four ways at once: as a picture, as a sentence,
 | --- | --- |
 | ![The cash box shows a balance of −1,100 and the rule it breaks: below zero. The cash machine refused to pay out 600: of its three checks, the first passed, the second failed, and the third was not asked](tests/visual/baselines/linux-arm64/bank-desktop.png) | ![The bank in Arabic, mirrored, in the dark theme](tests/visual/baselines/linux-arm64/bank-ar-dark-desktop.png) |
 
-**Not there yet:** the other lessons of modules 2 and 3, the other 17 modules, accounts, more languages, a code editor, 3D. See the [roadmap](ROADMAP.md).
+| The capsule machine refused a program that calls its steps | In Arabic and dark, the bean machine with an empty tank |
+| --- | --- |
+| ![Two coffee machines with transparent housings. The bean machine made a cup and has water for 2 more. The capsule machine says "No step called grind": a program called the steps of its inside, stopped at its first line, and nothing changed](tests/visual/baselines/linux-arm64/coffee-desktop.png) | ![The coffee machines in Arabic, mirrored, in the dark theme. The bean machine refuses a fourth cup because its tank is empty: grind and heat are ticked, the pump is crossed](tests/visual/baselines/linux-arm64/coffee-ar-dark-desktop.png) |
+
+**Not there yet:** the other lessons of modules 2 to 4, the other 16 modules, accounts, more languages, a code editor, 3D. See the [roadmap](ROADMAP.md).
 
 ## Run it
 
@@ -76,7 +81,7 @@ flowchart LR
 One simulation decides, and every view only shows the recorded step. The views cannot contradict each other.
 
 - React 19, TypeScript, Vite, Sass, Zustand, i18next, Motion. No server.
-- The rules of the cars and the bank are a package without any screen code: [`packages/simulation-engine`](packages/simulation-engine/src)
+- The rules of the cars, the bank and the coffee machines are a package without any screen code: [`packages/simulation-engine`](packages/simulation-engine/src)
 - The lessons are data, not code: [`content/lessons`](content/lessons)
 - Read more in the [architecture overview](docs/architecture/overview.md), in the 19 [decisions](docs/decisions/README.md), and in [how this code uses the ideas it teaches](docs/architecture/patterns.md)
 
@@ -84,22 +89,22 @@ One simulation decides, and every view only shows the recorded step. The views c
 
 | Problem | Solution |
 | --- | --- |
-| An animation can look right and teach something false | The same actions run in the simulation, in the Python class and in the TypeScript class. A test for the [cars](packages/language-adapters/test/parity.test.ts) and one for the [bank](packages/language-adapters/test/bank-parity.test.ts) compare every result |
+| An animation can look right and teach something false | The same actions run in the simulation, in the Python class and in the TypeScript class. Tests for the [cars](packages/language-adapters/test/parity.test.ts), the [bank](packages/language-adapters/test/bank-parity.test.ts) and the [coffee machines](packages/language-adapters/test/coffee-parity.test.ts) compare every result |
 | Time travel must show what really was, not a guess | Each step keeps a complete, frozen state. Saving stores only the actions and replays them ([decision](docs/decisions/0004-timeline.md)) |
-| A picture excludes people who cannot see it | Every step is also a sentence, a table and a transcript. The [keyboard test](tests/e2e/keyboard.spec.ts) completes the whole first lesson and uses the bank without a pointer |
+| A picture excludes people who cannot see it | Every step is also a sentence, a table and a transcript. The [keyboard test](tests/e2e/keyboard.spec.ts) completes the whole first lesson and uses the bank and the coffee machines without a pointer |
 | Arabic runs from right to left, code from left to right | The layout follows the language, code and timeline keep their direction ([how](docs/architecture/internationalization.md)) |
 
 ## Quality, measured
 
-On December 21, 2026, on one Mac, and the pictures also in the Linux container of CI. Details and limits are in the [report of phase 2](docs/reviews/phase-2-encapsulation-report.md).
+On December 22, 2026, on one Mac, and the pictures also in the Linux container of CI. Details and limits are in the [report of the third lesson](docs/reviews/phase-2-abstraction-report.md).
 
 |  | Result |
 | --- | --- |
-| Unit and component tests | 469, with 99.6% of all lines and 96.1% of all branches |
-| Browser tests | 127 in Chromium, Firefox and WebKit |
-| Pictures compared | 54 on macOS and 54 on Linux |
-| Lighthouse | 100 in all four categories, in the laboratory, for the start page and the first lesson. Not measured for the bank |
-| Size of the first page | 255 KiB in English, 343 KiB in Arabic |
+| Unit and component tests | 588, with 99.6% of all lines and 96.6% of all branches |
+| Browser tests | 141 in Chromium, Firefox and WebKit |
+| Pictures compared | 70 on macOS and 70 on Linux |
+| Lighthouse | 100 in all four categories, in the laboratory, for the start page and the first lesson. Not measured for the bank and the coffee machines |
+| Size of the first page | 256 KiB in English, 344 KiB in Arabic |
 | Accessibility | Automatic checks for WCAG 2.2 AA find nothing. Tests by people are [still open](docs/accessibility/manual-checklists.md) |
 
 ## Find your way

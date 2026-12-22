@@ -10,3 +10,7 @@ export * from './bank.ts';
 export * from './bank-code.ts';
 export * from './bank-narration.ts';
 export * from './prepaid-meter.ts';
+export * from './coffee.ts';
+export * from './coffee-code.ts';
+export * from './coffee-narration.ts';
+export * from './light-switch.ts';

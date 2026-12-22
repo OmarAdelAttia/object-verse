@@ -84,6 +84,39 @@ Every factual statement of the open lessons with the passage that supports it. P
 | A refused method returns `False` | Real code might raise an exception instead. Module 13 compares both |
 | The browser shows a simulation of the code | The _Code_ tab says so. No learner code and no Python runs in the browser |
 
+## Lesson 4.1: Abstraction
+
+| # | Claim | Where in the lesson | Source and section | Check | Reviewer, date, status |
+| --- | --- | --- | --- | --- | --- |
+| 1 | Abstraction reduces complexity by hiding the technical details of a system behind a simpler interface | Concept _Abstraction_, quiz question 1 | Mozilla, [MDN Glossary: Abstraction](https://developer.mozilla.org/en-US/docs/Glossary/Abstraction) | Read | none, draft |
+| 2 | The methods of an object form its interface with the outside world. A class that implements an interface promises a behavior, and the compiler checks this contract when the program is built | Concepts _Interface_, _Contract_ and _Implementation_ | Oracle, [What Is an Interface?](https://docs.oracle.com/javase/tutorial/java/concepts/interface.html) | Read | none, draft |
+| 3 | A Python class keeps a protocol when it has all members of the protocol. It does not have to name the protocol | Concept _Interface_, mix-up, step 6 part _Contract_ | Python Software Foundation, [PEP 544](https://peps.python.org/pep-0544/), Subtyping relationships with other types, Explicitly declaring implementation. The PEP calls itself a historical document | Read | none, draft |
+| 4 | Python does not check type hints while the program runs. Protocols are meant for static type checkers | Concept _Interface_, mix-up | Python Software Foundation, [`typing`](https://docs.python.org/3/library/typing.html#typing.Protocol), the note of the introduction, `Protocol` and `@runtime_checkable` | Read | none, draft |
+| 5 | In TypeScript, `implements` only checks that the class can be treated as the interface. It changes nothing in the class | Concept _Interface_, mix-up, step 6 part _Bean machine_ | Microsoft, [TypeScript handbook](https://www.typescriptlang.org/docs/handbook/2/classes.html#implements-clauses), implements Clauses, Cautions | Read | none, draft |
+| 6 | TypeScript compares types by their members, which is called structural typing, so a class fits an interface also without `implements` | Concept _Interface_, mix-up | Microsoft, [TypeScript handbook, Type Compatibility](https://www.typescriptlang.org/docs/handbook/type-compatibility.html) | Read | none, draft |
+| 7 | A class that keeps a contract has to do what the contract promises. Operations with the right names are not enough | Concept _Contract_, step 8 with the smart bulb, the rule of step 8, recap | B. Liskov, [Data Abstraction and Hierarchy](https://www.cs.tufts.edu/~nr/cs257/archive/barbara-liskov/data-abstraction-and-hierarchy.pdf), OOPSLA '87 Addendum, 1987, p. 25, 3.3 Type Hierarchy: operations of the right names and signatures are not enough, they must also do the same things | Read in a scanned copy, because doi:10.1145/62138.62141 could not be opened by an automated request | none, draft |
+| 8 | A contract says what each operation needs from the code that calls it, its client, and what the operation does | Concepts _Contract_ and _Client_ | eiffel.org, [Design by Contract](https://www.eiffel.org/doc/eiffel/ET-_Design_by_Contract_%28tm%29%2C_Assertions_and_Exceptions), Design by Contract basics, Preconditions | Read | none, draft |
+| 9 | Each module hides a design decision that is likely to change, behind an interface that reveals as little as possible | Concepts _Implementation hiding_ and _Level of abstraction_ | D. L. Parnas, [On the Criteria To Be Used in Decomposing Systems into Modules](https://doi.org/10.1145/361598.361623), 1972, The Criteria (p. 1056) and Conclusion (p. 1058) | Read in a scanned copy, because the publisher refuses automated requests | none, draft |
+| 10 | In Python a leading underscore makes a name private only by convention, so `_pierce()` can still be called | Concept _Implementation hiding_, step 6 part _Private steps_, second analogy limit | Python Software Foundation, [Python tutorial 9.6](https://docs.python.org/3/tutorial/classes.html#private-variables) | Read | none, draft |
+| 11 | A `#` method of a TypeScript class cannot be named outside the class, and JavaScript itself enforces it | Concept _Implementation hiding_, step 6 part _Private steps_, second analogy limit | Mozilla, [MDN, Private elements](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes/Private_elements) | Read | none, draft |
+| 12 | Python raises `AttributeError` when a line calls a method that the object does not have, and only when that line runs | Quiz question 4, _Code_ tab | Python Software Foundation, [Built-in Exceptions, AttributeError](https://docs.python.org/3/library/exceptions.html#AttributeError) · [`coffee-parity.test.ts`](../../packages/language-adapters/test/coffee-parity.test.ts) runs such a call in Python | Read, run | none, draft |
+| 13 | TypeScript refuses such a call before the program runs, with error TS2339, and JavaScript throws a `TypeError` | Quiz question 4, _Code_ tab | [`coffee-parity.test.ts`](../../packages/language-adapters/test/coffee-parity.test.ts) asks the TypeScript compiler. The type check of the examples expects the error in `quiz-missing-step.ts`, and the program prints `TypeError` when it runs | Run | none, draft |
+| 14 | Every program prints exactly the output shown under it | Steps 6, 8 and 9 | [`examples.test.ts`](../../packages/language-adapters/test/examples.test.ts) runs all six programs in both languages | Run | none, draft |
+| 15 | The classes in the lesson behave like the animation | Workbench, _Code_ tab | [`coffee-parity.test.ts`](../../packages/language-adapters/test/coffee-parity.test.ts) gives the same requests to the simulation and to both classes in both languages, and compares the water and the order of the steps | Run | none, draft |
+| 16 | Abstraction and encapsulation answer different questions: what users see, and how the data and rules behind it stay safe | Concept _Abstraction_, mix-up, quiz question 7, interview | Our wording, built on claim 1 and on claim 1 of lesson 3.1. Sources use both words in overlapping ways. A reviewer should agree or disagree | Open | none, draft |
+| 17 | The advice in "When is an abstraction worth it?" | Step 6 | Design judgment: an interface for a class with one way of working and no reason for a second adds a layer, and a contract must not hide what users need. A reviewer should agree or disagree | Open | none, draft |
+
+### Deliberate simplifications
+
+| In the lesson | In reality |
+| --- | --- |
+| A machine brews with three steps | Real machines have many more parts and sensors. The classes grind, heat and pump nothing, they only count the water. The lesson says so |
+| A full tank holds water for 3 cups | An invented number, so that a tank is empty after a few presses |
+| One machine, one inside | In code one interface can have many implementations at the same time. The lesson says so |
+| `brew()` returns `False` when the tank is empty | Real code might raise an exception instead. Module 13 compares both |
+| The smart bulb ignores every first, third and fifth switch-on | An invented fault, so that the broken promise shows at the first try |
+| The browser shows a simulation of the code | The _Code_ tab says so. No learner code and no Python runs in the browser |
+
 ## Adding or changing a claim
 
 1. Open the page and read the passage.

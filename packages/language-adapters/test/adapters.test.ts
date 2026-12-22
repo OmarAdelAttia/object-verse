@@ -93,6 +93,25 @@ describe('assignments', () => {
   });
 });
 
+describe('calls of a method that the object does not offer', () => {
+  const call = { kind: 'call', name: 'capsules', method: 'grind', values: [] } as const;
+
+  it('are written like any other call', () => {
+    expect(getLanguageAdapter('python').write(call)).toBe('capsules.grind()');
+    expect(getLanguageAdapter('typescript').write(call)).toBe('capsules.grind();');
+  });
+
+  it('say how each language refuses them', () => {
+    const missing = { ...call, isMissing: true } as const;
+    expect(getLanguageAdapter('python').write(missing)).toBe(
+      'capsules.grind()  # raises AttributeError',
+    );
+    expect(getLanguageAdapter('typescript').write(missing)).toBe(
+      'capsules.grind(); // error TS2339: property does not exist',
+    );
+  });
+});
+
 describe('names and literals', () => {
   it('follows each language convention', () => {
     const [python, typescript] = PROGRAMMING_LANGUAGES;
@@ -194,6 +213,13 @@ describe('syntax coloring', () => {
       'plain:;',
     ]);
     expect(kinds('python', 'raise ValueError("no")')[0]).toBe('keyword:raise');
+    expect(kinds('typescript', 'export class BeanMachine implements CoffeeMachine {')).toContain(
+      'keyword:implements',
+    );
+    expect(kinds('typescript', 'export interface CoffeeMachine {').slice(0, 2)).toEqual([
+      'keyword:export',
+      'keyword:interface',
+    ]);
   });
 
   it('keeps unusual characters intact', () => {

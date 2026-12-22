@@ -2,6 +2,7 @@ import type { Locator, Page } from '@playwright/test';
 import {
   BankDriver,
   changeOneCar,
+  CoffeeDriver,
   expect,
   LESSON,
   LESSON_CHUNK,
@@ -66,6 +67,33 @@ test.describe('pages', () => {
       await bank.ask('صندوق النقود', 'اسحب', '1200');
       await bank.ask('الصرّاف الآلي', 'اسحب', '600');
       await expect(page).toHaveScreenshot(`bank-ar-dark-${size}.png`, { fullPage: true });
+    });
+  }
+
+  // Behind open housings: a coffee from the bean machine, then the steps of the bean machine
+  // tried on the capsule machine, which stops at the first one.
+  for (const size of ['phone', 'tablet', 'desktop'] as const) {
+    test(`the coffee machines in a ${size} window`, async ({ page, coffee }) => {
+      await setSize(page, size);
+      await withPreferences(page, { theme: 'light', motion: 'off' });
+      await coffee.open('experiment');
+      await coffee.seeInside.click();
+      await coffee.use('Bean machine', 'Brew');
+      await coffee.use('Capsule machine', 'By hand');
+      await expect(page).toHaveScreenshot(`coffee-${size}.png`, { fullPage: true });
+    });
+  }
+
+  // A bean machine that is asked once more than its tank allows.
+  for (const size of ['phone', 'desktop'] as const) {
+    test(`the coffee machines in dark Arabic in a ${size} window`, async ({ page }) => {
+      const coffee = new CoffeeDriver(page, 'ar');
+      await setSize(page, size);
+      await withPreferences(page, { theme: 'dark', motion: 'off' });
+      await coffee.open('experiment', 'ar');
+      await coffee.seeInside.click();
+      await coffee.use('آلة الحبوب', 'حضّر', 4);
+      await expect(page).toHaveScreenshot(`coffee-ar-dark-${size}.png`, { fullPage: true });
     });
   }
 });
@@ -151,6 +179,38 @@ test.describe('states', () => {
     await expect(page).toHaveScreenshot('meter.png', { fullPage: true });
   });
 
+  // The end state of the bean machine after "By hand" (storyboard 11). The pictures of the pages
+  // show the capsule machine after it.
+  test('the steps of the bean machine called from outside, in developer mode', async ({
+    page,
+    coffee,
+  }) => {
+    // The program and the class make the machines taller than the workshop.
+    await page.setViewportSize({ width: 1360, height: 1700 });
+    await withPreferences(page, { theme: 'dark', motion: 'off', mode: 'developer' });
+    await coffee.open('experiment');
+    await coffee.seeInside.click();
+    await coffee.use('Capsule machine', 'capsules.brew()');
+    await coffee.use('Bean machine', 'By hand');
+    // The caption grows, which would leave the pointer resting on another button.
+    await page.mouse.move(0, 0);
+    await expect(coffee.workshop).toHaveScreenshot('coffee-developer.png');
+  });
+
+  test('a bulb that keeps the promise of the switch, and one that breaks it', async ({
+    page,
+    coffee,
+  }) => {
+    await withPreferences(page, { theme: 'light', motion: 'off' });
+    await coffee.open('transfer');
+    const switches = page.getByRole('button', { name: 'Switch', exact: true });
+    await page.getByRole('button', { name: 'LED bulb', exact: true }).first().click();
+    await switches.first().click();
+    await page.getByRole('button', { name: 'Smart bulb', exact: true }).click();
+    await switches.last().click();
+    await expect(page).toHaveScreenshot('switch.png', { fullPage: true });
+  });
+
   test('the display settings', async ({ page, lesson }) => {
     await withPreferences(page, { theme: 'light', motion: 'off' });
     await openPage(page, '/en/roadmap');
@@ -233,6 +293,56 @@ test.describe('storyboard', () => {
     for (const time of [300, 700, 1100, 1500, 2000]) {
       await freezeAt(page, time);
       await expect(machine).toHaveScreenshot(`cash-machine-${time}ms.png`, { animations: 'allow' });
+    }
+  });
+
+  test('the bean machine brews a coffee behind its open housing', async ({ page, coffee }) => {
+    await coffee.open('machines');
+    await coffee.seeInside.click();
+    await coffee.use('Bean machine', 'Brew');
+    const machine = coffee.pictureOf('Bean machine');
+    // The screen is drawn with the step, so every animation of the step exists from here on.
+    await expect(machine.getByText('Your coffee')).toBeAttached();
+    for (const time of [200, 700, 1000, 1500, 2000]) {
+      await freezeAt(page, time);
+      await expect(machine).toHaveScreenshot(`coffee-machine-${time}ms.png`, {
+        animations: 'allow',
+      });
+    }
+  });
+});
+
+// With reduced movement, every lamp stays empty until its turn, as it does with full movement. The
+// first frame comes before the first turn, the second while the second lamp lights up.
+test.describe('storyboard with reduced movement', () => {
+  test.beforeEach(({ page }) => withPreferences(page, { theme: 'light', motion: 'reduced' }));
+
+  test('the cash machine checks in the same order', async ({ page, bank }) => {
+    await bank.open('experiment');
+    await bank.ask('Cash machine', 'Take out', '600');
+    const machine = bank.workshop
+      .getByRole('group', { name: 'Cash machine', exact: true })
+      .filter({ hasNot: page.getByRole('button') });
+    await expect(machine.getByText('Take out 600')).toBeVisible();
+    for (const time of [300, 800]) {
+      await freezeAt(page, time);
+      await expect(machine).toHaveScreenshot(`cash-machine-reduced-${time}ms.png`, {
+        animations: 'allow',
+      });
+    }
+  });
+
+  test('the bean machine runs its steps in the same order', async ({ page, coffee }) => {
+    await coffee.open('machines');
+    await coffee.seeInside.click();
+    await coffee.use('Bean machine', 'Brew');
+    const machine = coffee.pictureOf('Bean machine');
+    await expect(machine.getByText('Your coffee')).toBeAttached();
+    for (const time of [200, 800]) {
+      await freezeAt(page, time);
+      await expect(machine).toHaveScreenshot(`coffee-machine-reduced-${time}ms.png`, {
+        animations: 'allow',
+      });
     }
   });
 });

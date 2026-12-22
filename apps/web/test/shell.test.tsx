@@ -153,12 +153,16 @@ describe('the roadmap', () => {
   it('lists every module and opens only the ones that exist', async () => {
     await renderApp('/en/roadmap');
     expect(screen.getAllByRole('heading', { level: 2 })).toHaveLength(19);
-    expect(screen.getAllByText('Planned')).toHaveLength(17);
+    expect(screen.getAllByText('Planned')).toHaveLength(16);
     expect(
       screen
         .getAllByRole('link', { name: 'Open the lesson' })
         .map((link) => link.getAttribute('href')),
-    ).toEqual(['/en/learn/classes-and-objects', '/en/learn/encapsulation']);
+    ).toEqual([
+      '/en/learn/classes-and-objects',
+      '/en/learn/encapsulation',
+      '/en/learn/abstraction',
+    ]);
   });
 
   it('shows how far a learner has come', async () => {

@@ -119,6 +119,10 @@
 
   h2 {
     font-size: var(--text-lg);
+
+    // A term such as "Implementation" can be wider than the card in very large text. It is then
+    // hyphenated where the language of the page allows it, and broken anywhere where it does not.
+    hyphens: auto;
   }
 
   small {

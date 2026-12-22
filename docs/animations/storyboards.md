@@ -1,6 +1,6 @@
 # Motion system and storyboards
 
-Movement in ObjectVerse explains something, or it is not there. This page holds the rules, the storyboards of everything that moves in versions 0.1 and 0.2, and the outlines for what comes next.
+Movement in ObjectVerse explains something, or it is not there. This page holds the rules, the storyboards of everything that moves in versions 0.1 to 0.3, and the outlines for what comes next.
 
 ## Rules
 
@@ -188,7 +188,7 @@ The lesson _Encapsulation_. Its pictures move with CSS keyframes that the record
 | Code synchronization | In developer mode the slip shows the call, such as `account.withdraw(600)`, and the code tab marks the part of the class that ran: `withdraw`, `deposit`, or `balance` for an assignment |
 | Narration or captions | The sentence of the step, for example _Refused: the cash machine pays at most 500 at once, and 600 is more. Its balance stays 100._ |
 | Text equivalent | The caption, the result of each check for screen readers (_passed_, _failed_, _not checked_), the state table and the transcript |
-| Reduced-motion alternative | The same order of events by fading only. The checks fade in one after another, and the notes appear or fade away without moving |
+| Reduced-motion alternative | The same order of events by fading only. The checks fade in one after another, and each lamp stays empty until its turn. The notes appear or fade away without moving |
 | Performance budget | CSS only. Ends by itself after 1.85 s |
 
 ### 8. The cash box takes everything
@@ -227,24 +227,84 @@ The lesson _Encapsulation_. Its pictures move with CSS keyframes that the record
 | Reduced-motion alternative | The readings change without movement |
 | Performance budget | CSS only. Ends by itself after 0.4 s |
 
+## Storyboards of version 0.3
+
+The lesson _Abstraction_. Like the bank, its pictures move with CSS keyframes that the recorded step starts ([ADR 0015](../decisions/0015-animation.md)), and each request ends by itself within two seconds, so the coffee machines have no button that stops movement (rule 3). Making the housing transparent is a choice of the view: it records nothing, changes no state and completes no task.
+
+### 10. The same button, two insides
+
+| Field |  |
+| --- | --- |
+| Educational objective | Whoever uses a machine needs its contract and nothing else: _Brew_ gives a cup, or says no when the tank is empty. The inside differs from machine to machine and can stay hidden |
+| Initial state | Two machines side by side, each with water for 3 cups. Their fronts look alike: a screen that says _Ready_, a closed housing, a spout and a gauge with three marks. The housing is closed |
+| Final state | Accepted: a cup stands under the spout, the gauge shows one cup less, and the screen says _Your coffee_. Refused: no cup, the screen says _The tank is empty_, and the gauge stays at 0. With a transparent housing, a window shows three steps, each with a lamp: _grind_, _heat_ and _pump_ in the bean machine, _pierce_, _heat_ and _pump_ in the capsule machine |
+| Learner action | Presses _Brew_ for either machine. Presses _See inside_ to make both housings transparent, and again to close them. Every button stays enabled, also with an empty tank, because the refusal belongs to the contract |
+| State transitions | `brew` of `BeanMachine` and `CapsuleMachine`. Each runs its own three steps in order. Only the pump needs water: with an empty tank it returns false, `brew` returns false, and nothing changes |
+| Timeline | 0 to 0.35 s the screen changes to _Brewing…_. The lamps light up at 0.45, 0.70 and 0.95 s, and a failed pump shakes 0.25 s after it lights. At 1.25 s the result appears on the screen and the gauge drops. The cup appears and fills until 1.85 s. _Fill_ runs no step: at 0.35 s the screen says _Tank full_, and the gauge fills up within 0.4 s |
+| Camera direction | Fixed, from the front, both machines at the same height, so that they can be compared at every step. The window replaces the closed front panel in the same place, so nothing else moves when the housing changes |
+| Easing | The standard curve. The shake is ease-in-out |
+| Code synchronization | In developer mode the name plate shows `beans: BeanMachine`, the program gains `beans.brew()`, and the code tab marks `brew` of the class that ran |
+| Narration or captions | The sentence of the step names what a user sees, not the steps: _The bean machine made a cup of coffee. Water for 2 more cups is left._ or _The capsule machine made no coffee, because its tank is empty._ |
+| Text equivalent | The caption, the screen, the state table with the water of both machines, and the transcript. With a transparent housing, each lamp also says its result to screen readers: _done_, _failed_ or _not reached_ |
+| Reduced-motion alternative | The same order of events by fading only. The lamps fade in one after another, and each stays empty until its turn. The cup appears without moving, and the gauge changes without sliding |
+| Performance budget | CSS only. Ends by itself after 1.85 s |
+| Frames to record | 0.2, 0.7, 1.0, 1.5 and 2.0 s of the bean machine with a transparent housing |
+
+### 11. Steps called from outside
+
+| Field |  |
+| --- | --- |
+| Educational objective | A program that calls the steps of one machine depends on how that machine works. It works with this machine and fails with another one, while a program that only presses _Brew_ works with both |
+| Initial state | As in storyboard 10. The plate below the bean machine shows its three steps as keys that anybody can press. The plate below the capsule machine shows a lock: its steps are private |
+| Final state | Bean machine: the same result as _Brew_, and the three keys have lit up one after another. Capsule machine: a crossed key _grind_ appears on its plate, the screen says _No step called grind_, and nothing else changes |
+| Learner action | Presses _By hand_ for either machine. The step _Predict_ asks what will happen before the capsule machine is tried |
+| State transitions | `by-hand` calls `grind`, `heat` and `pump` of the machine, one after another, because the program was written for the bean machine. On the capsule machine the first call fails: Python raises an `AttributeError` when the line runs, and TypeScript reports error TS2339 before the program runs. Nothing runs and nothing changes |
+| Timeline | The keys light up at 0.45, 0.70 and 0.95 s, together with the lamps inside when the housing is transparent. On the capsule machine the crossed key appears at 0.45 s and shakes at 0.70 s. The screen shows the result at 1.25 s |
+| Camera direction | As in storyboard 10 |
+| Easing | The standard curve. The shake is ease-in-out |
+| Code synchronization | The program gains three lines, `beans.grind()`, `beans.heat()` and `beans.pump()`, and the code tab marks the public steps of `BeanMachine`. On the capsule machine it gains one line, `capsules.grind()`, with a comment that says how the language refuses it, and the code tab marks the private steps of `CapsuleMachine` |
+| Narration or captions | _The program did the three steps of the bean machine itself: grind, heat and pump. The bean machine made a cup of coffee._ or _The program stopped at its first line: the capsule machine has no step called grind. Nothing changed._ |
+| Text equivalent | The caption, each key with its name and result for screen readers, the state table and the transcript |
+| Reduced-motion alternative | The keys and lamps fade in one after another. The crossed key appears without shaking |
+| Performance budget | CSS only. Ends by itself after 1.85 s |
+| Frames to record | The end state of both machines after _By hand_ |
+
+### 12. A switch and three bulbs
+
+| Field |  |
+| --- | --- |
+| Educational objective | A switch keeps working when the bulb behind it is exchanged, as long as every bulb keeps the promise of the switch |
+| Initial state | A switch, set to off, and a lamp with a filament bulb. Below them: _The light is off._ |
+| Final state | The switch is on and the bulb glows. With the smart bulb of the second part, the switch can be on while the light stays off, and the sentence says that this bulb breaks the promise of the switch |
+| Learner action | Presses the switch, a button that stays pressed, and picks a bulb: filament or LED, and in the second part also the smart bulb |
+| State transitions | `flip` turns the switch on or off. A bulb lights while the switch is on, except the smart bulb, which ignores every first, third and fifth switch-on. A new bulb is screwed in with the switch off |
+| Timeline | The glow fades in within 0.25 s |
+| Camera direction | Fixed, from the front of the switch and the lamp |
+| Easing | The standard curve |
+| Code synchronization | The statement that ran stands beside the buttons, such as `bulb.light(True)` or `bulb = LedBulb()`. After both answers the complete program follows |
+| Narration or captions | The sentence below the lamp. It is a status message, so a screen reader announces it while the focus stays on the button |
+| Text equivalent | The sentence, the pressed state of the switch and the chosen bulb |
+| Reduced-motion alternative | The glow appears without fading |
+| Performance budget | CSS only. Ends by itself after 0.25 s |
+| Frames to record | The smart bulb with the switch on and the light off |
+
 ## How the storyboards are checked
 
 | Question | Check |
 | --- | --- |
-| Does every frame look as planned? | Fifteen frames are reference pictures: five each of storyboards 1, 2 and 7. A test stops the animation at exactly that millisecond |
+| Does every frame look as planned? | Twenty-four frames are reference pictures: five each of storyboards 1, 2, 7 and 10, and two each of storyboards 7 and 10 with reduced movement, before the first turn and while the second lamp lights up. A test stops the animation at exactly that millisecond. The end states that storyboards 11 and 12 ask for are pictures of their own: each coffee machine after _By hand_, and both light switches |
 | Does the picture show the right state? | One object feeds the picture, the table, the code and the sentence, and tests compare them |
 | Does it stop? | One test counts the frames that our script asks for with a parked, a driving and a paused car. Another one pauses both demonstrations on the start page and compares pictures |
 | Does the lesson work without it? | The complete journey of each lesson runs a second time with animation off |
 
 ## Outlines of the planned experiences
 
-Each becomes a complete storyboard before it is built. The outline fixes the question, because a picture without one turns into decoration. The first outline, the bank machine, became storyboards 7 to 9.
+Each becomes a complete storyboard before it is built. The outline fixes the question, because a picture without one turns into decoration. The bank machine became storyboards 7 to 9, and the coffee machine storyboards 10 to 12.
 
 | Experience | Question of the learner | What the learner does | The moment that has to be visible |
 | --- | --- | --- | --- |
 | Inheritance, vehicles | What does a truck get from _Vehicle_, and what does it add? | Builds a car, a motorcycle and a truck, and starts them | The constructor of the base class runs before the rest of the subclass, and an overridden method replaces the inherited one |
 | Polymorphism, checkout | How does one line of code do four different things? | Pays the same bill by card, cash, wallet and transfer | The same call leads to a different method, depending on the object |
-| Abstraction, coffee machine | What do I have to know to use something? | Presses one button, then makes the housing transparent | The button stays the same while the inside is exchanged |
 | Object relationships, assembly laboratory | What happens to the parts when the whole disappears? | Dissolves a team, demolishes a house | The rooms go with the house, and the players stay |
 | Memory visualizer | Where does a variable point? | Assigns, copies and drops references | An arrow moves and the object does not. An object without arrows becomes unreachable |
 | SOLID refactoring | Why is this code hard to change? | Makes one change before and after the refactoring | The number of touched classes shrinks while the tests stay green |

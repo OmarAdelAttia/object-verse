@@ -2,7 +2,7 @@
 
 An everyday picture opens the door to an idea, and then it starts to mislead. Every lesson therefore says where its analogy ends. This list is the starting point for lesson authors.
 
-**State:** Draft. The analogies of modules 2 and 3, classes and objects and encapsulation, are used in lessons so far. An instructor has not reviewed the list.
+**State:** Draft. The analogies of modules 2 to 4, classes and objects, encapsulation and abstraction, are used in lessons so far. An instructor has not reviewed the list.
 
 **How to use it**
 
@@ -20,7 +20,7 @@ An everyday picture opens the door to an idea, and then it starts to mislead. Ev
 | Method | Starting a car | Every car contains its own starter. Objects of one class normally share the code and differ only in their data | Ringing a phone, flipping a light switch |
 | Constructor | Configuring a vehicle while it is made | A factory works for hours, and people see half-finished cars. A constructor finishes before anybody else gets the object. In Python, the object already exists when `__init__` runs | Filling in a new library card, setting up a new phone |
 | Encapsulation | An open cash box beside a cash machine (ATM) that checks every request before it changes anything | Steel protects a cash machine from thieves. Private data only protects an object from careless code, and in Python it is just a naming convention. A real cash machine is only a window to an account that the bank keeps elsewhere, while in the lesson the machine is the account. The rules of the lesson are simplified: no overdraft, fees or daily limits | A prepaid electricity meter, which the lesson uses for its transfer question. A vending machine |
-| Abstraction | Operating a coffee machine | One machine has one inside. One interface can have many unrelated implementations at the same time | A steering wheel, a light switch on the wall |
+| Abstraction | Two coffee machines with the same buttons, a bean machine and a capsule machine, whose housings can be made transparent | One machine has one inside. One interface can have many unrelated implementations at the same time. The housing of a real machine is hard to open, while in Python nothing stops a program from calling `_pierce()`. The steps only stand for real work: the classes only count the water | A light switch on the wall, which the lesson uses for its transfer question. A steering wheel |
 | Inheritance | Different types of vehicles sharing behavior | Everyday categories only describe. Inheritance also couples: a change in the base class reaches every subclass | Kinds of bank accounts, kinds of tickets |
 | Polymorphism | Paying through different payment methods | A cashier sees which card it is. The calling code does not know and should not ask | "Play" on a song, a film or a podcast. "Print" for a photo or a letter |
 | Interface | A standardized electrical socket | A socket also guarantees the voltage. Most language interfaces check names and types, not whether the behavior is right | A menu that all branches of a restaurant share, a driving license category |

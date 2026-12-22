@@ -2,7 +2,7 @@
 
 19 modules lead from a first variable to software architecture. This document says what each module teaches, what learners can do afterwards and how that is checked.
 
-**State:** The first lessons of modules 2 and 3 are open. Everything else is planned and not written yet.
+**State:** The first lessons of modules 2, 3 and 4 are open. Everything else is planned and not written yet.
 
 The app reads the module list from [`content/curriculum/modules.json`](../../content/curriculum/modules.json). Tests check that it has 19 modules, that every prerequisite exists and that no prerequisites form a circle. If this document and that file disagree, the file is right.
 
@@ -187,7 +187,7 @@ Phase 2 (first lesson open, the others planned) · Beginner · Builds on module 
 
 ## Module 4: Abstraction
 
-Phase 2 · Beginner · Builds on module 3
+Phase 2 (first lesson open, the others planned) · Beginner · Builds on module 3
 
 **Goal:** Say what something does without saying how.
 
@@ -198,16 +198,17 @@ Phase 2 · Beginner · Builds on module 3
 - choose between an interface and an abstract class for a described case and defend the choice,
 - find the detail that a leaky abstraction lets through, and name the consequence.
 
-| Lesson | Topics |
-| --- | --- |
-| 4.1 One button | Contracts, implementation hiding, appropriate abstraction levels |
-| 4.2 Promises | Interfaces, protocols, pure virtual functions |
-| 4.3 Half finished on purpose | Abstract classes, abstract methods, interface versus abstract class |
-| 4.4 When the inside leaks out | Abstract data types, leaky abstractions, abstraction versus encapsulation |
+| Lesson | Topics | State |
+| --- | --- | --- |
+| 4.1 Abstraction | Contracts, interfaces, implementation hiding, clients, appropriate abstraction levels. First look at protocols and interfaces | Open, draft |
+| 4.2 Promises | Interfaces, protocols, pure virtual functions | Planned |
+| 4.3 Half finished on purpose | Abstract classes, abstract methods, interface versus abstract class | Planned |
+| 4.4 When the inside leaks out | Abstract data types, leaky abstractions, abstraction versus encapsulation | Planned |
 
-- **Experience:** A coffee machine with an optional view of its inside.
-- **Assessment:** The learner swaps the machine behind the button. The client code has to keep working.
-- **Starting points:** [Python `abc`](https://docs.python.org/3/library/abc.html), [Python protocols](https://typing.python.org/en/latest/spec/protocol.html), Liskov 1987 ([doi:10.1145/62138.62141](https://doi.org/10.1145/62138.62141)).
+- **Experience:** A bean machine beside a capsule machine, each with water for 3 cups. Both keep the same contract: _Brew_ gives a cup or says no when the tank is empty, and _Fill_ fills the tank. _See inside_ makes both housings transparent, and the learner sees that each machine runs different steps. A program that calls the steps of the bean machine itself works there and stops at its first line on the capsule machine.
+- **Assessment:** Prediction about the steps of the bean machine tried on the capsule machine. Two transfer questions about a light switch: the learner exchanges the bulb behind the switch and finds that nothing changes for its user, then meets a smart bulb that breaks the promise of the switch. Seven quiz questions.
+- **Language notes:** Python names the contract with a `Protocol`, TypeScript with an `interface`. Neither needs a class to name it. Python finds a missing method only when the line runs, TypeScript before the program runs.
+- **Starting points:** The sources of lesson 4.1 are in the [claim table](claims-and-sources.md#lesson-41-abstraction). For the others: [Python `abc`](https://docs.python.org/3/library/abc.html), [Python protocols](https://typing.python.org/en/latest/spec/protocol.html), Liskov 1987 ([doi:10.1145/62138.62141](https://doi.org/10.1145/62138.62141)).
 
 ## Module 5: Inheritance
 

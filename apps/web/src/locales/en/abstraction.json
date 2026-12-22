@@ -1,0 +1,65 @@
+{
+  "objects": {
+    "beans": "Bean machine",
+    "capsules": "Capsule machine"
+  },
+  "steps": {
+    "grind": "Grind",
+    "heat": "Heat",
+    "pump": "Pump",
+    "pierce": "Pierce"
+  },
+  "stage": {
+    "water": "{count, plural, =0 {Tank empty} one {Water for {shown} cup} other {Water for {shown} cups}}",
+    "inside": "{object, select, beans {Inside the bean machine} other {Inside the capsule machine}}",
+    "result": {
+      "pass": "done",
+      "fail": "failed",
+      "skip": "not reached"
+    },
+    "screen": {
+      "brewing": "Brewing…",
+      "ready": "Ready",
+      "coffee": "Your coffee",
+      "no-water": "The tank is empty",
+      "no-such-step": "No step called {step, select, grind {grind} heat {heat} pump {pump} other {pierce}}",
+      "filled": "Tank full"
+    },
+    "publicSteps": "Steps anybody can call",
+    "privateSteps": "Its steps are private",
+    "missing": "does not exist"
+  },
+  "controls": {
+    "seeInside": "See inside",
+    "brew": "Brew",
+    "fill": "Fill",
+    "by-hand": "By hand"
+  },
+  "state": {
+    "caption": "Water in both coffee machines at this step",
+    "water": "Water",
+    "cups": "{count, plural, =0 {none} one {{shown} cup} other {{shown} cups}}"
+  },
+  "narration": {
+    "opened": "Both machines start with a full tank: water for {count, plural, one {{shown} cup} other {{shown} cups}} each.",
+    "brewed": "The {target, select, beans {bean machine} other {capsule machine}} made a cup of coffee. {count, plural, =0 {Its tank is now empty.} one {Water for {shown} more cup is left.} other {Water for {shown} more cups is left.}}",
+    "empty": "The {target, select, beans {bean machine} other {capsule machine}} made no coffee, because its tank is empty.",
+    "by-hand": "The program did the three steps of the {target, select, beans {bean machine} other {capsule machine}} itself: grind, heat and pump.",
+    "no-such-step": "The program stopped at its first line: the {target, select, beans {bean machine} other {capsule machine}} has no step called {step, select, grind {grind} heat {heat} pump {pump} other {pierce}}. Nothing changed.",
+    "filled": "The tank of the {target, select, beans {bean machine} other {capsule machine}} was filled. It holds water for {count, plural, one {{shown} cup} other {{shown} cups}} again.",
+    "full-already": "The tank of the {target, select, beans {bean machine} other {capsule machine}} was full already. Nothing changed."
+  },
+  "switch": {
+    "label": "Light switch and lamp",
+    "switch": "Switch",
+    "bulbs": "Bulb in the lamp",
+    "bulb": {
+      "filament": "Filament bulb",
+      "led": "LED bulb",
+      "smart": "Smart bulb"
+    },
+    "off": "The light is off.",
+    "lit": "The switch is on, and the {bulb, select, filament {filament bulb} led {LED bulb} other {smart bulb}} gives light.",
+    "broken": "The switch is on, but the smart bulb gives no light. It breaks the promise of the switch."
+  }
+}

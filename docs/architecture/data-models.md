@@ -73,9 +73,25 @@ classDiagram
     +balance: number
     +history: number[]
   }
+  class CoffeeEngine
+  class CoffeeState {
+    +beans: MachineSnapshot
+    +capsules: MachineSnapshot
+  }
+  class MachineSnapshot {
+    +water: number
+  }
+  class CoffeeOutcome {
+    +status: accepted or refused
+    +target: CoffeeObject
+    +ran: MachineStep[]
+    +reason: no-water or no-such-step
+    +failed: MachineStep
+  }
   SimulationEngine <|.. CarFactoryEngine
   SimulationEngine <|.. ReferenceLabEngine
   SimulationEngine <|.. BankEngine
+  SimulationEngine <|.. CoffeeEngine
   Timeline --> "1" SimulationEngine : asks
   Timeline *-- "1..*" TimelineStep : records
   CarFactoryEngine ..> Car : builds and calls
@@ -83,15 +99,20 @@ classDiagram
   BankEngine ..> BankAccount : builds and calls
   BankEngine ..> LedgerSnapshot : changes the cash box directly
   BankAccount ..> LedgerSnapshot : hands out
+  CoffeeEngine ..> CoffeeState : counts the water
+  CoffeeEngine ..> CoffeeOutcome : names the steps
+  CoffeeState *-- "2" MachineSnapshot
 ```
 
 The bank keeps two ledgers of the same shape. The account is rebuilt with `BankAccount.restore` and changes only through its methods. The cash box is a plain snapshot that the engine changes without asking any rule, which is the point of the lesson.
+
+The coffee machines keep only their water. Which steps a machine runs, and which of them other code may call, are fixed rules of the engine (`MACHINE_STEPS`, `HAS_PUBLIC_STEPS`) and not state. The outcome therefore names the steps that ran and, after a refusal, the step that failed: the pump of an empty tank, or a step that the machine does not offer. An accepted outcome holds the water before and after, an accepted fill of a full tank holds the same number twice.
 
 Everything in a step is read-only. A new action creates a new step and a new timeline.
 
 ## Saved on the device
 
-One entry for the preferences and one for each lesson, in the local storage of the browser. A finished lesson _Classes and objects_ needed about 750 bytes in version 0.1.0, and every further action about 40. Version 2 adds about 90 bytes for the round and the counts of changes. The entry of the bank has not been measured.
+One entry for the preferences and one for each lesson, in the local storage of the browser. A finished lesson _Classes and objects_ needed about 750 bytes in version 0.1.0, and every further action about 40. Version 2 adds about 90 bytes for the round and the counts of changes. The entries of the bank and of the coffee machines have not been measured.
 
 **`objectverse.preferences`**
 

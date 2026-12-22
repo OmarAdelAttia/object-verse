@@ -1,0 +1,627 @@
+{
+  "schemaVersion": 2,
+  "id": "abstraction",
+  "locale": "en",
+  "review": {
+    "content": "draft",
+    "translation": "original"
+  },
+  "title": "Abstraction",
+  "question": "What do you have to know to use something?",
+  "summary": "Use two coffee machines through the same buttons, look inside them, and find out which program breaks when the machine changes.",
+  "minutes": 20,
+  "objectives": [
+    "Tell what the users of a class have to know from what may stay hidden.",
+    "Name the contract of a class: its operations and what each one promises, also when it cannot work.",
+    "Explain why code that uses only a contract works with every class that keeps it, and code that calls the inside does not.",
+    "Read a protocol in Python or an interface in TypeScript, and two classes that keep it.",
+    "Tell abstraction and encapsulation apart."
+  ],
+  "prerequisites": [
+    "Real life view: none. The lessons Classes and objects and Encapsulation help.",
+    "Developer view: classes, methods and private data, as in the lessons Classes and objects and Encapsulation."
+  ],
+  "steps": {
+    "machines": {
+      "navLabel": "Meet the two",
+      "title": "Two machines, one button",
+      "realLife": [
+        "Here are two coffee machines. From the front they look alike: a **Brew** button, a **Fill** button and a gauge that shows how much water is left. A full tank holds water for three cups.",
+        "Make a coffee with each of them. You do not need to know what happens inside, and nobody asks you to."
+      ],
+      "developer": [
+        "Two classes, `BeanMachine` and `CapsuleMachine`, keep the same contract: a read-only `water`, `brew()` and `fill()`. In Python the contract is the protocol `CoffeeMachine`. In TypeScript it is the interface `CoffeeMachine`, and both classes say `implements CoffeeMachine`.",
+        "Call `brew()` on each object. It returns `True` when a cup came out, `true` in TypeScript. That is all a user of either class needs to know."
+      ],
+      "tasks": [
+        {
+          "id": "brew-beans",
+          "label": "Make a coffee with the bean machine"
+        },
+        {
+          "id": "brew-capsules",
+          "label": "Make a coffee with the capsule machine"
+        }
+      ]
+    },
+    "inside": {
+      "navLabel": "Look inside",
+      "title": "Look inside",
+      "realLife": [
+        "Press **See inside**. The housings turn into windows, and you can watch what each machine does when you press **Brew**. The bean machine grinds beans, heats the water and pumps it. The capsule machine pierces a capsule, heats and pumps. Two different insides behind the same button.",
+        "The bean machine has one more thing: its three steps are on the outside, so anybody can press them one by one. Do that once, and make a coffee **by hand**."
+      ],
+      "developer": [
+        "Switch on **See inside** and call `brew()` again. `BeanMachine.brew()` calls `grind()`, `heat()` and `pump()`. `CapsuleMachine.brew()` calls three steps of its own, and they are private.",
+        "The steps of `BeanMachine` are public. Write the program by hand: call `grind()`, `heat()` and `pump()` yourself. The cup is the same, but your program now knows how this one machine works."
+      ],
+      "tasks": [
+        {
+          "id": "by-hand-beans",
+          "label": "Make a coffee by hand with the bean machine"
+        }
+      ]
+    },
+    "predict": {
+      "navLabel": "Predict",
+      "title": "Make a prediction",
+      "realLife": [
+        "You made a coffee with the steps of the bean machine: grind, heat, pump. Now you try exactly the same steps on the capsule machine.",
+        "Decide before you watch. A wrong guess is useful too, because it shows you what to look for."
+      ],
+      "developer": [
+        "The program that called `grind()`, `heat()` and `pump()` now gets the capsule machine. Its first line is `capsules.grind()`.",
+        "Decide before you run it: what will happen?"
+      ]
+    },
+    "experiment": {
+      "navLabel": "Experiment",
+      "title": "Test the promise",
+      "realLife": [
+        "A button promises something. **Brew** promises a cup, or a clear no when there is no water left. Brew with both machines until a tank is empty, then fill it.",
+        "Watch what both machines do when the water runs out. They work differently inside, but they keep the same promise."
+      ],
+      "developer": [
+        "The contract says: `brew()` uses one cup of water and returns true, or it returns false and changes nothing when `water` is 0. `fill()` fills the tank.",
+        "Check it with both classes. A client that only uses the contract can rely on it, whichever machine it gets."
+      ],
+      "tasks": [
+        {
+          "id": "empty-beans",
+          "label": "Brew with the bean machine until it makes no coffee"
+        },
+        {
+          "id": "empty-capsules",
+          "label": "Do the same with the capsule machine"
+        },
+        {
+          "id": "refill",
+          "label": "Fill an empty tank"
+        }
+      ]
+    },
+    "concepts": {
+      "navLabel": "Name the ideas",
+      "title": "Give the ideas their names",
+      "realLife": [
+        "You have already used every idea on this page. Here are the words programmers have for them."
+      ],
+      "developer": [
+        "Each term has a plain explanation, a formal definition and the place where it appears in this lesson."
+      ]
+    },
+    "code": {
+      "navLabel": "Read the code",
+      "title": "The same idea in code",
+      "realLife": [
+        "Here are both machines, written for a computer. You do not have to memorize anything. Press a button and see which lines light up."
+      ],
+      "developer": [
+        "The contract comes first: `CoffeeMachine` lists what every coffee machine offers. Each class then keeps it in its own way. `BeanMachine` shows its steps. `CapsuleMachine` keeps them private: `_pierce` in Python, `#pierce` in TypeScript.",
+        "Switch between Python and TypeScript whenever you like. Both machines stay as they are."
+      ]
+    },
+    "replay": {
+      "navLabel": "Replay it",
+      "title": "Go back in time",
+      "realLife": [
+        "Everything you did was recorded. Press **Play** to watch it again, or move one step at a time.",
+        "Stop at a cup from each machine: from the outside, both were the same press of the same button. Then find the moment when the steps by hand failed on the capsule machine."
+      ],
+      "developer": [
+        "The timeline keeps the complete state after every call. Moving through it does not undo or repeat anything. It only chooses which recorded state to show.",
+        "Compare the program at a `brew()` of each machine with the program by hand. Which lines would have to change if the bean machine were replaced?"
+      ],
+      "tasks": [
+        {
+          "id": "step-back",
+          "label": "Go back at least one step"
+        },
+        {
+          "id": "step-forward",
+          "label": "Move forward again"
+        }
+      ]
+    },
+    "transfer": {
+      "navLabel": "Try a new example",
+      "title": "The same idea with a light switch",
+      "realLife": [
+        "A switch on the wall turns a lamp on and off. Whoever presses it does not need to know which bulb is in the lamp, or how the bulb makes light.",
+        "Press the switch, then change the bulb and press it again."
+      ],
+      "developer": [
+        "The switch is a client of the protocol `Bulb`, which has one method: `light(power)`. It returns whether the bulb gives light.",
+        "`FilamentBulb` and `LedBulb` work differently inside and keep the same promise. Press the switch, then change the bulb."
+      ]
+    },
+    "quiz": {
+      "navLabel": "Check yourself",
+      "title": "Check yourself",
+      "realLife": [
+        "Seven short questions. Afterwards you get an explanation for every answer, including the ones you did not choose. Repeat it as often as you like."
+      ],
+      "developer": [
+        "Seven short questions, two of them about running code. Afterwards you get an explanation for every answer, including the ones you did not choose."
+      ]
+    }
+  },
+  "workbench": {
+    "title": "Coffee machines",
+    "clear": "Start again with full tanks",
+    "emptyProgram": "Nothing has been brewed yet. Both machines were created with a full tank."
+  },
+  "prediction": {
+    "question": "The steps of the bean machine, tried on the capsule machine…",
+    "options": [
+      {
+        "id": "coffee",
+        "label": "Make a coffee, just as on the bean machine",
+        "feedback": "The program stopped at its first line. It asks for grind, and the capsule machine has no step with that name. It pierces capsules, and it lets nobody call its steps."
+      },
+      {
+        "id": "stops",
+        "label": "Stop at the first step, because the capsule machine has no step called grind",
+        "feedback": "You were right. The program was written for the inside of the bean machine. The capsule machine works differently, so nothing happened."
+      },
+      {
+        "id": "pierces",
+        "label": "Pierce a capsule instead, because that means the same",
+        "feedback": "A program does exactly what it says. It asked for grind, and nothing translates that into pierce. Only **Brew** means the right thing on both machines."
+      },
+      {
+        "id": "not-sure",
+        "label": "I am not sure",
+        "feedback": "The program stopped at its first line, because the capsule machine has no step called grind. Nothing happened."
+      }
+    ],
+    "correct": "stops",
+    "reveal": "Try it on the capsule machine"
+  },
+  "concepts": [
+    {
+      "id": "abstraction",
+      "term": "Abstraction",
+      "englishTerm": "Abstraction",
+      "simple": "Showing only what somebody needs to use a thing, and keeping how it works out of the way.",
+      "formal": "A way to reduce complexity that hides the technical details of a system behind a simpler interface, so that its users depend on what it does and not on how.",
+      "here": "Two buttons and a gauge. Grinding, piercing and pumping stay inside.",
+      "mixUp": "Abstraction is not the same as encapsulation. Abstraction decides what users see. Encapsulation protects the data and rules behind it. Both machines have the same abstraction, and only the capsule machine hides its steps.",
+      "sources": ["mdn-abstraction"]
+    },
+    {
+      "id": "interface",
+      "term": "Interface",
+      "englishTerm": "Interface",
+      "simple": "The part of a thing that its users touch: the buttons, not the pump.",
+      "formal": "The operations through which other code uses an object. A class can promise to offer a named set of them: a protocol in Python, an interface in TypeScript.",
+      "here": "`CoffeeMachine`: `water`, `brew()` and `fill()`.",
+      "mixUp": "Neither language needs a class to name its protocol or interface. Type checkers compare the members, which is called structural typing. Python does not check type hints while the program runs, and `implements` only asks the TypeScript compiler to check the class.",
+      "sources": [
+        "java-interface",
+        "python-protocols",
+        "python-typing",
+        "typescript-implements",
+        "typescript-compatibility"
+      ]
+    },
+    {
+      "id": "contract",
+      "term": "Contract",
+      "englishTerm": "Contract",
+      "simple": "A promise between a thing and its users: what they may ask for, and what they get.",
+      "formal": "What a class promises to the outside world: which operations it offers, what each one needs and what each one does. A class that keeps it has to behave as promised, not only offer the right names.",
+      "here": "`brew()` makes a cup and returns true. When the tank is empty, it returns false and changes nothing.",
+      "mixUp": "A compiler checks names and types. Whether an operation does what it promises is up to the class, and only tests can show it.",
+      "sources": ["java-interface", "eiffel-contracts", "liskov-1987"]
+    },
+    {
+      "id": "implementation",
+      "term": "Implementation",
+      "englishTerm": "Implementation",
+      "simple": "How one particular thing does what the contract promises.",
+      "formal": "The code of a class that fulfils an interface: its private data and the steps behind its public operations. One interface can have many implementations.",
+      "here": "Grind, heat and pump in the bean machine. Pierce, heat and pump in the capsule machine.",
+      "mixUp": "The implementations of one interface need nothing in common inside. They only have to keep the same contract.",
+      "sources": ["java-interface", "typescript-implements"]
+    },
+    {
+      "id": "implementation-hiding",
+      "term": "Implementation hiding",
+      "englishTerm": "Implementation hiding",
+      "simple": "Keeping the steps out of reach, so that no user can come to depend on them.",
+      "formal": "Keeping the internal operations of a class from other code, so that they can change without affecting it. Parnas describes the general idea as information hiding: each module hides a design decision that is likely to change.",
+      "here": "The capsule machine keeps its steps private, so your program could not depend on them.",
+      "mixUp": "Hiding the steps is what lets the capsule machine change them later. The bean machine cannot rename `grind` any more without breaking the program that calls it.",
+      "sources": ["parnas-1972", "python-private", "mdn-private"]
+    },
+    {
+      "id": "client",
+      "term": "Client",
+      "englishTerm": "Client",
+      "simple": "Any code that uses an object.",
+      "formal": "Code that calls the public operations of an object. A client that uses only the contract works with every class that keeps it.",
+      "here": "Your program: `beans.brew()` and `capsules.brew()`, or the function `serve` in the code step.",
+      "mixUp": "Here a client is not a customer and not a computer in a network. It is the code on the other side of the interface.",
+      "sources": ["eiffel-contracts", "liskov-1987"]
+    },
+    {
+      "id": "abstraction-level",
+      "term": "Level of abstraction",
+      "englishTerm": "Level of abstraction",
+      "simple": "How much detail a description leaves in.",
+      "formal": "The amount of detail that an interface shows. The right level shows everything its users need and as little as possible beyond that.",
+      "here": "**Brew** is the right level for somebody who wants coffee. Grind, heat and pump are the right level inside the machine. The water has to stay visible, because users fill the tank.",
+      "mixUp": "More abstraction is not always better. A machine that also hid its water would leave its users guessing why no cup came.",
+      "sources": ["parnas-1972", "mdn-abstraction"]
+    }
+  ],
+  "analogyLimits": {
+    "intro": "A coffee machine is a helpful picture, but it is not the whole truth.",
+    "points": [
+      "One real machine has one inside. In code, one interface can have many implementations at the same time, written by people who never met.",
+      "The housing of a real machine is hard to open. In Python nothing stops a program from calling `_pierce()` anyway, because the underscore is only a convention. The `#pierce` of TypeScript cannot be reached from outside.",
+      "The steps here only stand for real work. The classes grind, heat and pump nothing. They only count the water."
+    ]
+  },
+  "code": {
+    "parts": [
+      {
+        "id": "contract",
+        "label": "Contract",
+        "text": "What every coffee machine offers, and nothing else: the water, read-only, and the two buttons. It contains no code that runs. Python calls it a protocol, TypeScript an interface."
+      },
+      {
+        "id": "bean-machine",
+        "label": "Bean machine",
+        "text": "Keeps its water private and shows it read-only, and `fill` fills the tank. In TypeScript, `implements CoffeeMachine` asks the compiler to check that the class keeps the contract."
+      },
+      {
+        "id": "bean-brew",
+        "label": "Brew with beans",
+        "text": "The button of the contract. It runs the three steps of this machine in their order and returns what the pump says."
+      },
+      {
+        "id": "bean-steps",
+        "label": "Public steps",
+        "text": "Grind, heat and pump. They are public, so any code can call them, and a program that does is tied to this machine. Only the pump has a rule: no water, no cup."
+      },
+      {
+        "id": "capsule-machine",
+        "label": "Capsule machine",
+        "text": "The same first part as the bean machine: private water, shown read-only, and `fill`."
+      },
+      {
+        "id": "capsule-brew",
+        "label": "Brew with capsules",
+        "text": "The same button with a different inside: pierce instead of grind."
+      },
+      {
+        "id": "capsule-steps",
+        "label": "Private steps",
+        "text": "The same kind of steps, out of reach. In Python `_pierce` is private by convention. In TypeScript `#pierce` cannot be called from outside the class. The class can change its steps without breaking any program."
+      }
+    ],
+    "example": {
+      "program": "serve",
+      "intro": "A function that knows only the contract. It fills an empty tank and brews, with either machine. The output below was produced by running this program."
+    },
+    "pitfall": {
+      "title": "A common mistake: hiding what users need",
+      "intro": "This machine hides even its water, and its brew says nothing. Both calls look the same from outside, but only the first one made coffee.",
+      "wrong": {
+        "program": "hidden-water-wrong",
+        "label": "Hides the water and the result"
+      },
+      "right": {
+        "program": "hidden-water-right",
+        "label": "Shows the water and says whether it worked"
+      },
+      "explanation": "An abstraction hides how something works, not what its users need to use it. Whoever calls `brew` has to know whether a cup came out and when to fill the tank. Leave that out, and every user starts guessing, or looks inside after all."
+    }
+  },
+  "whenToUse": {
+    "title": "When is an abstraction worth it?",
+    "gains": [
+      "Code that uses only the contract works with every class that keeps it, also with classes written later.",
+      "A class can change how it works inside without breaking the code that uses it."
+    ],
+    "costs": [
+      "One more name to read and keep up to date: the contract beside its classes.",
+      "A wrong contract is expensive. When it leaves out what users need, every user works around it."
+    ],
+    "use": [
+      "Several classes do the same job in different ways, like the two machines.",
+      "You expect the inside to change, or you want to test a client with a simple stand-in."
+    ],
+    "avoid": [
+      "An interface for a class that has only one way of working, and no reason for a second, adds a layer that nobody needs.",
+      "Do not hide what users need to know, such as the water in the tank."
+    ]
+  },
+  "transfer": {
+    "parts": [
+      {
+        "id": "swap",
+        "title": "Change the bulb",
+        "intro": "Press the switch with each bulb, then answer.",
+        "question": "The filament bulb is replaced by an LED. What changes for the person at the switch?",
+        "options": [
+          {
+            "id": "nothing",
+            "label": "Nothing: the switch still turns the light on and off",
+            "feedback": "Right. The switch only asks the bulb for light. How the bulb makes it stays inside the bulb."
+          },
+          {
+            "id": "learn",
+            "label": "They have to learn how an LED makes light",
+            "feedback": "Nobody needs that to use a switch. That is exactly what the switch hides."
+          },
+          {
+            "id": "new-switch",
+            "label": "They need a new switch",
+            "feedback": "The switch only asks for light. Every bulb that keeps that promise fits."
+          }
+        ],
+        "correct": "nothing"
+      },
+      {
+        "id": "promise",
+        "title": "A bulb that breaks the promise",
+        "intro": "The lamp now also takes a smart bulb. Try it with the switch.",
+        "question": "The smart bulb does not light every time it is switched on. What is wrong?",
+        "options": [
+          {
+            "id": "breaks",
+            "label": "The bulb breaks the promise of the switch, so users now have to know which bulb is in the lamp",
+            "feedback": "Right. A different inside is fine. A different promise breaks every user of the switch."
+          },
+          {
+            "id": "fine",
+            "label": "Nothing. It is just a different bulb",
+            "feedback": "A different inside is fine, a different promise is not. Pressing the switch no longer means light."
+          },
+          {
+            "id": "switch",
+            "label": "The switch has to change",
+            "feedback": "The switch works with every bulb that keeps its promise. The bulb is the one that has to change."
+          },
+          {
+            "id": "learn",
+            "label": "Users should learn how smart bulbs work",
+            "feedback": "Then the switch no longer hides anything, and every user depends on the bulb."
+          }
+        ],
+        "correct": "breaks"
+      }
+    ],
+    "rule": "Code that uses only a contract keeps working when the object behind it is exchanged, **as long as every object keeps the promise of the contract**. A different inside is fine. A different promise breaks every user, even when all the names are right.",
+    "program": "bulbs"
+  },
+  "quiz": [
+    {
+      "id": "purpose",
+      "concept": "abstraction",
+      "question": "What does an abstraction give the people who use a thing?",
+      "options": [
+        {
+          "id": "need",
+          "label": "What they need to use it, and nothing more",
+          "feedback": "Correct. Users see two buttons and the water. How the coffee is made stays out of their way."
+        },
+        {
+          "id": "inside",
+          "label": "A view of everything inside",
+          "feedback": "That is what the window of the lesson does. An abstraction does the opposite: users can work without looking inside."
+        },
+        {
+          "id": "security",
+          "label": "Protection against attackers",
+          "feedback": "An abstraction keeps details out of the way. It is no security measure."
+        },
+        {
+          "id": "speed",
+          "label": "Faster programs",
+          "feedback": "An abstraction is about what users have to know, not about speed."
+        }
+      ],
+      "correct": "need"
+    },
+    {
+      "id": "swap-machine",
+      "concept": "client",
+      "question": "A program uses its machine only through `brew()`, `fill()` and `water`. The bean machine is replaced by a capsule machine. What has to change in the program?",
+      "options": [
+        {
+          "id": "creation",
+          "label": "Only the line that creates the machine",
+          "feedback": "Correct. The other lines use only the contract, which both machines keep."
+        },
+        {
+          "id": "nothing",
+          "label": "Nothing, not even the line that creates it",
+          "feedback": "The line that creates the machine names its class, so that line changes. Everything else stays."
+        },
+        {
+          "id": "every-brew",
+          "label": "Every line that calls brew()",
+          "feedback": "Both machines offer `brew()` with the same promise, so those lines stay as they are."
+        },
+        {
+          "id": "pierce",
+          "label": "The program has to learn to pierce capsules",
+          "feedback": "The capsule machine pierces by itself. The program never sees that step."
+        }
+      ],
+      "correct": "creation"
+    },
+    {
+      "id": "cups",
+      "concept": "contract",
+      "question": "What does this program print?",
+      "program": "quiz-cups",
+      "options": [
+        {
+          "id": "two-three",
+          "label": "2 3",
+          "feedback": "Correct. The bean machine makes both cups. The capsule machine has water for three, and its last two presses return false."
+        },
+        {
+          "id": "two-five",
+          "label": "2 5",
+          "feedback": "A tank holds water for three cups. After that, `brew()` returns false, and `cups` does not count it."
+        },
+        {
+          "id": "error",
+          "label": "2, then an error, because cups does not know the capsule machine",
+          "feedback": "`cups` only uses `brew()`, which the capsule machine offers too. It works with both."
+        },
+        {
+          "id": "zero",
+          "label": "0 0",
+          "feedback": "`brew()` returns true for every cup that came out, so `cups` counts them."
+        }
+      ],
+      "correct": "two-three"
+    },
+    {
+      "id": "missing-step",
+      "concept": "implementation-hiding",
+      "question": "What happens when this program runs?",
+      "program": "quiz-missing-step",
+      "options": [
+        {
+          "id": "refused",
+          "label": "The call fails, the program prints the name of the error, and then 3",
+          "feedback": "Correct. The capsule machine has no method `grind`. Python raises an `AttributeError` when the line runs. TypeScript reports an error before the program runs, and JavaScript throws a `TypeError`. The program catches it, and the tank is still full."
+        },
+        {
+          "id": "pierces",
+          "label": "The capsule machine pierces a capsule, and 2 is left",
+          "feedback": "Nothing translates `grind` into a step of the capsule machine. The call fails, and no water is used."
+        },
+        {
+          "id": "nothing-printed",
+          "label": "The program stops before it prints anything",
+          "feedback": "The program catches the error and goes on. It prints the name of the error and then 3."
+        }
+      ],
+      "correct": "refused"
+    },
+    {
+      "id": "too-detailed",
+      "concept": "abstraction-level",
+      "question": "A team writes the interface `CoffeeMachine` with the methods `grind()`, `heat()` and `pump()`. What is wrong with it?",
+      "options": [
+        {
+          "id": "one-machine",
+          "label": "It describes how the bean machine works, so the capsule machine cannot keep it honestly",
+          "feedback": "Correct. The contract is at the level of one implementation. Every other machine would have to pretend that it grinds."
+        },
+        {
+          "id": "nothing",
+          "label": "Nothing. More methods give users more control",
+          "feedback": "More methods also tie every user to more details. A capsule machine has nothing to grind."
+        },
+        {
+          "id": "private",
+          "label": "The methods should be private",
+          "feedback": "Nobody could call private methods of an interface. The problem is the level: these are steps, not what a user wants."
+        }
+      ],
+      "correct": "one-machine"
+    },
+    {
+      "id": "hidden-water",
+      "concept": "abstraction-level",
+      "question": "A coffee machine also hides its water, and its `brew()` returns nothing. What is the problem?",
+      "options": [
+        {
+          "id": "guessing",
+          "label": "Users cannot tell whether a cup came out, or when to fill the tank",
+          "feedback": "Correct. An abstraction hides how something works, not what its users need to use it."
+        },
+        {
+          "id": "none",
+          "label": "None. Hiding more is always better",
+          "feedback": "Hiding what users need makes a thing harder to use. The right level hides only what they can do without."
+        },
+        {
+          "id": "speed",
+          "label": "It makes the machine slower",
+          "feedback": "It changes what users can know, not the speed."
+        }
+      ],
+      "correct": "guessing"
+    },
+    {
+      "id": "vs-encapsulation",
+      "concept": "abstraction",
+      "question": "Which sentence tells abstraction and encapsulation apart?",
+      "options": [
+        {
+          "id": "right",
+          "label": "Abstraction decides what users see. Encapsulation keeps the data and rules behind it safe",
+          "feedback": "Correct. They often go together, but they answer different questions: what to show, and how to protect it."
+        },
+        {
+          "id": "same",
+          "label": "They are two words for the same thing",
+          "feedback": "Both machines have the same abstraction, two buttons and a gauge. Only one of them hides its steps."
+        },
+        {
+          "id": "languages",
+          "label": "Abstraction is for Python, encapsulation for TypeScript",
+          "feedback": "Both ideas exist in both languages, and in most others."
+        },
+        {
+          "id": "less-code",
+          "label": "Encapsulation means writing less code",
+          "feedback": "Encapsulation is about who may change data. It often means more methods, not less code."
+        }
+      ],
+      "correct": "right"
+    }
+  ],
+  "praise": "Every answer is correct. You can tell what a user needs to know from what may stay hidden.",
+  "interview": [
+    {
+      "question": "What is abstraction in object-oriented programming?",
+      "answer": "Abstraction means that the users of a class depend on what it does, not on how it does it. The class offers a contract, its public operations and what they promise, and keeps the details behind it. In Python a protocol can name such a contract, in TypeScript an interface. Code written against the contract works with every class that keeps it."
+    },
+    {
+      "question": "What is the difference between abstraction and encapsulation?",
+      "answer": "Abstraction decides what the users of a class see: the operations and what they promise. Encapsulation protects what is behind them, so that only the class changes its data and keeps its rules. A class can have a clear abstraction and still expose its inside, like the bean machine, whose steps are public."
+    },
+    {
+      "question": "Why should code depend on an interface instead of a concrete class?",
+      "answer": "Then every class that keeps the interface can be used without changing that code, and the classes behind it can change their inside. It also makes testing easier, because a simple stand-in can take the place of the real class. The interface has to describe behavior, not only names: a class with the right methods that does something else still breaks its users."
+    }
+  ],
+  "recap": [
+    "An abstraction shows what something does and keeps how it works out of the way.",
+    "A contract names what users may ask for and what they get, also when it cannot work, like brewing without water.",
+    "Code that uses only the contract works with every class that keeps it. Code that uses the inside works with one.",
+    "The right level shows what users need, such as the water, and nothing else. Every class behind it has to keep the same promise."
+  ]
+}

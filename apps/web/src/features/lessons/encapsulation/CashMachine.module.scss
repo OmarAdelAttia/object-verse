@@ -281,9 +281,14 @@ $check-delay: calc(#{$first-check} + var(--order) * #{$check-gap});
     animation: appear 0.25s linear $settle-machine backwards;
   }
 
+  // Until its turn, a lamp stays empty, so that the result does not show early.
   .check[data-result='pass'],
   .check[data-result='fail'] {
     animation: fadeUp 0.25s linear $check-delay backwards;
+
+    .lamp {
+      animation: lampWaits 0.25s linear $check-delay backwards;
+    }
   }
 
   .check[data-result='skip'] .lamp {
@@ -333,6 +338,15 @@ $check-delay: calc(#{$first-check} + var(--order) * #{$check-gap});
     background-color: var(--color-surface);
     color: transparent;
     scale: 0.7;
+  }
+}
+
+// The same empty lamp, without the movement.
+@keyframes lampWaits {
+  from {
+    border-color: var(--color-border-strong);
+    background-color: var(--color-surface);
+    color: transparent;
   }
 }
 

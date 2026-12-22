@@ -4,10 +4,34 @@ What changes for learners, instructors and developers. The format follows [Keep 
 
 ## 0.3.0 – not published yet
 
-Started on December 22, 2026, after the first push. A date follows when the version goes online.
+Started on December 21, 2026, after the first commit, with the lesson _Abstraction_, and finished on December 22. A date follows when the version goes online.
+
+### For learners
+
+- Lesson _Abstraction_ in nine steps and about 20 minutes: two machines, a look inside, prediction, experiment, terms, code, time travel, a new example with a light switch, quiz
+- Two coffee machines with the same buttons, a bean machine and a capsule machine. Both keep one contract: _Brew_ gives a cup or says no when the tank is empty, and _Fill_ fills the tank. _See inside_ makes both housings transparent and shows that each machine runs other steps
+- _By hand_ runs the steps of the bean machine from outside. On the capsule machine the same program stops at its first line, because that machine has no step called grind, and nothing changes
+- A light switch with three bulbs. A new bulb changes nothing for the person at the switch, until a smart bulb breaks its promise
+- Seven terms, where the comparison with coffee machines stops being true, when an abstraction is worth it, seven quiz questions with an explanation for every answer and three interview questions, in English and Arabic
+- With reduced movement, the lamps of the cash machine stay empty until their turn, as those of the coffee machines do. Before, a dimmed result showed early
+- With text twice the usual size on a phone, long words in headings break instead of running out of the page, and the buttons above code move to a new line
+
+### For instructors
+
+- Lesson 4.1 in the [review package](docs/curriculum/review-academic.md), with eleven questions, and in the [translation review](docs/curriculum/review-translation-ar.md), with its new terms and four more uncertain points
+- [Claims and sources](docs/curriculum/claims-and-sources.md#lesson-41-abstraction) of lesson 4.1: 17 statements, each with what was read, two of them open for a reviewer
+- The coffee machines as an [analogy](docs/curriculum/analogies.md), and where they stop being true
+- The texts of the lessons _Classes and objects_ and _Encapsulation_ did not change
 
 ### For developers
 
+- `CoffeeEngine`, the coffee machines and the light switch in `packages/simulation-engine`, with code and sentences for every step
+- A call of a step that an object does not have is a statement of its own (`isMissing`). Each adapter says how its language refuses it: Python while the program runs, TypeScript before
+- A parity test of the coffee machines: both classes in Python, in TypeScript and in the simulation, with the same requests. It also asks Python and the TypeScript compiler how they refuse a step of the capsule machine
+- Reference pictures of the coffee machines, the light switch and five frames of the bean machine, and two frames each of the cash machine and the bean machine with reduced movement: 70 for each platform
+- `pnpm budget` also checks the third lesson
+- Automatic accessibility checks in states of the coffee machines that only appear after an action. The keyboard test uses the coffee machines and the light switch without a pointer
+- [What the third lesson taught](docs/curriculum/lesson-format.md#what-the-third-lesson-taught): eight traps for the next lesson
 - CI also runs on every push to `develop`, `feature/**` and `fix/**`, so a branch is checked before it is merged, also without a pull request
 - Dependabot ignores TypeScript 6.1 and later until `typescript-eslint` accepts it ([ADR 0018](docs/decisions/0018-versions-and-supply-chain.md))
 - The test of a slow connection holds the scripts of the lesson until the loading notice was seen. WebKit on GitHub's runner had missed the notice twice in one run
