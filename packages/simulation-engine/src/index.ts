@@ -14,3 +14,7 @@ export * from './coffee.ts';
 export * from './coffee-code.ts';
 export * from './coffee-narration.ts';
 export * from './light-switch.ts';
+export * from './vehicles.ts';
+export * from './vehicle-code.ts';
+export * from './vehicle-narration.ts';
+export * from './tickets.ts';
