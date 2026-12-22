@@ -200,6 +200,18 @@ describe('the prediction of the bank', () => {
   });
 });
 
+describe('the quiz of the bank', () => {
+  it('writes the names of the code in its answers as code', async () => {
+    await renderApp(`${LESSON}/quiz`);
+    // The answer is read without the marks, and its name in the code looks like code.
+    const answer = screen.getByRole('radio', { name: '_balance in Python' });
+    const code = answer.closest('label')?.querySelector('code');
+    expect(code).toHaveTextContent('_balance');
+    expect(code).toHaveAttribute('dir', 'ltr');
+    expect(screen.queryByText(/`/)).toBeNull();
+  });
+});
+
 describe('the meter', () => {
   it('breaks its rule with set credit, and keeps it once set credit is gone', async () => {
     const { user } = await openStep('transfer');

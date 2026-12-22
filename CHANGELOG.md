@@ -2,6 +2,14 @@
 
 What changes for learners, instructors and developers. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org).
 
+## 0.4.0 – not published yet
+
+Started on December 22, 2026. A date follows when the version goes online.
+
+### For learners
+
+- Answers that name code show it as code. Three answers of the bank quiz showed their backticks, such as `` `_balance` in Python ``
+
 ## 0.3.0 – not published yet
 
 Started on December 21, 2026, after the first commit, with the lesson _Abstraction_, and finished on December 22. A date follows when the version goes online.

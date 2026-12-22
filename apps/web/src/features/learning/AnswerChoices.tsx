@@ -67,7 +67,9 @@ export function AnswerChoices({
                   onChange={() => onSelect(option.id)}
                   aria-describedby={isRevealed ? feedbackId : undefined}
                 />
-                <span>{option.label}</span>{' '}
+                <span>
+                  <RichText>{option.label}</RichText>
+                </span>{' '}
                 {isRevealed && <Verdict isCorrect={isCorrect} isSelected={isSelected} />}
               </label>
               {isRevealed && (
