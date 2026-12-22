@@ -1,5 +1,5 @@
 import english from '../../content/lessons/abstraction/en.json' with { type: 'json' };
-import { expect, test, withPreferences } from '../support/app.ts';
+import { expect, plain, test, withPreferences } from '../support/app.ts';
 
 for (const motion of ['full', 'off'] as const) {
   test(`a student uses two coffee machines through one contract and finds everything again after a reload, animation ${motion}`, async ({
@@ -160,7 +160,7 @@ for (const motion of ['full', 'off'] as const) {
       await coffee.press('Check my answers');
       await expect(page.getByRole('heading', { name: '7 of 7 correct' })).toBeFocused();
       for (const { feedback } of english.quiz.flatMap(({ options }) => options)) {
-        await expect(page.getByText(feedback.replaceAll(/[`*]/g, '')).first()).toBeVisible();
+        await expect(page.getByText(plain(feedback)).first()).toBeVisible();
       }
       await expect(page.getByText('9 of 9 steps done')).toBeVisible();
     });

@@ -1,5 +1,5 @@
 import english from '../../content/lessons/classes-and-objects/en.json' with { type: 'json' };
-import { expect, test, withPreferences } from '../support/app.ts';
+import { expect, plain, test, withPreferences } from '../support/app.ts';
 
 const TWO_CARS = ['Build a car', 'Build a car'] as const;
 
@@ -83,7 +83,7 @@ for (const motion of ['full', 'off'] as const) {
       await lesson.press('Check my answers');
       await expect(page.getByRole('heading', { name: '6 of 6 correct' })).toBeFocused();
       for (const { feedback } of english.quiz.flatMap(({ options }) => options)) {
-        await expect(page.getByText(feedback.replaceAll(/[`*]/g, '')).first()).toBeVisible();
+        await expect(page.getByText(plain(feedback)).first()).toBeVisible();
       }
       await expect(page.getByText('9 of 9 steps done')).toBeVisible();
     });
