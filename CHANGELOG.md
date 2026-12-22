@@ -2,6 +2,18 @@
 
 What changes for learners, instructors and developers. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org).
 
+## 0.3.0 – not published yet
+
+Started on December 22, 2026, after the first push. A date follows when the version goes online.
+
+### For developers
+
+- CI also runs on every push to `develop`, `feature/**` and `fix/**`, so a branch is checked before it is merged, also without a pull request
+- Dependabot ignores TypeScript 6.1 and later until `typescript-eslint` accepts it ([ADR 0018](docs/decisions/0018-versions-and-supply-chain.md))
+- The test of a slow connection holds the scripts of the lesson until the loading notice was seen. WebKit on GitHub's runner had missed the notice twice in one run
+- Component tests give a page four seconds to arrive instead of one. The first page of a test file also loads its modules, and a runner of GitHub needed more than a second for that
+- The history on GitHub starts with one commit that follows Conventional Commits, under the owner's name. The two commits of the first push are kept as the tag `backup/first-push-2026-12-21`, and the [first runs of CI](docs/deployment/github.md#the-first-run) are recorded
+
 ## 0.2.0 – not published yet
 
 Started on December 20, 2026, with the stabilization milestone. The lesson _Encapsulation_ followed on December 21. A date follows when the version goes online.

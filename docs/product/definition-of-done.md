@@ -36,8 +36,6 @@ The numbers behind this table are in the [report of phase 1](../reviews/phase-1-
 | Screen readers (NVDA, VoiceOver, TalkBack) | Needs a person who listens | Anybody with the [checklists](../accessibility/manual-checklists.md), best a daily user |
 | High contrast on Windows | No Windows computer was available. System colors were checked in Firefox | Anybody with Windows |
 | Real phones and tablets | No device was available. Sizes and touch were simulated | Owner |
-| CI on GitHub | Nobody has checked a run there yet. The workflow was checked with GitHub's parser, and its commands ran locally and in the Linux container of CI | Owner, after the force push |
-| Reference pictures on GitHub's runner | They were drawn in the pinned container of CI on a Mac. GitHub's arm64 runner has not compared them yet | Owner, with the first run |
 | Reaction time with real visitors (INP) | There are no visitors yet | After the launch |
 
 ## Human reviews

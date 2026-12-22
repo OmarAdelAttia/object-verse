@@ -6,10 +6,10 @@ Please do not describe a security problem in public before it is repaired.
 
 | Situation | Way |
 | --- | --- |
-| The project is on GitHub | Open the tab _Security_ of the repository and choose _Report a vulnerability_. Only the owner can read it |
-| It is not there yet (today) | Tell the owner directly |
+| The owner has switched on private vulnerability reporting | Open the tab _Security_ of the repository and choose _Report a vulnerability_. Only the owner can read it |
+| Until then (it was off on December 22, 2026) | Open an issue that asks the owner for a private way to report, without any detail of the problem |
 
-> **For the owner:** Switch on _private vulnerability reporting_ in the settings of the repository when you make it public. GitHub offers it for public repositories, and without it the first way does not exist ([GitHub settings](docs/deployment/github.md#settings-after-the-first-push)).
+> **For the owner:** The repository is public since December 21, 2026. Switch on _private vulnerability reporting_ in its settings. GitHub offers it for public repositories, and without it the first way does not exist ([GitHub settings](docs/deployment/github.md#settings-after-the-first-push)).
 
 Helpful: what an attacker could do, the steps to repeat it, browser and version. You will get an answer, but this is a small project and cannot promise a date.
 

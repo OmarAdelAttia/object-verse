@@ -2,7 +2,7 @@
 
 How the project becomes a repository on GitHub, and which settings it needs there.
 
-**State:** The owner created the repository on GitHub and pushed two commits on December 21, 2026. At the owner's request, the local history was then replaced by one commit that follows the rules below, and the branch `develop` was made from it. GitHub gets this history only with a force push that the owner allows. Nobody has checked yet whether CI ran there. The settings were read in GitHub's documentation on December 21, 2026.
+**State:** The owner created the repository on GitHub, public, and pushed two commits on December 21, 2026. With the owner's permission they were replaced on December 22 by one commit that follows the rules below. It carries the owner's name with an address of GitHub that keeps the e-mail private. The two old commits stay on GitHub as the tag `backup/first-push-2026-12-21`. CI has run there since December 21 ([results](#the-first-run)). The settings were read in GitHub's documentation on December 21, 2026. On December 22 no rule protected `main`, and private vulnerability reporting and the dependency graph were off. Only the owner can read the other settings.
 
 ## Decide first
 
@@ -63,7 +63,7 @@ git remote add origin git@github.com:<account>/<repository>.git
 git push -u origin main develop
 ```
 
-**Here, once:** GitHub still has the two commits of the first push. The local `main` replaced them, so a plain `git push` is refused. Only the owner decides about this, and then pushes with `git push --force-with-lease origin main` and `git push -u origin develop`. Do not merge `origin/main` before that, because its history is the one that was replaced.
+**Done once, on December 22, 2026:** GitHub had the two commits of the first push, which the local `main` had replaced. With the owner's permission, the old `main` was kept as the tag `backup/first-push-2026-12-21` and then replaced with `git push --force-with-lease=main:<old commit> origin main`, which refuses if GitHub changed in between. Do the same if a history that others may have fetched has to change again: only with the owner, and with a tag of the old state first.
 
 ## Settings after the first push
 
@@ -77,7 +77,7 @@ In the repository under _Settings_. "Public only" means that GitHub offers it fr
 | 4 | Actions → General → Approval for running fork pull request workflows from contributors | _Require approval for all external contributors_ | A pull request from a fork runs code of a stranger on our runners | Public only |
 | 5 | Rules → Rulesets, for `main` | Require a pull request, require the checks below, block force pushes and deletion | `main` stays green | GitHub shows whether the plan offers it |
 | 6 | Advanced Security → Private vulnerability reporting | Enable | [SECURITY.md](../../SECURITY.md) points there | Public only |
-| 7 | Advanced Security → Dependabot | Alerts and security updates on. Version updates come from `.github/dependabot.yml` | Known gaps arrive as pull requests |  |
+| 7 | Advanced Security → Dependabot | Dependency graph, alerts and security updates on. The alerts need the graph. Version updates come from `.github/dependabot.yml` | Known gaps arrive as pull requests |  |
 | 8 | Advanced Security | Secret scanning and push protection on | A key that slips into a commit is found or refused | Public only, on by default |
 | 9 | Advanced Security → Code scanning | Default setup, which picks the languages it finds | A second opinion besides ESLint and zizmor | Public only |
 
@@ -92,13 +92,13 @@ In the repository under _Settings_. "Public only" means that GitHub offers it fr
 
 ## The first run
 
-These parts could not be tried without GitHub. Check them once and write the result into the [changelog](../../CHANGELOG.md). If the push of December 21, 2026 started a run on the old commits, its formatting step failed, because of the heading that GitHub's lines had appended to the README. The force push starts a new run.
+These parts could not be tried without GitHub. They were read on GitHub on December 21 and 22, 2026, without signing in, and are also in the [changelog](../../CHANGELOG.md).
 
-- [ ] All four jobs start. `$/` needs a runner of version 2.336.0 or later ([changelog](https://github.blog/changelog/2026-07-30-reference-same-repository-actions-with-self-repository-syntax/)). If GitHub refuses it, write `./` again, which needs the checkout first, as it already is
-- [ ] The visual job finds a runner `ubuntu-24.04-arm` and compares against `tests/visual/baselines/linux-arm64`
-- [ ] _Insights → Dependency graph_ lists the packages. GitHub reads the second document of `pnpm-lock.yaml`, where pnpm writes them
-- [ ] Dependabot opens pull requests for npm and for actions within a week. Our actions are pinned to commits, and GitHub sends alerts only for actions that are referenced by version, so the weekly updates are what keeps them current
-- [ ] The manual run with _create-visual-references_ offers `linux-visual-references` as a download
+- [x] All four jobs start, and GitHub accepts `$/`, which needs a runner of version 2.336.0 or later ([changelog](https://github.blog/changelog/2026-07-30-reference-same-repository-actions-with-self-repository-syntax/)). The run on the commits of the first push failed only at `pnpm format:check`, because of the heading that GitHub's lines had appended to the README. The run on the new `main` passed five of six jobs: in WebKit one test missed the notice of a slow connection twice, which 16 repeated runs on the Mac never did. The test now holds the scripts of the lesson until the notice was seen. The first run of `fix/slow-connection-test` then failed in a component test that gave a page one second to arrive, although the first page of a file also loads its modules. Pages now get four seconds, and the next run passed all six jobs
+- [x] The visual job finds a runner `ubuntu-24.04-arm`, and its comparison with `tests/visual/baselines/linux-arm64` passed. So the pictures drawn in the same pinned container on a Mac also hold on GitHub's runner
+- [ ] _Insights → Dependency graph_ lists the packages. GitHub reads the second document of `pnpm-lock.yaml`, where pnpm writes them. **Off on December 22:** the page says that the owner has not enabled the graph
+- [ ] Dependabot opens pull requests for npm and for actions within a week. Our actions are pinned to commits, and GitHub sends alerts only for actions that are referenced by version, so the weekly updates are what keeps them current. **On December 21** it proposed TypeScript 7.0.2 in pull request #1, which `typescript-eslint` does not accept yet. `.github/dependabot.yml` now ignores TypeScript 6.1 and later ([ADR 0018](../decisions/0018-versions-and-supply-chain.md)). None for actions yet
+- [ ] The manual run with _create-visual-references_ offers `linux-visual-references` as a download. Only the owner can start it
 
 ## When others contribute
 

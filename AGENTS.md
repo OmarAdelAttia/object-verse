@@ -20,7 +20,7 @@ These come from the brief. A task never overrides them, only the owner does.
 
 **Ask before you**
 
-- publish, deploy, push, upload or buy anything. This includes sending code or texts to an online service.
+- publish, deploy, push, upload or buy anything. This includes sending code or texts to an online service. **One exception, allowed by the owner on December 22, 2026:** finished and checked milestones are committed and pushed to the repository on GitHub, and reach `main` after CI passed there. A force push, a deleted branch on GitHub, and changes of the visibility or the license still need the owner.
 - invite, contact or record people.
 
 **Never**
@@ -130,5 +130,5 @@ Each of these has cost time once.
 | --- | --- |
 | The hooks do not run | `pnpm install` installs them only where `.git` exists already. Run `pnpm exec husky` once. `git config core.hooksPath` then says `.husky/_` |
 | GitHub's lines for a new repository | They append `# <name>` to `README.md`. Follow the [GitHub guide](docs/deployment/github.md) instead |
-| Local `main` differs from `origin/main` | On purpose since December 21, 2026: one commit replaced the two of the first push. Do not merge `origin/main`. The owner decides about the force push |
-| Where work goes | Into `develop`, or a branch made from it. Never push without the owner |
+| A history that others may have fetched | Change it only with the owner. Keep the old state as a tag first, as `backup/first-push-2026-12-21` keeps the first push, and push with `--force-with-lease=<branch>:<expected commit>` |
+| Where work goes | Into `feature/<name>` or `fix/<name>`, made from `develop` ([how](CONTRIBUTING.md#a-change-from-start-to-end)). Push it when it is finished and checked. `develop` takes it after CI passed on GitHub, and `main` takes `develop` after CI passed there too |

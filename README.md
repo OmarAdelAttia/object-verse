@@ -119,7 +119,7 @@ All documents are listed in [`docs/`](docs/README.md).
 - Nobody outside the project has tested the app. Reviews and tests with students are [prepared](docs/research/plan.md), not done.
 - Progress stays in one browser. Two open tabs of it share their progress.
 - The first page loads in JavaScript only. Without it, there is just a notice.
-- Nobody has checked yet whether the workflow ran on GitHub.
+- The repository on GitHub is public, but its settings are not done yet. No rule protects `main` ([settings](docs/deployment/github.md#settings-after-the-first-push)).
 
 ## License
 

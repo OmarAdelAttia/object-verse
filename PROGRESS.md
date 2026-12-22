@@ -15,7 +15,7 @@ The state at the end of the last session. Whoever continues reads this page firs
 
 The app runs, and the lessons _Classes and objects_ and _Encapsulation_ can be completed in English and Arabic. Nothing in them is a placeholder. The app is not hosted anywhere.
 
-**Git:** The project is a Git repository with the branches `main` and `develop`, and work goes on in `develop`. The owner pushed a first version to GitHub on December 21, 2026. At the owner's request, the local history was then replaced by one commit that follows Conventional Commits, so local `main` and GitHub differ until the owner allows a force push ([guide](docs/deployment/github.md#creating-the-repository)).
+**Git:** The repository is on GitHub and public. `main` holds what is finished, `develop` collects work, and each feature or fix gets a branch of its own ([how](CONTRIBUTING.md#a-change-from-start-to-end)). Since December 22, 2026 the owner allows pushes of finished milestones. On that day the two commits of the first push were replaced, with the owner's permission, by one that follows Conventional Commits, and they are kept as the tag `backup/first-push-2026-12-21` ([guide](docs/deployment/github.md#creating-the-repository)).
 
 ## Last complete check
 
@@ -36,7 +36,7 @@ Details: [report of the lesson _Encapsulation_](docs/reviews/phase-2-encapsulati
 
 | # | What | Why it matters |
 | --- | --- | --- |
-| 1 | Set a Git name and e-mail, then allow the force push to GitHub | The commits carry a name and an address that Git made up from this computer. Until the force push, GitHub has the two old commits, which fail the formatting check. Then check the [first run of CI](docs/deployment/github.md#the-first-run) (B-06) |
+| 1 | Make the settings on GitHub | No rule protects `main` yet, and private vulnerability reporting and the dependency graph are off. The [list](docs/deployment/github.md#settings-after-the-first-push) has nine settings. Close pull request #1 of Dependabot unless it closes itself once the rule against TypeScript 7 reaches `main` ([ADR 0018](docs/decisions/0018-versions-and-supply-chain.md)). The manual run of CI is also left ([first run](docs/deployment/github.md#the-first-run)) |
 | 2 | Choose a license | Without it nobody else may use or improve the project (B-07) |
 | 3 | Find an instructor and a bilingual reader | The texts of both lessons are drafts until then. The packages cover lessons 2.1 and 3.1 (B-03) |
 | 4 | Try a screen reader and a real phone | Automatic checks cannot do that. The [checklists](docs/accessibility/manual-checklists.md) now include the bank (B-04) |

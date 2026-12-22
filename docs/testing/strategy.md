@@ -127,7 +127,7 @@ A test stops at its first difference, so later pictures in the same test may hav
 
 The comparison of pictures runs on an arm64 runner inside the Playwright image ([ADR 0019](../decisions/0019-reference-pictures.md)).
 
-The workflow was checked with GitHub's own parser (`@actions/workflow-parser` 0.3.62), actionlint 1.7.12 and zizmor 1.33.1. None of them finds anything, also with the strictest rules of zizmor. actionlint does not know the prefix `$/` yet and is told to ignore it. Nobody has checked a run on GitHub yet.
+The workflow was checked with GitHub's own parser (`@actions/workflow-parser` 0.3.62), actionlint 1.7.12 and zizmor 1.33.1. None of them finds anything, also with the strictest rules of zizmor. actionlint does not know the prefix `$/` yet and is told to ignore it. The workflow has run on GitHub since December 21, 2026 ([first runs](../deployment/github.md#the-first-run)).
 
 ## What tests cannot tell us
 
