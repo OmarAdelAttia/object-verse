@@ -7,7 +7,7 @@ Ten checks that need a person. Each takes 10 to 30 minutes.
 ## Before you start
 
 1. Run the production version: `pnpm build`, then `pnpm preview`. Open `http://localhost:4173/en`.
-2. Delete the saved progress: _Start the lesson over_ in each of the three lessons.
+2. Delete the saved progress: _Start the lesson over_ in each of the four lessons.
 3. Note the version, device, browser and assistive technology in the [record](#record).
 4. For each step, write **pass**, **problem** or **could not check**, and one sentence about what happened.
 
@@ -48,6 +48,18 @@ The lesson _Abstraction_ has a path of its own:
 6. In _Try a new example_, change the bulb, then try the smart bulb.
 7. Answer the quiz.
 
+### The path through the vehicles
+
+The lesson _Inheritance_ has a path of its own:
+
+1. Open _Inheritance_ from the roadmap.
+2. In _Meet the family_, build the car, the motorcycle and the truck, and find out which class set which part of the truck.
+3. In _Shared behavior_, let the car accelerate and honk, and find out where each call ended.
+4. In _Predict_, choose an answer, then try it with the motorcycle.
+5. In _Experiment_, let the truck honk and load a crate, then try to load the car.
+6. In _Try a new example_, change the fare, then ask the student ticket for its price.
+7. Answer the quiz.
+
 ## 1. NVDA
 
 Windows, Firefox and Chrome. Best done by somebody who uses NVDA every day.
@@ -71,6 +83,11 @@ Windows, Firefox and Chrome. Best done by somebody who uses NVDA every day.
 | 15 | Press _By hand_ for the capsule machine | "The program stopped at its first line: the capsule machine has no step called grind. Nothing changed." is read once, and the focus stays |
 | 16 | Press _Switch_ with the smart bulb | "The switch is on, but the smart bulb gives no light. It breaks the promise of the switch." is read |
 | 17 | Follow the path through the coffee machines without looking | Possible without help |
+| 18 | In the vehicle lesson, press _Accelerate_ for the car | "Car writes no accelerate, so the call moved up to Vehicle and ran its accelerate. The car went from 0 to 10 km/h." is read once, and the focus stays |
+| 19 | Press _Honk_ for the truck | "Truck writes honk itself. Its honk first called the honk of Vehicle with super. The truck honked: beep, then toot." is read once |
+| 20 | Press _Load_ for the car | "The call looked in Car and then in Vehicle, and neither writes load. The program stops with an error. Nothing changed." is read, and "Not here" can be found on both blueprints by reading on |
+| 21 | In _Try a new example_, choose the fare 12 | "The fare in Ticket is now 12. Prices: Ticket 12, reduced ticket 6, student ticket 6, free ticket 0." is read once |
+| 22 | Follow the path through the vehicles without looking | Possible without help |
 
 ## 2. VoiceOver on macOS
 
@@ -118,6 +135,8 @@ Any browser. Put the mouse away. In Safari, use `Option+Tab`, or allow Tab for a
 | 6 | Ask the cash machine for 600 with _Off_ | The checks, the result and the slip appear at once, and nothing is missing |
 | 7 | Open the housings and press _Brew_ for the bean machine with _Reduced_ | The lamps light up one after another without moving, and none shows its result before its turn |
 | 8 | The same with _Off_ | The steps, the result and the cup appear at once, and nothing is missing |
+| 9 | Build the truck and let the car honk with _Reduced_ | The parts of the truck and the marks on the blueprints appear one after another without moving, and none shows before its turn |
+| 10 | The same with _Off_ | The parts, the marks and the sound appear at once, and nothing is missing |
 
 ## 6. High contrast
 
@@ -131,7 +150,8 @@ Windows, with _Settings, Accessibility, Contrast themes_. Edge and Firefox.
 | 4 | Answers of the quiz | Right and wrong can be told apart without color |
 | 5 | Lamps of the cash machine, the slip and the meter | Passed, failed and not checked can be told apart without color. A refused slip is recognizable |
 | 6 | Lamps and keys of the coffee machines, the crossed key and the bulbs of the light switch | Done, failed and not reached can be told apart without color. A lit bulb can be told from a dark one |
-| 7 | Focus | Always visible |
+| 7 | Blueprints of the vehicles with the marks _Not here_, _Ran first_ and _Did not run_, and the ticket lab | Each mark can be read without color, and the class whose method ran can be recognized |
+| 8 | Focus | Always visible |
 
 ## 7. Screen readers on phones
 
@@ -159,7 +179,8 @@ By somebody who reads Arabic.
 | 5 | Switch to English in the middle of the lesson | Same step, same cars |
 | 6 | Read the list of changes of the cash box after a withdrawal | The amounts stay in the order in which they happened, and a minus stays with its number |
 | 7 | Read the water gauges of both coffee machines and the code calls in the caption | Each number stays with its word, and code reads from left to right |
-| 8 | Read all texts of one step | Natural Arabic. Please use the [translation review](../curriculum/review-translation-ar.md) for texts |
+| 8 | Read the wheels, speeds and crates of the vehicles, and a caption with class names | Each number stays with its unit, such as 20 كم/س, and class names read from left to right |
+| 9 | Read all texts of one step | Natural Arabic. Please use the [translation review](../curriculum/review-translation-ar.md) for texts |
 
 ## 9. Touch devices
 
@@ -185,6 +206,7 @@ A window of 1280 pixels at 400% zoom, or 320 pixels in the developer tools.
 | 4 | Quiz after checking | The marks belong clearly to their answers |
 | 5 | Cash box and cash machine | Both are complete, side by side or one above the other. The amount field fits |
 | 6 | Both coffee machines with open housings, and their buttons | Both machines are complete. The buttons wrap and stay readable |
+| 7 | The vehicle family in _Real life_ and _Developer_, and the ticket lab | Every blueprint and every vehicle is complete. Names and units do not break in the middle |
 
 ## Record
 
@@ -192,4 +214,4 @@ Copy one row for each run. A problem also becomes an issue, with the checklist a
 
 | Date | Version | Checklist | Person | Device, browser, assistive technology | Result | Problems |
 | --- | --- | --- | --- | --- | --- | --- |
-| – | 0.1.0, 0.2.0, 0.3.0 | 1 to 10 | – | – | **Pending** | – |
+| – | 0.1.0, 0.2.0, 0.3.0, 0.4.0 | 1 to 10 | – | – | **Pending** | – |

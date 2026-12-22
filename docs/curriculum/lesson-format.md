@@ -144,6 +144,27 @@ Each of these cost time while the coffee machines were built.
 | With text twice the usual size, a long word such as "Implementation" or a row with a file name and a button reached out of its box | Headings break a word that is longer than the line (`overflow-wrap` in `global.scss`), and a row of a label and a button wraps |
 | A click that changes the layout leaves the pointer over another button, which then looks hovered in a reference picture | Move the pointer away before the picture |
 
+### What the fourth lesson taught
+
+Each of these cost time while the vehicle family was built.
+
+| Trap | What to do |
+| --- | --- |
+| A screen reader read the parts of a row as one word, such as "6 wheels0 km/h" or "LoadNot found". Items of a flex row look apart, but nothing separates their text | Put a space as text between the parts, `{' '}` in JSX, also before a part that only sometimes appears. The component tests read the text without the hidden parts (`spoken()` in `vehicleLesson.test.tsx`) |
+| The parts of one request need an order, and the delays were scattered over several style files | Count the request in beats once, in [`familyPicture.ts`](../../apps/web/src/features/lessons/inheritance/familyPicture.ts). `atBeats()` hands each beat to the styles as a custom property, and `at()` in `_timing.scss` turns it into a delay. Each part keeps its look when the movement is over, so the order can still be read afterwards |
+| Code such as `super().__init__(4)` broke inside a name in a narrow card | Offer a break after each dot with `<wbr>`, as `Breakable` in `VehicleStage.tsx` does |
+| A tag that appears and disappears, such as _No change_, moved everything below it | Lay it over the picture, where it takes no room |
+| An object that does not exist yet was marked as unchanged | Mark only what exists. An empty place says _Not built yet_ instead |
+| A cell for a field that an object does not have showed a dash or 0 | Name the absence in words, such as _No cargo bed_. `isAbsent` of the state table writes it in italics |
+| Answers of a quiz that name code showed their backticks | Answers are rich text now. Browser tests choose an answer by the words that the page shows, with `plain()` from `tests/support/app.ts` |
+| A sentence named the tickets as the code does while the cards used everyday names | Name everything as the cards of the same mode do: everyday names in _Real life_, class names in _Developer_ |
+| Two parts of one step showed the same classes, but each kept a fare of its own, so the second contradicted the first | Share what belongs to the class, here in [`ticketFare.ts`](../../apps/web/src/features/lessons/inheritance/ticketFare.ts). A status message that would change with it names no number, so that a screen reader does not announce both parts |
+| The family, its caption and its buttons are 1,005 pixels high, more than the column beside the text on a laptop | Measure the column at 1440 × 900 before the layout is final. In full screen, everything fits. A wider workbench for such lessons is in the [backlog](../product/backlog.md) |
+| A rule that holds in Java, that constructors are not inherited, was written as a rule for all languages. Python inherits `__init__`, and TypeScript gives a class without a constructor one that calls `super` | Check every general sentence against both languages of the code, and name the language when it holds only for some. The claim table needs a source for each language |
+| The pitfall named a compiler error, TS2377, that no test asked the compiler for | Let a test ask the compiler for every error number that a text names, as [`vehicle-parity.test.ts`](../../packages/language-adapters/test/vehicle-parity.test.ts) does, and find the number in the text of every language |
+| Firefox breaks `km/h` after the slash in a narrow card | Still open. A word joiner would prevent it, but it also changes every text that tests compare |
+| On a phone, the state table of three vehicles was wider than the screen, and the column of the truck was cut off | Still open. Look at the table at 390 pixels with every object built. With more than two objects, plan another layout, such as one row per object (backlog B-49) |
+
 ## Translating a lesson
 
 1. Copy `en.json` to `<locale>.json`, change `locale` and set `review.translation` to `ai-translated`. It becomes `human-reviewed` only when a bilingual person has read the text.

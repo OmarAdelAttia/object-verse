@@ -4,7 +4,7 @@ For a reader who speaks Arabic as a first language, reads English well and knows
 
 **Status: pending.** The Arabic texts were translated with AI. No person has reviewed them, and the app says so in the lesson.
 
-**Time needed:** about 90 minutes for lesson 2.1 with the interface, and about 60 more for each of lessons 3.1 and 4.1.
+**Time needed:** about 90 minutes for lesson 2.1 with the interface, and about 60 more for each of lessons 3.1, 4.1 and 5.1.
 
 ## What to read
 
@@ -13,11 +13,12 @@ For a reader who speaks Arabic as a first language, reads English well and knows
 | Lesson 2.1 | `/ar/learn/classes-and-objects` | `content/lessons/classes-and-objects/ar.json` and `apps/web/src/locales/ar/classes-and-objects.json` |
 | Lesson 3.1 | `/ar/learn/encapsulation` | `content/lessons/encapsulation/ar.json` and `apps/web/src/locales/ar/encapsulation.json` |
 | Lesson 4.1 | `/ar/learn/abstraction` | `content/lessons/abstraction/ar.json` and `apps/web/src/locales/ar/abstraction.json` |
+| Lesson 5.1 | `/ar/learn/inheritance` | `content/lessons/inheritance/ar.json` and `apps/web/src/locales/ar/inheritance.json` |
 | Interface | Everywhere under `/ar` | `apps/web/src/locales/ar/ui.json` |
 | Roadmap | `/ar/roadmap` | `content/curriculum/ar.json` |
 | Information for study participants | – | [`participant-sheets.ar.md`](../research/participant-sheets.ar.md) |
 
-Every file has an English version with the same structure beside it. In the app, the language switch shows the same page in the other language and keeps the cars, the bank or the coffee machines as they are.
+Every file has an English version with the same structure beside it. In the app, the language switch shows the same page in the other language and keeps the cars, the bank, the coffee machines or the vehicles as they are.
 
 ## Terms
 
@@ -61,6 +62,19 @@ The lesson shows the English term beside the Arabic one. Please confirm the term
 | tank | الخزّان |  |  |
 | light switch, bulb | مفتاح الإضاءة، المصباح |  |  |
 | inheritance | الوراثة |  |  |
+| base class, superclass, parent class | الصنف الأساسي | الصنف الأعلى، الصنف الأب |  |
+| subclass, derived class, child class | الصنف الفرعي، الصنف المشتق | الصنف الموسَّع، الصنف الابن |  |
+| single, multilevel, hierarchical inheritance | الوراثة الأحادية، متعددة المستويات، الهرمية |  |  |
+| multiple inheritance | الوراثة المتعدّدة |  |  |
+| method lookup | البحث عن الطريقة |  |  |
+| method overriding | إعادة تعريف الطريقة |  |  |
+| overloading | التحميل الزائد |  |  |
+| constructor chaining | تسلسل المُنشئات |  |  |
+| method resolution order (Python) | ترتيب تحليل الطرق |  |  |
+| composition | التركيب |  |  |
+| vehicle, car, motorcycle, truck | المركبة، السيارة، الدرّاجة النارية، الشاحنة |  |  |
+| cargo bed, crate | صندوق الحمولة، الصندوق |  |  |
+| fare, reduced ticket, student ticket, free ticket | الأجرة، التذكرة المخفّضة، تذكرة الطالب، التذكرة المجانية |  |  |
 | polymorphism | تعدد الأشكال |  |  |
 | reference | المرجع | المؤشّر (معنى مختلف) |  |
 | assignment | الإسناد | التعيين |  |
@@ -83,6 +97,10 @@ The lesson shows the English term beside the Arabic one. Please confirm the term
 10. Is يدويًّا clear on a button for "By hand", which means that the program calls the steps itself?
 11. Are the forms of the cups right, such as «ماء لكوبين» and «ماء لـ3 أكواب», including the tatweel in لـ before a digit?
 12. Is «إنه يخلف وعد المفتاح» natural for a bulb that breaks the promise of the switch?
+13. Lesson 5.1 calls the cargo bed صندوق الحمولة and the crates on it صناديق. Can a learner confuse the bed with a crate?
+14. The buttons of lesson 5.1 are short imperatives, سرِّع، اكبح، زمِّر، حمِّل, and the class names stay in English inside Arabic sentences, for example «لا يكتب Car الطريقة honk». Do both read naturally?
+15. The horns say beep and toot in English, because the code returns these words. Is that acceptable?
+16. Lesson 5.1 writes both «بـsuper» and «عبر super» for a call through super. Should one form be used throughout?
 
 ## Checks
 

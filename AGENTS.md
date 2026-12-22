@@ -69,9 +69,9 @@ More are in the [testing strategy](docs/testing/strategy.md#commands).
 
 **After**
 
-8. Review the code from the points of view of the [last review](docs/reviews/phase-2-abstraction-review.md). Repair everything critical and high.
+8. Review the code from the points of view of the [last review](docs/reviews/phase-2-inheritance-review.md). Repair everything critical and high.
 9. Run `pnpm verify`, `pnpm test:visual`, `pnpm test:visual:linux` and `pnpm audit`. Keep the numbers.
-10. Write a report like the [last one](docs/reviews/phase-2-abstraction-report.md): features, decisions, files, commands, tests, coverage, accessibility, speed, pictures, review, human reviews, limits, remaining work, next phase.
+10. Write a report like the [last one](docs/reviews/phase-2-inheritance-report.md): features, decisions, files, commands, tests, coverage, accessibility, speed, pictures, review, human reviews, limits, remaining work, next phase.
 11. Update [PROGRESS.md](PROGRESS.md), [ROADMAP.md](ROADMAP.md), the backlog and the [changelog](CHANGELOG.md).
 
 ## Traps
@@ -84,7 +84,7 @@ Each of these has cost time once.
 | --- | --- |
 | change ids of steps, tasks or answers, or a rule of a simulation (cars, bank) | raise `VERSION` in `apps/web/src/services/progressRepository.ts`. Otherwise saved actions are replayed under other rules. A new lesson needs no new version, because each lesson stores its own entry |
 | record a human review | change the status in both lesson files, the test in `content.test.ts` that forbids it, and the footer (`shell.footer`), which says that texts are drafts |
-| add a lesson | follow [adding a lesson](docs/curriculum/lesson-format.md#adding-a-lesson). Three shared places need it: the types of the dictionaries in `i18n.ts`, the reset of its session in `apps/web/test/setup.ts`, and its module in `content/curriculum/modules.json` |
+| add a lesson | follow [adding a lesson](docs/curriculum/lesson-format.md#adding-a-lesson). Three shared places need it: the types of the dictionaries in `i18n.ts`, the reset of its session and of its other stores in `apps/web/test/setup.ts`, and its module in `content/curriculum/modules.json` |
 | switch on Chinese | `negotiateLocale` needs a rule, because `zh-HK` has to lead to `zh-TW` |
 | change the small script in `index.html` | its hash in the security policy changes by itself, but not in a host configuration that was copied by hand |
 | use a library that writes inline styles | the security policy refuses them. Only one empty style element of Motion is allowed, by its hash in `responseHeaders.ts` |
@@ -104,7 +104,7 @@ Each of these has cost time once.
 | TypeScript 6, Sass 1 and intl-messageformat 12 look outdated | Their peers forbid the newer ones, see [ADR 0018](docs/decisions/0018-versions-and-supply-chain.md) |
 | A package is younger than a day | pnpm refuses it (`minimumReleaseAge`). Wait, or let one version through with `minimumReleaseAgeExclude` and remove it afterwards |
 | pnpm refuses a tool because of a "trust downgrade" | `trustPolicy: no-downgrade` does that on purpose. Do not override it without the owner. It stopped Lighthouse 13.9.0 on December 21, 2026 ([results](docs/performance/budgets-and-results.md#lighthouse)) |
-| You build a lesson | Read what the [second](docs/curriculum/lesson-format.md#what-the-second-lesson-taught) and the [third lesson](docs/curriculum/lesson-format.md#what-the-third-lesson-taught) taught first: numbers in messages, direction marks, animations started by a step, labels on frames, text twice the usual size, status messages, selectors in CSS modules, choices of the view, fades without movement |
+| You build a lesson | Read what the [second](docs/curriculum/lesson-format.md#what-the-second-lesson-taught), the [third](docs/curriculum/lesson-format.md#what-the-third-lesson-taught) and the [fourth lesson](docs/curriculum/lesson-format.md#what-the-fourth-lesson-taught) taught first: numbers in messages, direction marks, animations started by a step, labels on frames, text twice the usual size, status messages, selectors in CSS modules, choices of the view, fades without movement, spaces between the parts of a line, beats, long code in narrow cards, the height of the workbench |
 
 ### When you test
 

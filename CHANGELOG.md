@@ -4,11 +4,36 @@ What changes for learners, instructors and developers. The format follows [Keep 
 
 ## 0.4.0 – not published yet
 
-Started on December 22, 2026. A date follows when the version goes online.
+Started on December 22, 2026, with the lesson _Inheritance_. A date follows when the version goes online.
 
 ### For learners
 
+- Lesson _Inheritance_ in nine steps and about 20 minutes: a vehicle family, shared behavior, prediction, experiment, terms, code, time travel, a new example with bus tickets, quiz
+- A car, a motorcycle and a truck share everything that `Vehicle` writes once. Building a truck shows one object built in two parts: `Vehicle` sets the wheels and the speed, then `Truck` adds its cargo bed
+- Every call climbs visibly from the class of the object until it finds the method. The car finds its horn in `Vehicle`, the motorcycle's own _Accelerate_ replaces the inherited one, and the horn of the truck first calls the one of `Vehicle` with `super`, then adds its own. _Load_ fails on the car, because methods pass down and never sideways
+- Bus tickets in four classes. A new fare in `Ticket` changes three of the four prices, and the price of a student ticket climbs two levels
+- Seven terms, where the comparison with vehicles stops being true, when inheritance is worth it, seven quiz questions with an explanation for every answer and three interview questions, in English and Arabic
 - Answers that name code show it as code. Three answers of the bank quiz showed their backticks, such as `` `_balance` in Python ``
+
+### For instructors
+
+- Lesson 5.1 in the [review package](docs/curriculum/review-academic.md), with eleven questions, and in the [translation review](docs/curriculum/review-translation-ar.md), with 15 new terms and four more uncertain points
+- [Claims and sources](docs/curriculum/claims-and-sources.md#lesson-51-inheritance) of lesson 5.1: 22 statements, 19 of them with the passage that was read, three open for a reviewer, and six simplifications made on purpose
+- The vehicle family as an [analogy](docs/curriculum/analogies.md), and where it stops being true
+- The texts of the lessons _Classes and objects_, _Encapsulation_ and _Abstraction_ did not change
+
+### For developers
+
+- `VehicleEngine`, the vehicle family and the bus tickets (`priceCall`) in `packages/simulation-engine`, with code and sentences for every call
+- The state table can name a field that an object does not have (`isAbsent`), in italics
+- The number format of the lessons moved from lesson 4.1 to `apps/web/src/i18n/numbers.ts`, so that every lesson can share it
+- A parity test of the vehicles: 40 random scenarios of 30 actions each in Python, in TypeScript and in the simulation, including the order of the constructors, the ticket classes of the transfer step, and the compiler error TS2377 that the pitfall names, asked from the TypeScript compiler itself
+- Reference pictures of the vehicles, the tickets, five frames each of a truck being built and of a call that climbs, two frames of that call with reduced movement, and the blueprints with replaced colors in Firefox: 90 for each platform
+- `pnpm budget` also checks the fourth lesson
+- Automatic accessibility checks in states of the vehicle family that only appear after an action. The keyboard test uses the vehicle family and the tickets without a pointer
+- All journeys choose quiz answers by the words that the page shows, with `plain()`
+- [What the fourth lesson taught](docs/curriculum/lesson-format.md#what-the-fourth-lesson-taught): 14 traps for the next lesson
+- Lighthouse 13.9.1 is refused like 13.9.0, and nothing overrides the rule ([measurements](docs/performance/budgets-and-results.md#lighthouse))
 
 ## 0.3.0 – not published yet
 

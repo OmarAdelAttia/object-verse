@@ -29,7 +29,7 @@ Versions 0.1 and 0.2 have no server of their own. Nothing that a learner does le
 flowchart TD
   web["apps/web<br>React interface"]
   adapters["language-adapters<br>Python, TypeScript"]
-  engine["simulation-engine<br>cars, phones, bank, coffee machines, time travel, sentences"]
+  engine["simulation-engine<br>cars, phones, bank, coffee machines, vehicles, time travel, sentences"]
   education["educational-content<br>lesson schema, quiz grading"]
   tokens["design-tokens<br>themes, contrast rules"]
   content["content/<br>lessons, programs, curriculum, sources"]
@@ -94,7 +94,7 @@ sequenceDiagram
 4. The repository stores the commands and not the pictures. Running them again rebuilds every state.
 5. Another tab of the same lesson hears of the change, merges it with what it knows and shows the result ([ADR 0017](../decisions/0017-merging-progress.md)).
 
-The bank of the lesson _Encapsulation_ takes the same path with its own parts: `BankControls`, `useBankSession` and `BankEngine`, and so do the coffee machines of the lesson _Abstraction_ with `CoffeeControls`, `useCoffeeSession` and `CoffeeEngine`. The timeline, the repository and the views of the lesson page are shared. Making the housings transparent is a choice of the view, not an action: it lives in a store of its own, [`housing.ts`](../../apps/web/src/features/lessons/abstraction/housing.ts), and never reaches the timeline.
+The bank of the lesson _Encapsulation_ takes the same path with its own parts: `BankControls`, `useBankSession` and `BankEngine`, and so do the coffee machines of the lesson _Abstraction_ with `CoffeeControls`, `useCoffeeSession` and `CoffeeEngine`, and the vehicle family of the lesson _Inheritance_ with `VehicleControls`, `useVehicleSession` and `VehicleEngine`. The timeline, the repository and the views of the lesson page are shared. Making the housings transparent is a choice of the view, not an action: it lives in a store of its own, [`housing.ts`](../../apps/web/src/features/lessons/abstraction/housing.ts), and never reaches the timeline.
 
 ## How a page is loaded
 
@@ -103,7 +103,7 @@ The bank of the lesson _Encapsulation_ takes the same path with its own parts: `
 | 1 | A small script sets the saved theme before the first paint | [`index.html`](../../apps/web/index.html) |
 | 2 | The router reads the language from the address and loads its dictionary | [`router.tsx`](../../apps/web/src/app/router.tsx) |
 | 3 | The page and its content are downloaded together, each as a file of its own. A lesson also brings its own dictionary | [`content.ts`](../../apps/web/src/services/content.ts) |
-| 4 | Only the lesson _Classes and objects_ brings the animation library. The bank and the coffee machines move with CSS keyframes, and the start page moves its car with a spring of our own ([ADR 0015](../decisions/0015-animation.md)) | [`MotionProvider.tsx`](../../apps/web/src/features/visualizer/MotionProvider.tsx), [`CashMachine.module.scss`](../../apps/web/src/features/lessons/encapsulation/CashMachine.module.scss), [`CoffeeMachine.module.scss`](../../apps/web/src/features/lessons/abstraction/CoffeeMachine.module.scss), [`spring.ts`](../../apps/web/src/features/visualizer/spring.ts) |
+| 4 | Only the lesson _Classes and objects_ brings the animation library. The bank, the coffee machines and the vehicle family move with CSS keyframes, and the start page moves its car with a spring of our own ([ADR 0015](../decisions/0015-animation.md)) | [`MotionProvider.tsx`](../../apps/web/src/features/visualizer/MotionProvider.tsx), [`CashMachine.module.scss`](../../apps/web/src/features/lessons/encapsulation/CashMachine.module.scss), [`CoffeeMachine.module.scss`](../../apps/web/src/features/lessons/abstraction/CoffeeMachine.module.scss), [`VehicleStage.module.scss`](../../apps/web/src/features/lessons/inheritance/VehicleStage.module.scss), [`spring.ts`](../../apps/web/src/features/visualizer/spring.ts) |
 
 On a slow connection the logo stands in for the first page, and a click that takes longer than 0.4 seconds is answered with "Loading the page…".
 
@@ -165,7 +165,7 @@ The brief suggests ten abstractions and asks to create them only where they solv
 
 | Suggested | What we have | Why |
 | --- | --- | --- |
-| `SimulationEngine` | Interface with four implementations | Cars, phones, the bank and the coffee machines share time travel |
+| `SimulationEngine` | Interface with five implementations | Cars, phones, the bank, the coffee machines and the vehicle family share time travel |
 | `LanguageAdapter` | Interface with two implementations | More languages follow in phase 2 |
 | `ProgressRepository` | Interface with one implementation, and another one in the tests | The API follows in phase 6 |
 | `AssessmentEngine` | The function `gradeQuiz` | Grading has one rule |
@@ -186,6 +186,7 @@ The brief suggests ten abstractions and asks to create them only where they solv
 | give the car a new action | `car.ts`, then `car-factory.ts`. Types and tests lead to the adapters, the example programs and the texts |
 | give the bank a new action | `bank.ts`, then `bank-code.ts` and `bank-narration.ts`. The parity test of the bank leads to the example programs |
 | give the coffee machines a new button or step | `coffee.ts`, then `coffee-code.ts` and `coffee-narration.ts`. The parity test of the coffee machines leads to the example programs |
+| give the vehicle family a new method | `vehicles.ts` (`OWN_METHODS`, `EXTENDS_BASE`), then `vehicle-code.ts` and `vehicle-narration.ts`. The parity test of the vehicles leads to the example programs, and `familyPicture.ts` places the new parts on the beats |
 | add a programming language | One adapter in `packages/language-adapters`, the same programs in `content/code-examples` |
 | add a theme | [Design system](../design/design-system.md#adding-a-theme) |
 | switch on a planned language | [Internationalization](internationalization.md#switching-on-a-language) |

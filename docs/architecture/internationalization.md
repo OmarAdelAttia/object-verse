@@ -60,6 +60,7 @@ resources: {
   'classes-and-objects': typeof classesAndObjects;
   encapsulation: typeof encapsulation;
   abstraction: typeof abstraction;
+  inheritance: typeof inheritance;
 };
 ```
 

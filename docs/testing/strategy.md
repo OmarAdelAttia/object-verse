@@ -29,7 +29,7 @@ The browsers need to be installed once, with `pnpm exec playwright install`. Por
 
 | Level | Tool | Proves | Place |
 | --- | --- | --- | --- |
-| Rules | Vitest in Node | Cars, factory, bank, meter, coffee machines, light switch, timeline, grading, themes, adapters, content | `packages/*/test` |
+| Rules | Vitest in Node | Cars, factory, bank, meter, coffee machines, light switch, vehicles, tickets, timeline, grading, themes, adapters, content | `packages/*/test` |
 | Truth | Vitest with real Python and Node, and the TypeScript compiler | Every program prints exactly the output that the lesson shows. The classes of each lesson in Python and in TypeScript and the simulation give the same results. Every TypeScript program compiles, and a line that the lesson says the compiler refuses is refused | `packages/language-adapters/test`, `content/code-examples/tsconfig.json` |
 | Screens | Testing Library with the whole app | Buttons, texts, focus, errors, saving | `apps/web/test` |
 | Journeys | Playwright in three browsers | What a student does from start to end | `tests/e2e` |
@@ -38,7 +38,7 @@ The browsers need to be installed once, with `pnpm exec playwright install`. Por
 
 ### The test that matters most
 
-Each lesson has a parity test that runs the same actions three times: in the simulation, in the Python classes and in the TypeScript classes that learners read. [`parity.test.ts`](../../packages/language-adapters/test/parity.test.ts) does it for the cars, [`bank-parity.test.ts`](../../packages/language-adapters/test/bank-parity.test.ts) for the cash box and the cash machine, and [`coffee-parity.test.ts`](../../packages/language-adapters/test/coffee-parity.test.ts) for the two coffee machines. The first two use scenarios that reach every refusal and 60 random ones with 40 actions each, the coffee test 40 random ones with 30 actions each. The bank test also checks that the scenarios break every rule of the cash box and none of the account. The coffee test also checks that `brew` in TypeScript calls the steps of the picture in their order, and it asks Python and the TypeScript compiler how they refuse a step of the capsule machine: Python raises `AttributeError` while the program runs, and the compiler reports an error before it runs. The code panel says the same. If somebody changes a rule in one place only, these tests fail.
+Each lesson has a parity test that runs the same actions three times: in the simulation, in the Python classes and in the TypeScript classes that learners read. [`parity.test.ts`](../../packages/language-adapters/test/parity.test.ts) does it for the cars, [`bank-parity.test.ts`](../../packages/language-adapters/test/bank-parity.test.ts) for the cash box and the cash machine, [`coffee-parity.test.ts`](../../packages/language-adapters/test/coffee-parity.test.ts) for the two coffee machines and [`vehicle-parity.test.ts`](../../packages/language-adapters/test/vehicle-parity.test.ts) for the vehicle family. The first two use scenarios that reach every refusal and 60 random ones with 40 actions each, the coffee and vehicle tests 40 random ones with 30 actions each. The bank test also checks that the scenarios break every rule of the cash box and none of the account. The coffee test also checks that `brew` in TypeScript calls the steps of the picture in their order, and it asks Python and the TypeScript compiler how they refuse a step of the capsule machine: Python raises `AttributeError` while the program runs, and the compiler reports an error before it runs. The code panel says the same. The vehicle test compares the classes whose methods ran, in order, and which constructor set which field: in Python while the constructors run, in TypeScript in the code. It runs the ticket classes of both programs with every fare of the lab, asks Python and the compiler how they refuse loading the car, and asks the compiler for the error of a constructor without `super`, whose number the lesson names. If somebody changes a rule in one place only, these tests fail.
 
 ## What is covered
 
@@ -46,10 +46,11 @@ Each lesson has a parity test that runs the same actions three times: in the sim
 
 | Journey | Test |
 | --- | --- |
-| Start a lesson, create objects, change them, go back and forward, solve the tasks, submit the quiz, find everything again after a reload | [`lesson.spec.ts`](../../tests/e2e/lesson.spec.ts) for the cars, [`bank.spec.ts`](../../tests/e2e/bank.spec.ts) for the bank and [`coffee.spec.ts`](../../tests/e2e/coffee.spec.ts) for the coffee machines, each with animation and without |
+| Start a lesson, create objects, change them, go back and forward, solve the tasks, submit the quiz, find everything again after a reload | [`lesson.spec.ts`](../../tests/e2e/lesson.spec.ts) for the cars, [`bank.spec.ts`](../../tests/e2e/bank.spec.ts) for the bank, [`coffee.spec.ts`](../../tests/e2e/coffee.spec.ts) for the coffee machines and [`vehicles.spec.ts`](../../tests/e2e/vehicles.spec.ts) for the vehicles, each with animation and without |
 | Write a balance, pay in, take out, every refusal of the cash machine, a cash box below zero, the meter and its repair | `bank.spec.ts` |
 | Brew on both machines, look inside, run the steps by hand, empty a tank and fill it, exchange the bulbs behind a light switch | `coffee.spec.ts` |
-| The progress of one lesson leaves the other lessons as they were, and _Learn_ leads to the lesson that was open last | `bank.spec.ts`, `coffee.spec.ts` |
+| Build the vehicle family, follow calls that climb to `Vehicle`, an own method and one through `super`, load a truck and fail to load the car, change the fare of the tickets and follow a call two levels up | `vehicles.spec.ts` |
+| The progress of one lesson leaves the other lessons as they were, and _Learn_ leads to the lesson that was open last | `bank.spec.ts`, `coffee.spec.ts`, `vehicles.spec.ts` |
 | Every limit and refusal | `lesson.spec.ts` |
 | Play and pause a recording | `lesson.spec.ts` |
 | Full screen, small phone | `lesson.spec.ts` |
@@ -59,16 +60,16 @@ Each lesson has a parity test that runs the same actions three times: in the sim
 | Arabic from right to left, a language that is only planned | `preferences.spec.ts` |
 | Pause everything that moves, reduced and no movement | `preferences.spec.ts` |
 | Slow connection, blocked storage, back and forward in the browser | `preferences.spec.ts` |
-| The whole lesson with the keyboard, the bank with typed and chosen amounts, the coffee machines and the light switch | [`keyboard.spec.ts`](../../tests/e2e/keyboard.spec.ts) |
+| The whole lesson with the keyboard, the bank with typed and chosen amounts, the coffee machines and the light switch, the vehicles and the tickets | [`keyboard.spec.ts`](../../tests/e2e/keyboard.spec.ts) |
 | Automatic accessibility rules on every page and in states that only appear after an action, narrow windows, large text | [`accessibility.spec.ts`](../../tests/e2e/accessibility.spec.ts) |
 | An injected script does not run, and the host gets the same security headers | [`security.spec.ts`](../../tests/e2e/security.spec.ts) |
 | The license of every library and font is part of the app | [`licenses.spec.ts`](../../tests/e2e/licenses.spec.ts) |
 
 ### Pictures
 
-- **Sizes:** 390, 768 and 1440 pixels, also in dark Arabic, for the workshop, the bank and the coffee machines
-- **States:** blueprint, changed state, refused action, quiz feedback, reduced motion, developer view, code, settings, focus rings, system colors, loading, failure. For the bank: a cash box below zero beside a refusal, a balance that cannot be written in developer mode, and the meter before and after its repair. For the coffee machines: the steps of the bean machine called from outside in developer mode, and a bulb that keeps the promise of the switch beside one that breaks it
-- **Storyboards:** five frames each of the blueprint, the assembly, the cash machine refusing a request and the bean machine brewing behind its open housing, and two frames each of the cash machine and the bean machine with reduced movement, at fixed times
+- **Sizes:** 390, 768 and 1440 pixels, also in dark Arabic, for the workshop, the bank, the coffee machines and the vehicles
+- **States:** blueprint, changed state, refused action, quiz feedback, reduced motion, developer view, code, settings, focus rings, system colors, loading, failure. For the bank: a cash box below zero beside a refusal, a balance that cannot be written in developer mode, and the meter before and after its repair. For the coffee machines: the steps of the bean machine called from outside in developer mode, and a bulb that keeps the promise of the switch beside one that breaks it. For the vehicles: the family in developer mode, the tickets after a new fare, and both blueprints in the colors of the system
+- **Storyboards:** five frames each of the blueprint, the assembly, the cash machine refusing a request, the bean machine brewing behind its open housing, the truck built in two parts and a call of the car that climbs to `Vehicle`, and two frames each of the cash machine, the bean machine and the call of the car with reduced movement, at fixed times
 
 ### Not covered, because it does not exist yet
 

@@ -1,6 +1,6 @@
 # Data models
 
-Part 1 describes what the app really uses, version 0.2 included. Part 2 is the plan for accounts and a database. **Nothing in part 2 exists yet.**
+Part 1 describes what the app really uses, version 0.4 included. Part 2 is the plan for accounts and a database. **Nothing in part 2 exists yet.**
 
 # Part 1: What exists
 
@@ -88,10 +88,33 @@ classDiagram
     +reason: no-water or no-such-step
     +failed: MachineStep
   }
+  class VehicleEngine
+  class VehiclesState {
+    +car: VehicleSnapshot or null
+    +motorcycle: VehicleSnapshot or null
+    +truck: VehicleSnapshot or null
+  }
+  class VehicleSnapshot {
+    +wheels: number
+    +speed: number
+    +cargo: number, only on the truck
+  }
+  class VehicleOutcome {
+    +status: accepted or refused
+    +type: build or a method
+    +target: VehicleObject
+    +parts: ConstructorPart[]
+    +searched: VehicleClass[]
+    +ran: VehicleClass[]
+    +change: VehicleChange
+    +sounds: Honk[]
+    +reason: built-already, not-built, no-such-method or full
+  }
   SimulationEngine <|.. CarFactoryEngine
   SimulationEngine <|.. ReferenceLabEngine
   SimulationEngine <|.. BankEngine
   SimulationEngine <|.. CoffeeEngine
+  SimulationEngine <|.. VehicleEngine
   Timeline --> "1" SimulationEngine : asks
   Timeline *-- "1..*" TimelineStep : records
   CarFactoryEngine ..> Car : builds and calls
@@ -102,17 +125,22 @@ classDiagram
   CoffeeEngine ..> CoffeeState : counts the water
   CoffeeEngine ..> CoffeeOutcome : names the steps
   CoffeeState *-- "2" MachineSnapshot
+  VehicleEngine ..> VehiclesState : builds and changes
+  VehicleEngine ..> VehicleOutcome : names the classes
+  VehiclesState *-- "0..3" VehicleSnapshot
 ```
 
 The bank keeps two ledgers of the same shape. The account is rebuilt with `BankAccount.restore` and changes only through its methods. The cash box is a plain snapshot that the engine changes without asking any rule, which is the point of the lesson.
 
 The coffee machines keep only their water. Which steps a machine runs, and which of them other code may call, are fixed rules of the engine (`MACHINE_STEPS`, `HAS_PUBLIC_STEPS`) and not state. The outcome therefore names the steps that ran and, after a refusal, the step that failed: the pump of an empty tank, or a step that the machine does not offer. An accepted outcome holds the water before and after, an accepted fill of a full tank holds the same number twice.
 
+The vehicles keep only what a learner sees on each object: its wheels, its speed and, on the truck, its crates. Which class writes which method, which methods call the one above with `super` and which fields each constructor sets are fixed rules of the engine (`OWN_METHODS`, `EXTENDS_BASE`, `OWN_FIELDS`, `BASE_OF`), and not state. A build names the parts of the constructors in the order in which they set their fields, the base class first. A call names the classes in which it looked for the method and the methods that ran, in the order in which they started, because the picture shows the call climbing to them. The tickets of the transfer step have no timeline: `priceCall` gives the price, the classes searched and the methods that ran for one fare.
+
 Everything in a step is read-only. A new action creates a new step and a new timeline.
 
 ## Saved on the device
 
-One entry for the preferences and one for each lesson, in the local storage of the browser. A finished lesson _Classes and objects_ needed about 750 bytes in version 0.1.0, and every further action about 40. Version 2 adds about 90 bytes for the round and the counts of changes. The entries of the bank and of the coffee machines have not been measured.
+One entry for the preferences and one for each lesson, in the local storage of the browser. A finished lesson _Classes and objects_ needed about 750 bytes in version 0.1.0, and every further action about 40. Version 2 adds about 90 bytes for the round and the counts of changes. The entries of the bank, the coffee machines and the vehicles have not been measured. The fare of the ticket lab is not saved and lasts until the page is closed.
 
 **`objectverse.preferences`**
 

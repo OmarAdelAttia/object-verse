@@ -25,7 +25,7 @@ For a presentation at the university. One person speaks and clicks. Rehearse it 
 | 1:50 | Choose _Developer_, then the tab _Code_, then _TypeScript_ | "The same cars, now for programmers. These are the statements behind my clicks, in Python, and here in TypeScript. The idea stays, the spelling changes." |
 | 2:10 | Press _العربية_ | "And the same moment in Arabic, from right to left. My cars are still here, and the English terms stand next to the Arabic ones." |
 | 2:25 | Leave the page as it is | "How do we know that the animation tells the truth? A test runs the Python class, the TypeScript class and this simulation with the same actions, and compares every result. If one of them differed, the test would fail." |
-| 2:45 | Open _Roadmap_ | "This is the first of three open lessons, in a course with nineteen modules. An instructor has not reviewed the texts yet. That is our next step, and you are invited to help. Thank you." |
+| 2:45 | Open _Roadmap_ | "This is the first of four open lessons, in a course with nineteen modules. An instructor has not reviewed the texts yet. That is our next step, and you are invited to help. Thank you." |
 
 ## Three more minutes: the second lesson
 
@@ -57,6 +57,21 @@ For a presentation at the university. One person speaks and clicks. Rehearse it 
 | 2:20 | _Try a new example_: change the bulb, then try the smart bulb | "Whoever presses a light switch does not know which bulb is in the lamp, and does not need to. A smart bulb that lights only every second time breaks that promise." |
 | 2:45 | Leave the page as it is | "A test gives the same requests to both machines in Python, in TypeScript and in this simulation. It also asks Python and the TypeScript compiler how they refuse a missing step, so that the code panel says what really happens." |
 
+## Three more minutes: the fourth lesson
+
+**The one thing to remember:** A subclass takes over what its base class writes. A call looks in the class of the object first and then climbs, so a change in the base class reaches every subclass that uses it.
+
+| Time | Do | Say |
+| --- | --- | --- |
+| 0:00 | On the roadmap, open the lesson of module 5, _Inheritance_ | "A car, a motorcycle and a truck. Everything that every vehicle has, the wheels, the speed, accelerate, brake and honk, is written once, in Vehicle." |
+| 0:15 | _Meet the family_: press _Build_ for the car, the motorcycle and the truck | "Watch the truck. It hands its six wheels to Vehicle first. Vehicle sets the wheels and the speed, and only then does the truck add its cargo bed. One object, built from the top down." |
+| 0:40 | _Shared behavior_: press _Honk_ for the car | "The car writes no horn. The call looks in Car, finds nothing there, and climbs to Vehicle. Beep." |
+| 1:00 | _Predict_: choose an answer, then _Try it with the motorcycle_ | "The motorcycle writes its own accelerate. The call stops in Motorcycle, and the version of Vehicle does not run: plus 20, not 10." |
+| 1:25 | _Experiment_: press _Honk_ for the truck, then _Load_ for the car | "The truck extends the horn: it calls the horn of Vehicle with super and adds an air horn. Beep, toot. And the car cannot load. Methods pass down, never sideways." |
+| 1:55 | Choose _Developer_, then _Read the code_ | "Python writes `class Truck(Vehicle)`, TypeScript `class Truck extends Vehicle`. The marked part is the method that ran, wherever it is written. A constructor that forgets super builds half a bus in Python, and TypeScript refuses the program." |
+| 2:20 | _Try a new example_: change the fare from 10 to 12 | "One change in Ticket, three new prices. The free ticket stays at 0, because it replaced the price completely. That is the strength of inheritance, and its risk." |
+| 2:45 | Leave the page as it is | "A test gives the same requests to the classes in Python, in TypeScript and to this simulation, and compares the classes whose methods ran. It also runs the ticket classes with every fare of the lab." |
+
 ## Questions that are likely
 
 | Question | Answer |
@@ -65,11 +80,12 @@ For a presentation at the university. One person speaks and clicks. Rehearse it 
 | Why cars? | Everybody knows that two cars from one factory are two cars. The lesson also says where the comparison ends, in the step _Name the ideas_ |
 | Why a cash machine? | Everybody knows that nobody can type a new balance into it. The lesson says where the comparison ends: a real cash machine is only a window to an account that a bank keeps elsewhere, and the rules are simplified, without overdraft, fees or daily limits |
 | Why coffee machines? | Everybody has used one without knowing what happens inside. The lesson says where the comparison ends: one machine has one inside, while one interface can have many implementations at the same time, and the steps only stand for real work, because the classes only count the water |
+| Why vehicles? | Everybody knows that a truck is a vehicle. The lesson says where the comparison ends: in everyday life that sentence only describes a truck, while in code it ties the classes together, a real truck is built in one go while the constructors run one after the other, and the speeds and the three crates are invented numbers |
 | Does it teach better than a lecture? | We do not know. The material for testing it with students is ready, but no test has taken place |
 | What did AI do? | Say it openly. The texts and the review so far were made with AI, and the app marks them as drafts |
 | Can blind students use it? | Every event exists as a sentence, as a table and as a transcript, and everything works with the keyboard. A person who uses a screen reader has not tested it yet |
 | What was the hardest part? | That picture, text, state and code never contradict each other. All of them read the same recorded step |
-| How is it built? | React and TypeScript, without a server. The rules of the cars, the bank and the coffee machines are a package of their own that knows nothing about the screen |
+| How is it built? | React and TypeScript, without a server. The rules of the cars, the bank, the coffee machines and the vehicles are a package of their own that knows nothing about the screen |
 
 ## If something goes wrong
 
@@ -77,8 +93,8 @@ For a presentation at the university. One person speaks and clicks. Rehearse it 
 | --- | --- |
 | Another website opens | Another program uses port 4173. Open the address that the terminal shows |
 | The cars do not move | _Display_, _Animation_, _Full_. The device probably asks for reduced movement |
-| The workshop, the bank or the coffee machines are not as at the start | _Start the lesson over_ on the left |
-| Nothing works | Show the pictures and say the same sentences: [start](../tests/visual/baselines/darwin-arm64/start-desktop.png), [changed state](../tests/visual/baselines/darwin-arm64/changed-state-desktop.png), [refusal](../tests/visual/baselines/darwin-arm64/refused.png), [developer view](../tests/visual/baselines/darwin-arm64/developer.png), [Arabic](../tests/visual/baselines/darwin-arm64/changed-state-ar-dark-desktop.png). For the bank: [cash box below zero and a refused request](../tests/visual/baselines/darwin-arm64/bank-desktop.png), [the checks of the cash machine](../tests/visual/baselines/darwin-arm64/cash-machine-1500ms.png), [the meter](../tests/visual/baselines/darwin-arm64/meter.png). For the coffee machines: [a missing step](../tests/visual/baselines/darwin-arm64/coffee-desktop.png), [steps called from outside](../tests/visual/baselines/darwin-arm64/coffee-developer.png), [the light switch](../tests/visual/baselines/darwin-arm64/switch.png) |
+| The workshop, the bank, the coffee machines or the vehicles are not as at the start | _Start the lesson over_ on the left |
+| Nothing works | Show the pictures and say the same sentences: [start](../tests/visual/baselines/darwin-arm64/start-desktop.png), [changed state](../tests/visual/baselines/darwin-arm64/changed-state-desktop.png), [refusal](../tests/visual/baselines/darwin-arm64/refused.png), [developer view](../tests/visual/baselines/darwin-arm64/developer.png), [Arabic](../tests/visual/baselines/darwin-arm64/changed-state-ar-dark-desktop.png). For the bank: [cash box below zero and a refused request](../tests/visual/baselines/darwin-arm64/bank-desktop.png), [the checks of the cash machine](../tests/visual/baselines/darwin-arm64/cash-machine-1500ms.png), [the meter](../tests/visual/baselines/darwin-arm64/meter.png). For the coffee machines: [a missing step](../tests/visual/baselines/darwin-arm64/coffee-desktop.png), [steps called from outside](../tests/visual/baselines/darwin-arm64/coffee-developer.png), [the light switch](../tests/visual/baselines/darwin-arm64/switch.png). For the vehicles: [the truck built in two parts](../tests/visual/baselines/darwin-arm64/truck-built-1400ms.png), [a call that climbs from Car to Vehicle](../tests/visual/baselines/darwin-arm64/car-honk-1500ms.png), [the tickets](../tests/visual/baselines/darwin-arm64/tickets.png) |
 
 ## With one minute only
 

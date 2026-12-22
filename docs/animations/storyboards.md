@@ -288,11 +288,72 @@ The lesson _Abstraction_. Like the bank, its pictures move with CSS keyframes th
 | Performance budget | CSS only. Ends by itself after 0.25 s |
 | Frames to record | The smart bulb with the switch on and the light off |
 
+## Storyboards of version 0.4
+
+The lesson _Inheritance_. Like the bank and the coffee machines, its pictures move with CSS keyframes that the recorded step starts ([ADR 0015](../decisions/0015-animation.md)). A request moves through the family in beats of 0.3 s, counted once in [`familyPicture.ts`](../../apps/web/src/features/lessons/inheritance/familyPicture.ts): two beats for each class that a call looks at, one more for a method that calls the one above it with `super`, and one for the vehicle to show the effect. Every mark stays after the movement, so the way of the call can still be read. The longest request ends after 1.8 s, so the family has no button that stops movement (rule 3).
+
+### 13. A truck is built in two parts
+
+| Field |  |
+| --- | --- |
+| Educational objective | An object of a subclass is one object. Its constructor hands the shared part to the constructor of the base class first and adds its own part when that one has finished |
+| Initial state | The blueprint of `Vehicle` above the blueprints of `Car`, `Motorcycle` and `Truck`, each _a kind of Vehicle_ and joined to it by a line. Below each one, an empty place with a dashed outline and _Not built yet_, and a button _Build_ |
+| Final state | The truck stands in its place: the wheels and the cab that the part of `Vehicle` brings, then an empty cargo bed. Below it: _6 wheels_, _0 km/h_ and _Crates: 0 of 3_. On the lines _When built_, `Truck` keeps the mark 1 and `Vehicle` the mark 2: the constructor of the truck started first |
+| Learner action | Presses _Build_ below a blueprint. The button gives way to the buttons of the vehicle, and the focus moves to their group |
+| State transitions | `Truck()` starts the constructor of `Truck`, whose first line hands 6 wheels to the constructor of `Vehicle`. That one sets `wheels` and `speed`, then the constructor of `Truck` sets `cargo` to 0. The car and the motorcycle are built the same way, without a cargo bed |
+| Timeline | At 0 s _When built_ of `Truck` lights up with its mark. From 0.3 s the line to `Vehicle` lights up in three pieces. At 0.6 s _When built_ of `Vehicle` lights up. At 0.9 s the wheels and the cab appear with their words, at 1.2 s the cargo bed and the crates |
+| Camera direction | Fixed. The family keeps its places, only the place of the new vehicle changes |
+| Easing | The standard curve. The parts of the vehicle grow where they stand |
+| Code synchronization | In developer mode the blueprint shows `class Truck(Vehicle):` with `super().__init__(6)` and _sets_ `_cargo`, and the program gains `truck = Truck()` |
+| Narration or captions | _The truck was built. Truck handed 6 wheels to Vehicle, and Vehicle set them and a speed of 0. Then Truck added an empty cargo bed._ |
+| Text equivalent | The caption, the marks, which screen readers read as _ran first_ and _ran second_, a new column in the state table, and the transcript |
+| Reduced-motion alternative | The same order by fading only. Each part waits for its beat and appears without growing |
+| Performance budget | CSS only. Ends by itself after 1.5 s |
+| Frames to record | 0.2, 0.5, 0.8, 1.1 and 1.4 s while the truck is built |
+
+### 14. A call climbs from Car to Vehicle
+
+| Field |  |
+| --- | --- |
+| Educational objective | A call looks for its method in the class of the object first and climbs to the base class if it is not there. The first method found runs. A subclass can replace that method or add to it with `super`, and a method that no class writes stops the program |
+| Initial state | As at the end of storyboard 13, with the car built |
+| Final state | After _Honk_ of the car: the blueprint of `Car` is dashed and says _Not here_, _Honk: beep_ of `Vehicle` has the mark 1, and a bubble _beep_ with the name `Vehicle` stands above the car. After _Honk_ of the truck: its own horn has the mark 1, the one of `Vehicle` the mark 2, and the bubbles _beep_ and _toot_ name their classes. After _Accelerate_ of the motorcycle: its own method has the mark 1, and the one of `Vehicle` says that it did not run. After _Load_ of the car: both blueprints say _Not here_, the car shows _Load_ crossed out and _Not found_, and nothing changes |
+| Learner action | Presses _Accelerate_, _Brake_, _Honk_ or _Load_ of a vehicle. Every button stays enabled, also _Load_ of the car and the motorcycle, because the refusal is what the step teaches |
+| State transitions | The engine looks the method up class by class and lists the methods that ran. A call that finds nothing, a fourth crate and a speed above 60 km/h change nothing |
+| Timeline | Each class that the call looks at is outlined, and one beat later it either finds the method or says _Not here_. For _Honk_ of the car: `Car` at 0 s, _Not here_ and the line at 0.3 s, `Vehicle` at 0.6 s, its horn at 0.9 s, the bubble at 1.2 s. For _Load_ of the car, the second _Not here_ comes at 0.9 s, the crossed method at 1.2 s, and it shakes at 1.44 s |
+| Camera direction | Fixed, as in storyboard 13 |
+| Easing | The standard curve. The shake is ease-in-out, a vehicle that speeds up or stops eases out |
+| Code synchronization | In developer mode each method of a subclass says how it relates to the one above: _overrides_, _calls super_ or _new_. The program gains the call, and the code tab marks the method that ran. A call that finds nothing gains a comment that says how the language refuses it: Python raises `AttributeError` when the line runs, TypeScript reports error TS2339 before |
+| Narration or captions | _Car writes no honk, so the call moved up to Vehicle and ran its honk. The car honked: beep._ or _The call looked in Car and then in Vehicle, and neither writes load. The program stops with an error. Nothing changed._ |
+| Text equivalent | The caption, the marks and _Not here_ for screen readers, each bubble read as _Vehicle says beep_, the state table and the transcript |
+| Reduced-motion alternative | The same order by fading only. Nothing moves, shakes or grows |
+| Performance budget | CSS only. Ends by itself after 1.8 s |
+| Frames to record | 0.2, 0.5, 0.8, 1.1 and 1.5 s of _Honk_ of the car, and 0.5 and 1.1 s with reduced movement |
+
+### 15. A new fare, and a call two levels up
+
+| Field |  |
+| --- | --- |
+| Educational objective | A change in the base class reaches every subclass that uses its code: a new fare in `Ticket` changes the prices of the reduced and the student ticket, and not the free ticket. In a chain of classes a call can climb two levels |
+| Initial state | Two parts of one step, each with the same tree: `Ticket`, below it the reduced ticket with the student ticket below that, and the free ticket. Each card shows its rule and its price at a fare of 10. The first part offers the fares 10, 12 and 14, the second asks a ticket for its price |
+| Final state | First part: every price at the new fare, and a sentence that lists them. Second part: the student ticket is dashed and says _Not here_, the reduced ticket has the mark 1, `Ticket` the mark 2, and a sentence gives the price |
+| Learner action | Presses a fare or a ticket. Both parts share the fare, as all tickets share `Ticket` |
+| State transitions | The price of a ticket comes from the first class above it that writes a price. The reduced ticket asks `Ticket` with `super` and halves the answer |
+| Timeline | A changed price and the cards of a call fade in within 0.25 s |
+| Camera direction | Fixed |
+| Easing | The standard curve |
+| Code synchronization | The statement that ran stands beside the buttons, such as `Ticket.fare = 12` or `student.price()` |
+| Narration or captions | The sentence below the tree, such as _Student ticket writes no price, so the call moved up to Reduced ticket. It called the price of Ticket with super and halved it: 6._ It is a status message, so a screen reader announces it while the focus stays on the button. The first sentence of the second part names no number, so that a new fare does not make a screen reader announce both parts |
+| Text equivalent | The sentence, the price of each card with its label for screen readers, and the marks |
+| Reduced-motion alternative | The same fade, which does not move. Without movement the cards change at once |
+| Performance budget | CSS only. Ends by itself after 0.25 s |
+| Frames to record | The second part after a fare of 14 in the first and a question to the student ticket |
+
 ## How the storyboards are checked
 
 | Question | Check |
 | --- | --- |
-| Does every frame look as planned? | Twenty-four frames are reference pictures: five each of storyboards 1, 2, 7 and 10, and two each of storyboards 7 and 10 with reduced movement, before the first turn and while the second lamp lights up. A test stops the animation at exactly that millisecond. The end states that storyboards 11 and 12 ask for are pictures of their own: each coffee machine after _By hand_, and both light switches |
+| Does every frame look as planned? | Thirty-six frames are reference pictures: five each of storyboards 1, 2, 7, 10, 13 and 14, and two each of storyboards 7, 10 and 14 with reduced movement. A test stops the animation at exactly that millisecond. The end states that storyboards 11, 12 and 15 ask for are pictures of their own: each coffee machine after _By hand_, both light switches and the tickets |
 | Does the picture show the right state? | One object feeds the picture, the table, the code and the sentence, and tests compare them |
 | Does it stop? | One test counts the frames that our script asks for with a parked, a driving and a paused car. Another one pauses both demonstrations on the start page and compares pictures |
 | Does the lesson work without it? | The complete journey of each lesson runs a second time with animation off |

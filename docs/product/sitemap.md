@@ -2,7 +2,7 @@
 
 Every address starts with the language, for example `/en` or `/ar`. An address without a language opens in the language used last, or in the language of the browser.
 
-## Version 0.3
+## Version 0.4
 
 ```mermaid
 flowchart TD
@@ -13,6 +13,7 @@ flowchart TD
   cars["/:locale/learn/classes-and-objects/:step<br>blueprint · build · predict · experiment · concepts<br>code · replay · transfer · quiz"]
   bank["/:locale/learn/encapsulation/:step<br>machines · write · predict · experiment · concepts<br>code · replay · transfer · quiz"]
   coffee["/:locale/learn/abstraction/:step<br>machines · inside · predict · experiment · concepts<br>code · replay · transfer · quiz"]
+  vehicles["/:locale/learn/inheritance/:step<br>family · shared · predict · experiment · concepts<br>code · replay · transfer · quiz"]
   settings["Display settings<br>dialog on every page"]
   other["Any other address"] --> error["Page not found"]
   start -->|"header: Learn"| learn
@@ -20,18 +21,23 @@ flowchart TD
   start -->|"list of modules"| cars
   start -->|"list of modules"| bank
   start -->|"list of modules"| coffee
+  start -->|"list of modules"| vehicles
   roadmap --> cars
   roadmap --> bank
   roadmap --> coffee
+  roadmap --> vehicles
   learn -->|"opens the last step"| cars
   learn -->|"opens the last step"| bank
   learn -->|"opens the last step"| coffee
+  learn -->|"opens the last step"| vehicles
   cars <-->|"next and previous lesson"| bank
   bank <-->|"next and previous lesson"| coffee
+  coffee <-->|"next and previous lesson"| vehicles
   start -.-> settings
   cars -.-> settings
   bank -.-> settings
   coffee -.-> settings
+  vehicles -.-> settings
 ```
 
 | Page | Address | Purpose |
@@ -42,7 +48,7 @@ flowchart TD
 | Lesson | `/:locale/learn/<lesson>/:step` | Nine steps, each with an address of its own. `/:locale/learn/<lesson>` opens the step where the learner stopped. The last step links to the next lesson, the first step to the previous one |
 | Page not found | anything else | Keeps the navigation and says what may have happened |
 
-Open lessons: `classes-and-objects` (module 2), `encapsulation` (module 3) and `abstraction` (module 4). Version 0.1 had only the first of them, version 0.2 the first two.
+Open lessons: `classes-and-objects` (module 2), `encapsulation` (module 3), `abstraction` (module 4) and `inheritance` (module 5). Version 0.1 had only the first of them, version 0.2 the first two and version 0.3 the first three.
 
 A planned language such as `/fr/roadmap` leads to the same page in English with a notice. An unknown step shows "page not found" and no empty lesson.
 

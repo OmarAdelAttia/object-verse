@@ -2,7 +2,7 @@
 
 19 modules lead from a first variable to software architecture. This document says what each module teaches, what learners can do afterwards and how that is checked.
 
-**State:** The first lessons of modules 2, 3 and 4 are open. Everything else is planned and not written yet.
+**State:** The first lessons of modules 2, 3, 4 and 5 are open. Everything else is planned and not written yet.
 
 The app reads the module list from [`content/curriculum/modules.json`](../../content/curriculum/modules.json). Tests check that it has 19 modules, that every prerequisite exists and that no prerequisites form a circle. If this document and that file disagree, the file is right.
 
@@ -212,7 +212,7 @@ Phase 2 (first lesson open, the others planned) · Beginner · Builds on module 
 
 ## Module 5: Inheritance
 
-Phase 2 · Beginner · Builds on module 2
+Phase 2 (first lesson open, the others planned) · Beginner · Builds on module 2
 
 **Goal:** Share behavior between related classes, and know when not to.
 
@@ -224,17 +224,17 @@ Phase 2 · Beginner · Builds on module 2
 - decide between inheritance and composition for five described cases, with a reason each,
 - show a change in a base class that breaks a subclass.
 
-| Lesson | Topics |
-| --- | --- |
-| 5.1 The vehicle family | Parent and child classes, base and derived classes, single, multilevel and hierarchical inheritance, method overriding, `super` and `base` |
-| 5.2 Building in layers | Constructor inheritance rules, constructor chaining |
-| 5.3 More than one parent | Multiple inheritance, hybrid inheritance, diamond problem, Method Resolution Order, virtual inheritance, mixins, traits |
-| 5.4 Where sharing goes wrong | Sealed classes, final classes, fragile base class problem, inheritance versus composition |
+| Lesson | Topics | State |
+| --- | --- | --- |
+| 5.1 Inheritance | Parent and child classes, base and derived classes, single, multilevel and hierarchical inheritance, method lookup, method overriding, `super` and `base`. First look at constructor chaining | Open, draft |
+| 5.2 Building in layers | Constructor inheritance rules, constructor chaining | Planned |
+| 5.3 More than one parent | Multiple inheritance, hybrid inheritance, diamond problem, Method Resolution Order, virtual inheritance, mixins, traits | Planned |
+| 5.4 Where sharing goes wrong | Sealed classes, final classes, fragile base class problem, inheritance versus composition | Planned |
 
-- **Experience:** A vehicle hierarchy with car, motorcycle and truck, in which a call visibly travels to the method that runs.
-- **Assessment:** Output prediction for overridden methods, and one hierarchy that should have been composition.
-- **Language notes:** Java and C# allow one base class and many interfaces. C++ and Python allow several base classes. JavaScript links objects through prototypes. Go and Rust have no class inheritance.
-- **Starting points:** [Java: interfaces and inheritance](https://docs.oracle.com/javase/tutorial/java/IandI/index.html), [Python MRO](https://docs.python.org/3/howto/mro.html), [MDN: prototype chain](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Inheritance_and_the_prototype_chain), [Effective Go](https://go.dev/doc/effective_go).
+- **Experience:** A car, a motorcycle and a truck share the wheels, the speed and three methods of `Vehicle`. Building a truck shows `Vehicle` setting its part before `Truck` adds its cargo bed. Each call visibly climbs from the class of the object to the method that runs: the motorcycle overrides _Accelerate_, the truck extends _Honk_ with `super` and adds _Load_, which the car and the motorcycle do not have.
+- **Assessment:** Prediction about the accelerating motorcycle. Two transfer questions about bus tickets: a new fare in `Ticket` changes three of four prices, and the price of a student ticket climbs two levels. Seven quiz questions, two of them about running code, one about the order of the constructors and one about a garage that should keep its vehicles instead of extending `Vehicle`.
+- **Language notes:** Java and C# allow one base class and many interfaces. C++ and Python allow several base classes. JavaScript links objects through prototypes. Go and Rust have no class inheritance. Python lets a constructor forget to call `super`, TypeScript refuses it.
+- **Starting points:** The sources of lesson 5.1 are in the [claim table](claims-and-sources.md#lesson-51-inheritance). For the others: [Java: interfaces and inheritance](https://docs.oracle.com/javase/tutorial/java/IandI/index.html), [Python MRO](https://docs.python.org/3/howto/mro.html), [MDN: prototype chain](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Inheritance_and_the_prototype_chain), [Effective Go](https://go.dev/doc/effective_go).
 
 ## Module 6: Polymorphism
 
