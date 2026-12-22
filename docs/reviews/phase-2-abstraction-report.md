@@ -53,6 +53,8 @@ Without a global pnpm, write `npx pnpm` instead of `pnpm` ([README](../../README
 
 Complete run on December 22, 2026, on one Mac with an Apple processor, macOS, Node 24.18. The pictures for Linux were compared in the pinned container of CI, in a Linux machine on the same Mac.
 
+**After the commit,** on the same day: CI passed all six jobs on GitHub for the commit of the lesson, `dbaaf6e`, on `feature/abstraction-lesson`, on `develop` and on `main`, including the comparison of the 70 Linux pictures on GitHub's arm64 runner. A fresh clone of `main` from GitHub then passed `pnpm install --frozen-lockfile`, `pnpm verify`, `pnpm test:visual` and `pnpm audit` on the Mac, with the numbers below.
+
 ### Tests
 
 | Check | Command | Result |

@@ -19,7 +19,7 @@ The app runs, and the lessons _Classes and objects_, _Encapsulation_ and _Abstra
 
 ## Last complete check
 
-December 22, 2026, all green:
+December 22, 2026, all green, and the same again in a fresh clone of `main` from GitHub:
 
 | Check | Result |
 | --- | --- |
@@ -36,7 +36,7 @@ Details: [report of the lesson _Abstraction_](docs/reviews/phase-2-abstraction-r
 
 | # | What | Why it matters |
 | --- | --- | --- |
-| 1 | Make the settings on GitHub | No rule protects `main` yet, and private vulnerability reporting and the dependency graph are off. The [list](docs/deployment/github.md#settings-after-the-first-push) has nine settings. Close pull request #1 of Dependabot unless it closes itself once the rule against TypeScript 7 reaches `main` ([ADR 0018](docs/decisions/0018-versions-and-supply-chain.md)). The manual run of CI is also left ([first run](docs/deployment/github.md#the-first-run)) |
+| 1 | Make the settings on GitHub | No rule protects `main` yet, and private vulnerability reporting and the dependency graph are off. The [list](docs/deployment/github.md#settings-after-the-first-push) has nine settings. The manual run of CI is also left ([first run](docs/deployment/github.md#the-first-run)) |
 | 2 | Choose a license | Without it nobody else may use or improve the project (B-07) |
 | 3 | Find an instructor and a bilingual reader | The texts of the three lessons are drafts until then. The packages cover lessons 2.1, 3.1 and 4.1 (B-03) |
 | 4 | Try a screen reader and a real phone | Automatic checks cannot do that. The [checklists](docs/accessibility/manual-checklists.md) now include the bank and the coffee machines (B-04) |
