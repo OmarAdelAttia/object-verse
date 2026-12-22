@@ -1,5 +1,5 @@
 import english from '../../content/lessons/encapsulation/en.json' with { type: 'json' };
-import { expect, test, withPreferences } from '../support/app.ts';
+import { expect, plain, test, withPreferences } from '../support/app.ts';
 
 for (const motion of ['full', 'off'] as const) {
   test(`a student tries to break the rules of the bank and finds everything again after a reload, animation ${motion}`, async ({
@@ -99,13 +99,13 @@ for (const motion of ['full', 'off'] as const) {
         const { label } = options.find(({ id }) => id === correct)!;
         await page
           .getByRole('group', { name: `Question ${index + 1} of 7` })
-          .getByRole('radio', { name: label, exact: true })
+          .getByRole('radio', { name: plain(label), exact: true })
           .check();
       }
       await bank.press('Check my answers');
       await expect(page.getByRole('heading', { name: '7 of 7 correct' })).toBeFocused();
       for (const { feedback } of english.quiz.flatMap(({ options }) => options)) {
-        await expect(page.getByText(feedback.replaceAll(/[`*]/g, '')).first()).toBeVisible();
+        await expect(page.getByText(plain(feedback)).first()).toBeVisible();
       }
       await expect(page.getByText('9 of 9 steps done')).toBeVisible();
     });

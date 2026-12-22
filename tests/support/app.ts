@@ -120,6 +120,9 @@ export async function withPreferences(page: Page, preferences: SavedPreferences)
   }, preferences);
 }
 
+/** A lesson text as the page shows it: without the marks for code and emphasis. */
+export const plain = (text: string): string => text.replaceAll(/[`*]/g, '');
+
 export async function openPage(page: Page, path: string): Promise<void> {
   await page.goto(path);
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
