@@ -1,0 +1,22 @@
+{
+  "id": "inheritance",
+  "steps": [
+    {
+      "id": "family",
+      "kind": "workbench",
+      "tasks": ["build-car", "build-motorcycle", "build-truck"]
+    },
+    { "id": "shared", "kind": "workbench", "tasks": ["accelerate-car", "honk-car"] },
+    { "id": "predict", "kind": "predict" },
+    {
+      "id": "experiment",
+      "kind": "workbench",
+      "tasks": ["honk-truck", "load-truck", "load-other"]
+    },
+    { "id": "concepts", "kind": "concepts" },
+    { "id": "code", "kind": "code" },
+    { "id": "replay", "kind": "replay", "tasks": ["step-back", "step-forward"] },
+    { "id": "transfer", "kind": "transfer", "questions": ["fare", "student"] },
+    { "id": "quiz", "kind": "quiz" }
+  ]
+}

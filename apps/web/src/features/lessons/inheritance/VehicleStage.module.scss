@@ -1,0 +1,489 @@
+@use '../../../styles/breakpoints' as *;
+@use '../../../styles/paper' as *;
+@use './timing' as *;
+
+// The blueprints of the family above the objects. Lines join each subclass to Vehicle, and the
+// line of a call lights up when the call moves along it. A narrow stage lists the subclasses one
+// below the other on a rail; a wide one sets them side by side under a bar.
+.stage {
+  // The space between Vehicle and its subclasses, and between the subclasses.
+  --gap: var(--space-5);
+  --line: var(--color-border-strong);
+  --lit: var(--color-primary);
+
+  container-type: inline-size;
+  display: grid;
+  gap: var(--gap);
+  padding: var(--space-3);
+  background: var(--color-stage-wall);
+
+  @include from-medium {
+    padding: var(--space-4);
+  }
+}
+
+.branches {
+  display: grid;
+  gap: var(--gap);
+  padding-inline-start: 1.5rem;
+}
+
+.branch {
+  // From the top of a blueprint to the middle of its first line.
+  --tick: 1.4rem;
+
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: var(--space-2);
+  min-inline-size: 0;
+
+  // The rail comes down from Vehicle and passes each subclass, with a tick to its blueprint.
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    inset-inline-start: -0.9rem;
+    background: var(--line);
+  }
+
+  &::before {
+    inset-block: calc(-1 * var(--gap)) 0;
+    inline-size: 2px;
+  }
+
+  &:last-child::before {
+    inset-block-end: auto;
+    block-size: calc(var(--gap) + var(--tick));
+  }
+
+  &::after {
+    inset-block-start: calc(var(--tick) - 1px);
+    inline-size: 0.9rem;
+    block-size: 2px;
+  }
+}
+
+// A call to a lower subclass passes the ones above it on the rail.
+.branch[data-path]::before {
+  background: var(--lit);
+}
+
+.branch[data-path='end'] {
+  &::before {
+    background: linear-gradient(var(--lit) 0 calc(var(--gap) + var(--tick)), var(--line) 0);
+  }
+
+  &::after {
+    background: var(--lit);
+  }
+}
+
+@container (width >= 38rem) {
+  // Vehicle writes most, so it takes two columns: its name and constructor, then its methods. That
+  // keeps the family short enough for the call and its end to fit on the screen together.
+  .base {
+    position: relative;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--space-4);
+    justify-self: center;
+    inline-size: min(100%, 36rem);
+
+    .methods {
+      grid-area: 1 / 2 / span 2;
+    }
+
+    // The mark of a missed call follows the name, away from the methods beside it.
+    .head {
+      justify-content: start;
+    }
+
+    // The line from Vehicle down to the bar.
+    &::after {
+      content: '';
+      position: absolute;
+      inset-block-start: 100%;
+      inset-inline-start: calc(50% - 1px);
+      inline-size: 2px;
+      block-size: calc(var(--gap) / 2);
+      background: var(--line);
+    }
+  }
+
+  // The blueprints share a row, and so does each part of the objects below them: the names,
+  // the pictures, the fields and the notes.
+  .branches {
+    grid-template-rows: repeat(5, auto);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    padding-inline-start: 0;
+  }
+
+  .branch {
+    grid-row: span 5;
+    grid-template-rows: subgrid;
+    row-gap: var(--space-2);
+
+    // The line from the bar down to a blueprint.
+    &::before,
+    &:last-child::before {
+      inset-block: calc(-1 * var(--gap) / 2) auto;
+      inset-inline-start: calc(50% - 1px);
+      block-size: calc(var(--gap) / 2);
+    }
+
+    // A piece of the bar, from this subclass to the middle one.
+    &::after {
+      inset-block-start: calc(-1 * var(--gap) / 2 - 1px);
+      inset-inline-start: 50%;
+      inline-size: calc(100% + var(--gap));
+    }
+
+    &:nth-child(2)::after {
+      display: none;
+    }
+
+    &:nth-child(3)::after {
+      inset-inline: auto 50%;
+    }
+  }
+
+  .branch[data-path='through']::before {
+    background: var(--line);
+  }
+
+  .branch[data-path='end']::before {
+    background: var(--lit);
+  }
+
+  .stage[data-climb] .base::after {
+    background: var(--lit);
+  }
+}
+
+// What a class does when an object is built, or the methods it writes.
+.part {
+  display: grid;
+  align-content: start;
+  gap: var(--space-1);
+  min-inline-size: 0;
+}
+
+// A blueprint, on the paper of the first lesson. The outline tells whether a call looked here.
+.card {
+  @include blueprint-paper;
+
+  display: grid;
+  align-content: start;
+  gap: var(--space-1);
+  min-inline-size: 0;
+  padding: var(--space-2) var(--space-3) var(--space-3);
+  border-radius: var(--radius-md);
+  outline: 2px solid transparent;
+  outline-offset: 3px;
+  font-size: var(--text-sm);
+  line-height: var(--leading-snug);
+
+  // A long line of code breaks where it must, rather than leave the card.
+  code {
+    padding: 0;
+    background: none;
+    color: inherit;
+    font-size: var(--text-xs);
+    overflow-wrap: anywhere;
+  }
+
+  &[data-look] {
+    outline-color: var(--lit);
+  }
+
+  // A dashed outline as well as the words, so the miss does not depend on the color.
+  &[data-miss] {
+    outline-style: dashed;
+    outline-color: var(--line);
+  }
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-2);
+}
+
+.title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 var(--space-2);
+}
+
+.kicker,
+.kindOf,
+.section,
+.nothing,
+.sets {
+  color: var(--color-blueprint-line);
+  font-size: var(--text-xs);
+}
+
+.kicker {
+  flex-basis: 100%;
+  font-weight: var(--weight-semibold);
+}
+
+.name {
+  font-size: var(--text-md);
+  font-weight: var(--weight-bold);
+}
+
+.header {
+  font-weight: var(--weight-semibold);
+}
+
+.section {
+  margin-block-start: var(--space-1);
+  font-weight: var(--weight-semibold);
+}
+
+.nothing {
+  font-style: italic;
+}
+
+.rows {
+  display: grid;
+  gap: 0.125rem;
+}
+
+// A column for the number of a method that ran, so that its text never wraps below the number.
+.row {
+  display: grid;
+  grid-template-columns: 1.25rem minmax(0, 1fr);
+  align-items: start;
+  gap: var(--space-2);
+  min-block-size: 1.75rem;
+  padding: 0.125rem var(--space-1);
+  border-radius: var(--radius-sm);
+
+  // The method or constructor that ran is light on the dark paper, with its number.
+  &[data-ran] {
+    background: var(--color-blueprint-text);
+    color: var(--color-blueprint);
+
+    .tag,
+    .sets {
+      color: var(--color-blueprint);
+    }
+  }
+}
+
+.body {
+  display: flex;
+  flex-wrap: wrap;
+  grid-column: 2;
+  align-items: center;
+  gap: var(--space-1) var(--space-2);
+  min-inline-size: 0;
+  padding-block: 0.0625rem;
+}
+
+.badge {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+  border-radius: var(--radius-full);
+  background: var(--color-blueprint);
+  color: var(--color-blueprint-text);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-bold);
+}
+
+// The fields that a constructor sets, on a line of their own below its code.
+.sets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  margin-block-start: 0.125rem;
+}
+
+.tag {
+  padding: 0 var(--space-1);
+  border: 1px solid currentColor;
+  border-radius: var(--radius-sm);
+  color: var(--color-blueprint-line);
+  font-size: var(--text-xs);
+}
+
+// The inherited method that a subclass replaced: crossed out, and said in words.
+.row[data-replaced] .text {
+  text-decoration: line-through;
+  text-decoration-thickness: 2px;
+}
+
+.miss,
+.replaced {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 0 var(--space-1);
+  border: 1.5px dashed var(--color-blueprint-line);
+  border-radius: var(--radius-sm);
+  color: var(--color-blueprint-line);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  white-space: nowrap;
+
+  svg {
+    flex: none;
+  }
+}
+
+// Changes of color are no movement, so reduced movement keeps them, at the same beats.
+@mixin steps($easing) {
+  .card[data-look] {
+    animation: look 0.2s $easing at(look) backwards;
+  }
+
+  .card[data-look][data-miss] {
+    animation:
+      look 0.2s $easing at(look) backwards,
+      miss 0.2s $easing at(miss) backwards;
+  }
+
+  .miss {
+    animation: appear 0.2s $easing at(miss) backwards;
+  }
+
+  .row[data-ran] {
+    animation: run 0.25s $easing at(ran) backwards;
+  }
+
+  .row[data-ran] .badge {
+    animation: appear 0.2s $easing at(ran) backwards;
+  }
+
+  .row[data-replaced] .text {
+    animation: unstrike 0.2s $easing at(replaced) backwards;
+  }
+
+  .replaced {
+    animation: appear 0.2s $easing at(replaced) backwards;
+  }
+
+  // The line lights up when the call moves along it: on a narrow stage the whole rail at once, on a
+  // wide one from the subclass up to Vehicle.
+  .branch[data-path]::before,
+  .branch[data-path='end']::after {
+    animation: light 0.1s linear at(climb) backwards;
+  }
+
+  @container (width >= 38rem) {
+    .branch[data-path='end']::after {
+      animation-delay: at(climb, 0.33);
+    }
+
+    .stage[data-climb] .base::after {
+      animation: light 0.1s linear at(climb, 0.66) backwards;
+    }
+  }
+}
+
+:global([data-motion='full']) {
+  @include steps(var(--ease-standard));
+
+  .row[data-ran] .badge {
+    animation: pop 0.3s var(--ease-standard) at(ran) backwards;
+  }
+
+  .miss {
+    animation:
+      appear 0.2s var(--ease-standard) at(miss) backwards,
+      shake 0.3s ease-in-out at(miss, 0.6);
+  }
+}
+
+:global([data-motion='reduced']) {
+  @include steps(linear);
+}
+
+@keyframes look {
+  from {
+    outline-color: transparent;
+  }
+}
+
+@keyframes miss {
+  from {
+    outline-style: solid;
+    outline-color: var(--lit);
+  }
+}
+
+@keyframes run {
+  from {
+    background-color: transparent;
+    color: var(--color-blueprint-text);
+  }
+}
+
+@keyframes unstrike {
+  from {
+    text-decoration-color: transparent;
+  }
+}
+
+@keyframes light {
+  from {
+    background: var(--line);
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes pop {
+  0% {
+    opacity: 0;
+    scale: 0.4;
+  }
+
+  60% {
+    scale: 1.15;
+  }
+}
+
+@keyframes shake {
+  25%,
+  75% {
+    transform: translateX(-0.15rem);
+  }
+
+  50% {
+    transform: translateX(0.15rem);
+  }
+}
+
+@media (forced-colors: active) {
+  .card {
+    border: 1px solid CanvasText;
+  }
+
+  .card[data-look] {
+    outline-color: Highlight;
+  }
+
+  .row[data-ran] {
+    outline: 2px solid Highlight;
+  }
+
+  .branch[data-path]::before,
+  .branch[data-path='end']::after,
+  .stage[data-climb] .base::after {
+    background: Highlight;
+  }
+}

@@ -26,7 +26,10 @@
   },
   "inheritance": {
     "title": "Inheritance",
-    "summary": "What cars, trucks and motorcycles share, and where sharing goes wrong."
+    "summary": "What cars, trucks and motorcycles share, and where sharing goes wrong.",
+    "lessons": {
+      "inheritance": "Inheritance"
+    }
   },
   "polymorphism": {
     "title": "Polymorphism",

@@ -1,0 +1,37 @@
+// Below each object, as on the stage above: the car, the motorcycle, then the truck. The stage
+// changes to three columns at the same width, measured on the same full width of the workbench.
+.controls {
+  container-type: inline-size;
+  padding: var(--space-3);
+}
+
+.objects {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.object {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: start;
+  align-items: center;
+  gap: var(--space-2);
+  border-radius: var(--radius-sm);
+
+  code {
+    font-weight: var(--weight-medium);
+  }
+}
+
+.objectName {
+  flex-basis: 100%;
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+}
+
+@container (width >= 38rem) {
+  .objects {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

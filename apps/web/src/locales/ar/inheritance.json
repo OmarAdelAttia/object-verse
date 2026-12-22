@@ -1,0 +1,119 @@
+{
+  "objects": {
+    "car": "السيارة",
+    "motorcycle": "الدرّاجة النارية",
+    "truck": "الشاحنة"
+  },
+  "card": {
+    "blueprint": "مخطط",
+    "label": "مخطط {name}",
+    "classLabel": "الصنف {name}",
+    "kindOf": "نوع من {base}",
+    "whenBuilt": "عند البناء",
+    "constructor": "المُنشئ",
+    "canDo": "يستطيع",
+    "methods": "الطرق",
+    "build": {
+      "Vehicle": "يضبط العجلات وسرعةً قدرها 0",
+      "Car": "يسلّم {count, plural, one {عجلة واحدة} two {عجلتين} few {{shown} عجلات} many {{shown} عجلة} other {{shown} عجلة}} إلى Vehicle",
+      "Motorcycle": "يسلّم {count, plural, one {عجلة واحدة} two {عجلتين} few {{shown} عجلات} many {{shown} عجلة} other {{shown} عجلة}} إلى Vehicle",
+      "Truck": "يسلّم {count, plural, one {عجلة واحدة} two {عجلتين} few {{shown} عجلات} many {{shown} عجلة} other {{shown} عجلة}} إلى Vehicle، ثم يضيف صندوق حمولة فارغًا"
+    },
+    "sets": "يضبط",
+    "method": {
+      "accelerate": "{owner, select, Motorcycle {سرِّع: أسرع بـ20 كم/س} other {سرِّع: أسرع بـ10 كم/س}}",
+      "brake": "اكبح: توقّف",
+      "honk": "{owner, select, Truck {زمِّر: beep ثم toot} other {زمِّر: beep}}",
+      "load": "حمِّل: صندوق آخر"
+    },
+    "nothingOwn": "لا شيء خاص به: يفعل ما يفعله Vehicle",
+    "noMethods": "لا طرق خاصة به",
+    "tag": {
+      "replaces": "بدلًا من Vehicle",
+      "extends": "تضيف إلى Vehicle",
+      "new": "للشاحنات فقط"
+    },
+    "codeTag": {
+      "replaces": "تعيد التعريف",
+      "extends": "تستدعي super",
+      "new": "جديدة"
+    },
+    "mark": {
+      "miss": "ليست هنا",
+      "first": "نُفّذت أولًا",
+      "second": "نُفّذت ثانيًا",
+      "replaced": "لم تُنفَّذ"
+    }
+  },
+  "bay": {
+    "notBuilt": "لم تُبنَ بعد",
+    "wheels": "{count, plural, one {عجلة واحدة} two {عجلتان} few {{shown} عجلات} many {{shown} عجلة} other {{shown} عجلة}}",
+    "speed": "{shown} كم/س",
+    "cargo": "الصناديق: {shown} من {capacity}",
+    "topSpeed": "السرعة القصوى",
+    "full": "صندوق الحمولة ممتلئ",
+    "noMethod": "غير موجودة",
+    "said": "{owner} يقول"
+  },
+  "controls": {
+    "build": "ابنِ",
+    "accelerate": "سرِّع",
+    "brake": "اكبح",
+    "honk": "زمِّر",
+    "load": "حمِّل"
+  },
+  "state": {
+    "caption": "المركبات في هذه الخطوة",
+    "empty": "لم يُبنَ شيء بعد.",
+    "wheels": "العجلات",
+    "speed": "السرعة",
+    "cargo": "الصناديق",
+    "speedValue": "{shown} كم/س",
+    "cargoValue": "{shown} من {capacity}",
+    "noBed": "لا صندوق حمولة",
+    "noField": "لا يوجد هذا الحقل"
+  },
+  "narration": {
+    "opened": "المخططات جاهزة: Vehicle، وتحته Car وMotorcycle وTruck. لم يُبنَ شيء بعد.",
+    "built": "{target, select, car {بُنيت السيارة} motorcycle {بُنيت الدرّاجة النارية} other {بُنيت الشاحنة}}. سلّم {owner} {count, plural, one {عجلة واحدة} two {عجلتين} few {{shown} عجلات} many {{shown} عجلة} other {{shown} عجلة}} إلى Vehicle، فضبطها Vehicle وضبط سرعةً قدرها 0.{bed, select, yes { ثم أضاف Truck صندوق حمولة فارغًا.} other {}}",
+    "inherited": "لا يكتب {owner} الطريقة {method}، فصعد الاستدعاء إلى {found} ونفّذ {method} التي فيه.",
+    "own": "يكتب {owner} الطريقة {method} بنفسه، فنُفّذت نسخته هو.{replaces, select, none {} other { ولم تُنفَّذ {method} التي في {replaces}.}}",
+    "super": "يكتب {owner} الطريقة {method} بنفسه. واستدعت {method} الخاصة به أولًا {method} التي في {base} بـsuper.",
+    "faster": "{target, select, car {زادت سرعة السيارة} motorcycle {زادت سرعة الدرّاجة النارية} other {زادت سرعة الشاحنة}} من {from} إلى {to} كم/س.",
+    "top-speed": "{target, select, car {تبقى السيارة} motorcycle {تبقى الدرّاجة النارية} other {تبقى الشاحنة}} عند سرعتها القصوى {speed} كم/س. لم يتغيّر شيء.",
+    "stopped": "{target, select, car {توقّفت السيارة} motorcycle {توقّفت الدرّاجة النارية} other {توقّفت الشاحنة}} بعد أن كانت سرعتها {from} كم/س.",
+    "standing": "{target, select, car {كانت السيارة} motorcycle {كانت الدرّاجة النارية} other {كانت الشاحنة}} متوقّفة بالفعل. لم يتغيّر شيء.",
+    "honked": "{horn, select, beep {{target, select, car {أطلقت السيارة} motorcycle {أطلقت الدرّاجة النارية} other {أطلقت الشاحنة}} البوق: beep.} other {أطلقت الشاحنة البوق: beep ثم toot.}}",
+    "loaded": "صار على الشاحنة صندوق آخر: {count} من {capacity}.",
+    "full": "صندوق حمولة الشاحنة ممتلئ: {count} من {capacity} صناديق. لم يتغيّر شيء.",
+    "no-such-method": "بحث الاستدعاء في {owner} ثم في Vehicle، ولا يكتب أيٌّ منهما {method}. يتوقّف البرنامج بخطأ. لم يتغيّر شيء.",
+    "not-built": "{target, select, car {السيارة} motorcycle {الدرّاجة النارية} other {الشاحنة}} لم تُبنَ بعد. لم يتغيّر شيء.",
+    "built-already": "{target, select, car {السيارة} motorcycle {الدرّاجة النارية} other {الشاحنة}} مبنية بالفعل. لم يتغيّر شيء."
+  },
+  "tickets": {
+    "label": "تذاكر شركة حافلات",
+    "fare": "الأجرة في Ticket",
+    "ask": "اسأل عن سعر",
+    "kind": {
+      "ticket": "Ticket",
+      "reduced": "التذكرة المخفّضة",
+      "student": "تذكرة الطالب",
+      "free": "التذكرة المجانية"
+    },
+    "rule": {
+      "fare": "تطلب الأجرة كاملة",
+      "half": "نصف السعر الذي فوقها",
+      "none": "لا سعر خاصًّا بها",
+      "free": "لا يُدفع شيء"
+    },
+    "price": "السعر",
+    "start": {
+      "fare": "يطلب Ticket أجرة قدرها {fare}. غيّر الأجرة وراقب الأسعار الأربعة.",
+      "ask": "اسأل تذكرة عن سعرها وتتبّع الاستدعاء."
+    },
+    "fareSet": "صارت الأجرة في Ticket {fare}. الأسعار: Ticket {ticket}، والتذكرة المخفّضة {reduced}، وتذكرة الطالب {student}، والتذكرة المجانية {free}.",
+    "own": "وجد الاستدعاء الطريقة price في {owner} مباشرة: {price}.",
+    "half": "وجد الاستدعاء الطريقة price في {owner} مباشرة. استدعت هذه الطريقة price التي في {base} بـsuper ونصّفت نتيجتها: {price}.",
+    "inheritedHalf": "لم يجد الاستدعاء الطريقة price في {owner}، فصعد إلى {found}. استدعت price هناك price التي في {base} بـsuper ونصّفت نتيجتها: {price}."
+  }
+}

@@ -89,6 +89,11 @@ const LESSONS = [
     link: 'main a[href="/{locale}/learn/abstraction"]',
     firstStep: 'machines',
   },
+  {
+    name: 'Inheritance',
+    link: 'main a[href="/{locale}/learn/inheritance"]',
+    firstStep: 'family',
+  },
 ];
 
 for (const locale of ['en', 'ar']) {

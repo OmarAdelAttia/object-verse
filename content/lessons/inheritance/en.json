@@ -1,0 +1,655 @@
+{
+  "schemaVersion": 2,
+  "id": "inheritance",
+  "locale": "en",
+  "review": {
+    "content": "draft",
+    "translation": "original"
+  },
+  "title": "Inheritance",
+  "question": "What does a truck get from being a vehicle?",
+  "summary": "Build a car, a motorcycle and a truck that share what every vehicle has, follow each call to the code that runs, and find out what a change in the shared part does to all of them.",
+  "minutes": 20,
+  "objectives": [
+    "Explain what a subclass takes over from its base class and what it adds or changes.",
+    "Predict which method runs when a class and its base class both write it, also through super.",
+    "Put the constructor calls of a subclass and its base class in order.",
+    "Tell when a class really is a kind of another one and inheritance fits, and when an object should rather keep another one."
+  ],
+  "prerequisites": [
+    "Real life view: none. The lesson Classes and objects helps.",
+    "Developer view: classes, objects, constructors and private fields, as in the lessons Classes and objects and Encapsulation."
+  ],
+  "steps": {
+    "family": {
+      "navLabel": "Meet the family",
+      "title": "One family, three vehicles",
+      "realLife": [
+        "Every vehicle in this garage has wheels and a speed, and every vehicle can accelerate, brake and honk. All of that is written once, in **Vehicle**. A car, a motorcycle and a truck are each a kind of vehicle.",
+        "Build all three and watch who does what. **Vehicle** gives every new vehicle its wheels and its speed. Only then does the truck add a cargo bed of its own."
+      ],
+      "developer": [
+        "`Car`, `Motorcycle` and `Truck` are subclasses of `Vehicle`. Each constructor first calls the constructor of `Vehicle` with its number of wheels, for the car with `super().__init__(4)` in Python or `super(4)` in TypeScript. Only then does `Truck` set its own field, the cargo.",
+        "Build all three and watch the order. Each time one object comes out, with every field that the constructors set."
+      ],
+      "tasks": [
+        {
+          "id": "build-car",
+          "label": "Build the car"
+        },
+        {
+          "id": "build-motorcycle",
+          "label": "Build the motorcycle"
+        },
+        {
+          "id": "build-truck",
+          "label": "Build the truck"
+        }
+      ]
+    },
+    "shared": {
+      "navLabel": "Shared behavior",
+      "title": "Written once, used by all",
+      "realLife": [
+        "The car has no instructions of its own for accelerating or honking. Press **Accelerate** and **Honk** for the car anyway, and follow the call in the picture.",
+        "The call looks in **Car** first. It finds nothing there and climbs to **Vehicle**, where the instructions are written. All three vehicles share them."
+      ],
+      "developer": [
+        "`Car` writes no method apart from its constructor. `car.accelerate()` looks in `Car`, finds nothing, and continues in `Vehicle`, which writes `accelerate`. Python and TypeScript look a method up this way: from the class of the object upwards through its base classes.",
+        "Call `accelerate()` and `honk()` on the car, and watch where each call ends."
+      ],
+      "tasks": [
+        {
+          "id": "accelerate-car",
+          "label": "Let the car accelerate"
+        },
+        {
+          "id": "honk-car",
+          "label": "Let the car honk"
+        }
+      ]
+    },
+    "predict": {
+      "navLabel": "Predict",
+      "title": "Make a prediction",
+      "realLife": [
+        "The motorcycle has its own instructions for accelerating: it gains 20 km/h at a time. The instructions of **Vehicle** add 10 km/h.",
+        "Decide before you try. A wrong guess is useful too, because it shows you what to look for."
+      ],
+      "developer": [
+        "`Motorcycle` writes its own `accelerate()`, which calls `_speed_up(20)` in Python and `speedUp(20)` in TypeScript. `Vehicle.accelerate()` adds 10.",
+        "Decide before you run `motorcycle.accelerate()`: which code runs?"
+      ]
+    },
+    "experiment": {
+      "navLabel": "Experiment",
+      "title": "Change one thing, add another",
+      "realLife": [
+        "The truck changes one thing that it inherits and adds one thing of its own. Its horn first does what the horn of every vehicle does and then adds an air horn. And only the truck can load crates.",
+        "Let the truck honk and load a crate. Then try to load the car or the motorcycle."
+      ],
+      "developer": [
+        "`Truck.honk()` calls `super().honk()` and adds toot to its result: it extends the inherited method instead of replacing it. `load()` is a new method that only `Truck` writes.",
+        "Call `honk()` and `load()` on the truck, then `load()` on the car or the motorcycle. Inheritance passes methods down, never up or sideways."
+      ],
+      "tasks": [
+        {
+          "id": "honk-truck",
+          "label": "Let the truck honk"
+        },
+        {
+          "id": "load-truck",
+          "label": "Load a crate onto the truck"
+        },
+        {
+          "id": "load-other",
+          "label": "Try to load the car or the motorcycle"
+        }
+      ]
+    },
+    "concepts": {
+      "navLabel": "Name the ideas",
+      "title": "Give the ideas their names",
+      "realLife": [
+        "You have already used every idea on this page. Here are the words programmers have for them."
+      ],
+      "developer": [
+        "Each term has a plain explanation, a formal definition and the place where it appears in this lesson."
+      ]
+    },
+    "code": {
+      "navLabel": "Read the code",
+      "title": "The same idea in code",
+      "realLife": [
+        "Here are the vehicles, written for a computer. You do not have to memorize anything. Press a button and see which lines light up."
+      ],
+      "developer": [
+        "`Vehicle` comes first, with everything that all vehicles share. Each subclass names it in its first line, `class Car(Vehicle)` in Python and `class Car extends Vehicle` in TypeScript, and writes only what is different.",
+        "Watch the marked part when you call a method: it is the method that ran, wherever it is written."
+      ]
+    },
+    "replay": {
+      "navLabel": "Replay it",
+      "title": "Go back in time",
+      "realLife": [
+        "Everything you did was recorded. Press **Play** to watch it again, or move one step at a time.",
+        "Stop at the moment the truck honked. Which classes did its call visit, and in which order?"
+      ],
+      "developer": [
+        "The timeline keeps the complete state after every call. Moving through it does not undo or repeat anything. It only chooses which recorded state to show.",
+        "Compare `car.accelerate()` with `motorcycle.accelerate()`. Which part of the code is marked each time?"
+      ],
+      "tasks": [
+        {
+          "id": "step-back",
+          "label": "Go back at least one step"
+        },
+        {
+          "id": "step-forward",
+          "label": "Move forward again"
+        }
+      ]
+    },
+    "transfer": {
+      "navLabel": "Try a new example",
+      "title": "The same idea with tickets",
+      "realLife": [
+        "A bus company sells four kinds of tickets. The full fare is written once, in **Ticket**. A reduced ticket costs half of it. A student ticket is a reduced ticket for somebody with a student card. A free ticket costs nothing.",
+        "Change the fare, then ask each ticket for its price."
+      ],
+      "developer": [
+        "`ReducedTicket.price()` returns half of `super().price()`. `StudentTicket` extends `ReducedTicket` and writes no price. `FreeTicket.price()` returns 0 without asking `Ticket`.",
+        "Change `Ticket.fare` and call `price()` on each ticket."
+      ]
+    },
+    "quiz": {
+      "navLabel": "Check yourself",
+      "title": "Check yourself",
+      "realLife": [
+        "Seven short questions. Afterwards you get an explanation for every answer, including the ones you did not choose. Repeat it as often as you like."
+      ],
+      "developer": [
+        "Seven short questions, two of them about running code. Afterwards you get an explanation for every answer, including the ones you did not choose."
+      ]
+    }
+  },
+  "workbench": {
+    "title": "Vehicle family",
+    "clear": "Start again with an empty garage",
+    "emptyProgram": "Nothing has been built yet."
+  },
+  "prediction": {
+    "question": "When you press Accelerate for the motorcycle, it gets faster…",
+    "options": [
+      {
+        "id": "vehicle",
+        "label": "By 10 km/h, with the instructions of Vehicle",
+        "feedback": "The instructions of Vehicle did not run. The call found accelerate in Motorcycle first and stopped there. A method that a subclass writes itself replaces the inherited one."
+      },
+      {
+        "id": "own",
+        "label": "By 20 km/h, with its own instructions",
+        "feedback": "You were right. The call starts at the class of the object. Motorcycle writes accelerate, so its own version runs, and the one of Vehicle stays unused."
+      },
+      {
+        "id": "both",
+        "label": "By 30 km/h, because both run one after the other",
+        "feedback": "Only one of them ran. A method that a subclass writes itself replaces the inherited one. Both would run only if the motorcycle called the one of Vehicle on purpose, with super, as the horn of the truck does."
+      }
+    ],
+    "correct": "own",
+    "reveal": "Try it with the motorcycle"
+  },
+  "concepts": [
+    {
+      "id": "inheritance",
+      "term": "Inheritance",
+      "englishTerm": "Inheritance",
+      "simple": "A class takes over everything that another class has and does, and adds or changes only what is different.",
+      "formal": "A relationship between classes in which a derived class receives the fields and methods of its base class and can add members of its own or override inherited methods. It expresses that the derived class is a kind of the base class.",
+      "here": "Car, Motorcycle and Truck take over the wheels, the speed and the three methods of Vehicle.",
+      "mixUp": "Inheriting is not copying. The methods stay in Vehicle, and a call finds them there. A private field of Vehicle, such as its speed, is part of every truck too. In TypeScript, the code of Truck cannot use `#speed` by name. In Python, the underscore of `_speed` is only a convention that asks it not to, as in lesson 3.1.",
+      "sources": [
+        "typescript-extends",
+        "csharp-is-a",
+        "java-private-members",
+        "mdn-private-fields",
+        "python-private"
+      ]
+    },
+    {
+      "id": "base-and-derived",
+      "term": "Base class and subclass",
+      "englishTerm": "Base class and derived class",
+      "simple": "The class that others build on is the base class. A class that builds on it is a subclass.",
+      "formal": "The class from which another class is derived is its base class, also called superclass or parent class. The derived class is also called subclass, extended class or child class.",
+      "here": "Vehicle is the base class. Car, Motorcycle and Truck are its subclasses.",
+      "mixUp": "Parent and child are only names. A truck does not contain a separate vehicle object. It is one object, and the constructors of Vehicle and Truck each fill in their part of it.",
+      "sources": ["java-subclasses", "python-init"]
+    },
+    {
+      "id": "kinds-of-inheritance",
+      "term": "Single, multilevel and hierarchical inheritance",
+      "englishTerm": "Single, multilevel and hierarchical inheritance",
+      "simple": "In single inheritance, a class builds on exactly one other class. Classes can also stand in a chain, and several classes can build on the same one.",
+      "formal": "Single inheritance: every class has one direct base class. Multilevel inheritance: a derived class is the base class of another one, and because inheritance is transitive, members pass down the whole chain. Hierarchical inheritance: several derived classes share one base class.",
+      "here": "The vehicles are hierarchical: three subclasses share Vehicle. The tickets are multilevel: a student ticket is a reduced ticket, which is a ticket.",
+      "mixUp": "Multilevel is not the same as multiple inheritance, where one class has two or more direct base classes at once. Java and C# allow only one direct base class. Lesson 5.3 is about languages that allow more.",
+      "sources": ["java-single-inheritance", "csharp-inheritance", "csharp-is-a"]
+    },
+    {
+      "id": "method-lookup",
+      "term": "Method lookup",
+      "englishTerm": "Method lookup",
+      "simple": "A call looks for its method in the class of the object first. If the method is not there, the search continues one class higher, until a class has it.",
+      "formal": "If a requested attribute is not found in the class of an object, the search proceeds to its base class, and recursively to the base classes of that class. The first definition that is found is used.",
+      "here": "A call of honk on the car finds nothing in Car and continues in Vehicle. A call of accelerate on the motorcycle stops in Motorcycle.",
+      "mixUp": "The search only goes upwards. Vehicle cannot use the load of Truck, and neither can the car or the motorcycle, which stand beside the truck, not below it.",
+      "sources": ["python-inheritance"]
+    },
+    {
+      "id": "overriding",
+      "term": "Overriding",
+      "englishTerm": "Method overriding",
+      "simple": "A subclass writes a method with the same name as one that it inherits. Its objects then use the new method.",
+      "formal": "A derived class overrides a method of its base class by defining a method of the same name. Calls on objects of the derived class run the overriding method instead of the inherited one.",
+      "here": "Motorcycle overrides accelerate and adds 20 km/h instead of 10. Truck overrides honk and extends it.",
+      "mixUp": "Overriding is not overloading. Overloading means several methods with the same name and different parameters, in one class. Lesson 6.3 is about it.",
+      "sources": ["python-overriding", "typescript-overriding", "typescript-override-keyword"]
+    },
+    {
+      "id": "super",
+      "term": "super",
+      "englishTerm": "super",
+      "simple": "Inside a subclass, super calls the version of the class above, for the same object.",
+      "formal": "A call through super delegates to the method of the base class, in Python to the next class in the method resolution order. It gives access to inherited methods that have been overridden. In a constructor it runs the constructor of the base class. C# writes `base` instead of super.",
+      "here": "The honk of Truck calls the honk of Vehicle with super and then adds toot. Every constructor of a subclass starts with super.",
+      "mixUp": "super is not a second object. It is the same truck, asked to run the method of the class above. Like any call, it climbs further if that class does not write the method.",
+      "sources": ["python-super", "mdn-super", "csharp-base"]
+    },
+    {
+      "id": "constructor-chaining",
+      "term": "Constructor chaining",
+      "englishTerm": "Constructor chaining",
+      "simple": "The constructor of a subclass first lets the constructor of its base class set up its part of the object, and then adds its own part.",
+      "formal": "The constructor of a derived class calls a constructor of its base class to initialize the base class part of the instance before it initializes its own members. TypeScript requires the call before this is used. Python does not make the call by itself, so it has to be written explicitly.",
+      "here": "Building the truck hands six wheels to Vehicle. Vehicle sets the wheels and the speed, and only then does Truck set its cargo.",
+      "mixUp": "A constructor that a subclass writes replaces the one of its base class, so it has to call that one with super. A subclass that writes none uses the one of its base class: Python inherits `__init__` like any method, and TypeScript adds a constructor that hands every value on to super. In Java, constructors are not inherited at all.",
+      "sources": [
+        "python-init",
+        "typescript-super-calls",
+        "typescript-initialization-order",
+        "mdn-constructor",
+        "java-constructors"
+      ]
+    }
+  ],
+  "analogyLimits": {
+    "intro": "A family of vehicles is a helpful picture, but it is not the whole truth.",
+    "points": [
+      "In everyday life, saying that a truck is a vehicle only describes it. In code it also ties the classes together: a change in `Vehicle` reaches every subclass, also the ones that other people wrote.",
+      "A real truck is built in one go. In code, the constructor of the subclass starts, hands its wheels to the constructor of `Vehicle` and goes on only when that one has finished. Python lets a constructor forget the call. TypeScript does not.",
+      "The rules here are simplified. The speeds, the top speed of 60 km/h and the three crates are invented numbers that stand in for real behavior."
+    ]
+  },
+  "code": {
+    "parts": [
+      {
+        "id": "vehicle",
+        "label": "Vehicle",
+        "text": "Everything that all vehicles share: the wheels, the speed and the constructor that sets them. Both fields are private, so code outside only reads them. TypeScript makes sure of it for `#speed`, while Python only asks for it with the underscore of `_speed`."
+      },
+      {
+        "id": "vehicle-speed",
+        "label": "Speed",
+        "text": "`accelerate` adds 10 km/h, and `brake` stops. Both change the speed through the helper `_speed_up` or `speedUp`, which never goes above the top speed. In TypeScript the helper is `protected`: subclasses may use it, other code may not."
+      },
+      {
+        "id": "vehicle-honk",
+        "label": "Horn",
+        "text": "Every vehicle says beep."
+      },
+      {
+        "id": "car",
+        "label": "Car",
+        "text": "A car is a vehicle with four wheels. Its constructor hands them to the constructor of `Vehicle` with `super`, and that is all that `Car` writes."
+      },
+      {
+        "id": "motorcycle",
+        "label": "Motorcycle",
+        "text": "A motorcycle is a vehicle with two wheels, which it hands to `Vehicle`."
+      },
+      {
+        "id": "motorcycle-accelerate",
+        "label": "Motorcycle accelerates",
+        "text": "Replaces `accelerate` of `Vehicle` and adds 20 km/h. With the rule `noImplicitOverride`, which these examples turn on, TypeScript asks for the word `override`, so that a typo cannot create a second method by mistake."
+      },
+      {
+        "id": "truck",
+        "label": "Truck",
+        "text": "Hands six wheels to `Vehicle` first and then sets its own field: the crates on its cargo bed."
+      },
+      {
+        "id": "truck-honk",
+        "label": "Truck honks",
+        "text": "Extends `honk` of `Vehicle`: `super().honk()` in Python and `super.honk()` in TypeScript call the inherited horn, and the truck adds its air horn."
+      },
+      {
+        "id": "truck-load",
+        "label": "Truck loads",
+        "text": "A new method that only trucks have. It returns false and changes nothing when three crates are on the bed."
+      }
+    ],
+    "example": {
+      "program": "garage",
+      "intro": "The same three calls for every vehicle. Each object runs the method that its class writes or inherits. The output below was produced by running this program."
+    },
+    "pitfall": {
+      "title": "A common mistake: forgetting the constructor of the base class",
+      "intro": "This bus sets its seats in its own constructor, but it never calls the constructor of Vehicle. So nobody sets its wheels and its speed.",
+      "wrong": {
+        "program": "forgot-super-wrong",
+        "label": "Forgets super"
+      },
+      "right": {
+        "program": "forgot-super-right",
+        "label": "Calls super first"
+      },
+      "explanation": "Python runs the program and builds half a bus: it has seats, but reading its speed fails with an `AttributeError`. TypeScript refuses the program before it runs, with error TS2377. If it ran anyway, the bus would never be built, and JavaScript would throw a `ReferenceError`. Call the constructor of the base class first, so that its part of the object is ready before the subclass adds its own."
+    }
+  },
+  "whenToUse": {
+    "title": "When is inheritance worth it?",
+    "gains": [
+      "Shared behavior is written once. A fix in `Vehicle` reaches every vehicle.",
+      "Code that works with a vehicle also works with a car, a motorcycle and a truck, and with kinds of vehicles added later."
+    ],
+    "costs": [
+      "Every subclass depends on its base class. A change there reaches all of them, also where nobody expected it.",
+      "To understand a truck, you have to read `Vehicle` as well. Long chains of classes become hard to follow."
+    ],
+    "use": [
+      "The subclass really is a kind of the base class: a truck is a vehicle, and it works wherever a vehicle is expected.",
+      "The classes share behavior, and the subclasses only add to it or change a small part."
+    ],
+    "avoid": [
+      "Do not inherit only to reuse some code. A garage is not a vehicle, it has vehicles. Give it a list of them instead.",
+      "Do not inherit when the subclass would have to switch off behavior of the base class, like a trailer that may never accelerate."
+    ]
+  },
+  "transfer": {
+    "parts": [
+      {
+        "id": "fare",
+        "title": "A new fare",
+        "intro": "Change the fare of Ticket and watch all four prices.",
+        "question": "The fare in Ticket rises from 10 to 12. Which prices change?",
+        "options": [
+          {
+            "id": "three",
+            "label": "The prices of Ticket, the reduced ticket and the student ticket",
+            "feedback": "Right. The reduced ticket asks Ticket with super, and the student ticket inherits the method of the reduced ticket. Only the free ticket replaced the price completely, so it never asks for the fare."
+          },
+          {
+            "id": "all",
+            "label": "All four prices",
+            "feedback": "The free ticket stays at 0. Its own price replaces the one of Ticket and never asks for the fare."
+          },
+          {
+            "id": "one",
+            "label": "Only the price of Ticket",
+            "feedback": "The fare is written once, in Ticket, and the reduced and the student ticket use it. A change in a base class reaches every subclass that uses its code."
+          },
+          {
+            "id": "two",
+            "label": "The prices of Ticket and the reduced ticket",
+            "feedback": "The student ticket writes no price of its own. Its call climbs to the reduced ticket, so it follows every change there."
+          }
+        ],
+        "correct": "three"
+      },
+      {
+        "id": "student",
+        "title": "Two levels up",
+        "intro": "Ask each ticket for its price and follow the call.",
+        "question": "Which code runs when a student ticket is asked for its price?",
+        "options": [
+          {
+            "id": "chain",
+            "label": "The price of the reduced ticket, which asks Ticket for the fare with super",
+            "feedback": "Right. StudentTicket writes no price, so the call climbs one level to ReducedTicket. Its price calls the one of Ticket with super and halves the fare."
+          },
+          {
+            "id": "own",
+            "label": "Code of the student ticket",
+            "feedback": "StudentTicket writes no price, so the call does not stop there. It climbs to the first class that has one."
+          },
+          {
+            "id": "ticket",
+            "label": "Only the price of Ticket",
+            "feedback": "The call stops at the first class that writes price, which is ReducedTicket, one level up. The price of Ticket only runs because ReducedTicket calls it with super."
+          },
+          {
+            "id": "copy",
+            "label": "A copy of the reduced price, made when the student ticket was created",
+            "feedback": "Nothing is copied. Each call looks the method up again, so a new fare shows at once."
+          }
+        ],
+        "correct": "chain"
+      }
+    ],
+    "rule": "A subclass that inherits a method, or calls it with `super`, follows every change of its base class. A subclass that replaces the method keeps its own result. That is the strength of inheritance, **and its risk: whoever changes a base class changes all its subclasses**.",
+    "program": "tickets"
+  },
+  "quiz": [
+    {
+      "id": "is-a",
+      "concept": "inheritance",
+      "question": "Which sentence describes a good use of inheritance?",
+      "options": [
+        {
+          "id": "truck",
+          "label": "A truck is a vehicle, so `Truck` extends `Vehicle`",
+          "feedback": "Correct. Wherever a vehicle is expected, a truck works: it can accelerate, brake and honk."
+        },
+        {
+          "id": "bed",
+          "label": "A truck has a cargo bed, so `Truck` extends `CargoBed`",
+          "feedback": "A truck has a cargo bed, it is not one. A part belongs in a field of the truck."
+        },
+        {
+          "id": "garage",
+          "label": "A garage holds vehicles, so `Garage` extends `Vehicle`",
+          "feedback": "A garage is not a kind of vehicle. It would inherit accelerate and honk, which make no sense for a garage."
+        },
+        {
+          "id": "driver",
+          "label": "A driver drives a vehicle, so `Driver` extends `Vehicle`",
+          "feedback": "A driver uses a vehicle. Using something is no reason to inherit from it."
+        }
+      ],
+      "correct": "truck"
+    },
+    {
+      "id": "honk",
+      "concept": "overriding",
+      "question": "What does this program print?",
+      "program": "quiz-honk",
+      "options": [
+        {
+          "id": "extends",
+          "label": "`beep`, then `beep toot`",
+          "feedback": "Correct. The car inherits honk from Vehicle. The honk of the truck calls the one of Vehicle with super and adds toot."
+        },
+        {
+          "id": "replaces",
+          "label": "`beep`, then `toot`",
+          "feedback": "The honk of the truck does not replace the inherited one completely. It calls the honk of Vehicle with super first, so beep comes before toot."
+        },
+        {
+          "id": "both",
+          "label": "`beep toot`, twice",
+          "feedback": "The car stands beside the truck, not below it, so it cannot use the honk of the truck. Methods only pass down."
+        },
+        {
+          "id": "error",
+          "label": "An error, because `Car` writes no honk",
+          "feedback": "Car inherits honk from Vehicle. The call finds it there."
+        }
+      ],
+      "correct": "extends"
+    },
+    {
+      "id": "sports-car",
+      "concept": "super",
+      "question": "What does this program print?",
+      "program": "quiz-sports-car",
+      "options": [
+        {
+          "id": "twenty",
+          "label": "`4 20`",
+          "feedback": "Correct. The call through super starts in Car, finds no accelerate there, and climbs to Vehicle. It runs twice and adds 10 km/h each time."
+        },
+        {
+          "id": "ten",
+          "label": "`4 10`",
+          "feedback": "Both lines with super run, one after the other, and each of them adds 10 km/h."
+        },
+        {
+          "id": "zero",
+          "label": "`4 0`",
+          "feedback": "The accelerate of Vehicle does run, twice. A call through super finds it even two classes higher."
+        },
+        {
+          "id": "error",
+          "label": "An error, because `Car` writes no accelerate",
+          "feedback": "A call through super starts its search one class higher, in Car, and climbs on to Vehicle like any other call. Car does not have to write the method."
+        }
+      ],
+      "correct": "twenty"
+    },
+    {
+      "id": "lookup",
+      "concept": "method-lookup",
+      "question": "The class Car writes no method brake. What happens when the program calls `car.brake()`?",
+      "options": [
+        {
+          "id": "vehicle",
+          "label": "The search continues in Vehicle, which writes brake, and the car stops",
+          "feedback": "Correct. The search starts in Car and climbs to Vehicle."
+        },
+        {
+          "id": "error",
+          "label": "An error, because Car has no brake",
+          "feedback": "A method that Car does not write is no error, as long as a class above it writes the method."
+        },
+        {
+          "id": "copy",
+          "label": "The car runs a copy of brake that it got when it was built",
+          "feedback": "Nothing is copied into the car. Each call looks the method up in the classes again."
+        },
+        {
+          "id": "all",
+          "label": "Every brake in the family runs",
+          "feedback": "Only the first brake that the search finds runs. The search stops there."
+        }
+      ],
+      "correct": "vehicle"
+    },
+    {
+      "id": "order",
+      "concept": "constructor-chaining",
+      "question": "In which order does a new truck get its fields?",
+      "options": [
+        {
+          "id": "base-first",
+          "label": "Wheels and speed from Vehicle first, then cargo from Truck",
+          "feedback": "Correct. The constructor of Truck calls the one of Vehicle first. Vehicle sets up its part, and then Truck adds its cargo."
+        },
+        {
+          "id": "truck-first",
+          "label": "Cargo first, then wheels and speed",
+          "feedback": "The constructor of Truck starts first, but its first line hands over to Vehicle. Its own field comes afterwards."
+        },
+        {
+          "id": "two",
+          "label": "Two objects are made: a vehicle and a truck",
+          "feedback": "It is one object. The constructors of both classes set their parts of the same truck."
+        },
+        {
+          "id": "only-truck",
+          "label": "Only the constructor of Truck runs, and it copies the fields of Vehicle",
+          "feedback": "The constructor of Vehicle runs too, called with super. Nothing is copied."
+        }
+      ],
+      "correct": "base-first"
+    },
+    {
+      "id": "private",
+      "concept": "inheritance",
+      "question": "In TypeScript, Vehicle keeps its speed in the private field `#speed`. Does a truck have a speed?",
+      "options": [
+        {
+          "id": "yes",
+          "label": "Yes, it is part of every truck, but only the code of Vehicle may use `#speed`",
+          "feedback": "Correct. The constructor of Vehicle sets it in every truck. A truck changes it through the methods of Vehicle, such as accelerate."
+        },
+        {
+          "id": "no",
+          "label": "No, because private fields are not inherited",
+          "feedback": "Private fields are not inherited in the sense that the subclass cannot use them by name. They are still part of every object of the subclass."
+        },
+        {
+          "id": "direct",
+          "label": "Yes, and the code of Truck may change `#speed` directly",
+          "feedback": "The compiler refuses `#speed` outside of Vehicle, also in a subclass. Truck uses the methods of Vehicle instead."
+        }
+      ],
+      "correct": "yes"
+    },
+    {
+      "id": "garage",
+      "concept": "inheritance",
+      "question": "A team writes `class Garage(Vehicle)`, so that a garage can use the methods of vehicles. What is wrong with it?",
+      "options": [
+        {
+          "id": "has",
+          "label": "A garage is not a vehicle, it has vehicles. It should keep them in a field",
+          "feedback": "Correct. A garage is no kind of vehicle, so it should not inherit accelerate and honk. A garage that keeps a list of vehicles can still call their methods."
+        },
+        {
+          "id": "nothing",
+          "label": "Nothing, because it saves code",
+          "feedback": "Saving code is not enough. A subclass promises to be a kind of its base class, and a garage that accelerates makes no sense."
+        },
+        {
+          "id": "super",
+          "label": "It forgets to call super",
+          "feedback": "That would be a second mistake. The first one is that a garage is no vehicle."
+        }
+      ],
+      "correct": "has"
+    }
+  ],
+  "praise": "Every answer is correct. You can tell what a subclass takes over, what it changes, and in which order it is built.",
+  "interview": [
+    {
+      "question": "What is inheritance, and when would you use it?",
+      "answer": "Inheritance lets a class take over the fields and methods of another class and add or change only what is different. The subclass is a kind of the base class: a truck is a vehicle. I use it when that relationship really holds and the classes share behavior. When one object only uses or holds another one, I prefer composition: the object keeps the other one in a field."
+    },
+    {
+      "question": "What is the difference between overriding a method and calling it with super?",
+      "answer": "Overriding means that a subclass writes a method with the same name as one that it inherits. Calls on its objects then run the new method, and the inherited one does not run. Inside the overriding method, super calls the inherited one on purpose, so the subclass can extend it instead of replacing it, like a truck that honks like every vehicle and then adds an air horn."
+    },
+    {
+      "question": "In which order do constructors run when an object of a subclass is created?",
+      "answer": "The constructor of the subclass starts and first calls the constructor of the base class, with super().__init__() in Python or super() in TypeScript. The base class sets up its part of the object, and only then does the subclass set its own fields. It is one object with the fields of both classes. TypeScript requires the call before this is used. Python does not check it, so forgetting the call leaves the object half built."
+    }
+  ],
+  "recap": [
+    "A subclass takes over everything of its base class and adds or changes only what is different: a truck is a vehicle with a cargo bed.",
+    "A call looks for its method in the class of the object first and then climbs to the base class. The first method it finds runs.",
+    "A method that a subclass writes itself replaces the inherited one. With super, it can call the inherited one and add to it.",
+    "A new object is built from the base class down: the constructor of the base class sets its part first, then the subclass adds its own."
+  ]
+}

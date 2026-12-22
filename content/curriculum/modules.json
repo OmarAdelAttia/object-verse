@@ -32,7 +32,7 @@
     "phase": 2,
     "level": "beginner",
     "requires": ["classes-and-objects"],
-    "lessons": []
+    "lessons": ["inheritance"]
   },
   {
     "id": "polymorphism",

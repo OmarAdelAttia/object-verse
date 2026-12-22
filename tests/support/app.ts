@@ -3,20 +3,25 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 import arabicCoffee from '../../apps/web/src/locales/ar/abstraction.json' with { type: 'json' };
 import arabicBank from '../../apps/web/src/locales/ar/encapsulation.json' with { type: 'json' };
+import arabicVehicles from '../../apps/web/src/locales/ar/inheritance.json' with { type: 'json' };
 import arabic from '../../apps/web/src/locales/ar/ui.json' with { type: 'json' };
 import englishCoffee from '../../apps/web/src/locales/en/abstraction.json' with { type: 'json' };
 import englishBank from '../../apps/web/src/locales/en/encapsulation.json' with { type: 'json' };
+import englishVehicles from '../../apps/web/src/locales/en/inheritance.json' with { type: 'json' };
 import english from '../../apps/web/src/locales/en/ui.json' with { type: 'json' };
 import arabicCoffeeLesson from '../../content/lessons/abstraction/ar.json' with { type: 'json' };
 import arabicBankLesson from '../../content/lessons/encapsulation/ar.json' with { type: 'json' };
+import arabicVehicleLesson from '../../content/lessons/inheritance/ar.json' with { type: 'json' };
 import englishCoffeeLesson from '../../content/lessons/abstraction/en.json' with { type: 'json' };
 import englishBankLesson from '../../content/lessons/encapsulation/en.json' with { type: 'json' };
+import englishVehicleLesson from '../../content/lessons/inheritance/en.json' with { type: 'json' };
 
 export { expect };
 
 export const LESSON = 'learn/classes-and-objects';
 export const BANK_LESSON = 'learn/encapsulation';
 export const COFFEE_LESSON = 'learn/abstraction';
+export const VEHICLE_LESSON = 'learn/inheritance';
 
 const lessons = resolve(import.meta.dirname, '../../content/lessons');
 
@@ -62,6 +67,11 @@ const COFFEE_TEXTS = {
   ar: { workbench: arabicCoffeeLesson.workbench.title, seeInside: arabicCoffee.controls.seeInside },
 };
 
+const VEHICLE_TEXTS = {
+  en: { workbench: englishVehicleLesson.workbench.title, blueprint: englishVehicles.card.label },
+  ar: { workbench: arabicVehicleLesson.workbench.title, blueprint: arabicVehicles.card.label },
+};
+
 /** The preferences a test starts with, as a returning visitor would have them. */
 interface SavedPreferences {
   readonly theme?: 'system' | 'light' | 'dark';
@@ -79,6 +89,7 @@ interface Fixtures {
   readonly lesson: LessonDriver;
   readonly bank: BankDriver;
   readonly coffee: CoffeeDriver;
+  readonly vehicles: VehicleDriver;
 }
 
 export const test = base.extend<Fixtures>({
@@ -109,6 +120,9 @@ export const test = base.extend<Fixtures>({
   },
   coffee: async ({ page }, use) => {
     await use(new CoffeeDriver(page));
+  },
+  vehicles: async ({ page }, use) => {
+    await use(new VehicleDriver(page));
   },
 });
 
@@ -230,6 +244,45 @@ export class CoffeeDriver extends LessonDriver {
   async use(machine: string, button: string, times = 1): Promise<void> {
     for (let time = 0; time < times; time++) {
       await this.controlsOf(machine).getByRole('button', { name: button, exact: true }).click();
+    }
+  }
+}
+
+/** The vehicle family of the inheritance lesson: a blueprint for each class, an object below it. */
+export class VehicleDriver extends LessonDriver {
+  readonly #blueprint: string;
+
+  constructor(page: Page, locale: keyof typeof VEHICLE_TEXTS = 'en') {
+    super(page, VEHICLE_LESSON, VEHICLE_TEXTS[locale].workbench);
+    this.#blueprint = VEHICLE_TEXTS[locale].blueprint;
+  }
+
+  /** The buttons of one object. Its picture is a group with the same name, without buttons. */
+  controlsOf(object: string): Locator {
+    return this.workshop
+      .getByRole('group', { name: object, exact: true })
+      .filter({ has: this.page.getByRole('button') });
+  }
+
+  /** The object below its blueprint: its drawing, its fields and what the latest call did. */
+  bayOf(object: string): Locator {
+    return this.workshop
+      .getByRole('group', { name: object, exact: true })
+      .filter({ hasNot: this.page.getByRole('button') });
+  }
+
+  /** The blueprint of one class, such as `Vehicle`, in Real life mode. */
+  blueprintOf(owner: string): Locator {
+    return this.workshop.getByRole('group', {
+      name: this.#blueprint.replace('{name}', owner),
+      exact: true,
+    });
+  }
+
+  /** Presses a button of one object, as often as asked. */
+  async use(object: string, button: string, times = 1): Promise<void> {
+    for (let time = 0; time < times; time++) {
+      await this.controlsOf(object).getByRole('button', { name: button, exact: true }).click();
     }
   }
 }

@@ -213,6 +213,53 @@ test.describe('axe finds no problem', () => {
     });
   }
 
+  for (const theme of ['light', 'dark'] as const) {
+    test(`in states of the vehicle family that only appear after an action, ${theme}`, async ({
+      page,
+      vehicles,
+    }) => {
+      await withPreferences(page, { theme, motion: 'off' });
+      await vehicles.open('experiment');
+      for (const object of ['The car', 'The motorcycle', 'The truck']) {
+        await vehicles.use(object, 'Build');
+      }
+      await vehicles.use('The truck', 'Honk');
+      await expect(vehicles.caption).toContainText('The truck honked: beep, then toot.');
+      expect.soft(await violations(page), 'a call with super').toEqual([]);
+      await vehicles.use('The car', 'Load');
+      await expect(vehicles.caption).toContainText('neither writes load');
+      expect.soft(await violations(page), 'no such method').toEqual([]);
+      await vehicles.use('The truck', 'Load', 4);
+      await expect(vehicles.caption).toContainText('The bed of the truck is full');
+      expect.soft(await violations(page), 'a full bed').toEqual([]);
+      await vehicles.use('The motorcycle', 'Accelerate', 4);
+      await expect(vehicles.caption).toContainText('stays at its top speed');
+      expect.soft(await violations(page), 'top speed').toEqual([]);
+      await vehicles.choose('Developer');
+      expect.soft(await violations(page), 'developer mode, code').toEqual([]);
+      await page.getByRole('tab', { name: 'State' }).click();
+      expect.soft(await violations(page), 'developer mode, state').toEqual([]);
+      await vehicles.choose('Real life');
+
+      await vehicles.open('predict');
+      await vehicles.choose('By 30 km/h, because both run one after the other');
+      await vehicles.press('Try it with the motorcycle');
+      await expect(page.getByRole('region', { name: 'What happened' })).toBeVisible();
+      expect.soft(await violations(page), 'prediction').toEqual([]);
+
+      await vehicles.open('transfer');
+      await page.getByRole('button', { name: '14', exact: true }).click();
+      await page.getByRole('button', { name: 'Student ticket', exact: true }).click();
+      await expect(page.getByText('Not here')).toBeVisible();
+      expect.soft(await violations(page), 'tickets').toEqual([]);
+
+      await vehicles.open('quiz');
+      await page.getByRole('group', { name: 'Question 1 of 7' }).getByRole('radio').first().check();
+      await vehicles.press('Check my answers', 'Check now');
+      expect.soft(await violations(page), 'quiz result').toEqual([]);
+    });
+  }
+
   test.describe('when something fails', () => {
     test.use({ expectsProblems: true });
 

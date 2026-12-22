@@ -1,0 +1,119 @@
+{
+  "objects": {
+    "car": "The car",
+    "motorcycle": "The motorcycle",
+    "truck": "The truck"
+  },
+  "card": {
+    "blueprint": "Blueprint",
+    "label": "{name} blueprint",
+    "classLabel": "Class {name}",
+    "kindOf": "a kind of {base}",
+    "whenBuilt": "When built",
+    "constructor": "Constructor",
+    "canDo": "Can do",
+    "methods": "Methods",
+    "build": {
+      "Vehicle": "Sets the wheels and a speed of 0",
+      "Car": "Hands {count, plural, one {{shown} wheel} other {{shown} wheels}} to Vehicle",
+      "Motorcycle": "Hands {count, plural, one {{shown} wheel} other {{shown} wheels}} to Vehicle",
+      "Truck": "Hands {count, plural, one {{shown} wheel} other {{shown} wheels}} to Vehicle, then adds an empty cargo bed"
+    },
+    "sets": "sets",
+    "method": {
+      "accelerate": "{owner, select, Motorcycle {Accelerate: 20 km/h faster} other {Accelerate: 10 km/h faster}}",
+      "brake": "Brake: stop",
+      "honk": "{owner, select, Truck {Honk: beep, then toot} other {Honk: beep}}",
+      "load": "Load: one more crate"
+    },
+    "nothingOwn": "Nothing of its own: it does what Vehicle does",
+    "noMethods": "No methods of its own",
+    "tag": {
+      "replaces": "Instead of Vehicle",
+      "extends": "Adds to Vehicle",
+      "new": "Only trucks"
+    },
+    "codeTag": {
+      "replaces": "overrides",
+      "extends": "calls super",
+      "new": "new"
+    },
+    "mark": {
+      "miss": "Not here",
+      "first": "ran first",
+      "second": "ran second",
+      "replaced": "Did not run"
+    }
+  },
+  "bay": {
+    "notBuilt": "Not built yet",
+    "wheels": "{count, plural, one {{shown} wheel} other {{shown} wheels}}",
+    "speed": "{shown} km/h",
+    "cargo": "Crates: {shown} of {capacity}",
+    "topSpeed": "Top speed",
+    "full": "Bed full",
+    "noMethod": "Not found",
+    "said": "{owner} says"
+  },
+  "controls": {
+    "build": "Build",
+    "accelerate": "Accelerate",
+    "brake": "Brake",
+    "honk": "Honk",
+    "load": "Load"
+  },
+  "state": {
+    "caption": "The vehicles at this step",
+    "empty": "Nothing is built yet.",
+    "wheels": "Wheels",
+    "speed": "Speed",
+    "cargo": "Crates",
+    "speedValue": "{shown} km/h",
+    "cargoValue": "{shown} of {capacity}",
+    "noBed": "No cargo bed",
+    "noField": "no such field"
+  },
+  "narration": {
+    "opened": "The blueprints are ready: Vehicle, and below it Car, Motorcycle and Truck. Nothing is built yet.",
+    "built": "The {target, select, car {car} motorcycle {motorcycle} other {truck}} was built. {owner} handed {count, plural, one {{shown} wheel} other {{shown} wheels}} to Vehicle, and Vehicle set them and a speed of 0.{bed, select, yes { Then Truck added an empty cargo bed.} other {}}",
+    "inherited": "{owner} writes no {method}, so the call moved up to {found} and ran its {method}.",
+    "own": "{owner} writes {method} itself, so its own {method} ran.{replaces, select, none {} other { The {method} of {replaces} did not run.}}",
+    "super": "{owner} writes {method} itself. Its {method} first called the {method} of {base} with super.",
+    "faster": "The {target, select, car {car} motorcycle {motorcycle} other {truck}} went from {from} to {to} km/h.",
+    "top-speed": "The {target, select, car {car} motorcycle {motorcycle} other {truck}} stays at its top speed of {speed} km/h. Nothing changed.",
+    "stopped": "The {target, select, car {car} motorcycle {motorcycle} other {truck}} stopped from {from} km/h.",
+    "standing": "The {target, select, car {car} motorcycle {motorcycle} other {truck}} was standing already. Nothing changed.",
+    "honked": "{horn, select, beep {The {target, select, car {car} motorcycle {motorcycle} other {truck}} honked: beep.} other {The truck honked: beep, then toot.}}",
+    "loaded": "The truck has one more crate: {count} of {capacity}.",
+    "full": "The bed of the truck is full: {count} of {capacity} crates. Nothing changed.",
+    "no-such-method": "The call looked in {owner} and then in Vehicle, and neither writes {method}. The program stops with an error. Nothing changed.",
+    "not-built": "The {target, select, car {car} motorcycle {motorcycle} other {truck}} is not built yet. Nothing changed.",
+    "built-already": "The {target, select, car {car} motorcycle {motorcycle} other {truck}} is built already. Nothing changed."
+  },
+  "tickets": {
+    "label": "Tickets of a bus company",
+    "fare": "Fare in Ticket",
+    "ask": "Ask for the price of",
+    "kind": {
+      "ticket": "Ticket",
+      "reduced": "Reduced ticket",
+      "student": "Student ticket",
+      "free": "Free ticket"
+    },
+    "rule": {
+      "fare": "Asks the full fare",
+      "half": "Half of the price above",
+      "none": "No price of its own",
+      "free": "Nothing to pay"
+    },
+    "price": "Price",
+    "start": {
+      "fare": "Ticket asks a fare of {fare}. Change the fare and watch the four prices.",
+      "ask": "Ask a ticket for its price and follow the call."
+    },
+    "fareSet": "The fare in Ticket is now {fare}. Prices: Ticket {ticket}, reduced ticket {reduced}, student ticket {student}, free ticket {free}.",
+    "own": "{owner} writes price itself: {price}.",
+    "half": "{owner} writes price itself. It called the price of {base} with super and halved it: {price}.",
+    "inheritedHalf": "{owner} writes no price, so the call moved up to {found}. It called the price of {base} with super and halved it: {price}."
+  }
+}

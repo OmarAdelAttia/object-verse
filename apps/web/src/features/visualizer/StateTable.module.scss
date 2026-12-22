@@ -40,6 +40,13 @@
     font-variant-numeric: tabular-nums;
   }
 
+  // A field that the object does not have.
+  .absent {
+    color: var(--color-text-muted);
+    font-weight: normal;
+    font-style: italic;
+  }
+
   // A changed value has a marker as well as a color.
   [data-changed] {
     background: var(--color-primary-soft);

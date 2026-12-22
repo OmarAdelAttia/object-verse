@@ -8,7 +8,17 @@ export interface InspectedObject {
   /** What tells it apart from an object with the same values. Shown together with the code. */
   readonly identity: string;
   /** One value for each field, in the same order. */
-  readonly values: readonly { readonly text: string; readonly isChanged: boolean }[];
+  readonly values: readonly InspectedValue[];
+}
+
+export interface InspectedValue {
+  readonly text: string;
+  readonly isChanged: boolean;
+  /**
+   * The object has no such field, as a car has no cargo bed. The text says so in words, also for
+   * developers, because it is no value of the code.
+   */
+  readonly isAbsent?: boolean;
 }
 
 interface StateTableProps {
@@ -57,10 +67,16 @@ export function StateTable({ caption, fields, objects, emptyNote, asCode }: Stat
             <tr key={field}>
               <th scope="row">{asCode ? <code dir="ltr">{field}</code> : field}</th>
               {objects.map(({ id, values }) => {
-                const { text, isChanged } = values[row] ?? { text: '', isChanged: false };
+                const { text, isChanged, isAbsent } = values[row] ?? { text: '', isChanged: false };
                 return (
                   <td key={id} data-changed={isChanged || undefined}>
-                    {asCode ? <code dir="ltr">{text}</code> : <bdi>{text}</bdi>}
+                    {isAbsent ? (
+                      <span className={styles.absent}>{text}</span>
+                    ) : asCode ? (
+                      <code dir="ltr">{text}</code>
+                    ) : (
+                      <bdi>{text}</bdi>
+                    )}
                     {isChanged && (
                       <span className="visuallyHidden"> ({t('workbench.changed')})</span>
                     )}

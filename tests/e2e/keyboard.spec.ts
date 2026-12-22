@@ -195,6 +195,49 @@ test('the coffee machines and the light switch can be used with the keyboard alo
   ).toBeVisible();
 });
 
+test('the vehicle family and the tickets can be used with the keyboard alone', async ({
+  page,
+  vehicles,
+  browserName,
+}) => {
+  const tab = keyFor(browserName);
+  await withPreferences(page, { motion: 'off' });
+  await vehicles.open('family');
+
+  const build = vehicles
+    .controlsOf('The truck')
+    .getByRole('button', { name: 'Build', exact: true });
+  await tabTo(page, build, tab);
+  expect(await hasVisibleFocus(build), 'focus on "Build"').toBe(true);
+  await page.keyboard.press('Enter');
+  await expect(vehicles.caption).toContainText('The truck was built.');
+  // The button is gone. Its group holds the focus, and the next stop is the first method.
+  await expect(vehicles.controlsOf('The truck')).toBeFocused();
+  await page.keyboard.press(tab);
+  const accelerate = vehicles
+    .controlsOf('The truck')
+    .getByRole('button', { name: 'Accelerate', exact: true });
+  await expect(accelerate).toBeFocused();
+  expect(await hasVisibleFocus(accelerate), 'focus on "Accelerate"').toBe(true);
+
+  const honk = vehicles.controlsOf('The truck').getByRole('button', { name: 'Honk', exact: true });
+  await tabTo(page, honk, tab);
+  await page.keyboard.press('Space');
+  await expect(vehicles.caption).toContainText('The truck honked: beep, then toot.');
+  await expect(honk).toBeFocused();
+
+  await vehicles.open('transfer');
+  const fare = page.getByRole('button', { name: '12', exact: true });
+  await tabTo(page, fare, tab);
+  expect(await hasVisibleFocus(fare), 'focus on a fare').toBe(true);
+  await page.keyboard.press('Space');
+  await expect(fare).toHaveAttribute('aria-pressed', 'true');
+  await expect(fare).toBeFocused();
+  await expect(
+    page.getByRole('status').filter({ hasText: 'The fare in Ticket is now 12.' }),
+  ).toBeVisible();
+});
+
 test('a state table that is too wide can be scrolled with the keyboard', async ({
   page,
   lesson,

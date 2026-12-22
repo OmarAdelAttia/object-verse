@@ -1,0 +1,515 @@
+@use './timing' as *;
+
+// The object built from a subclass: a drawing on the floor, its fields in words, and notes about
+// the latest request.
+.bay {
+  display: grid;
+  align-content: start;
+  gap: var(--space-2);
+  min-inline-size: 0;
+  padding: var(--space-2) var(--space-3) var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+.plate {
+  display: flex;
+  flex-wrap: wrap;
+  place-content: start space-between;
+  align-items: center;
+  gap: var(--space-1) var(--space-2);
+  min-block-size: 1.75rem;
+}
+
+.name {
+  font-weight: var(--weight-semibold);
+
+  code {
+    font-size: var(--text-sm);
+  }
+}
+
+// The sounds of a horn appear in the band above the vehicle, which every bay keeps, so that the
+// controls below never move.
+.scene {
+  position: relative;
+  display: grid;
+  place-items: end center;
+  padding: 2.9rem var(--space-2) var(--space-2);
+  border-radius: var(--radius-sm);
+  background: var(--color-stage-floor);
+}
+
+// An object that the latest request did not reach has no sounds, so the band above it is free.
+.unchanged {
+  position: absolute;
+  inset-block-start: var(--space-2);
+  inset-inline-start: var(--space-2);
+}
+
+// The vehicles face the end of the line, so they drive forwards in both directions of writing.
+.picture {
+  inline-size: min(100%, 10rem);
+  block-size: auto;
+  overflow: visible;
+
+  &[data-object='car'] {
+    --paint: var(--color-primary);
+  }
+
+  &[data-object='motorcycle'] {
+    --paint: var(--color-secondary);
+  }
+
+  &[data-object='truck'] {
+    --paint: var(--color-warning);
+  }
+
+  :global([dir='rtl']) & {
+    scale: -1 1;
+  }
+}
+
+.wheel {
+  fill: var(--color-text);
+}
+
+.paint {
+  fill: var(--paint);
+}
+
+.roof {
+  fill: var(--color-text);
+  fill-opacity: 0.25;
+}
+
+.glass {
+  fill: var(--color-primary-soft);
+}
+
+.light {
+  fill: var(--color-warning-soft);
+}
+
+.seat {
+  fill: var(--color-text);
+  fill-opacity: 0.55;
+}
+
+.bed {
+  fill: var(--color-surface-sunken);
+  stroke: var(--color-border-strong);
+  stroke-width: 1.5;
+}
+
+.slot {
+  fill: none;
+  stroke: var(--color-border-strong);
+  stroke-dasharray: 3 2;
+  stroke-width: 1.2;
+}
+
+.crate {
+  rect {
+    fill: var(--color-warning-soft);
+  }
+
+  rect,
+  line {
+    stroke: var(--color-warning);
+    stroke-width: 1.5;
+  }
+}
+
+// The outline of an object that is not built yet.
+.outline rect {
+  fill: none;
+  stroke: var(--color-border-strong);
+  stroke-dasharray: 4 3;
+  stroke-width: 1.5;
+}
+
+// One line for each 10 km/h. Lines of a speed that is gone stay only until the brakes act.
+.lines line {
+  stroke: var(--color-text-muted);
+  stroke-linecap: round;
+  stroke-width: 2.5;
+
+  &[data-leaving] {
+    opacity: 0;
+  }
+}
+
+// An object that the latest request built: the outline waits until Vehicle has set the wheels.
+.picture[data-new] .outline {
+  opacity: 0;
+}
+
+.sounds {
+  position: absolute;
+  inset-block-start: var(--space-1);
+  inset-inline: var(--space-1);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-1);
+}
+
+// A bubble for each sound, with the class whose code made it below, and a tail towards the
+// vehicle.
+.sound {
+  position: relative;
+  display: inline-grid;
+  justify-items: center;
+  padding: 0.0625rem var(--space-2);
+  border: 1.5px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  font-size: var(--text-xs);
+  line-height: var(--leading-snug);
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset-block-start: 100%;
+    inset-inline-start: calc(50% - 0.25rem);
+    border: 0.25rem solid transparent;
+    border-block-start-color: var(--color-border-strong);
+  }
+}
+
+.word {
+  font-weight: var(--weight-bold);
+}
+
+.owner {
+  color: var(--color-text-muted);
+  font-size: 0.75em;
+  font-weight: var(--weight-medium);
+}
+
+.readouts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-3);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+}
+
+.notBuilt {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+// The new value replaces the old one in the same place.
+.swap {
+  display: inline-grid;
+  overflow: clip;
+
+  > * {
+    grid-area: 1 / 1;
+  }
+}
+
+.before {
+  opacity: 0;
+}
+
+// Room for one note in every bay, so that a note does not move the controls below.
+.notes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: start;
+  gap: var(--space-1);
+  min-block-size: 1.75rem;
+}
+
+.note {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 0.125rem var(--space-2);
+  border: 1.5px solid currentColor;
+  border-radius: var(--radius-sm);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  line-height: 1.5;
+
+  svg {
+    flex: none;
+  }
+
+  // A method that no class writes: crossed out, with a dashed border.
+  &[data-kind='missing'] {
+    border-style: dashed;
+    background: var(--color-danger-soft);
+    color: var(--color-danger);
+  }
+
+  &[data-kind='full'] {
+    background: var(--color-warning-soft);
+    color: var(--color-warning);
+  }
+
+  &[data-kind='top'] {
+    background: var(--color-surface-sunken);
+    color: var(--color-text);
+  }
+
+  code {
+    font-size: var(--text-xs);
+  }
+}
+
+.crossed {
+  text-decoration: line-through;
+  text-decoration-thickness: 2px;
+}
+
+// On a narrow stage the bays stand one below the other, so each puts its fields beside the
+// picture, which keeps the controls closer to the stage. On a wide stage the bays share their
+// rows, so their parts line up.
+@container (22rem <= width < 38rem) {
+  .bay {
+    grid-template:
+      'plate plate' auto
+      'scene readouts' auto
+      'scene notes' 1fr / minmax(0, 11rem) minmax(0, 1fr);
+    column-gap: var(--space-3);
+  }
+
+  .plate {
+    grid-area: plate;
+  }
+
+  .scene {
+    grid-area: scene;
+  }
+
+  .readouts,
+  .notBuilt {
+    flex-direction: column;
+    grid-area: readouts;
+    align-self: start;
+  }
+
+  .notes {
+    grid-area: notes;
+  }
+}
+
+@container (width >= 38rem) {
+  .bay {
+    grid-row: span 4;
+    grid-template-rows: subgrid;
+  }
+}
+
+// The same order of events with any movement: what changes waits for its beat.
+@mixin steps($easing) {
+  .picture[data-new] .outline {
+    animation: fadeOut 0.2s $easing 3 * $beat backwards;
+  }
+
+  .picture[data-new] .vehicle > * {
+    animation: appear 0.3s $easing 3 * $beat backwards;
+  }
+
+  .picture[data-new] .vehicle > [data-late],
+  .picture[data-new] .slot {
+    animation-delay: 4 * $beat;
+  }
+
+  // The words of a new object wait for the picture: the fields of Vehicle, then the cargo bed.
+  .readouts[data-new] > * {
+    animation: appear 0.3s $easing 3 * $beat backwards;
+  }
+
+  .readouts[data-new] > [data-late] {
+    animation-delay: 4 * $beat;
+  }
+
+  .lines [data-coming] {
+    animation: appear 0.25s $easing at(effect) backwards;
+  }
+
+  .lines [data-leaving] {
+    animation: fadeOut 0.25s $easing at(effect) backwards;
+  }
+
+  .crate[data-new] {
+    animation: appear 0.25s $easing at(effect) backwards;
+  }
+
+  .sound {
+    animation: appear 0.2s $easing at(sound) backwards;
+  }
+
+  .before {
+    animation: fadeOut 0.25s $easing at(effect) backwards;
+  }
+
+  .before + .after {
+    animation: appear 0.25s $easing at(effect) backwards;
+  }
+
+  .note {
+    animation: appear 0.25s $easing at(effect) backwards;
+  }
+}
+
+:global([data-motion='full']) {
+  @include steps(var(--ease-standard));
+
+  .picture[data-new] .vehicle > * {
+    animation-name: build;
+  }
+
+  .picture[data-way='faster'] .vehicle {
+    animation: surge 0.45s ease-out at(effect);
+  }
+
+  .picture[data-way='slower'] .vehicle {
+    animation: halt 0.4s ease-out at(effect);
+  }
+
+  .crate[data-new] {
+    animation-name: drop;
+  }
+
+  .sound {
+    animation-name: pop;
+  }
+
+  .before {
+    animation-name: leave;
+  }
+
+  .before + .after {
+    animation-name: enter;
+  }
+
+  .note[data-kind='missing'],
+  .note[data-kind='full'] {
+    animation:
+      appear 0.25s var(--ease-standard) at(effect) backwards,
+      shake 0.35s ease-in-out at(effect, 0.8);
+  }
+}
+
+:global([data-motion='reduced']) {
+  @include steps(linear);
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes fadeOut {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+  }
+}
+
+// A part of a new vehicle settles into place.
+@keyframes build {
+  from {
+    opacity: 0;
+    transform: translateY(-3px);
+  }
+}
+
+@keyframes surge {
+  40% {
+    transform: translateX(4px);
+  }
+}
+
+@keyframes halt {
+  35% {
+    transform: translateX(-3px);
+  }
+}
+
+@keyframes drop {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes pop {
+  0% {
+    opacity: 0;
+    scale: 0.5;
+  }
+
+  60% {
+    scale: 1.1;
+  }
+}
+
+@keyframes leave {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+    translate: 0 -0.8em;
+  }
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    translate: 0 0.8em;
+  }
+}
+
+@keyframes shake {
+  25%,
+  75% {
+    transform: translateX(-0.2rem);
+  }
+
+  50% {
+    transform: translateX(0.2rem);
+  }
+}
+
+@media (forced-colors: active) {
+  .paint,
+  .wheel,
+  .seat,
+  .roof {
+    fill: CanvasText;
+  }
+
+  .glass,
+  .light,
+  .bed,
+  .crate rect {
+    fill: Canvas;
+  }
+
+  .bed,
+  .slot,
+  .crate rect,
+  .crate line,
+  .outline rect,
+  .lines line {
+    stroke: CanvasText;
+  }
+
+  .note {
+    border-color: CanvasText;
+  }
+}

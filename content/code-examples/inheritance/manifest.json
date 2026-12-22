@@ -1,0 +1,41 @@
+{
+  "class": { "python": "python/vehicles.py", "typescript": "typescript/vehicles.ts" },
+  "programs": [
+    {
+      "id": "garage",
+      "python": {
+        "file": "python/garage.py",
+        "output": ["4 10 beep", "2 20 beep", "6 10 beep toot"]
+      },
+      "typescript": {
+        "file": "typescript/garage.ts",
+        "output": ["4 10 beep", "2 20 beep", "6 10 beep toot"]
+      }
+    },
+    {
+      "id": "forgot-super-wrong",
+      "python": { "file": "python/forgot_super_wrong.py", "output": ["40", "AttributeError"] },
+      "typescript": { "file": "typescript/forgot-super-wrong.ts", "output": ["ReferenceError"] }
+    },
+    {
+      "id": "forgot-super-right",
+      "python": { "file": "python/forgot_super_right.py", "output": ["40", "0"] },
+      "typescript": { "file": "typescript/forgot-super-right.ts", "output": ["40", "0"] }
+    },
+    {
+      "id": "quiz-honk",
+      "python": { "file": "python/quiz_honk.py", "output": ["beep", "beep toot"] },
+      "typescript": { "file": "typescript/quiz-honk.ts", "output": ["beep", "beep toot"] }
+    },
+    {
+      "id": "quiz-sports-car",
+      "python": { "file": "python/quiz_sports_car.py", "output": ["4 20"] },
+      "typescript": { "file": "typescript/quiz-sports-car.ts", "output": ["4 20"] }
+    },
+    {
+      "id": "tickets",
+      "python": { "file": "python/tickets.py", "output": ["10 5 5 0", "12 6 6 0"] },
+      "typescript": { "file": "typescript/tickets.ts", "output": ["10 5 5 0", "12 6 6 0"] }
+    }
+  ]
+}
