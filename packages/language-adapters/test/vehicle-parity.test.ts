@@ -1,0 +1,549 @@
+import { spawnSync } from 'node:child_process';
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { runInNewContext } from 'node:vm';
+import {
+  CLASS_OF,
+  FARES,
+  OWN_FIELDS,
+  OWN_METHODS,
+  PRICE_RULE,
+  TICKET_BASE,
+  TICKET_CLASSES,
+  TICKETS,
+  Timeline,
+  VEHICLE_CLASSES,
+  VEHICLE_METHODS,
+  VEHICLE_OBJECTS,
+  VehicleEngine,
+  WHEELS,
+  priceCall,
+  vehicleCode,
+  type VehicleCommand,
+  type VehicleObject,
+  type VehicleOperation,
+  type VehiclesState,
+} from '@objectverse/simulation-engine';
+import ts from 'typescript';
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import {
+  Car,
+  Motorcycle,
+  Truck,
+  Vehicle,
+} from '../../../content/code-examples/inheritance/typescript/vehicles.ts';
+import { getLanguageAdapter } from '../src/index.ts';
+import { typeCheck } from './type-check.ts';
+
+/**
+ * The inheritance lesson shows the vehicle family three times: in the engine of the animation, in
+ * Python and in TypeScript. These tests give all three the same requests and compare what each
+ * answered, every field of every vehicle, and the classes whose methods ran, in order, because the
+ * picture shows the call travelling to them. In Python they also compare which constructor set
+ * which field, and in which order the constructors returned.
+ */
+interface Snapshot {
+  readonly wheels: number;
+  readonly speed: number;
+  readonly cargo?: number;
+}
+
+interface Observation {
+  readonly accepted: boolean;
+  /** The classes whose methods ran, in the order in which they started. */
+  readonly ran: readonly string[];
+  /** For a new object: each constructor in the order in which it returned, with what it set. */
+  readonly built: readonly (readonly [string, readonly string[]])[] | null;
+  /** What `honk` returned. */
+  readonly said: string | null;
+  readonly car: Snapshot | null;
+  readonly motorcycle: Snapshot | null;
+  readonly truck: Snapshot | null;
+}
+
+const examples = resolve(import.meta.dirname, '../../../content/code-examples/inheritance');
+const METHODS = VEHICLE_METHODS;
+
+const scenarios: VehicleCommand[][] = [
+  // Every vehicle is built, a call travels up to Vehicle and stays in its own class, the truck
+  // honks through super and fills up, and the others find no load at all.
+  [
+    request('truck', 'build'),
+    request('car', 'build'),
+    request('motorcycle', 'build'),
+    request('car', 'accelerate'),
+    request('motorcycle', 'accelerate'),
+    request('motorcycle', 'accelerate'),
+    request('motorcycle', 'accelerate'),
+    request('motorcycle', 'accelerate'),
+    request('car', 'honk'),
+    request('motorcycle', 'honk'),
+    request('truck', 'honk'),
+    request('car', 'load'),
+    request('motorcycle', 'load'),
+    request('truck', 'load'),
+    request('truck', 'load'),
+    request('truck', 'load'),
+    request('truck', 'load'),
+    request('truck', 'accelerate'),
+    request('motorcycle', 'brake'),
+    request('motorcycle', 'brake'),
+    request('car', 'brake'),
+  ],
+  // The car and the truck reach their top speed with the step of Vehicle, and stay there.
+  [
+    request('car', 'build'),
+    request('truck', 'build'),
+    ...Array.from({ length: 7 }, () => request('car', 'accelerate')),
+    ...Array.from({ length: 7 }, () => request('truck', 'accelerate')),
+  ],
+  ...pseudoRandomScenarios(40, 30),
+];
+
+const expected = scenarios.map(runEngine);
+const withoutBuilt = ({ built: _built, ...rest }: Observation) => rest;
+
+describe('the classes of the inheritance lesson behave like the simulation', () => {
+  it('in Python, with the same methods and constructors in the same order', () => {
+    const python = getLanguageAdapter('python');
+    const input = scenarios.map((scenario) =>
+      scenario.map(({ target, type }) => [target, python.identifier(type)]),
+    );
+    const result = spawnSync(
+      'python3',
+      [resolve(import.meta.dirname, 'vehicle_parity_runner.py'), resolve(examples, 'python')],
+      {
+        input: JSON.stringify(input),
+        encoding: 'utf8',
+        env: { ...process.env, PYTHONDONTWRITEBYTECODE: '1' },
+      },
+    );
+    expect(result.error, 'python3 is required to verify the Python examples').toBeUndefined();
+    expect(result.stderr).toBe('');
+    expect(JSON.parse(result.stdout)).toEqual(expected);
+  });
+
+  describe('in TypeScript', () => {
+    const ran: string[] = [];
+    const originals: [object, string, unknown][] = [];
+
+    // Each method of the lesson that a class writes itself reports its class while it runs.
+    beforeAll(() => {
+      for (const constructor of [Vehicle, Car, Motorcycle, Truck]) {
+        const prototype: object = constructor.prototype;
+        for (const name of METHODS.filter((method) => Object.hasOwn(prototype, method))) {
+          const method = Reflect.get(prototype, name) as (...args: unknown[]) => unknown;
+          originals.push([prototype, name, method]);
+          Reflect.set(prototype, name, function (this: unknown, ...args: unknown[]) {
+            ran.push(constructor.name);
+            return method.apply(this, args);
+          });
+        }
+      }
+    });
+    afterAll(() => {
+      for (const [prototype, name, method] of originals) Reflect.set(prototype, name, method);
+    });
+
+    it('with the same answers, fields and methods', () => {
+      expect(scenarios.map((scenario) => runTypeScript(scenario, ran))).toEqual(
+        expected.map((observations) => observations.map(withoutBuilt)),
+      );
+    });
+
+    it('with methods in the same classes as in the simulation', () => {
+      for (const constructor of [Vehicle, Car, Motorcycle, Truck]) {
+        const own = METHODS.filter((method) => Object.hasOwn(constructor.prototype, method));
+        expect(own, constructor.name).toEqual(OWN_METHODS[classOf(constructor.name)]);
+      }
+    });
+  });
+
+  /**
+   * TypeScript does not let a constructor be watched while it runs, so the order is read from the
+   * code: each subclass hands its wheels to `super` first and then sets the fields of its own part.
+   */
+  it('in TypeScript, whose constructors set the fields of the picture in its order', () => {
+    const file = resolve(examples, 'typescript', 'vehicles.ts');
+    const source = ts.createSourceFile(file, readFileSync(file, 'utf8'), ts.ScriptTarget.ES2023);
+    expect(constructorOf(source, 'Vehicle')).toEqual({ super: null, sets: OWN_FIELDS.Vehicle });
+    for (const object of VEHICLE_OBJECTS) {
+      const name = CLASS_OF[object];
+      expect(constructorOf(source, name), name).toEqual({
+        super: WHEELS[object],
+        sets: OWN_FIELDS[name],
+      });
+    }
+  });
+
+  it('with scenarios that reach every refusal and every call that changes nothing', () => {
+    const steps = scenarios.flatMap((scenario) => replay(scenario).steps.slice(1));
+    const events = new Set(
+      steps.flatMap(({ outcome }) => {
+        if (!outcome || outcome.type === 'build') return [];
+        if (outcome.status === 'refused') return [`${outcome.target} ${outcome.reason}`];
+        const isUnchanged = outcome.change && outcome.change.from === outcome.change.to;
+        return isUnchanged ? [`${outcome.target} ${outcome.type} unchanged`] : [];
+      }),
+    );
+    expect([...events].sort()).toEqual([
+      'car accelerate unchanged',
+      'car brake unchanged',
+      'car no-such-method',
+      'motorcycle accelerate unchanged',
+      'motorcycle brake unchanged',
+      'motorcycle no-such-method',
+      'truck accelerate unchanged',
+      'truck brake unchanged',
+      'truck full',
+    ]);
+  });
+});
+
+/**
+ * When a learner loads the car, the code panel shows the call and says how each language refuses
+ * it. These tests ask the languages themselves.
+ */
+describe('what the code panel says about loading the car', () => {
+  const program = (...commands: VehicleCommand[]) =>
+    replay(commands).steps.flatMap((step) => vehicleCode(step).statements);
+  const load = [request('car', 'build'), request('car', 'load')];
+
+  it('is what Python does while the program runs', () => {
+    const python = getLanguageAdapter('python');
+    const [create, refused] = program(...load);
+    if (!create || !refused) throw new Error('The car shows no program');
+    expect(python.write(refused)).toContain('# raises AttributeError');
+    const source = [
+      'from vehicles import Car',
+      python.write(create),
+      'try:',
+      `    ${python.write(refused)}`,
+      'except AttributeError:',
+      '    print("AttributeError")',
+      'print(car.speed)',
+    ].join('\n');
+    const result = spawnSync('python3', ['-c', source], {
+      cwd: resolve(examples, 'python'),
+      encoding: 'utf8',
+      env: { ...process.env, PYTHONDONTWRITEBYTECODE: '1' },
+    });
+    expect(result.stderr).toBe('');
+    expect(result.stdout.trimEnd().split('\n')).toEqual(['AttributeError', '0']);
+  });
+
+  it('is what the TypeScript compiler reports before the program runs', () => {
+    const typescript = getLanguageAdapter('typescript');
+    const lines = [
+      'import { Car, Truck } from "./vehicles.ts";',
+      ...program(request('truck', 'build'), request('truck', 'load'), ...load).map((statement) =>
+        typescript.write(statement),
+      ),
+    ];
+    const errors = typeCheck(lines.join('\n'), resolve(examples, 'typescript'));
+    expect(errors).toHaveLength(1);
+    const [error] = errors;
+    expect(error?.line).toBe(lines.length - 1);
+    expect(lines.at(-1)).toContain(`// error TS${error?.code}: property does not exist`);
+  });
+});
+
+/**
+ * The pitfall of the code step names the error with which TypeScript refuses a subclass whose
+ * constructor never calls super. The program expects that error, so this test removes the
+ * expectation and asks the compiler which error it is.
+ */
+describe('what the pitfall says about a constructor without super', () => {
+  it('is the error that the TypeScript compiler reports', () => {
+    const folder = resolve(examples, 'typescript');
+    const lines = readFileSync(resolve(folder, 'forgot-super-wrong.ts'), 'utf8')
+      .split('\n')
+      .filter((line) => !line.includes('@ts-expect-error'));
+    // The helper checks without the types of Node.js, so the program gets a console at its end.
+    const console = 'declare var console: { log(...values: unknown[]): void };';
+    const errors = typeCheck([...lines, console].join('\n'), folder);
+    expect(errors).toHaveLength(1);
+    const [error] = errors;
+    expect(lines[error?.line ?? -1]).toContain('constructor() {}');
+    for (const locale of ['en', 'ar']) {
+      const file = resolve(
+        import.meta.dirname,
+        '../../../content/lessons/inheritance',
+        `${locale}.json`,
+      );
+      const { code } = JSON.parse(readFileSync(file, 'utf8')) as LessonCode;
+      expect(code.pitfall.explanation, locale).toContain(`TS${error?.code}`);
+    }
+  });
+});
+
+/**
+ * The tickets of the transfer step run in the ticket lab as a simulation, and in the lesson as one
+ * program per language. These tests run the classes of both programs with every fare of the lab
+ * and compare the prices and the `price` methods that ran, in order, because the lab shows the call
+ * climbing to them. They also compare which class each one extends and which ones write `price`.
+ * The programs print when they run, so the tests keep their classes and drop what they print.
+ */
+describe('the ticket classes of the transfer behave like the ticket lab', () => {
+  const structure = Object.fromEntries(
+    TICKETS.map((kind) => {
+      const base = TICKET_BASE[kind];
+      return [TICKET_CLASSES[kind], [base && TICKET_CLASSES[base], PRICE_RULE[kind] !== null]];
+    }),
+  );
+  const calls = FARES.flatMap((fare) =>
+    TICKETS.map((kind) => {
+      const { ran, price } = priceCall(kind, fare);
+      return { ran: ran.map((owner) => TICKET_CLASSES[owner]), price };
+    }),
+  );
+  const names = TICKETS.map((kind) => TICKET_CLASSES[kind]);
+
+  it('in Python', () => {
+    const source = [
+      'import contextlib, io, json, sys',
+      'program = {"__name__": "tickets"}',
+      'with contextlib.redirect_stdout(io.StringIO()):',
+      '    exec(compile(open(sys.argv[1]).read(), sys.argv[1], "exec"), program)',
+      `classes = [program[name] for name in ${JSON.stringify(names)}]`,
+      'structure = {c.__name__: [None if c.__base__ is object else c.__base__.__name__, "price" in vars(c)] for c in classes}',
+      'ran = []',
+      'def watch(cls):',
+      '    method = vars(cls)["price"]',
+      '    def watched(self):',
+      '        ran.append(cls.__name__)',
+      '        return method(self)',
+      '    cls.price = watched',
+      'for cls in classes:',
+      '    if "price" in vars(cls):',
+      '        watch(cls)',
+      'calls = []',
+      `for fare in ${JSON.stringify(FARES)}:`,
+      '    program["Ticket"].fare = fare',
+      '    for cls in classes:',
+      '        ran.clear()',
+      '        price = cls().price()',
+      '        calls.append({"ran": list(ran), "price": price})',
+      'print(json.dumps({"structure": structure, "calls": calls}))',
+    ].join('\n');
+    const result = spawnSync('python3', ['-c', source, resolve(examples, 'python', 'tickets.py')], {
+      encoding: 'utf8',
+      env: { ...process.env, PYTHONDONTWRITEBYTECODE: '1' },
+    });
+    expect(result.error, 'python3 is required to verify the Python examples').toBeUndefined();
+    expect(result.stderr).toBe('');
+    expect(JSON.parse(result.stdout)).toEqual({ structure, calls });
+  });
+
+  it('in TypeScript', () => {
+    const file = resolve(examples, 'typescript', 'tickets.ts');
+    const { outputText } = ts.transpileModule(readFileSync(file, 'utf8'), {
+      compilerOptions: { target: ts.ScriptTarget.ES2023 },
+    });
+    const classes = runInNewContext(`${outputText}\n({ ${names.join(', ')} })`, {
+      console: { log: () => undefined },
+    }) as Record<string, TicketClass>;
+    const ran: string[] = [];
+    const own = (ticket: TicketClass) => Object.hasOwn(ticket.prototype, 'price');
+    const base = (ticket: TicketClass) => (Object.getPrototypeOf(ticket) as TicketClass).name;
+    expect(
+      Object.fromEntries(
+        names.map((name) => [name, [base(classOf(name)) || null, own(classOf(name))]]),
+      ),
+    ).toEqual(structure);
+    for (const ticket of Object.values(classes).filter(own)) {
+      const method = Reflect.get(ticket.prototype, 'price') as (this: unknown) => number;
+      Reflect.set(ticket.prototype, 'price', function (this: unknown) {
+        ran.push(ticket.name);
+        return method.call(this);
+      });
+    }
+    const observed = FARES.flatMap((fare) => {
+      classOf('Ticket').fare = fare;
+      return names.map((name) => {
+        ran.length = 0;
+        const price = new (classOf(name))().price();
+        return { ran: [...ran], price };
+      });
+    });
+    expect(observed).toEqual(calls);
+
+    function classOf(name: string): TicketClass {
+      const ticket = classes[name];
+      if (!ticket) throw new Error(`The program of the tickets has no class ${name}`);
+      return ticket;
+    }
+  });
+});
+
+interface TicketClass {
+  new (): { price(): number };
+  readonly name: string;
+  readonly prototype: object;
+  fare?: number;
+}
+
+interface LessonCode {
+  readonly code: { readonly pitfall: { readonly explanation: string } };
+}
+
+function replay(commands: readonly VehicleCommand[]) {
+  return Timeline.replay(new VehicleEngine(), commands);
+}
+
+function snapshots(state: VehiclesState) {
+  const copy = (snapshot: Snapshot | null): Snapshot | null => snapshot && { ...snapshot };
+  return { car: copy(state.car), motorcycle: copy(state.motorcycle), truck: copy(state.truck) };
+}
+
+function runEngine(scenario: VehicleCommand[]): Observation[] {
+  return replay(scenario)
+    .steps.slice(1)
+    .map(({ state, outcome }) => {
+      if (!outcome) throw new Error('A recorded request lost its outcome');
+      const isAccepted = outcome.status === 'accepted';
+      if (outcome.type === 'build') {
+        return {
+          accepted: isAccepted,
+          ran: [],
+          built:
+            outcome.status === 'accepted'
+              ? outcome.parts.map(({ owner, fields }) => [owner, [...fields]] as const)
+              : null,
+          said: null,
+          ...snapshots(state),
+        };
+      }
+      return {
+        accepted: isAccepted,
+        ran: [...outcome.ran],
+        built: null,
+        said:
+          outcome.status === 'accepted' && outcome.type === 'honk'
+            ? outcome.sounds.map(({ sound }) => sound).join(' ')
+            : null,
+        ...snapshots(state),
+      };
+    });
+}
+
+const CONSTRUCTORS = { car: Car, motorcycle: Motorcycle, truck: Truck } as const;
+
+function runTypeScript(scenario: VehicleCommand[], ran: string[]): Omit<Observation, 'built'>[] {
+  const vehicles: Record<VehicleObject, Vehicle | null> = {
+    car: null,
+    motorcycle: null,
+    truck: null,
+  };
+  const snapshot = (vehicle: Vehicle | null): Snapshot | null =>
+    vehicle && {
+      wheels: vehicle.wheels,
+      speed: vehicle.speed,
+      ...(vehicle instanceof Truck && { cargo: vehicle.cargo }),
+    };
+  return scenario.map(({ target, type }) => {
+    ran.length = 0;
+    let accepted = true;
+    let said: string | null = null;
+    if (type === 'build') {
+      vehicles[target] = new CONSTRUCTORS[target]();
+    } else {
+      const result = call(vehicles[target], type);
+      if (result === refused) accepted = false;
+      else if (type === 'honk') said = String(result);
+      else if (type === 'load') accepted = result === true;
+    }
+    return {
+      accepted,
+      ran: [...ran],
+      said,
+      car: snapshot(vehicles.car),
+      motorcycle: snapshot(vehicles.motorcycle),
+      truck: snapshot(vehicles.truck),
+    };
+  });
+}
+
+const refused = Symbol('refused');
+
+/**
+ * The compiler refuses `load` on a car in a program. While the program runs, a method that does not
+ * exist is `undefined`, and calling it throws a `TypeError`.
+ */
+function call(vehicle: Vehicle | null, method: string): unknown {
+  try {
+    return (Reflect.get(vehicle ?? {}, method) as () => unknown).call(vehicle);
+  } catch (error) {
+    if (error instanceof TypeError) return refused;
+    throw error;
+  }
+}
+
+/** The class of the simulation with a name, which the tests above take from the code. */
+function classOf(name: string) {
+  const found = VEHICLE_CLASSES.find((candidate) => candidate === name);
+  if (!found) throw new Error(`${name} is not a class of the lesson`);
+  return found;
+}
+
+/**
+ * What the constructor of a class does: the number it hands to `super`, if it calls it, and the
+ * private fields it sets afterwards, in order.
+ */
+function constructorOf(source: ts.SourceFile, className: string) {
+  const declaration = source.statements
+    .filter(ts.isClassDeclaration)
+    .find((candidate) => candidate.name?.text === className);
+  const constructor = declaration?.members.find(ts.isConstructorDeclaration);
+  if (!constructor?.body) throw new Error(`${className} has no constructor`);
+  let handed: number | null = null;
+  const sets: string[] = [];
+  for (const [index, statement] of constructor.body.statements.entries()) {
+    if (!ts.isExpressionStatement(statement)) continue;
+    const { expression } = statement;
+    if (
+      ts.isCallExpression(expression) &&
+      expression.expression.kind === ts.SyntaxKind.SuperKeyword
+    ) {
+      // `super` comes first, so nothing of the object exists before the part of the base class.
+      expect(index, `${className} calls super first`).toBe(0);
+      const [wheels] = expression.arguments;
+      handed = wheels && ts.isNumericLiteral(wheels) ? Number(wheels.text) : null;
+    } else if (
+      ts.isBinaryExpression(expression) &&
+      expression.operatorToken.kind === ts.SyntaxKind.EqualsToken &&
+      ts.isPropertyAccessExpression(expression.left)
+    ) {
+      sets.push(expression.left.name.text.replace(/^#/, ''));
+    }
+  }
+  return { super: handed, sets };
+}
+
+function request(target: VehicleObject, type: VehicleOperation): VehicleCommand {
+  return { target, type };
+}
+
+/** Each scenario builds the three vehicles in some order first, because the page does the same. */
+function pseudoRandomScenarios(count: number, length: number): VehicleCommand[][] {
+  let seed = 23;
+  const random = (limit: number): number => {
+    seed = (seed * 1103515245 + 12345) % 2147483648;
+    return Math.floor((seed / 2147483648) * limit);
+  };
+  const pick = <Item>(items: readonly [Item, ...Item[]]): Item =>
+    items[random(items.length)] ?? items[0];
+  return Array.from({ length: count }, () => {
+    // A shuffle of Fisher and Yates.
+    const order: VehicleObject[] = [...VEHICLE_OBJECTS];
+    for (let index = order.length - 1; index > 0; index -= 1) {
+      const other = random(index + 1);
+      const [current, swap] = [order[index], order[other]];
+      if (current && swap) [order[index], order[other]] = [swap, current];
+    }
+    return [
+      ...order.map((target) => request(target, 'build')),
+      ...Array.from({ length }, () => request(pick(VEHICLE_OBJECTS), pick(METHODS))),
+    ];
+  });
+}
