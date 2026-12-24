@@ -163,7 +163,7 @@ Each of these cost time while the vehicle family was built.
 | A rule that holds in Java, that constructors are not inherited, was written as a rule for all languages. Python inherits `__init__`, and TypeScript gives a class without a constructor one that calls `super` | Check every general sentence against both languages of the code, and name the language when it holds only for some. The claim table needs a source for each language |
 | The pitfall named a compiler error, TS2377, that no test asked the compiler for | Let a test ask the compiler for every error number that a text names, as [`vehicle-parity.test.ts`](../../packages/language-adapters/test/vehicle-parity.test.ts) does, and find the number in the text of every language |
 | Firefox breaks `km/h` after the slash in a narrow card | Still open. A word joiner would prevent it, but it also changes every text that tests compare |
-| On a phone, the state table of three vehicles was wider than the screen, and the column of the truck was cut off | Still open. Look at the table at 390 pixels with every object built. With more than two objects, plan another layout, such as one row per object (backlog B-49) |
+| On a phone, the state table of three vehicles was wider than the screen, and the column of the truck was cut off | Repaired with B-49: when the columns do not fit, every object gets a table of its own ([ADR 0020](../decisions/0020-state-table-layout.md)). Still look at the table at 320 pixels with every object built, in both languages |
 
 ## Translating a lesson
 

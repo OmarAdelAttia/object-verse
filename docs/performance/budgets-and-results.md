@@ -1,6 +1,6 @@
 # Performance: budgets and results
 
-Downloads measured on December 22, 2026, with the fourth lesson, _Inheritance_. Lighthouse was measured after the stabilization milestone, movement and memory with version 0.1.0, and each table says so. The bank, the coffee machines and the vehicles move with CSS only and start no frame loop, so the measurements of movement still describe the only loop of the app.
+Downloads measured on December 25, 2026, with the fourth lesson, _Inheritance_, and the state table that gives each object a table of its own when the columns do not fit (B-49). Lighthouse was measured after the stabilization milestone, movement and memory with version 0.1.0, and each table says so. The bank, the coffee machines and the vehicles move with CSS only and start no frame loop, so the measurements of movement still describe the only loop of the app.
 
 **These are laboratory results.** They come from one computer (a Mac with an Apple processor) and a local copy of the production build. Nobody has used a public version yet, so there are no results from real visitors.
 
@@ -10,8 +10,8 @@ Compressed KiB, first visit with an empty cache, counted in Chromium. `pnpm budg
 
 | Budget | Limit | English | Arabic | Stabilization, English | 0.1.0, English |
 | --- | --- | --- | --- | --- | --- |
-| Start page: scripts | 170 (the brief allows 200) | 161.8 | 163.1 | 158.8 | 194.1 |
-| Start page: everything | 1,024 | 256.9 | 344.7 | 253.5 | 288.8 |
+| Start page: scripts | 170 (the brief allows 200) | 162.2 | 163.6 | 158.8 | 194.1 |
+| Start page: everything | 1,024 | 257.4 | 345.2 | 253.5 | 288.8 |
 | Lesson _Classes and objects_ after the start page: scripts | 150 | 57.6 | 58.8 | 56.9 | 22.5 |
 | Lesson _Encapsulation_ after the start page: scripts | 150 | 30.3 | 32.2 | – | – |
 | Lesson _Abstraction_ after the start page: scripts | 150 | 29.5 | 31.3 | – | – |
@@ -19,13 +19,14 @@ Compressed KiB, first visit with an empty cache, counted in Chromium. `pnpm budg
 | Any lesson after the start page: pictures | 500 | 0 | 0 | 0 | 0 |
 | Texts of the interface, all dictionaries of a language | 60 | 7.0 | 8.9 | 4.0 | 4.2 |
 
-- **The start page grew by 0.8 KiB of scripts** since the third lesson and by 3.0 KiB since the stabilization milestone, because it lists four open lessons and the interface has new texts. It loads the outline of every open lesson, about 0.5 KiB each, and the router, the loader of lesson contents and the translations know one more lesson (0.2 KiB). Since the stabilization milestone it moves its car with a small spring of our own instead of the animation library ([ADR 0015](../decisions/0015-animation.md)), which saved 35 KiB.
-- **Room:** 38.2 KiB to the limit of the brief, 8.2 KiB to our own, and 6.9 KiB in Arabic. We set our own limit lower so that the build fails long before the brief is broken. The difference is reserved for features that we do not know yet. Whoever needs it writes the reason here.
+- **The start page grew by 0.4 KiB of scripts with the state table for phones,** 0.5 KiB in Arabic. The table now measures whether its columns fit and otherwise shows each object in a table of its own ([ADR 0020](../decisions/0020-state-table-layout.md)). It sits in a file that the start page shares with every lesson (`UnchangedTag`), so each lesson that is opened by a link grew by the same amount.
+- **Before that, it grew by 0.8 KiB with the fourth lesson,** and by 3.4 KiB in all since the stabilization milestone, because it lists four open lessons and the interface has new texts. It loads the outline of every open lesson, about 0.5 KiB each, and the router, the loader of lesson contents and the translations know one more lesson (0.2 KiB). Since the stabilization milestone it moves its car with a small spring of our own instead of the animation library ([ADR 0015](../decisions/0015-animation.md)), which saved 35 KiB.
+- **Room:** 37.8 KiB to the limit of the brief, 7.8 KiB to our own, and 6.4 KiB in Arabic. We set our own limit lower so that the build fails long before the brief is broken. The difference is reserved for features that we do not know yet. Whoever needs it writes the reason here.
 - **The bank and the coffee machines each cost about half as much as the workshop, the vehicles 58 percent.** Their pictures move with CSS, so they need no animation library. The vehicles have two pictures, the family and the tickets, so their own file is the largest of the three (10.8 KiB). All four lessons share the lesson page and the code view, which arrive with whichever lesson comes first.
 - **The coffee machines grew by 0.3 KiB.** The number format that they share with the vehicles now comes in a file of its own (0.3 KiB), which arrives with whichever of the two lessons comes first. Three icons that the bank shares with the coffee machines came in a file of their own in the same way with the third lesson.
 - **No pictures:** Cars, blueprint, cash machine, coffee machines, light switch, vehicles, tickets and city are drawings inside the scripts and styles. They cost almost nothing and stay sharp on every screen.
 - **Arabic is larger** because its font comes in two files in addition to the Latin one.
-- **A lesson that is opened by a link** loads everything it needs at once. _Classes and objects_: 275.8 KiB in English and 364.9 KiB in Arabic (stabilization: 270.1 and 358.8). _Encapsulation_: 279.6 KiB in English and 369.3 KiB in Arabic. _Abstraction_: 278.6 KiB in English and 368.2 KiB in Arabic. _Inheritance_: 244.2 KiB in English and 334.0 KiB in Arabic. The bank shows its amounts in the code font from the first step, and the coffee machines show the two statements that create them, so the 39.5 KiB of that font arrive at once. The workshop and the vehicles need it only later.
+- **A lesson that is opened by a link** loads everything it needs at once. _Classes and objects_: 276.3 KiB in English and 365.4 KiB in Arabic (stabilization: 270.1 and 358.8). _Encapsulation_: 280.2 KiB in English and 369.8 KiB in Arabic. _Abstraction_: 279.1 KiB in English and 368.8 KiB in Arabic. _Inheritance_: 244.7 KiB in English and 334.5 KiB in Arabic. The bank shows its amounts in the code font from the first step, and the coffee machines show the two statements that create them, so the 39.5 KiB of that font arrive at once. The workshop and the vehicles need it only later.
 - **The texts of the interface** are counted by `pnpm i18n:report`, which includes the dictionary of every lesson.
 
 ### What the scripts contain
@@ -43,7 +44,7 @@ Compressed KiB, first visit with an empty cache, counted in Chromium. `pnpm budg
 | `InheritanceLesson` | 10.8 | Only with the vehicles. Their pictures, the tickets and the programs they show |
 | `createCodeExamples` | 9.3 | The lesson page and the code view, which all lessons share. The bundler names a shared file after one of its parts |
 | `CarReadout` | 7.9 | Cars and their rules, which the start page and the car lesson share |
-| `UnchangedTag` | 2.5 | The state table, the code view and the timeline, which the start page and every lesson share |
+| `UnchangedTag` | 3.0 | The state table, the code view and the timeline, which the start page and every lesson share |
 
 **Where we could save next,** estimated from the report: messages that are read during the build, so that the browser does not need the parser (about 5 KiB). It is not needed while the room above is large enough.
 

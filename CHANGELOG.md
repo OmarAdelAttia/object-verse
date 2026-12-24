@@ -2,9 +2,23 @@
 
 What changes for learners, instructors and developers. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org).
 
+## 0.5.0 – not published yet
+
+Started on December 25, 2026, with a state table for many objects on phones, which the checkout of the lesson _Polymorphism_ needs. A date follows when the version goes online.
+
+### For learners
+
+- When the objects do not fit side by side, the state table gives every object a table of its own, one below the other, instead of cutting off the last column. Three vehicles on a phone show every value without scrolling sideways. Where the columns fit, as two objects mostly do, nothing changes
+
+### For developers
+
+- `StateTable` measures whether its columns fit, before the browser shows them and whenever the room or the table changes size, and otherwise shows one table per object with the name of the object as its caption ([ADR 0020](docs/decisions/0020-state-table-layout.md)). Only the empty space after the last value may be cut off. It adds 0.4 KiB of script to the start page
+- Browser tests at 320 pixels and with extra large text measure the area of the state table itself, in English and Arabic, with three vehicles and with four cars, and automatic accessibility checks cover the tables of single objects. The keyboard test of a state table that scrolls was replaced, because nothing has to be scrolled any more
+- Reference pictures: the vehicles on a phone changed, and the state of three vehicles in dark Arabic on a phone 320 pixels wide is new: 91 for each platform
+
 ## 0.4.0 – not published yet
 
-Started on December 22, 2026, with the lesson _Inheritance_. A date follows when the version goes online.
+Started on December 22, 2026, with the lesson _Inheritance_, and finished on December 24, when it reached `main`. A date follows when the version goes online.
 
 ### For learners
 

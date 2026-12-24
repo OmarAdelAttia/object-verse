@@ -71,7 +71,7 @@ Windows, Firefox and Chrome. Best done by somebody who uses NVDA every day.
 | 3 | Follow _Next_ | The new heading is read |
 | 4 | Press _Start engine_ | "The engine of Car A started. Car B did not change.", once, and the focus stays |
 | 5 | Press _Refuel_ while the car moves | The reason for the refusal is read |
-| 6 | Read the state table by cells | Row and column headers are read. "Changed" is read for changed cells |
+| 6 | Read the state table by cells | Row and column headers are read. "Changed" is read for changed cells. On a narrow screen each object has a table of its own, and its name is read as the caption |
 | 7 | Move the timeline with the arrow keys | Position and caption are read |
 | 8 | Read the code | Line by line, with punctuation if that is switched on |
 | 9 | Follow the main path without looking | Possible without help |
@@ -119,7 +119,7 @@ Any browser. Put the mouse away. In Safari, use `Option+Tab`, or allow Tab for a
 | # | Step | Expected |
 | --- | --- | --- |
 | 1 | Window of 1280 pixels, zoom 200% | Everything is there, nothing overlaps |
-| 2 | Zoom 400% | One column. Only code and wide tables scroll sideways |
+| 2 | Zoom 400% | One column. Only code scrolls sideways. A state table whose columns do not fit gives each object a table of its own |
 | 3 | Follow steps 2 to 4 of the main path at 400% | The result of an action is easy to find |
 | 4 | Browser set to a larger standard font, or Firefox with _Zoom text only_ | Text grows and is not cut off |
 
@@ -200,8 +200,8 @@ A window of 1280 pixels at 400% zoom, or 320 pixels in the developer tools.
 
 | # | Step | Expected |
 | --- | --- | --- |
-| 1 | All nine steps in English and Arabic | No scrolling sideways, except inside code and tables |
-| 2 | Four cars in the workshop | All four can be chosen. The table scrolls, also with the keyboard |
+| 1 | All nine steps in English and Arabic | No scrolling sideways, except inside code |
+| 2 | Four cars in the workshop | All four can be chosen. Each car has a table of its own, and no value has to be scrolled into view |
 | 3 | Settings dialog | Fits or scrolls, and can be closed |
 | 4 | Quiz after checking | The marks belong clearly to their answers |
 | 5 | Cash box and cash machine | Both are complete, side by side or one above the other. The amount field fits |

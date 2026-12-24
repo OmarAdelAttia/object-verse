@@ -23,5 +23,6 @@ Each record explains one decision that would be expensive to reverse, or that lo
 | [0017](0017-merging-progress.md) | Tabs merge their progress instead of overwriting it | Accepted |
 | [0018](0018-versions-and-supply-chain.md) | Newest compatible versions, ESLint 10, and a waiting time before installing | Accepted |
 | [0019](0019-reference-pictures.md) | Reference pictures from Linux on arm64, in a pinned container | Accepted |
+| [0020](0020-state-table-layout.md) | The state table measures whether its columns fit, and otherwise gives each object a table | Accepted |
 
 **Adding one:** Copy the newest record, take the next number and keep it under one page. A decision is never rewritten. If it changes, a new record replaces it and the old one gets the status "Replaced by …".

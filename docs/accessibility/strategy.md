@@ -18,7 +18,7 @@
 | Need | Solution |
 | --- | --- |
 | Screen reader | Landmarks, one `h1` for a page, focus on the heading after navigation, names for all controls, a caption that announces each change, a transcript, pictures described by their state |
-| Keyboard only | Skip link, visible focus, logical order, arrow keys for radio buttons, tabs and timeline, wide tables that can be scrolled |
+| Keyboard only | Skip link, visible focus, logical order, arrow keys for radio buttons, tabs and timeline, code that can be scrolled |
 | Low vision | Contrast checked for every theme, three text sizes, pages that adapt to 320 pixels and to text twice as large, support for system colors |
 | Color vision | A mark and a word beside every color. Paints have names |
 | Sensitivity to movement | Reduced and no movement, from the device or chosen here. _Pause movement_ wherever a car drives. Nothing flashes |
@@ -45,7 +45,7 @@ WCAG 2.2 has 55 criteria at Levels A and AA.
 | 1.4.3, 1.4.11 Contrast | 60 pairs of colors in each theme | Test (calculation and axe) |
 | 1.4.4 Text size | Text twice as large on a 390 pixel phone, nothing is cut off | Test, three browsers |
 | 1.4.5 Images of text | There are none | Code |
-| 1.4.10 Reflow | 320 pixels without scrolling sideways. Only code and wide tables scroll in their own area | Test, three browsers |
+| 1.4.10 Reflow | 320 pixels without scrolling sideways. Only code scrolls in its own area. A state table whose columns do not fit gives each object a table of its own ([ADR 0020](../decisions/0020-state-table-layout.md)) | Test, three browsers |
 | 1.4.12 Text spacing | With the values of the criterion and extra-large text | Test, three browsers |
 | 1.4.13 Content on hover | Only tooltips of the browser. They repeat the name of an icon button | Code |
 | 2.1.1, 2.1.2 Keyboard, no trap | The whole lesson without a pointer | Test, three browsers |
