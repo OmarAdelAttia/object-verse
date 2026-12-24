@@ -51,7 +51,16 @@ Compressed KiB, first visit with an empty cache, counted in Chromium. `pnpm budg
 
 Version 13.9.0 with its standard settings. Phone means a slowed processor (4 times) and a simulated slow mobile network. Measured after the stabilization milestone, with the same commands as for 0.1.0.
 
-**Not measured for the bank, the coffee machines and the vehicles.** On December 21, 2026, pnpm refused to install Lighthouse 13.9.0, because one of its dependencies, `chromium-bidi` 157.0.8090-0, showed a trust downgrade that pnpm rates as a possible takeover of the package. The setting `trustPolicy: no-downgrade` of this project asks for exactly that ([ADR 0018](../decisions/0018-versions-and-supply-chain.md)), and we did not override it. The package is not part of the app. With the coffee machines on December 22, we did not try again and changed nothing about the setting. Later that day, at the start of the lesson _Inheritance_, Lighthouse 13.9.1, then the newest version, was tried in an empty folder with the same two rules and without install scripts. pnpm refused it for the same `chromium-bidi` 157.0.8090-0. Measure again when a version without the warning is available, and try at the start of each milestone.
+**Not measured for the bank, the coffee machines and the vehicles.** On December 21, 2026, pnpm refused to install Lighthouse 13.9.0, because one of its dependencies, `chromium-bidi` 157.0.8090-0, showed a trust downgrade that pnpm rates as a possible takeover of the package. The setting `trustPolicy: no-downgrade` of this project asks for exactly that ([ADR 0018](../decisions/0018-versions-and-supply-chain.md)), and we did not override it. The package is not part of the app. With the coffee machines on December 22, we did not try again and changed nothing about the setting. Later that day, at the start of the lesson _Inheritance_, Lighthouse 13.9.1, then the newest version, was tried in an empty folder with the same two rules and without install scripts. pnpm refused it for the same `chromium-bidi` 157.0.8090-0.
+
+On December 24, after the vehicles reached `main`, the check was repeated in the same way:
+
+- Lighthouse 13.9.1 is still the newest version. pnpm refused it again for `chromium-bidi` 157.0.8090-0, which comes through `puppeteer-core` 26.3.0.
+- An older version 13 does not help. Every version 13 asks for `puppeteer-core` 26, and all four of its releases, 26.0.0 to 26.3.0, pin exactly this `chromium-bidi`.
+- `chromium-bidi` itself has newer versions, the newest 162.0.8237-0 from the same day. Forcing one of them under `puppeteer-core`, which pins its version exactly, would make a combination that the makers of `puppeteer-core` have not released, so we did not do it.
+- Lighthouse 12.8.2, the last version 12, passes both rules. But `pnpm audit` finds 15 known vulnerabilities in it, four of them high, and one deprecated package. A different major version can also score differently, so its numbers would not be directly comparable with those of 13.9.0 below. It was not used either.
+
+Measure again when a `puppeteer-core` with a newer `chromium-bidi`, or a Lighthouse that no longer needs version 157.0.8090-0, is available, and try at the start of each milestone.
 
 | Page | Performance | Accessibility | Best practices | SEO | LCP | TBT | CLS |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -122,7 +131,7 @@ Elements and event listeners do not pile up, so nothing is left behind when a ca
 | Reaction to input (INP, target 200 ms) | It is defined for real visits. The laboratory value closest to it is TBT | With visitors who agree to a measurement, phase 9 |
 | A cheap Android phone | No device was available | Before the public launch, with the [touch checklist](../accessibility/manual-checklists.md#9-touch-devices) |
 | A real mobile network | The site is not online | After the first launch |
-| Lighthouse for the lessons _Encapsulation_, _Abstraction_ and _Inheritance_ | pnpm refused Lighthouse 13.9.0 and 13.9.1 because of a trust downgrade of one of their dependencies ([Lighthouse](#lighthouse)) | When a version without the warning is available |
+| Lighthouse for the lessons _Encapsulation_, _Abstraction_ and _Inheritance_ | pnpm refused Lighthouse 13.9.0 and 13.9.1 because of a trust downgrade of one of their dependencies, last checked on December 24, 2026 ([Lighthouse](#lighthouse)) | When a version without the warning is available |
 | Frames and memory in the bank, the coffee machines and the vehicles | Their pictures move with CSS keyframes. No code of these lessons asks for animation frames or starts a timer, and each request ends after 1.85 seconds at the latest ([storyboard 7](../animations/storyboards.md#7-the-cash-machine-checks-a-request), [storyboard 10](../animations/storyboards.md#10-the-same-button-two-insides), [storyboard 14](../animations/storyboards.md#14-a-call-climbs-from-car-to-vehicle)) | With the next lesson that has a frame loop |
 
 ## Budgets for later parts

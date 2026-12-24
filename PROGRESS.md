@@ -2,7 +2,7 @@
 
 The state at the end of the last session. Whoever continues reads this page first and replaces it at the end. History belongs in the [changelog](CHANGELOG.md).
 
-**Last session:** December 21 and 22, 2026
+**Last session:** December 21, 22 and 24, 2026
 
 ## Where we are
 
@@ -15,11 +15,11 @@ The state at the end of the last session. Whoever continues reads this page firs
 
 The app runs, and the lessons _Classes and objects_, _Encapsulation_, _Abstraction_ and _Inheritance_ can be completed in English and Arabic. Nothing in them is a placeholder. The app is not hosted anywhere.
 
-**Git:** The repository is on GitHub and public. `main` holds what is finished, `develop` collects work, and each feature or fix gets a branch of its own ([how](CONTRIBUTING.md#a-change-from-start-to-end)). Since December 22, 2026 the owner allows pushes of finished milestones. On that day the two commits of the first push were replaced, with the owner's permission, by one that follows Conventional Commits, and they are kept as the tag `backup/first-push-2026-12-21` ([guide](docs/deployment/github.md#creating-the-repository)). Lesson 5.1 is built on `feature/inheritance-lesson`.
+**Git:** The repository is on GitHub and public. `main` holds what is finished, `develop` collects work, and each feature or fix gets a branch of its own ([how](CONTRIBUTING.md#a-change-from-start-to-end)). Since December 22, 2026 the owner allows pushes of finished milestones. On that day the two commits of the first push were replaced, with the owner's permission, by one that follows Conventional Commits, and they are kept as the tag `backup/first-push-2026-12-21` ([guide](docs/deployment/github.md#creating-the-repository)). Lesson 5.1 was built on `feature/inheritance-lesson` and reached `develop` and `main` on December 24, 2026, each time after CI passed all six jobs.
 
 ## Last complete check
 
-December 22, 2026, all green on one Mac, with the pictures also in the Linux container of CI:
+December 22, 2026, all green on one Mac, with the pictures also in the Linux container of CI. On December 24 the same again in a fresh clone of `main` from GitHub, and CI passed all six jobs on `main`:
 
 | Check | Result |
 | --- | --- |
@@ -30,7 +30,7 @@ December 22, 2026, all green on one Mac, with the pictures also in the Linux con
 | Pictures | 47 tests passed on macOS and 47 in the Linux container, 90 pictures each |
 | `pnpm audit` | No known vulnerability, no deprecated package |
 
-Details: [report of the lesson _Inheritance_](docs/reviews/phase-2-inheritance-report.md#results). Lighthouse was not run for the bank, the coffee machines and the vehicles, because pnpm refused to install versions 13.9.0 and 13.9.1, and the rule that refused them stays ([why](docs/performance/budgets-and-results.md#lighthouse)).
+Details: [report of the lesson _Inheritance_](docs/reviews/phase-2-inheritance-report.md#results). Lighthouse was not run for the bank, the coffee machines and the vehicles, because pnpm refused to install versions 13.9.0 and 13.9.1, also when checked again on December 24, and the rule that refused them stays ([why](docs/performance/budgets-and-results.md#lighthouse)).
 
 ## Waiting for the owner
 

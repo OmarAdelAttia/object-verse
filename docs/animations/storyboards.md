@@ -360,11 +360,10 @@ The lesson _Inheritance_. Like the bank and the coffee machines, its pictures mo
 
 ## Outlines of the planned experiences
 
-Each becomes a complete storyboard before it is built. The outline fixes the question, because a picture without one turns into decoration. The bank machine became storyboards 7 to 9, and the coffee machine storyboards 10 to 12.
+Each becomes a complete storyboard before it is built. The outline fixes the question, because a picture without one turns into decoration. The bank machine became storyboards 7 to 9, the coffee machine storyboards 10 to 12, and the vehicles storyboards 13 to 15.
 
 | Experience | Question of the learner | What the learner does | The moment that has to be visible |
 | --- | --- | --- | --- |
-| Inheritance, vehicles | What does a truck get from _Vehicle_, and what does it add? | Builds a car, a motorcycle and a truck, and starts them | The constructor of the base class runs before the rest of the subclass, and an overridden method replaces the inherited one |
 | Polymorphism, checkout | How does one line of code do four different things? | Pays the same bill by card, cash, wallet and transfer | The same call leads to a different method, depending on the object |
 | Object relationships, assembly laboratory | What happens to the parts when the whole disappears? | Dissolves a team, demolishes a house | The rooms go with the house, and the players stay |
 | Memory visualizer | Where does a variable point? | Assigns, copies and drops references | An arrow moves and the object does not. An object without arrows becomes unreachable |
