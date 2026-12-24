@@ -238,25 +238,6 @@ test('the vehicle family and the tickets can be used with the keyboard alone', a
   ).toBeVisible();
 });
 
-test('a state table that is too wide can be scrolled with the keyboard', async ({
-  page,
-  lesson,
-  browserName,
-}) => {
-  await page.setViewportSize({ width: 320, height: 640 });
-  await lesson.open('build');
-  for (let cars = 0; cars < 4; cars++) await lesson.press('Build a car');
-  const table = page.getByRole('region', { name: 'State of every car at this step' });
-  await tabTo(page, table, keyFor(browserName));
-  expect(await hasVisibleFocus(table)).toBe(true);
-  // One press at a time, because Safari ignores presses that are faster than a person.
-  await expect(async () => {
-    await page.keyboard.press('ArrowRight');
-    const lastColumn = table.getByRole('columnheader', { name: 'Car D' });
-    await expect(lastColumn).toBeInViewport({ ratio: 0.95, timeout: 400 });
-  }).toPass();
-});
-
 test('the display settings keep the focus inside and return it afterwards', async ({
   page,
   browserName,

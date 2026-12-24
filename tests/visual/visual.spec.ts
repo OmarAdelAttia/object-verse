@@ -127,6 +127,22 @@ test.describe('pages', () => {
       await expect(page).toHaveScreenshot(`vehicles-ar-dark-${size}.png`, { fullPage: true });
     });
   }
+
+  // Three vehicles do not fit side by side on a small phone, so each one gets a table of its own.
+  // In Arabic their columns still fit 390 pixels.
+  test('the state of three vehicles in dark Arabic on a small phone', async ({ page }) => {
+    const vehicles = new VehicleDriver(page, 'ar');
+    await page.setViewportSize({ width: 320, height: 640 });
+    await withPreferences(page, { theme: 'dark', motion: 'off' });
+    await vehicles.open('experiment', 'ar');
+    for (const object of ['السيارة', 'الدرّاجة النارية', 'الشاحنة']) {
+      await vehicles.use(object, 'ابنِ');
+    }
+    await vehicles.use('الشاحنة', 'حمِّل');
+    const state = page.getByRole('region', { name: 'المركبات في هذه الخطوة', exact: true });
+    await expect(state.getByRole('table')).toHaveCount(3);
+    await expect(state).toHaveScreenshot('vehicles-state-ar-dark-320.png');
+  });
 });
 
 test.describe('states', () => {

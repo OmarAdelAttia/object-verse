@@ -1,5 +1,5 @@
 import AxeBuilder from '@axe-core/playwright';
-import type { Page } from '@playwright/test';
+import type { Locator, Page } from '@playwright/test';
 import {
   expect,
   LESSON,
@@ -7,6 +7,7 @@ import {
   openPage,
   PAGE_GROUPS,
   test,
+  VehicleDriver,
   withPreferences,
 } from '../support/app.ts';
 
@@ -258,6 +259,26 @@ test.describe('axe finds no problem', () => {
       await vehicles.press('Check my answers', 'Check now');
       expect.soft(await violations(page), 'quiz result').toEqual([]);
     });
+
+    test(`in the state of three vehicles on a phone, with a table each, ${theme}`, async ({
+      page,
+      vehicles,
+    }) => {
+      await page.setViewportSize({ width: 390, height: 844 });
+      await withPreferences(page, { theme, motion: 'off' });
+      await vehicles.open('experiment');
+      for (const object of ['The car', 'The motorcycle', 'The truck']) {
+        await vehicles.use(object, 'Build');
+      }
+      await vehicles.use('The truck', 'Load');
+      const state = page.getByRole('region', { name: 'The vehicles at this step' });
+      await expect(state.getByRole('table')).toHaveCount(3);
+      expect.soft(await violations(page), 'real life').toEqual([]);
+      await vehicles.choose('Developer');
+      await page.getByRole('tab', { name: 'State' }).click();
+      await expect(state.getByRole('table')).toHaveCount(3);
+      expect.soft(await violations(page), 'developer mode').toEqual([]);
+    });
   }
 
   test.describe('when something fails', () => {
@@ -329,6 +350,64 @@ test.describe('the page adapts', () => {
       });
     }
   }
+
+  // Content in an area that can be scrolled counts as fine above. Three objects side by side did
+  // not fit on a phone (backlog B-49), so these tests measure the area of the state table itself.
+  const THREE_VEHICLES = {
+    en: {
+      names: ['The car', 'The motorcycle', 'The truck'],
+      build: 'Build',
+      state: 'The vehicles at this step',
+    },
+    ar: {
+      names: ['السيارة', 'الدرّاجة النارية', 'الشاحنة'],
+      build: 'ابنِ',
+      state: 'المركبات في هذه الخطوة',
+    },
+  } as const;
+
+  /** How many pixels of the state table would have to be scrolled into view. */
+  const hiddenWidthOf = (state: Locator) =>
+    state.evaluate((area) => area.scrollWidth - area.clientWidth);
+
+  for (const locale of ['en', 'ar'] as const) {
+    const { names, build, state } = THREE_VEHICLES[locale];
+    for (const { width, textSize, label } of [
+      { width: 320, textSize: 'normal', label: '320 pixels' },
+      { width: 390, textSize: 'extra-large', label: 'extra large text on a phone' },
+    ] as const) {
+      test(`to ${label} with three vehicles, without scrolling their state, ${locale}`, async ({
+        page,
+      }) => {
+        await page.setViewportSize({ width, height: 640 });
+        await withPreferences(page, { motion: 'off', textSize });
+        const vehicles = new VehicleDriver(page, locale);
+        await vehicles.open('experiment', locale);
+        for (const name of names) await vehicles.use(name, build);
+        const area = page.getByRole('region', { name: state, exact: true });
+        for (const name of names) {
+          await expect(area.getByRole('table', { name, exact: true })).toBeVisible();
+        }
+        expect(await hiddenWidthOf(area)).toBeLessThanOrEqual(1);
+        expect.soft(await cutOffContent(page)).toEqual([]);
+      });
+    }
+  }
+
+  test('to 320 pixels with four cars, each with a state table of its own', async ({
+    page,
+    lesson,
+  }) => {
+    await page.setViewportSize({ width: 320, height: 640 });
+    await lesson.open('build');
+    for (let cars = 0; cars < 4; cars++) await lesson.press('Build a car');
+    const area = page.getByRole('region', { name: 'State of every car at this step' });
+    await expect(area.getByRole('table')).toHaveCount(4);
+    await expect(area.getByRole('table', { name: 'Car D', exact: true })).toBeVisible();
+    expect(await hiddenWidthOf(area)).toBeLessThanOrEqual(1);
+    // Nothing has to be scrolled, so the area is no stop for the keyboard.
+    await expect(area).not.toHaveAttribute('tabindex');
+  });
 });
 
 test('changes are announced without moving the focus', async ({ page, lesson }) => {
