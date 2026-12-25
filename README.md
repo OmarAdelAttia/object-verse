@@ -92,7 +92,7 @@ flowchart LR
 One simulation decides, and every view only shows the recorded step. The views cannot contradict each other.
 
 - React 19, TypeScript, Vite, Sass, Zustand, i18next, Motion. No server.
-- The rules of the cars, the bank, the coffee machines, the vehicles and the checkout are a package without any screen code: [`packages/simulation-engine`](packages/simulation-engine/src)
+- The rules of the cars, the bank, the coffee machines, the vehicles, the checkout and the assembly laboratory are a package without any screen code: [`packages/simulation-engine`](packages/simulation-engine/src)
 - The lessons are data, not code: [`content/lessons`](content/lessons)
 - Read more in the [architecture overview](docs/architecture/overview.md), in the 20 [decisions](docs/decisions/README.md), and in [how this code uses the ideas it teaches](docs/architecture/patterns.md)
 
@@ -100,9 +100,9 @@ One simulation decides, and every view only shows the recorded step. The views c
 
 | Problem | Solution |
 | --- | --- |
-| An animation can look right and teach something false | The same actions run in the simulation, in the Python class and in the TypeScript class. Tests for the [cars](packages/language-adapters/test/parity.test.ts), the [bank](packages/language-adapters/test/bank-parity.test.ts), the [coffee machines](packages/language-adapters/test/coffee-parity.test.ts), the [vehicles](packages/language-adapters/test/vehicle-parity.test.ts) and the [checkout](packages/language-adapters/test/payment-parity.test.ts) compare every result |
+| An animation can look right and teach something false | The same actions run in the simulation, in the Python class and in the TypeScript class. Tests for the [cars](packages/language-adapters/test/parity.test.ts), the [bank](packages/language-adapters/test/bank-parity.test.ts), the [coffee machines](packages/language-adapters/test/coffee-parity.test.ts), the [vehicles](packages/language-adapters/test/vehicle-parity.test.ts), the [checkout](packages/language-adapters/test/payment-parity.test.ts) and the [house and the team](packages/language-adapters/test/assembly-parity.test.ts) compare every result |
 | Time travel must show what really was, not a guess | Each step keeps a complete, frozen state. Saving stores only the actions and replays them ([decision](docs/decisions/0004-timeline.md)) |
-| A picture excludes people who cannot see it | Every step is also a sentence, a table and a transcript. The [keyboard test](tests/e2e/keyboard.spec.ts) completes the whole first lesson and uses the bank, the coffee machines, the vehicle family, the tickets, the checkout and the media player without a pointer |
+| A picture excludes people who cannot see it | Every step is also a sentence, a table and a transcript. The [keyboard test](tests/e2e/keyboard.spec.ts) completes the whole first lesson and uses the bank, the coffee machines, the vehicle family, the tickets, the checkout, the media player and the house and the team without a pointer |
 | Arabic runs from right to left, code from left to right | The layout follows the language, code and timeline keep their direction ([how](docs/architecture/internationalization.md)) |
 
 ## Quality, measured

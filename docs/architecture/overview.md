@@ -165,7 +165,7 @@ The brief suggests ten abstractions and asks to create them only where they solv
 
 | Suggested | What we have | Why |
 | --- | --- | --- |
-| `SimulationEngine` | Interface with six implementations | Cars, phones, the bank, the coffee machines, the vehicle family and the checkout share time travel |
+| `SimulationEngine` | Interface with seven implementations | Cars, phones, the bank, the coffee machines, the vehicle family, the checkout and the assembly laboratory share time travel |
 | `LanguageAdapter` | Interface with two implementations | More languages follow in phase 2 |
 | `ProgressRepository` | Interface with one implementation, and another one in the tests | The API follows in phase 6 |
 | `AssessmentEngine` | The function `gradeQuiz` | Grading has one rule |

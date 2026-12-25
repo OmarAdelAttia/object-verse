@@ -25,7 +25,7 @@ For a presentation at the university. One person speaks and clicks. Rehearse it 
 | 1:50 | Choose _Developer_, then the tab _Code_, then _TypeScript_ | "The same cars, now for programmers. These are the statements behind my clicks, in Python, and here in TypeScript. The idea stays, the spelling changes." |
 | 2:10 | Press _العربية_ | "And the same moment in Arabic, from right to left. My cars are still here, and the English terms stand next to the Arabic ones." |
 | 2:25 | Leave the page as it is | "How do we know that the animation tells the truth? A test runs the Python class, the TypeScript class and this simulation with the same actions, and compares every result. If one of them differed, the test would fail." |
-| 2:45 | Open _Roadmap_ | "This is the first of five open lessons, in a course with nineteen modules. An instructor has not reviewed the texts yet. That is our next step, and you are invited to help. Thank you." |
+| 2:45 | Open _Roadmap_ | "This is the first of six open lessons, in a course with nineteen modules. An instructor has not reviewed the texts yet. That is our next step, and you are invited to help. Thank you." |
 
 ## Three more minutes: the second lesson
 
@@ -86,6 +86,21 @@ For a presentation at the university. One person speaks and clicks. Rehearse it 
 | 2:05 | _Try a new example_: _Add a radio station_, then press _Radio station_ | "The same idea with a media player. It presses Play without asking what an item is. The radio station joins the live broadcast, and the player did not change." |
 | 2:35 | Leave the page as it is | "A test gives the same payments to the classes in Python, in TypeScript and to this simulation, and compares the answers, the money and whose pay ran. It also runs the program of the code panel and compares its receipts." |
 
+## Three more minutes: the sixth lesson
+
+**The one thing to remember:** A whole that makes its parts takes them along when it goes. A whole that is given its parts only holds them, and they stay.
+
+| Time | Do | Say |
+| --- | --- | --- |
+| 0:00 | On the roadmap, open the lesson of module 7, _Object relationships_ | "A house has rooms, and a team has players. Both are wholes with parts. What happens to the parts when the whole goes?" |
+| 0:15 | _Wholes and parts_: _Build the house_, then _Put the team together_ | "The house makes its three rooms itself, and nothing else has them. The team is put together from Mia, Sam and Lea, who were on the bench before it." |
+| 0:40 | _Remove the whole_: _Demolish the house_, then _Dissolve the team_ | "The rooms go with the house, because nothing else had them. The players stay on the bench and can play in another team." |
+| 1:05 | _Predict_: choose an answer, then _Dissolve the team without Sam_ | "Sam left the team, and then the team is dissolved. Is Sam gone? No, all three are still there. The team only held its players." |
+| 1:30 | _Experiment_: _Take the kitchen out_, then _Put the team together_ and _Sam leaves_ | "The house keeps its kitchen. It offers no way to take a room out, and that is what keeps the rooms its own. Sam may leave the team and is still a player." |
+| 1:55 | Choose _Developer_, then _Read the code_ | "The house makes its rooms in its constructor. The team gets players that the program made before it. After `house = None` nothing reaches the house, and only the house reached its rooms, so the language may remove all four. `mia`, `sam` and `lea` still reach the players." |
+| 2:25 | _Try a new example_: _Recycle the novel_, then _Close the library_ | "The same question with a book and a library. The novel takes its pages along, and the books stay when the library closes." |
+| 2:45 | Leave the page as it is | "A test gives the same requests to the classes in Python, in TypeScript and to this simulation, and compares the rooms and the players after every step. It also asks both languages whether the house hands out a room. Neither does." |
+
 ## Questions that are likely
 
 | Question | Answer |
@@ -96,11 +111,12 @@ For a presentation at the university. One person speaks and clicks. Rehearse it 
 | Why coffee machines? | Everybody has used one without knowing what happens inside. The lesson says where the comparison ends: one machine has one inside, while one interface can have many implementations at the same time, and the steps only stand for real work, because the classes only count the water |
 | Why vehicles? | Everybody knows that a truck is a vehicle. The lesson says where the comparison ends: in everyday life that sentence only describes a truck, while in code it ties the classes together, a real truck is built in one go while the constructors run one after the other, and the speeds and the three crates are invented numbers |
 | Why a checkout? | Everybody has paid at a checkout that does not ask how. The lesson says where the comparison ends: a cashier sees what is handed over, while the checkout in the code does not know which object it got and should not ask. Real payments involve banks, fees and laws, while each way to pay here only counts its own money, and whether a bank offers instant transfers depends on the bank and the country |
+| Why a house and a team? | Everybody knows that a demolished house takes its rooms along, and that the players of a dissolved team are still there. The lesson says where the comparison ends: in code, ownership is a decision of the class, and Python does not stop other code that reaches into `_rooms`. Real players have contracts, while the team here only keeps a list. And the rooms become unreachable the moment `house` points to nothing, while the language decides when it frees them |
 | Does it teach better than a lecture? | We do not know. The material for testing it with students is ready, but no test has taken place |
 | What did AI do? | Say it openly. The texts and the review so far were made with AI, and the app marks them as drafts |
 | Can blind students use it? | Every event exists as a sentence, as a table and as a transcript, and everything works with the keyboard. A person who uses a screen reader has not tested it yet |
 | What was the hardest part? | That picture, text, state and code never contradict each other. All of them read the same recorded step |
-| How is it built? | React and TypeScript, without a server. The rules of the cars, the bank, the coffee machines, the vehicles and the checkout are a package of their own that knows nothing about the screen |
+| How is it built? | React and TypeScript, without a server. The rules of the cars, the bank, the coffee machines, the vehicles, the checkout and the assembly laboratory are a package of their own that knows nothing about the screen |
 
 ## If something goes wrong
 
@@ -108,8 +124,8 @@ For a presentation at the university. One person speaks and clicks. Rehearse it 
 | --- | --- |
 | Another website opens | Another program uses port 4173. Open the address that the terminal shows |
 | The cars do not move | _Display_, _Animation_, _Full_. The device probably asks for reduced movement |
-| The workshop, the bank, the coffee machines, the vehicles or the checkout are not as at the start | _Start the lesson over_ on the left |
-| Nothing works | Show the pictures and say the same sentences: [start](../tests/visual/baselines/darwin-arm64/start-desktop.png), [changed state](../tests/visual/baselines/darwin-arm64/changed-state-desktop.png), [refusal](../tests/visual/baselines/darwin-arm64/refused.png), [developer view](../tests/visual/baselines/darwin-arm64/developer.png), [Arabic](../tests/visual/baselines/darwin-arm64/changed-state-ar-dark-desktop.png). For the bank: [cash box below zero and a refused request](../tests/visual/baselines/darwin-arm64/bank-desktop.png), [the checks of the cash machine](../tests/visual/baselines/darwin-arm64/cash-machine-1500ms.png), [the meter](../tests/visual/baselines/darwin-arm64/meter.png). For the coffee machines: [a missing step](../tests/visual/baselines/darwin-arm64/coffee-desktop.png), [steps called from outside](../tests/visual/baselines/darwin-arm64/coffee-developer.png), [the light switch](../tests/visual/baselines/darwin-arm64/switch.png). For the vehicles: [the truck built in two parts](../tests/visual/baselines/darwin-arm64/truck-built-1400ms.png), [a call that climbs from Car to Vehicle](../tests/visual/baselines/darwin-arm64/car-honk-1500ms.png), [the tickets](../tests/visual/baselines/darwin-arm64/tickets.png). For the checkout: [the instant transfer, whose inherited way to pay did not run](../tests/visual/baselines/darwin-arm64/payments-desktop.png), [an instant transfer while it pays](../tests/visual/baselines/darwin-arm64/instant-pays-1050ms.png), [the media player](../tests/visual/baselines/darwin-arm64/player.png) |
+| The workshop, the bank, the coffee machines, the vehicles, the checkout or the assembly laboratory are not as at the start | _Start the lesson over_ on the left |
+| Nothing works | Show the pictures and say the same sentences: [start](../tests/visual/baselines/darwin-arm64/start-desktop.png), [changed state](../tests/visual/baselines/darwin-arm64/changed-state-desktop.png), [refusal](../tests/visual/baselines/darwin-arm64/refused.png), [developer view](../tests/visual/baselines/darwin-arm64/developer.png), [Arabic](../tests/visual/baselines/darwin-arm64/changed-state-ar-dark-desktop.png). For the bank: [cash box below zero and a refused request](../tests/visual/baselines/darwin-arm64/bank-desktop.png), [the checks of the cash machine](../tests/visual/baselines/darwin-arm64/cash-machine-1500ms.png), [the meter](../tests/visual/baselines/darwin-arm64/meter.png). For the coffee machines: [a missing step](../tests/visual/baselines/darwin-arm64/coffee-desktop.png), [steps called from outside](../tests/visual/baselines/darwin-arm64/coffee-developer.png), [the light switch](../tests/visual/baselines/darwin-arm64/switch.png). For the vehicles: [the truck built in two parts](../tests/visual/baselines/darwin-arm64/truck-built-1400ms.png), [a call that climbs from Car to Vehicle](../tests/visual/baselines/darwin-arm64/car-honk-1500ms.png), [the tickets](../tests/visual/baselines/darwin-arm64/tickets.png). For the checkout: [the instant transfer, whose inherited way to pay did not run](../tests/visual/baselines/darwin-arm64/payments-desktop.png), [an instant transfer while it pays](../tests/visual/baselines/darwin-arm64/instant-pays-1050ms.png), [the media player](../tests/visual/baselines/darwin-arm64/player.png). For the house and the team: [the kitchen that the house keeps](../tests/visual/baselines/darwin-arm64/kept-kitchen.png), [a house while it is demolished](../tests/visual/baselines/darwin-arm64/demolish-450ms.png), [the library](../tests/visual/baselines/darwin-arm64/library.png) |
 
 ## With one minute only
 

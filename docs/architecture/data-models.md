@@ -181,7 +181,7 @@ Everything in a step is read-only. A new action creates a new step and a new tim
 
 ## Saved on the device
 
-One entry for the preferences and one for each lesson, in the local storage of the browser. A finished lesson _Classes and objects_ needed about 750 bytes in version 0.1.0, and every further action about 40. Version 2 adds about 90 bytes for the round and the counts of changes. The entries of the bank, the coffee machines, the vehicles and the checkout have not been measured. The fare of the ticket lab and the playlist of the media player are not saved and last until the page is closed.
+One entry for the preferences and one for each lesson, in the local storage of the browser. A finished lesson _Classes and objects_ needed about 750 bytes in version 0.1.0, and every further action about 40. Version 2 adds about 90 bytes for the round and the counts of changes. The entries of the bank, the coffee machines, the vehicles, the checkout and the assembly laboratory have not been measured. The fare of the ticket lab and the playlist of the media player are not saved and last until the page is closed. The library of lesson 7.1 is not saved either, and starts again whenever its step is opened.
 
 **`objectverse.preferences`**
 
