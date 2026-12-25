@@ -29,7 +29,7 @@ Built on December 25, 2026, with the lesson _Names and objects_, the first part 
 ### For developers
 
 - `MemoryEngine` in `packages/simulation-engine`, with code and sentences for every request. A sample that no name leads to any more leaves the state in the same step, and the outcome names it, so that the picture can draw its exit
-- `ArrowLayer` in `features/visualizer` draws arrows between the parts of a picture, measured on the page, in both directions of writing and along the end of the line on narrow screens ([ADR 0021](docs/decisions/0021-arrows-measured-from-the-page.md))
+- `ArrowLayer` in `features/visualizer` draws arrows between the parts of a picture, measured from the layout of the page, so that they point to where a part comes to rest while it still arrives, in both directions of writing and along the end of the line on narrow screens ([ADR 0021](docs/decisions/0021-arrows-measured-from-the-page.md))
 - The shared statements write a second name for a name that exists already, `backup = today;` in TypeScript (`alias` with `isAssignment`)
 - A parity test of the labels and jars in Python, in TypeScript and in the simulation. In Python its runner holds only weak references, so it compares the step in which CPython frees a sample, and it reads the frame of the running `measure`. It also proves how each language reacts to a request through a name that leads to nothing
 - A test of the dictionaries refuses an unquoted `#` right before an argument inside a plural, where ICU reads it as the count

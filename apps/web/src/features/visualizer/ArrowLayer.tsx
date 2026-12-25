@@ -40,7 +40,7 @@ interface ArrowLayerProps {
 }
 
 /**
- * Arrows between the parts of a picture, measured from the page after each layout. The layer
+ * Arrows between the parts of a picture, measured from the layout of the page. The layer
  * covers its parent, which has to be positioned, and connects elements inside it. The arrows follow
  * the layout in every language, direction and text size: side by side, an arrow crosses the gap
  * between the parts; one above the other, it runs along the end of the line. The words of the
@@ -109,21 +109,10 @@ interface Box {
 }
 
 function draw(element: HTMLElement, arrows: readonly Arrow[]): Drawing {
-  // The layer starts inside the border of its container, where its padding starts.
-  const outside = element.getBoundingClientRect();
-  const left = outside.left + element.clientLeft;
-  const top = outside.top + element.clientTop;
   const boxes = new Map<string, Box>();
   for (const anchor of element.querySelectorAll<HTMLElement>('[data-anchor]')) {
-    const rect = anchor.getBoundingClientRect();
-    // Without a layout, as in a test without a browser, there is nothing to connect.
-    if (rect.width === 0 && rect.height === 0) continue;
-    boxes.set(anchor.dataset.anchor ?? '', {
-      left: rect.left - left,
-      right: rect.right - left,
-      top: rect.top - top,
-      bottom: rect.bottom - top,
-    });
+    const box = laidOut(anchor, element);
+    if (box) boxes.set(anchor.dataset.anchor ?? '', box);
   }
   const rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
   const isRtl = getComputedStyle(element).direction === 'rtl';
@@ -156,6 +145,34 @@ function draw(element: HTMLElement, arrows: readonly Arrow[]): Drawing {
 }
 
 const middle = (box: Box) => (box.top + box.bottom) / 2;
+
+/**
+ * Where an element is laid out inside the container, from the padding edge of the container, where
+ * the layer starts. While a part arrives, a transform moves it, and the box on the page moves with
+ * it, so an arrow measured then would keep pointing to where the part started. The offsets of the
+ * layout leave every transform out, so each arrow points to where its part comes to rest. They are
+ * whole pixels, which the arrows do not need to be finer than.
+ */
+function laidOut(anchor: HTMLElement, container: HTMLElement): Box | undefined {
+  // Without a layout, as in a test without a browser, there is nothing to connect.
+  if (anchor.offsetWidth === 0 && anchor.offsetHeight === 0) return undefined;
+  let left = 0;
+  let top = 0;
+  for (let node = anchor; node !== container;) {
+    left += node.offsetLeft;
+    top += node.offsetTop;
+    const parent = node.offsetParent;
+    // The container is positioned, so it is reached unless the part is not inside it.
+    if (!(parent instanceof HTMLElement)) return undefined;
+    // An offset counts from the padding edge of the parent, inside its border.
+    if (parent !== container) {
+      left += parent.clientLeft;
+      top += parent.clientTop;
+    }
+    node = parent;
+  }
+  return { left, top, right: left + anchor.offsetWidth, bottom: top + anchor.offsetHeight };
+}
 
 /** A curve from the edge of `from` to the edge of `to`, and the head of the arrow at its end. */
 function connect(from: Box, to: Box, endY: number, rem: number, isRtl: boolean) {

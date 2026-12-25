@@ -9,28 +9,55 @@ interface Place {
   readonly height: number;
 }
 
+interface Laid {
+  readonly place: Place;
+  /** The positioned element from whose padding edge the offsets count. */
+  readonly parent: Element | null;
+}
+
+/** jsdom lays nothing out, so the test says where each element is laid out, and in what. */
+function mockLayout(layoutOf: (element: HTMLElement) => Laid | undefined) {
+  const read = (
+    name: 'offsetLeft' | 'offsetTop' | 'offsetWidth' | 'offsetHeight',
+    of: (place: Place) => number,
+  ) =>
+    vi.spyOn(HTMLElement.prototype, name, 'get').mockImplementation(function (this: HTMLElement) {
+      const laid = layoutOf(this);
+      return laid ? of(laid.place) : 0;
+    });
+  read('offsetLeft', ({ left }) => left);
+  read('offsetTop', ({ top }) => top);
+  read('offsetHeight', ({ height }) => height);
+  vi.spyOn(HTMLElement.prototype, 'offsetParent', 'get').mockImplementation(function (
+    this: HTMLElement,
+  ) {
+    return layoutOf(this)?.parent ?? null;
+  });
+  return read('offsetWidth', ({ width }) => width);
+}
+
 /**
- * jsdom lays nothing out, so each element says where it stands: the picture by `data-box`, the
- * parts by `data-anchor`. The picture starts at the top left corner of the page.
+ * Each part says by its `data-anchor` where it is laid out inside the picture, which is its offset
+ * parent. While a part arrives, a transform moves it on the page by `shift` pixels, as `arrive`
+ * moves a new jar, and its layout stays where it comes to rest.
  */
 function renderIn(
   places: Readonly<Record<string, Place>>,
   arrows: readonly Arrow[],
   direction: 'ltr' | 'rtl' = 'ltr',
+  shift: Readonly<Record<string, number>> = {},
 ) {
-  const layout = vi
-    .spyOn(HTMLElement.prototype, 'getBoundingClientRect')
-    .mockImplementation(function (this: HTMLElement) {
-      const place = places[this.dataset.anchor ?? ''] ??
-        (this.dataset.box ? { left: 0, top: 0, width: 600, height: 400 } : undefined) ?? {
-          left: 0,
-          top: 0,
-          width: 0,
-          height: 0,
-        };
-      const { left, top, width, height } = place;
-      return DOMRect.fromRect({ x: left, y: top, width, height });
-    });
+  const layout = mockLayout((element) => {
+    const place = places[element.dataset.anchor ?? ''];
+    return place && { place, parent: element.closest('[data-box]') };
+  });
+  vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockImplementation(function (
+    this: HTMLElement,
+  ) {
+    const anchor = this.dataset.anchor ?? '';
+    const { left, top, width, height } = places[anchor] ?? { left: 0, top: 0, width: 0, height: 0 };
+    return DOMRect.fromRect({ x: left, y: top + (shift[anchor] ?? 0), width, height });
+  });
   const result = render(
     <div data-box="picture" style={{ direction }}>
       {Object.keys(places).map((anchor) => (
@@ -124,6 +151,77 @@ describe('the arrows between names and objects', () => {
       '200,60 192,55.2 192,64.8',
       '200,30 192,25.2 192,34.8',
     ]);
+  });
+
+  it('point to where a part comes to rest, while it still arrives from above', () => {
+    // A new jar arrives from half a rem above, and a new board from three quarters of a rem.
+    const drawn = drawIn(
+      {
+        today: { left: 0, top: 0, width: 100, height: 20 },
+        jar: { left: 200, top: 0, width: 100, height: 40 },
+      },
+      [arrow('today', 'today', 'jar')],
+      'ltr',
+      { today: -12, jar: -8 },
+    );
+    expect(drawn.map(({ line, head }) => ({ line, head }))).toEqual([
+      { line: 'M 100 10 C 146 10, 146 20, 192 20', head: '200,20 192,15.2 192,24.8' },
+    ]);
+  });
+
+  it('add up the offsets of a part inside another positioned part and its border', () => {
+    // Today is laid out at 4, 6 inside a board at 10, 30 of the picture, whose border is 2 wide.
+    const places = new Map<string, Place>([
+      ['board', { left: 10, top: 30, width: 150, height: 60 }],
+      ['today', { left: 4, top: 6, width: 100, height: 20 }],
+      ['jar', { left: 200, top: 0, width: 100, height: 40 }],
+    ]);
+    mockLayout((element) => {
+      const name = element.dataset.anchor ?? element.dataset.board;
+      const place = name === undefined ? undefined : places.get(name);
+      const parent =
+        name === 'today' ? element.closest('[data-board]') : element.closest('[data-box]');
+      return place && { place, parent };
+    });
+    vi.spyOn(Element.prototype, 'clientLeft', 'get').mockImplementation(function (this: Element) {
+      return this.hasAttribute('data-board') ? 2 : 0;
+    });
+    vi.spyOn(Element.prototype, 'clientTop', 'get').mockImplementation(function (this: Element) {
+      return this.hasAttribute('data-board') ? 2 : 0;
+    });
+    const { container } = render(
+      <div data-box="picture">
+        <div data-board="board">
+          <span data-anchor="today" />
+        </div>
+        <span data-anchor="jar" />
+        <ArrowLayer arrows={[arrow('today', 'today', 'jar')]} />
+      </div>,
+    );
+    expect(arrowsIn(container).map(({ line, head }) => ({ line, head }))).toEqual([
+      { line: 'M 116 48 C 154 48, 154 20, 192 20', head: '200,20 192,15.2 192,24.8' },
+    ]);
+  });
+
+  it('leave out a part whose layout is not inside the picture', () => {
+    // A part without a positioned parent inside the picture, such as one with `position: fixed`.
+    const places: Record<string, Place> = {
+      today: { left: 0, top: 0, width: 100, height: 20 },
+      jar: { left: 200, top: 0, width: 100, height: 40 },
+    };
+    mockLayout((element) => {
+      const name = element.dataset.anchor ?? '';
+      const place = places[name];
+      return place && { place, parent: name === 'jar' ? null : element.closest('[data-box]') };
+    });
+    const { container } = render(
+      <div data-box="picture">
+        <span data-anchor="today" />
+        <span data-anchor="jar" />
+        <ArrowLayer arrows={[arrow('today', 'today', 'jar')]} />
+      </div>,
+    );
+    expect(arrowsIn(container)).toEqual([]);
   });
 
   it('leave out an arrow whose end is not on the page, and draw a new one from its beat', () => {

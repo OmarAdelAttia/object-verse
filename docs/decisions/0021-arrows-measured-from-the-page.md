@@ -10,7 +10,7 @@ The engine records which name refers to which object, and nothing about places. 
 
 ## Decision
 
-- **A shared layer draws the arrows,** [`ArrowLayer`](../../apps/web/src/features/visualizer/ArrowLayer.tsx) in `features/visualizer`. A picture marks the parts that arrows connect with `data-anchor` and names each arrow by the anchors of its start and its end. The layer is an SVG that covers its positioned parent. After each layout it measures the anchors relative to the parent and draws a curve with a head for each arrow.
+- **A shared layer draws the arrows,** [`ArrowLayer`](../../apps/web/src/features/visualizer/ArrowLayer.tsx) in `features/visualizer`. A picture marks the parts that arrows connect with `data-anchor` and names each arrow by the anchors of its start and its end. The layer is an SVG that covers its positioned parent. After each layout it measures the anchors relative to the parent and draws a curve with a head for each arrow. It adds up the offsets of the layout (`offsetLeft`, `offsetTop`, `offsetWidth` and `offsetHeight`), which leave transforms out, so that an arrow points to where a part comes to rest while it still arrives. Until December 25, 2026 the layer read `getBoundingClientRect`, which includes them: a new jar arrives from half a rem above and a new board from three quarters of a rem, so their arrows stayed 8 and 12 pixels too high after the movement (N19 of the [review](../reviews/phase-2-names-and-objects-review.md)).
 - **The arrows follow the layout.** Side by side, an arrow crosses the gap from the end of a name to the start of its object. One above the other, it leaves at the end of the line, runs along it and comes back to its object: on the right in English, on the left in Arabic. The picture keeps that strip free.
 - **Several arrows into one object end at different heights,** in the order of their starts, so that none hides another.
 - **It measures again** when the parent or an anchor changes its size (`ResizeObserver`), when the web fonts have arrived, and when the picture says that the words beside the anchors changed.
@@ -26,6 +26,7 @@ The engine records which name refers to which object, and nothing about places. 
 
 ## Consequences
 
-- jsdom lays nothing out, so the tests of a stage find no arrows. [`arrowLayer.test.tsx`](../../apps/web/test/arrowLayer.test.tsx) gives the places by hand and checks both directions side by side and stacked, the heights of several arrows into one object, an arrow whose end is missing, and the beat of a new one. The reference pictures check the arrows in real layouts.
+- jsdom lays nothing out, so the tests of a stage find no arrows. [`arrowLayer.test.tsx`](../../apps/web/test/arrowLayer.test.tsx) gives the places of the layout by hand and checks both directions side by side and stacked, the heights of several arrows into one object, an arrow whose end is missing, the beat of a new one, a part that a transform still moves, the offsets through another positioned part and its border, and a part whose layout lies outside the picture. The reference pictures check the arrows in real layouts.
 - A picture that uses the layer needs a positioned parent, and free room at the end of the line where its parts stack.
 - Each change and each change of size costs one read of the layout.
+- The offsets are whole pixels, so an arrow can end up to half a pixel beside the edge that it points to.
