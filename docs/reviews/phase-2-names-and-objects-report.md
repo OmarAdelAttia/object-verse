@@ -50,6 +50,8 @@ Without a global pnpm, write `npx pnpm` instead of `pnpm` ([README](../../README
 
 Complete run on December 25, 2026, on one Mac with an Apple processor, macOS, Node 24.18. The pictures for Linux were made and compared in the pinned container of CI, in a Linux machine on the same Mac.
 
+**After the commit,** on December 25, 2026: types, unit tests and the check of the documents passed at each of the six commits of the lesson alone. The first try of that check found the documents wrong at three of them, because the quotation of the dictionary types in `internationalization.md` had stayed in the commit of the documents, so it moved into the commit of the lesson before anything was pushed. CI then passed all six jobs on GitHub for the last commit, `e17ecb1`, on `feature/memory-visualizer`, on `develop` and on `main`, including the comparison of the 143 Linux pictures on GitHub's arm64 runner. A fresh clone of that commit from GitHub passed `pnpm install --frozen-lockfile`, `pnpm verify`, `pnpm test:visual` and `pnpm audit` on the Mac, with the same counts as below, and changed no file.
+
 ### Tests
 
 | Check | Command | Result |
