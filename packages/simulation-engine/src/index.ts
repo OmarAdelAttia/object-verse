@@ -22,3 +22,6 @@ export * from './payments.ts';
 export * from './payment-code.ts';
 export * from './payment-narration.ts';
 export * from './media.ts';
+export * from './assembly.ts';
+export * from './assembly-code.ts';
+export * from './assembly-narration.ts';
