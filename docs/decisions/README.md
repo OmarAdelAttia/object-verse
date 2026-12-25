@@ -25,5 +25,6 @@ Each record explains one decision that would be expensive to reverse, or that lo
 | [0019](0019-reference-pictures.md) | Reference pictures from Linux on arm64, in a pinned container | Accepted |
 | [0020](0020-state-table-layout.md) | The state table measures whether its columns fit, and otherwise gives each object a table | Accepted |
 | [0021](0021-arrows-measured-from-the-page.md) | Arrows between the parts of a picture are measured from the page | Accepted |
+| [0022](0022-programming-languages.md) | Texts for the chosen programming language, and every language checked by its own tools | Accepted |
 
 **Adding one:** Copy the newest record, take the next number and keep it under one page. A decision is never rewritten. If it changes, a new record replaces it and the old one gets the status "Replaced by …".
