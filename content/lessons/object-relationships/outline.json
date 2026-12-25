@@ -1,0 +1,46 @@
+{
+  "id": "object-relationships",
+  "steps": [
+    {
+      "id": "parts",
+      "kind": "workbench",
+      "tasks": ["build-house", "form-team"]
+    },
+    {
+      "id": "remove",
+      "kind": "workbench",
+      "tasks": ["demolish-house", "dissolve-team"]
+    },
+    {
+      "id": "predict",
+      "kind": "predict"
+    },
+    {
+      "id": "experiment",
+      "kind": "workbench",
+      "tasks": ["take-room", "leave-team"]
+    },
+    {
+      "id": "concepts",
+      "kind": "concepts"
+    },
+    {
+      "id": "code",
+      "kind": "code"
+    },
+    {
+      "id": "replay",
+      "kind": "replay",
+      "tasks": ["step-back", "step-forward"]
+    },
+    {
+      "id": "transfer",
+      "kind": "transfer",
+      "questions": ["pages", "books"]
+    },
+    {
+      "id": "quiz",
+      "kind": "quiz"
+    }
+  ]
+}

@@ -1,0 +1,624 @@
+{
+  "schemaVersion": 2,
+  "id": "object-relationships",
+  "locale": "en",
+  "review": {
+    "content": "draft",
+    "translation": "original"
+  },
+  "title": "Object relationships",
+  "question": "What happens to the parts when the whole disappears?",
+  "summary": "Build a house that makes its own rooms and put a team together from players who were there before it, then remove both wholes and see which parts stay.",
+  "minutes": 20,
+  "objectives": [
+    "Tell from a description and from code whether a part goes with its whole: who makes the part, and who else reaches it.",
+    "Name association, aggregation, composition, dependency, generalization and realization, and give an example of each.",
+    "Explain why an object that nothing reaches any more may be removed, and why one that a name still reaches stays.",
+    "Write a class that makes and keeps its parts, and one that only holds parts that it is given."
+  ],
+  "prerequisites": [
+    "Real life view: none. The lessons Inheritance and Polymorphism help.",
+    "Developer view: classes, objects and fields, as in the lesson Classes and objects. Inheritance and interfaces help for two of the terms."
+  ],
+  "steps": {
+    "parts": {
+      "navLabel": "Wholes and parts",
+      "title": "A house with rooms, a team with players",
+      "realLife": [
+        "Two wholes stand side by side. A house is built with its rooms: the kitchen, the living room and the bedroom come into being with it. A team is put together from players who were already there: Mia, Sam and Lea.",
+        "Press **Build the house**, then **Put the team together**. Watch where each part comes from."
+      ],
+      "developer": [
+        "The constructor of `House` makes three `Room` objects itself and keeps them in `_rooms`, `#rooms` in TypeScript. No other code gets hold of them. `Team` receives a list of `Player` objects that the program made before, and only keeps them in `_players`.",
+        "Run `house = House()` and `team = Team([mia, sam, lea])`, and watch which lines make each part."
+      ],
+      "tasks": [
+        {
+          "id": "build-house",
+          "label": "Build the house"
+        },
+        {
+          "id": "form-team",
+          "label": "Put the team together"
+        }
+      ]
+    },
+    "remove": {
+      "navLabel": "Remove the whole",
+      "title": "What is left when the whole goes?",
+      "realLife": [
+        "Now take both wholes away. Demolish the house, and dissolve the team.",
+        "Look at the parts. The rooms went with the house, because nothing else had them. Mia, Sam and Lea are still on the bench and could play in another team."
+      ],
+      "developer": [
+        "`house = None` and `team = None`, with `null` in TypeScript, let the two names point to nothing. The program destroys no object, and no method runs.",
+        "Nothing in the program reaches the house any more, and only the house reached its rooms, so none of the four can be reached, and the language may remove them. `mia`, `sam` and `lea` still reach the three players, so they stay."
+      ],
+      "tasks": [
+        {
+          "id": "demolish-house",
+          "label": "Demolish the house"
+        },
+        {
+          "id": "dissolve-team",
+          "label": "Dissolve the team"
+        }
+      ]
+    },
+    "predict": {
+      "navLabel": "Predict",
+      "title": "Make a prediction",
+      "realLife": [
+        "The button below puts up whatever is missing of the house and the team, lets Sam leave the team first, and then dissolves the team.",
+        "Decide before you press it: what happens to Sam, Mia and Lea?"
+      ],
+      "developer": [
+        "The button below runs whatever is missing of `house = House()`, `team = Team([mia, sam, lea])` and `team.remove(sam)`, and then `team = None`.",
+        "Decide before you press it: which players can the program still reach?"
+      ]
+    },
+    "experiment": {
+      "navLabel": "Experiment",
+      "title": "Who may take a part?",
+      "realLife": [
+        "Try to take the kitchen out of the house. Then let Sam leave the team, and join it again if you like.",
+        "The house keeps its rooms: it offers no way to take one out. Sam can leave the team and is still a player, and the team plays on with Mia and Lea."
+      ],
+      "developer": [
+        "`House` offers no method that gives a room away, so `house.take_room(\"kitchen\")` stops the program: Python raises an `AttributeError`, and TypeScript does not compile `house.takeRoom(\"kitchen\")`. That is a decision of this class, not a rule of the language.",
+        "`team.remove(sam)` takes Sam out of the list of the team and leaves the object as it was. `team.add(sam)` puts it back."
+      ],
+      "tasks": [
+        {
+          "id": "take-room",
+          "label": "Try to take the kitchen out"
+        },
+        {
+          "id": "leave-team",
+          "label": "Let a player leave the team"
+        }
+      ]
+    },
+    "concepts": {
+      "navLabel": "Name the ideas",
+      "title": "Give the ideas their names",
+      "realLife": [
+        "You have already used every idea on this page. Here are the words programmers have for them."
+      ],
+      "developer": [
+        "Each term has a plain explanation, a formal definition and the place where it appears in this lesson."
+      ]
+    },
+    "code": {
+      "navLabel": "Read the code",
+      "title": "The same idea in code",
+      "realLife": [
+        "Here are the house and the team, written for a computer. You do not have to memorize anything. Build, demolish, put together and dissolve, and see which lines light up."
+      ],
+      "developer": [
+        "`Room` and `Player` come first. `House` makes its rooms in its constructor, and `Team` receives its players as a parameter. That one difference decides what goes with the whole.",
+        "Watch the marked part: building marks the constructor of `House`, putting together the one of `Team`. Demolishing and dissolving mark nothing, because no method runs."
+      ]
+    },
+    "replay": {
+      "navLabel": "Replay it",
+      "title": "Go back in time",
+      "realLife": [
+        "Everything you did was recorded. Press **Play** to watch it again, or move one step at a time.",
+        "Stop at the moment the house was demolished. Which parts went with it, and which stayed?"
+      ],
+      "developer": [
+        "The timeline keeps the complete state after every step. Moving through it does not undo or repeat anything. It only chooses which recorded state to show.",
+        "Compare `house = None` with `team = None`. After which one does the state still show the parts?"
+      ],
+      "tasks": [
+        {
+          "id": "step-back",
+          "label": "Go back at least one step"
+        },
+        {
+          "id": "step-forward",
+          "label": "Move forward again"
+        }
+      ]
+    },
+    "transfer": {
+      "navLabel": "Try a new example",
+      "title": "The same idea with a book and a library",
+      "realLife": [
+        "A book is printed with its pages: they come into being with it. A library collects books that were printed elsewhere.",
+        "Recycle the novel, and close the library. Which parts are left?"
+      ],
+      "developer": [
+        "`Book` makes its `Page` objects in its constructor. `Library` receives a list of books that the program made before it.",
+        "Run `novel = None` and `library = None`, and ask which objects the program can still reach."
+      ]
+    },
+    "quiz": {
+      "navLabel": "Check yourself",
+      "title": "Check yourself",
+      "realLife": [
+        "Seven short questions. Afterwards you get an explanation for every answer, including the ones you did not choose. Repeat it as often as you like."
+      ],
+      "developer": [
+        "Seven short questions, one of them about running code. Afterwards you get an explanation for every answer, including the ones you did not choose."
+      ]
+    }
+  },
+  "workbench": {
+    "title": "Assembly laboratory",
+    "clear": "Start again with an empty plot and the three players",
+    "emptyProgram": "Nothing has been built yet."
+  },
+  "prediction": {
+    "question": "Sam left the team, and then the team is dissolved. Afterwards…",
+    "options": [
+      {
+        "id": "with-team",
+        "label": "Sam is gone too, because Sam had been in the team",
+        "feedback": "Sam left before, and a player never belonged to the team in the first place. The team only held Sam for a while."
+      },
+      {
+        "id": "all-stay",
+        "label": "Sam, Mia and Lea are all still there",
+        "feedback": "You were right. The team only held its players. When it went, the players stayed, whether they had left before or not."
+      },
+      {
+        "id": "only-sam",
+        "label": "Only Sam is still there, and Mia and Lea went with the team",
+        "feedback": "Mia and Lea were in the team when it was dissolved, but they did not belong to it. They were there before the team, and other names still reach them."
+      }
+    ],
+    "correct": "all-stay",
+    "reveal": "Dissolve the team without Sam"
+  },
+  "concepts": [
+    {
+      "id": "association",
+      "term": "Association",
+      "englishTerm": "Association",
+      "simple": "Objects of two classes are linked and can reach each other. A team knows its players, and a house its rooms.",
+      "formal": "A relationship between the members of two classifiers, in the words of a reference for UML class diagrams. In code, one object usually keeps a reference to the other in a field.",
+      "here": "`Team` keeps its players in `_players`, and `House` keeps its rooms in `_rooms`. Both are associations.",
+      "mixUp": "An association does not say yet who owns whom. Aggregation and composition are kinds of association that answer that question.",
+      "sources": ["ms-uml-association"]
+    },
+    {
+      "id": "aggregation",
+      "term": "Aggregation",
+      "englishTerm": "Aggregation",
+      "simple": "A whole holds parts that exist on their own. The parts were there before it and may stay after it, like the players of a team.",
+      "formal": "An association that represents a relationship of shared ownership. In a UML class diagram, the end of the owner is marked as shared.",
+      "here": "`Team` receives its players from outside and only keeps them. When the team is dissolved, `mia`, `sam` and `lea` still reach them.",
+      "mixUp": "In code, an aggregation often looks exactly like a plain association: a field that holds objects from outside. The difference is the intention of the author, so write it down, for example in a name or a comment.",
+      "sources": ["ms-uml-aggregation"]
+    },
+    {
+      "id": "composition",
+      "term": "Composition",
+      "englishTerm": "Composition",
+      "simple": "A whole has parts that belong to it alone and come and go with it, like the rooms of a house.",
+      "formal": "An association that represents a relationship between a whole and its parts. In a UML class diagram, the end of the owner is marked as composite.",
+      "here": "`House` makes its rooms in its constructor and offers no way to hand one out. When `house` points to nothing, nothing reaches the rooms any more.",
+      "mixUp": "Composition does not mean that the program destroys the parts on command. In Python and TypeScript no object is destroyed that way: the parts become unreachable together with the whole, and the language may remove them later.",
+      "sources": ["ms-uml-composition", "python-unreachable"]
+    },
+    {
+      "id": "dependency",
+      "term": "Dependency",
+      "englishTerm": "Dependency",
+      "simple": "A class uses another one, for example as a parameter, without keeping it. If the other class changes, it may have to change too.",
+      "formal": "A relationship in which the definition or implementation of one classifier might change if the classifier that it depends on is changed.",
+      "here": "The methods `add` and `remove` of `Team` take a `Player` as a parameter. Even without its field `_players`, `Team` would depend on `Player`.",
+      "mixUp": "Using a class is not the same as holding its objects. A method can depend on `Player` for one call and keep nothing afterwards.",
+      "sources": ["ms-uml-dependency"]
+    },
+    {
+      "id": "generalization",
+      "term": "Generalization",
+      "englishTerm": "Generalization",
+      "simple": "One class is a kind of another: a motorcycle is a vehicle. In code this is inheritance, as in lesson 5.1.",
+      "formal": "The specific classifier inherits part of its definition from the general classifier. An object of the subclass is also an object of the base class and can be used wherever one is expected.",
+      "here": "No class of this lesson extends another. A house is not a room, and a team is not a player: having parts is not being one of them.",
+      "mixUp": "Is a and has a are easy to mix up. A truck has a cargo bed, but it is not one. If the sentence needs has, the relationship is an association, not inheritance.",
+      "sources": ["ms-uml-generalization", "oracle-is-a"]
+    },
+    {
+      "id": "realization",
+      "term": "Realization",
+      "englishTerm": "Realization",
+      "simple": "A class keeps the promise of an interface: it writes the methods that the interface names, as in lesson 6.1.",
+      "formal": "The class implements the operations and attributes defined by the interface.",
+      "here": "In lesson 6.1, `Card` realizes `PaymentMethod`, because it writes `pay`. No class of this lesson realizes an interface.",
+      "mixUp": "Realization is not inheritance of code. The interface of lesson 6.1 contains no code that a class could inherit. It only names what each class has to write.",
+      "sources": ["ms-uml-realization"]
+    },
+    {
+      "id": "unreachable-object",
+      "term": "Unreachable object",
+      "englishTerm": "Unreachable object",
+      "simple": "An object that no name and no other object reaches any more. The program can never use it again, so the language may remove it.",
+      "formal": "Objects are never explicitly destroyed. When they become unreachable, they may be garbage-collected: starting from the roots of the program, the garbage collector finds every object that can still be reached and collects the others.",
+      "here": "After `house = None`, nothing reaches the house, and only the house reached its rooms, so all four are unreachable. After `team = None`, `mia`, `sam` and `lea` still reach the players.",
+      "mixUp": "Unreachable does not mean removed at once. Each implementation decides when it collects. CPython collects most such objects at once, but a program should not depend on the moment.",
+      "sources": ["python-unreachable", "mdn-reachability"]
+    }
+  ],
+  "analogyLimits": {
+    "intro": "A house and a team are helpful pictures, but they are not the whole truth.",
+    "points": [
+      "A real room cannot leave its house. In code, ownership is a decision of the class: this house offers no way to hand out a room, but Python does not stop other code that reaches into `_rooms` anyway.",
+      "Real players have contracts, clubs and rules. Here a team only keeps a list. In code, the difference between an aggregation and a plain association is often only the intention of the author.",
+      "Demolishing a house takes time and leaves rubble. In the program, the rooms become unreachable the moment `house` points to nothing, and the language decides when it frees them."
+    ]
+  },
+  "code": {
+    "parts": [
+      {
+        "id": "room",
+        "label": "The room",
+        "text": "A room knows only its name. It does not know which house it belongs to."
+      },
+      {
+        "id": "house",
+        "label": "The house",
+        "text": "The constructor makes the three rooms and keeps them. No method hands a room out, so nothing outside the house holds one."
+      },
+      {
+        "id": "player",
+        "label": "The player",
+        "text": "The program makes each player, before and independent of any team."
+      },
+      {
+        "id": "team",
+        "label": "The team",
+        "text": "The constructor receives players that exist already and copies the list. It never makes a player."
+      },
+      {
+        "id": "team-remove",
+        "label": "Leaving",
+        "text": "Takes a player out of the list. The player object stays as it was."
+      },
+      {
+        "id": "team-add",
+        "label": "Joining",
+        "text": "Puts a player into the list, unless it is there already."
+      }
+    ],
+    "example": {
+      "program": "street",
+      "intro": "The program builds the house, puts the team together and lets both names point to nothing. The output below was produced by running this program."
+    },
+    "pitfall": {
+      "title": "A common mistake: a whole that makes parts that should outlive it",
+      "intro": "This team makes its players itself, as the house makes its rooms. It looks tidy, but it changes what a player is.",
+      "wrong": {
+        "program": "own-players-wrong",
+        "label": "The team makes its players"
+      },
+      "right": {
+        "program": "shared-players-right",
+        "label": "The team is given its players"
+      },
+      "explanation": "Each `OwnTeam` made a Sam of its own, so the program has two players with one name, and the comparison, `is` in Python and `===` in TypeScript, tells them apart. Dissolving one team would take its Sam along. When the program makes the players and hands the same `sam` to both teams, Sam plays in both and stays when either team goes."
+    }
+  },
+  "whenToUse": {
+    "title": "When should a whole own its parts?",
+    "gains": [
+      "The whole and its parts come and go together, so no part is left over without the whole that it was made for.",
+      "No other code can change a part behind the back of the whole, because nothing else reaches it."
+    ],
+    "costs": [
+      "A part cannot be shared. Two houses cannot have one kitchen, and a team that makes its players cannot share one with another team.",
+      "To test or replace a part, you have to go through the whole, because the whole makes the part itself."
+    ],
+    "use": [
+      "The part only makes sense inside this whole, like the rooms of a house or the lines of an order.",
+      "The whole has to keep its parts consistent, so no other object should change them."
+    ],
+    "avoid": [
+      "Do not let a whole make parts that exist on their own, such as players, customers or books. Hand them in from outside instead.",
+      "Do not decide by how close the parts feel. Ask whether a part can outlive the whole, or belong to two wholes at once."
+    ]
+  },
+  "transfer": {
+    "parts": [
+      {
+        "id": "pages",
+        "title": "Pages of a book",
+        "intro": "Recycle the novel.",
+        "question": "The novel is recycled. What happens to its pages?",
+        "options": [
+          {
+            "id": "with-book",
+            "label": "They go with it, because only the novel had them",
+            "feedback": "Right. The novel made its pages and was the only object that reached them, so they went with it."
+          },
+          {
+            "id": "library",
+            "label": "They stay in the library",
+            "feedback": "The library holds books, not pages. Nothing but the novel reached its pages."
+          },
+          {
+            "id": "atlas",
+            "label": "They move into the atlas",
+            "feedback": "No part moves by itself. The atlas made its own pages and does not take those of the novel."
+          },
+          {
+            "id": "loose",
+            "label": "They stay as loose pages",
+            "feedback": "Nothing in the program reaches them any more, so the program cannot use them, and the language may remove them."
+          }
+        ],
+        "correct": "with-book"
+      },
+      {
+        "id": "books",
+        "title": "Books of a library",
+        "intro": "Close the library.",
+        "question": "The library closes. What happens to the atlas?",
+        "options": [
+          {
+            "id": "stays",
+            "label": "It is still there and can go to another library",
+            "feedback": "Right. The library only held the atlas. The program made it before the library and still reaches it."
+          },
+          {
+            "id": "with-library",
+            "label": "It goes with the library",
+            "feedback": "The atlas was there before the library, and the name atlas still reaches it, so it stays."
+          },
+          {
+            "id": "pages-only",
+            "label": "Its pages stay, but the book goes",
+            "feedback": "A book and its pages stay together. The atlas is still reached, and its pages through it."
+          }
+        ],
+        "correct": "stays"
+      }
+    ],
+    "rule": "A part that only its whole made and reaches **goes with the whole**. A part that came from outside, and that other names still reach, **stays when the whole goes**.",
+    "program": "library"
+  },
+  "quiz": [
+    {
+      "id": "composition",
+      "concept": "composition",
+      "question": "In which pair do the parts go with the whole?",
+      "options": [
+        {
+          "id": "house-rooms",
+          "label": "A house and the rooms that it was built with",
+          "feedback": "Correct. The house made its rooms, and nothing else reaches them. That is a composition."
+        },
+        {
+          "id": "team-players",
+          "label": "A team and its players",
+          "feedback": "The players were there before the team and stay when it goes. That is an aggregation."
+        },
+        {
+          "id": "library-books",
+          "label": "A library and its books",
+          "feedback": "The books came from outside and can go to another library. That is an aggregation."
+        },
+        {
+          "id": "none",
+          "label": "In none of them, because parts always stay",
+          "feedback": "Parts that only the whole reaches go with it, as the rooms went with the house."
+        }
+      ],
+      "correct": "house-rooms"
+    },
+    {
+      "id": "dissolve",
+      "concept": "aggregation",
+      "question": "A team is dissolved. What happens to its players?",
+      "options": [
+        {
+          "id": "stay",
+          "label": "They stay, because they were there before the team",
+          "feedback": "Correct. The team only held them, and other names still reach them."
+        },
+        {
+          "id": "go",
+          "label": "They go with the team",
+          "feedback": "That would be a composition. The team never made its players, so it cannot take them along."
+        },
+        {
+          "id": "error",
+          "label": "The program stops with an error",
+          "feedback": "Letting a name point to nothing is allowed. The players are simply no longer in a team."
+        },
+        {
+          "id": "copies",
+          "label": "Each player becomes a copy without a team",
+          "feedback": "Nothing is copied. The same player objects stay, exactly as they were."
+        }
+      ],
+      "correct": "stay"
+    },
+    {
+      "id": "unreachable",
+      "concept": "unreachable-object",
+      "question": "After `house = None`, which objects may the language remove?",
+      "options": [
+        {
+          "id": "house-rooms",
+          "label": "The house and its three rooms",
+          "feedback": "Correct. Nothing reaches the house, and only the house reached its rooms."
+        },
+        {
+          "id": "house-only",
+          "label": "Only the house, because the rooms are still in it",
+          "feedback": "The rooms are only reached through the house. When nothing reaches the house, nothing reaches them."
+        },
+        {
+          "id": "nothing",
+          "label": "None, because no object was deleted",
+          "feedback": "No object was destroyed on command, that is right, but objects that nothing reaches may be removed by the language."
+        },
+        {
+          "id": "players",
+          "label": "The house, its rooms and the players",
+          "feedback": "The players are reached by the names mia, sam and lea, so they stay."
+        }
+      ],
+      "correct": "house-rooms"
+    },
+    {
+      "id": "left",
+      "concept": "aggregation",
+      "question": "What does this program print?",
+      "program": "quiz-left",
+      "options": [
+        {
+          "id": "sam",
+          "label": "`Sam`",
+          "feedback": "Correct. Sam left the team, and the name sam still reaches the player after the team is gone."
+        },
+        {
+          "id": "error",
+          "label": "An error, because Sam left the team",
+          "feedback": "Leaving changed only the list of the team. The player object is the same as before."
+        },
+        {
+          "id": "nothing",
+          "label": "Nothing, because the team is gone",
+          "feedback": "The team is gone, but the program does not ask the team. It asks the player through the name sam."
+        },
+        {
+          "id": "mia",
+          "label": "`Mia`",
+          "feedback": "The last line prints the name of the player that sam reaches, which is Sam."
+        }
+      ],
+      "correct": "sam"
+    },
+    {
+      "id": "has-a",
+      "concept": "generalization",
+      "question": "A car has an engine. Which relationship is that?",
+      "options": [
+        {
+          "id": "association",
+          "label": "An association, because the car has an engine",
+          "feedback": "Correct. Whether it is also a composition depends on whether the engine may outlive the car."
+        },
+        {
+          "id": "inheritance",
+          "label": "Inheritance, because a car is a kind of engine",
+          "feedback": "A car is not a kind of engine. If the sentence needs has, the relationship is an association."
+        },
+        {
+          "id": "realization",
+          "label": "Realization, because the car keeps the promise of the engine",
+          "feedback": "Realization relates a class to an interface that it writes. The engine is a part of the car, not a promise."
+        },
+        {
+          "id": "none",
+          "label": "None, because an engine is not an object",
+          "feedback": "In a program, an engine can well be an object, held by the car in a field."
+        }
+      ],
+      "correct": "association"
+    },
+    {
+      "id": "uses",
+      "concept": "dependency",
+      "question": "A function reads the names of a team to print them, and keeps nothing. How does it relate to `Team`?",
+      "options": [
+        {
+          "id": "dependency",
+          "label": "It depends on `Team`",
+          "feedback": "Correct. It uses the class for one call. If Team changes, the function may have to change."
+        },
+        {
+          "id": "composition",
+          "label": "It is a composition with `Team`",
+          "feedback": "The function makes no team and keeps none. A composition needs a whole that holds its parts."
+        },
+        {
+          "id": "aggregation",
+          "label": "It aggregates the team",
+          "feedback": "Aggregating means holding. The function keeps nothing after the call."
+        },
+        {
+          "id": "generalization",
+          "label": "It is a kind of `Team`",
+          "feedback": "Nothing here extends Team. Using a class is not being one."
+        }
+      ],
+      "correct": "dependency"
+    },
+    {
+      "id": "realizes",
+      "concept": "realization",
+      "question": "In lesson 6.1, `Card` writes the method `pay` that the interface `PaymentMethod` names. Which relationship is that?",
+      "options": [
+        {
+          "id": "realization",
+          "label": "Realization",
+          "feedback": "Correct. Card keeps the promise of the interface by writing pay."
+        },
+        {
+          "id": "composition",
+          "label": "Composition",
+          "feedback": "Card does not contain the interface as a part. It writes what the interface names."
+        },
+        {
+          "id": "aggregation",
+          "label": "Aggregation",
+          "feedback": "Card holds no PaymentMethod objects. It is one, by writing pay."
+        },
+        {
+          "id": "dependency",
+          "label": "Only a dependency",
+          "feedback": "Card does more than use the interface. It writes the method that the interface names."
+        }
+      ],
+      "correct": "realization"
+    }
+  ],
+  "praise": "Every answer is correct. You can tell which parts go with their whole, and why the others stay.",
+  "interview": [
+    {
+      "question": "What is the difference between aggregation and composition?",
+      "answer": "Both are associations between a whole and its parts. In a composition the parts belong to the whole alone and go with it, like the rooms of a house. In an aggregation the parts exist on their own and stay when the whole goes, like the players of a team. In code I decide it by who makes the parts and who else reaches them."
+    },
+    {
+      "question": "What happens to an object that nothing refers to any more?",
+      "answer": "It becomes unreachable. The program can never use it again, so a garbage-collected language such as Python or JavaScript may remove it. When exactly that happens is up to the implementation, so I do not rely on the moment."
+    },
+    {
+      "question": "How do you tell inheritance from composition in a requirement?",
+      "answer": "I try the sentence. If is a fits, as in a motorcycle is a vehicle, it may be inheritance. If has a fits, as in a car has an engine, it is an association, and then I ask whether the part may outlive the whole or belong to another whole too."
+    }
+  ],
+  "recap": [
+    "A whole that makes its parts and keeps them to itself takes them along when it goes. This is composition.",
+    "A whole that is given its parts from outside only holds them. They stay when it goes. This is aggregation.",
+    "In Python and TypeScript no object is destroyed on command. An object that nothing reaches any more may be removed by the language.",
+    "Has a is not is a. A house has rooms, and a motorcycle is a vehicle: association and generalization are different relationships."
+  ]
+}

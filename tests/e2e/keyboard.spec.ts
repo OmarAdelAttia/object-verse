@@ -306,3 +306,33 @@ test('the display settings keep the focus inside and return it afterwards', asyn
   await expect(dialog).toBeHidden();
   await expect(opener).toBeFocused();
 });
+
+test('the house and the team can be built and removed with the keyboard alone', async ({
+  page,
+  assembly,
+  browserName,
+}) => {
+  const tab = keyFor(browserName);
+  await withPreferences(page, { motion: 'off' });
+  await assembly.open('parts');
+
+  // Each whole has one button that builds it and removes it again, so the focus never gets lost.
+  const house = page.getByRole('button', { name: 'Build the house', exact: true });
+  await tabTo(page, house, tab);
+  expect(await hasVisibleFocus(house), 'focus on "Build the house"').toBe(true);
+  await page.keyboard.press('Enter');
+  await expect(assembly.caption).toContainText('The house was built');
+  await expect(page.getByRole('button', { name: 'Demolish the house', exact: true })).toBeFocused();
+
+  const team = page.getByRole('button', { name: 'Put the team together', exact: true });
+  await tabTo(page, team, tab);
+  await page.keyboard.press('Space');
+  await expect(assembly.caption).toContainText('The team was put together');
+  const leaves = page.getByRole('button', { name: 'Sam leaves', exact: true });
+  await tabTo(page, leaves, tab);
+  await page.keyboard.press('Enter');
+  await expect(assembly.caption).toContainText('Sam left the team');
+  const joins = page.getByRole('button', { name: 'Sam joins', exact: true });
+  await expect(joins).toBeFocused();
+  expect(await hasVisibleFocus(joins), 'focus on "Sam joins"').toBe(true);
+});

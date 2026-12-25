@@ -40,7 +40,10 @@
   },
   "object-relationships": {
     "title": "Object relationships",
-    "summary": "A house owns its rooms. A team does not own its players."
+    "summary": "A house owns its rooms. A team does not own its players.",
+    "lessons": {
+      "object-relationships": "Object relationships"
+    }
   },
   "memory-and-lifecycle": {
     "title": "Memory and object lifecycle",

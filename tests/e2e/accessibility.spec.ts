@@ -262,6 +262,34 @@ test.describe('axe finds no problem', () => {
       expect.soft(await violations(page), 'quiz result').toEqual([]);
     });
 
+    test(`in states of the assembly laboratory that only appear after an action, ${theme}`, async ({
+      page,
+      assembly,
+    }) => {
+      await withPreferences(page, { theme, motion: 'off' });
+      await assembly.open('experiment');
+      await assembly.press('Build the house', 'Put the team together');
+      expect.soft(await violations(page), 'a house and a team').toEqual([]);
+      await assembly.press('Take the kitchen out');
+      await expect(assembly.part('The plot')).toContainText('Kept by the house');
+      expect.soft(await violations(page), 'a kept room').toEqual([]);
+      await assembly.press('Sam leaves');
+      expect.soft(await violations(page), 'a player who left').toEqual([]);
+      await assembly.press('Demolish the house', 'Dissolve the team');
+      await expect(assembly.part('The team')).toContainText('Still here');
+      expect.soft(await violations(page), 'both wholes removed').toEqual([]);
+      await assembly.choose('Developer');
+      await assembly.press('house = House()', 'team = Team([mia, sam, lea])');
+      expect.soft(await violations(page), 'developer mode, state').toEqual([]);
+      await page.getByRole('tab', { name: 'Code' }).click();
+      expect.soft(await violations(page), 'developer mode, code').toEqual([]);
+      await assembly.choose('Real life');
+
+      await assembly.open('transfer');
+      await assembly.press('Recycle the novel', 'Close the library');
+      expect.soft(await violations(page), 'book and library').toEqual([]);
+    });
+
     test(`in states of the checkout that only appear after an action, ${theme}`, async ({
       page,
       payments,

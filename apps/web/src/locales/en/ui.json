@@ -278,13 +278,13 @@
         "text": "Use it on an example that is new to you."
       }
     },
-    "curriculumTitle": "Five lessons are open, 14 modules are planned",
+    "curriculumTitle": "Six lessons are open, 13 modules are planned",
     "curriculumText": "The curriculum runs from your first variable to software architecture. Start with classes and objects, the module that everything else builds on.",
     "seeRoadmap": "See the full roadmap"
   },
   "roadmap": {
     "title": "Roadmap",
-    "lead": "19 modules, from programming foundations to software architecture. Classes and objects, Encapsulation, Abstraction, Inheritance and Polymorphism are open now. The rest are planned and not written yet.",
+    "lead": "19 modules, from programming foundations to software architecture. Classes and objects, Encapsulation, Abstraction, Inheritance, Polymorphism and Object relationships are open now. The rest are planned and not written yet.",
     "status": {
       "available": "Open",
       "planned": "Planned"

@@ -99,6 +99,11 @@ const LESSONS = [
     link: 'main a[href="/{locale}/learn/polymorphism"]',
     firstStep: 'checkout',
   },
+  {
+    name: 'Object relationships',
+    link: 'main a[href="/{locale}/learn/object-relationships"]',
+    firstStep: 'parts',
+  },
 ];
 
 for (const locale of ['en', 'ar']) {

@@ -15,6 +15,8 @@ import arabicCoffeeLesson from '../../content/lessons/abstraction/ar.json' with 
 import arabicBankLesson from '../../content/lessons/encapsulation/ar.json' with { type: 'json' };
 import arabicVehicleLesson from '../../content/lessons/inheritance/ar.json' with { type: 'json' };
 import arabicPaymentLesson from '../../content/lessons/polymorphism/ar.json' with { type: 'json' };
+import arabicAssemblyLesson from '../../content/lessons/object-relationships/ar.json' with { type: 'json' };
+import englishAssemblyLesson from '../../content/lessons/object-relationships/en.json' with { type: 'json' };
 import englishCoffeeLesson from '../../content/lessons/abstraction/en.json' with { type: 'json' };
 import englishBankLesson from '../../content/lessons/encapsulation/en.json' with { type: 'json' };
 import englishVehicleLesson from '../../content/lessons/inheritance/en.json' with { type: 'json' };
@@ -27,6 +29,7 @@ export const BANK_LESSON = 'learn/encapsulation';
 export const COFFEE_LESSON = 'learn/abstraction';
 export const VEHICLE_LESSON = 'learn/inheritance';
 export const PAYMENT_LESSON = 'learn/polymorphism';
+export const ASSEMBLY_LESSON = 'learn/object-relationships';
 
 const lessons = resolve(import.meta.dirname, '../../content/lessons');
 
@@ -109,6 +112,7 @@ interface Fixtures {
   readonly coffee: CoffeeDriver;
   readonly vehicles: VehicleDriver;
   readonly payments: PaymentDriver;
+  readonly assembly: AssemblyDriver;
 }
 
 export const test = base.extend<Fixtures>({
@@ -145,6 +149,9 @@ export const test = base.extend<Fixtures>({
   },
   payments: async ({ page }, use) => {
     await use(new PaymentDriver(page));
+  },
+  assembly: async ({ page }, use) => {
+    await use(new AssemblyDriver(page));
   },
 });
 
@@ -335,5 +342,25 @@ export class PaymentDriver extends LessonDriver {
     for (let time = 0; time < times; time++) {
       await this.page.getByRole('button', { name: this.#texts.pay, exact: true }).click();
     }
+  }
+}
+
+const ASSEMBLY_TEXTS = {
+  en: { workbench: englishAssemblyLesson.workbench.title },
+  ar: { workbench: arabicAssemblyLesson.workbench.title },
+};
+
+/** Speaks the language of the assembly laboratory: a plot with the house, a team and its bench. */
+export class AssemblyDriver extends LessonDriver {
+  constructor(page: Page, locale: keyof typeof ASSEMBLY_TEXTS = 'en') {
+    super(page, ASSEMBLY_LESSON, ASSEMBLY_TEXTS[locale].workbench);
+  }
+
+  /**
+   * The plot or the team, by the name that the picture gives it. Its buttons below carry the same
+   * name, so the part of the picture, which comes first, is meant.
+   */
+  part(name: string): Locator {
+    return this.workshop.getByRole('group', { name, exact: true }).first();
   }
 }

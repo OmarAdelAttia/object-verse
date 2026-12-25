@@ -46,7 +46,7 @@
     "phase": 2,
     "level": "intermediate",
     "requires": ["classes-and-objects"],
-    "lessons": []
+    "lessons": ["object-relationships"]
   },
   {
     "id": "memory-and-lifecycle",

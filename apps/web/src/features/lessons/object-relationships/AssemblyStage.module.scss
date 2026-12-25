@@ -1,0 +1,302 @@
+@use '../../../styles/beats' as *;
+
+/// A change plays in beats: at 0 the request starts, at 1 the parts react, at 2 a removed whole
+/// fades, and at 3 the empty place says so. Everything ends after about a second.
+
+.stage {
+  container: assembly / inline-size;
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-stage-wall);
+}
+
+// Side by side when both fit, one above the other otherwise. In `rem`, so that the columns stack
+// when the text grows.
+@container assembly (inline-size >= 34rem) {
+  .stage {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+  }
+}
+
+.plot,
+.club {
+  display: grid;
+  gap: var(--space-2);
+  min-inline-size: 0;
+}
+
+.name {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+
+  code {
+    color: var(--color-text);
+  }
+}
+
+// The place of a whole. A whole that was just removed shares its one cell for its exit, so the
+// place keeps its height until the next step instead of letting the whole spill over its neighbor.
+.ground,
+.frame {
+  display: grid;
+  min-block-size: 4.5rem;
+
+  > * {
+    grid-area: 1 / 1;
+  }
+}
+
+.empty {
+  place-self: center;
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  border: 1.5px dashed var(--color-border-strong);
+  border-radius: var(--radius-md);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.house {
+  padding: var(--space-2);
+  border: 2px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  transform-origin: bottom;
+}
+
+.rooms,
+.badges,
+.players {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.room {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-2);
+  padding: var(--space-1) var(--space-2);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-sunken);
+
+  &[data-kept] {
+    border-color: var(--color-warning);
+    background: var(--color-warning-soft);
+  }
+}
+
+.roomIcon {
+  flex: none;
+  color: var(--color-primary);
+}
+
+.roomName,
+.playerName {
+  font-weight: var(--weight-semibold);
+}
+
+.mark {
+  display: inline-flex;
+  padding: 0 var(--space-2);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-full);
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+
+  &[data-stayed] {
+    border-color: var(--color-success);
+    background: var(--color-success-soft);
+    color: var(--color-text);
+  }
+}
+
+.badges {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 7rem), 1fr));
+  padding: var(--space-2);
+  border: 2px solid var(--color-primary);
+  border-radius: var(--radius-md);
+  background: var(--color-primary-soft);
+}
+
+.badge {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-inline-size: 0;
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-primary);
+
+  .playerName {
+    color: var(--color-text);
+  }
+}
+
+.bench {
+  display: grid;
+  gap: var(--space-1);
+  padding: var(--space-2);
+  border-block-start: 3px solid var(--color-border-strong);
+}
+
+.benchName {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+}
+
+.player {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-2);
+}
+
+.avatar {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: 1.75rem;
+  block-size: 1.75rem;
+  border: 2px solid var(--color-border-strong);
+  border-radius: var(--radius-full);
+  background: var(--color-surface);
+  font-weight: var(--weight-bold);
+
+  .player[data-member] & {
+    border-color: var(--color-primary);
+  }
+}
+
+// A whole that was just removed, drawn once more for its exit. Without movement it is not drawn.
+.leaving {
+  display: none;
+  position: relative;
+  pointer-events: none;
+}
+
+.unreachable {
+  position: absolute;
+  inset-block-start: calc(-1 * var(--space-2));
+  inset-inline-start: var(--space-2);
+  padding: 0 var(--space-2);
+  border: 1px solid var(--color-danger);
+  border-radius: var(--radius-full);
+  background: var(--color-danger-soft);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+}
+
+:global([data-motion='full']),
+:global([data-motion='reduced']) {
+  .leaving {
+    display: block;
+    animation: vanish 0.3s var(--ease-standard) 2 * $beat forwards;
+
+    // Solid for one beat, then dashed: nothing reaches it any more.
+    .house,
+    .badges {
+      border-style: dashed;
+      animation: solid 1 * $beat;
+    }
+  }
+
+  .unreachable {
+    animation: appear 0.2s var(--ease-standard) 1 * $beat backwards;
+  }
+
+  // The empty place says so once the whole has gone.
+  .leaving ~ .empty,
+  .empty:has(~ .leaving) {
+    animation: appear 0.3s var(--ease-standard) 3 * $beat backwards;
+  }
+
+  .house[data-new] .room {
+    animation: appear 0.25s var(--ease-standard) at(room) backwards;
+  }
+
+  .badges[data-new] .badge {
+    animation: appear 0.25s var(--ease-standard) at(badge) backwards;
+  }
+
+  .badge[data-joined] {
+    animation: appear 0.25s var(--ease-standard) backwards;
+  }
+
+  .mark[data-stayed] {
+    animation: appear 0.25s var(--ease-standard) 2 * $beat backwards;
+  }
+}
+
+:global([data-motion='full']) {
+  .house[data-new] {
+    animation: rise 0.3s var(--ease-standard) backwards;
+  }
+
+  .room[data-kept] {
+    animation: shake 0.3s var(--ease-standard);
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes vanish {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes solid {
+  from,
+  to {
+    border-style: solid;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: scaleY(0.3);
+  }
+}
+
+@keyframes shake {
+  25% {
+    translate: -3px 0;
+  }
+
+  75% {
+    translate: 3px 0;
+  }
+}
+
+@media (forced-colors: active) {
+  .house,
+  .badges,
+  .room[data-kept],
+  .mark[data-stayed],
+  .unreachable {
+    border-color: CanvasText;
+  }
+}

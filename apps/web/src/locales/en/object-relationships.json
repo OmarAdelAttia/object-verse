@@ -1,0 +1,91 @@
+{
+  "names": {
+    "mia": "Mia",
+    "sam": "Sam",
+    "lea": "Lea",
+    "kitchen": "the kitchen",
+    "living-room": "the living room",
+    "bedroom": "the bedroom"
+  },
+  "objects": {
+    "house": "The house",
+    "team": "The team",
+    "kitchen": "Kitchen",
+    "living-room": "Living room",
+    "bedroom": "Bedroom"
+  },
+  "stage": {
+    "label": "A house and a team",
+    "plot": "The plot",
+    "noHouse": "No house yet",
+    "bench": "The bench",
+    "team": "The team",
+    "noTeam": "No team yet",
+    "madeByHouse": "Made by the house",
+    "inTeam": "In the team",
+    "stillHere": "{who, select, other {Still here}}",
+    "unreachable": "Nothing reaches it",
+    "kept": "Kept by the house",
+    "pointsTo": "points to",
+    "nothing": "nothing"
+  },
+  "controls": {
+    "house": "The house",
+    "team": "The team",
+    "players": "The players",
+    "build": "Build the house",
+    "demolish": "Demolish the house",
+    "take": "Take the kitchen out",
+    "form": "Put the team together",
+    "dissolve": "Dissolve the team",
+    "leave": "{who, select, other {{player} leaves}}",
+    "join": "{who, select, other {{player} joins}}"
+  },
+  "state": {
+    "caption": "The objects at this step",
+    "empty": "Nothing has been built yet.",
+    "rooms": "Rooms",
+    "players": "Players",
+    "name": "Name",
+    "none": "none",
+    "noField": "no such field",
+    "notApplicable": "does not apply"
+  },
+  "narration": {
+    "opened": "{players} are on the bench. There is no house and no team yet.",
+    "built": "The house was built, and it made its three rooms itself: {rooms}. Nothing else has them.",
+    "demolished": "The house was demolished. Its rooms went with it, because nothing else had them.",
+    "formed": "The team was put together from {players}, who were there before it.",
+    "dissolved": "{count, plural, =0 {The team was dissolved. It had no players.} one {{who, select, other {The team was dissolved. {players} is still here and can play in another team.}}} other {{gender, select, other {The team was dissolved. {players} are still here and can play in another team.}}}}",
+    "kept": "The house keeps its rooms. It offers no way to take {room} out.",
+    "left": "{who, select, other {{player} left the team and is still on the bench.}} {count, plural, =0 {The team has no players now.} other {The team plays on with {players}.}}",
+    "joined": "{who, select, other {{player} joined the team.}} It plays with {players}.",
+    "built-already": "The house stands already. Nothing changed.",
+    "no-house": "There is no house. Nothing changed.",
+    "formed-already": "The team exists already. Nothing changed.",
+    "no-team": "There is no team. Nothing changed.",
+    "not-in-team": "{who, select, other {{player} is not in the team.}} Nothing changed.",
+    "in-team-already": "{player} is in the team already. Nothing changed."
+  },
+  "library": {
+    "label": "A library and its books",
+    "library": "The library",
+    "novel": "The novel",
+    "atlas": "The atlas",
+    "pages": "{count, plural, one {# page} other {# pages}}",
+    "closed": "Closed",
+    "recycled": "Recycled",
+    "recycle": "Recycle the novel",
+    "close": "Close the library",
+    "start": "The library holds the novel and the atlas. The novel has three pages, the atlas two.",
+    "afterRecycle": "The novel was recycled. Its pages went with it, because nothing else had them.",
+    "afterClose": "The library closed. The novel and the atlas are still there and can go to another library.",
+    "afterBoth": "The novel went with its pages. The atlas is still there, with its two pages.",
+    "stillHere": "{book, select, other {Still here}}"
+  },
+  "rooms": {
+    "kitchen": "kitchen",
+    "living-room": "living room",
+    "bedroom": "bedroom"
+  }
+}

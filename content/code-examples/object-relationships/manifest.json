@@ -1,0 +1,95 @@
+{
+  "class": {
+    "python": "python/assembly.py",
+    "typescript": "typescript/assembly.ts"
+  },
+  "programs": [
+    {
+      "id": "street",
+      "python": {
+        "file": "python/street.py",
+        "output": [
+          "kitchen, living room, bedroom",
+          "Mia, Sam, Lea",
+          "Mia Sam Lea"
+        ]
+      },
+      "typescript": {
+        "file": "typescript/street.ts",
+        "output": [
+          "kitchen, living room, bedroom",
+          "Mia, Sam, Lea",
+          "Mia Sam Lea"
+        ]
+      }
+    },
+    {
+      "id": "library",
+      "python": {
+        "file": "python/library.py",
+        "output": [
+          "Novel, Atlas",
+          "Novel 3",
+          "Atlas 2"
+        ]
+      },
+      "typescript": {
+        "file": "typescript/library.ts",
+        "output": [
+          "Novel, Atlas",
+          "Novel 3",
+          "Atlas 2"
+        ]
+      }
+    },
+    {
+      "id": "own-players-wrong",
+      "python": {
+        "file": "python/own_players_wrong.py",
+        "output": [
+          "Sam Sam",
+          "False"
+        ]
+      },
+      "typescript": {
+        "file": "typescript/own-players-wrong.ts",
+        "output": [
+          "Sam Sam",
+          "false"
+        ]
+      }
+    },
+    {
+      "id": "shared-players-right",
+      "python": {
+        "file": "python/shared_players_right.py",
+        "output": [
+          "Mia, Sam / Sam, Lea",
+          "True True"
+        ]
+      },
+      "typescript": {
+        "file": "typescript/shared-players-right.ts",
+        "output": [
+          "Mia, Sam / Sam, Lea",
+          "true true"
+        ]
+      }
+    },
+    {
+      "id": "quiz-left",
+      "python": {
+        "file": "python/quiz_left.py",
+        "output": [
+          "Sam"
+        ]
+      },
+      "typescript": {
+        "file": "typescript/quiz-left.ts",
+        "output": [
+          "Sam"
+        ]
+      }
+    }
+  ]
+}

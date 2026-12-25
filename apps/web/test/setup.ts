@@ -9,6 +9,7 @@ import { useVehicleSession } from '@/features/lessons/inheritance/session.ts';
 import { useTicketFare } from '@/features/lessons/inheritance/ticketFare.ts';
 import { usePlayer } from '@/features/lessons/polymorphism/player.ts';
 import { usePaymentSession } from '@/features/lessons/polymorphism/session.ts';
+import { useAssemblySession } from '@/features/lessons/object-relationships/session.ts';
 import { usePreferences } from '@/stores/preferences.ts';
 
 // Browser features that jsdom does not implement.
@@ -31,6 +32,7 @@ beforeEach(() => {
   useVehicleSession.setState(useVehicleSession.getInitialState(), true);
   useTicketFare.setState(useTicketFare.getInitialState(), true);
   usePaymentSession.setState(usePaymentSession.getInitialState(), true);
+  useAssemblySession.setState(useAssemblySession.getInitialState(), true);
   usePlayer.setState(usePlayer.getInitialState(), true);
   usePreferences.setState(usePreferences.getInitialState(), true);
 });

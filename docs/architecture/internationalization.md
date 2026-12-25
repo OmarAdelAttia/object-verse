@@ -62,6 +62,7 @@ resources: {
   abstraction: typeof abstraction;
   inheritance: typeof inheritance;
   polymorphism: typeof polymorphism;
+  'object-relationships': typeof objectRelationships;
 };
 ```
 
