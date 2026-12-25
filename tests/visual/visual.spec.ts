@@ -7,6 +7,7 @@ import {
   LESSON,
   LESSON_CHUNK,
   openPage,
+  PaymentDriver,
   test,
   VehicleDriver,
   withPreferences,
@@ -143,6 +144,46 @@ test.describe('pages', () => {
     await expect(state.getByRole('table')).toHaveCount(3);
     await expect(state).toHaveScreenshot('vehicles-state-ar-dark-320.png');
   });
+
+  // The card has paid, and the instant transfer was added and paid in its own way.
+  for (const size of ['phone', 'tablet', 'desktop'] as const) {
+    test(`the checkout in a ${size} window`, async ({ page, payments }) => {
+      await setSize(page, size);
+      await withPreferences(page, { theme: 'light', motion: 'off' });
+      await payments.open('experiment');
+      await payments.pay('Card');
+      await payments.press('Add the instant transfer');
+      await payments.pay('Instant transfer');
+      await expect(payments.till).toContainText('Arrived at once');
+      await expect(page).toHaveScreenshot(`payments-${size}.png`, { fullPage: true });
+    });
+  }
+
+  // A way to pay that says no: cash is short on its second turn.
+  for (const size of ['phone', 'desktop'] as const) {
+    test(`the checkout in dark Arabic in a ${size} window`, async ({ page }) => {
+      const payments = new PaymentDriver(page, 'ar');
+      await setSize(page, size);
+      await withPreferences(page, { theme: 'dark', motion: 'off' });
+      await payments.open('refusal', 'ar');
+      await payments.pay('نقود', 2);
+      await expect(payments.till).toContainText('النقود لا تكفي');
+      await expect(page).toHaveScreenshot(`payments-ar-dark-${size}.png`, { fullPage: true });
+    });
+  }
+
+  // Five ways to pay get a table each on a small phone, as the vehicles do.
+  test('the state of five ways to pay in dark Arabic on a small phone', async ({ page }) => {
+    const payments = new PaymentDriver(page, 'ar');
+    await page.setViewportSize({ width: 320, height: 640 });
+    await withPreferences(page, { theme: 'dark', motion: 'off' });
+    await payments.open('experiment', 'ar');
+    await payments.press('أضف التحويل الفوري');
+    await payments.pay('تحويل فوري');
+    const state = page.getByRole('region', { name: 'وسائل الدفع في هذه الخطوة', exact: true });
+    await expect(state.getByRole('table')).toHaveCount(5);
+    await expect(state).toHaveScreenshot('payments-state-ar-dark-320.png');
+  });
 });
 
 test.describe('states', () => {
@@ -269,6 +310,34 @@ test.describe('states', () => {
     await vehicles.use('The motorcycle', 'motorcycle.accelerate()');
     await page.mouse.move(0, 0);
     await expect(vehicles.workshop).toHaveScreenshot('vehicles-developer.png');
+  });
+
+  // The own pay of the instant transfer runs, and the one of the bank transfer is crossed out.
+  test('the checkout in developer mode', async ({ page, payments }) => {
+    // The code panel, open first in this mode, makes the workshop taller than the window.
+    await page.setViewportSize({ width: 1360, height: 2200 });
+    await withPreferences(page, {
+      theme: 'dark',
+      motion: 'off',
+      mode: 'developer',
+      programmingLanguage: 'typescript',
+    });
+    await payments.open('experiment');
+    await payments.press('new InstantTransfer(60)', 'checkout(instant, 18)');
+    await page.mouse.move(0, 0);
+    await expect(payments.workshop).toHaveScreenshot('payments-developer.png');
+  });
+
+  test('a radio station in the playlist, and a podcast that plays its own way', async ({
+    page,
+    payments,
+  }) => {
+    await withPreferences(page, { theme: 'light', motion: 'off' });
+    await payments.open('transfer');
+    await payments.press('Add a radio station');
+    await page.getByRole('button', { name: 'Podcast', exact: true }).last().click();
+    await page.mouse.move(0, 0);
+    await expect(page).toHaveScreenshot('player.png', { fullPage: true });
   });
 
   test('a new fare in Ticket, and a call that climbs two levels', async ({ page, vehicles }) => {
@@ -406,6 +475,21 @@ test.describe('storyboard', () => {
       await expect(family).toHaveScreenshot(`car-honk-${time}ms.png`, { animations: 'allow' });
     }
   });
+
+  // Storyboard 18: the checkout asks, the instant transfer runs its own pay, the money arrives, and
+  // the receipt prints. The pay of the bank transfer is crossed out.
+  test('the instant transfer pays in its own way', async ({ page, payments }) => {
+    await payments.open('experiment');
+    await payments.press('Add the instant transfer');
+    await payments.pay('Instant transfer');
+    const stage = payments.till.locator('xpath=..');
+    // The receipt is drawn with the step, so every animation of the step exists from here on.
+    await expect(payments.till.getByText('Arrived at once')).toBeAttached();
+    for (const time of [150, 450, 750, 1050, 1500]) {
+      await freezeAt(page, time);
+      await expect(stage).toHaveScreenshot(`instant-pays-${time}ms.png`, { animations: 'allow' });
+    }
+  });
 });
 
 // With reduced movement, every lamp stays empty until its turn, as it does with full movement. The
@@ -452,6 +536,20 @@ test.describe('storyboard with reduced movement', () => {
     for (const time of [500, 1100]) {
       await freezeAt(page, time);
       await expect(family).toHaveScreenshot(`car-honk-reduced-${time}ms.png`, {
+        animations: 'allow',
+      });
+    }
+  });
+
+  test('the instant transfer pays in the same order', async ({ page, payments }) => {
+    await payments.open('experiment');
+    await payments.press('Add the instant transfer');
+    await payments.pay('Instant transfer');
+    const stage = payments.till.locator('xpath=..');
+    await expect(payments.till.getByText('Arrived at once')).toBeAttached();
+    for (const time of [450, 1050]) {
+      await freezeAt(page, time);
+      await expect(stage).toHaveScreenshot(`instant-pays-reduced-${time}ms.png`, {
         animations: 'allow',
       });
     }

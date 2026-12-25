@@ -29,3 +29,14 @@ test('the vehicle family is readable in the colors of the system', async ({ page
     'forced-colors-vehicles.png',
   );
 });
+
+// The checkout draws its states with lines too: the way to pay that was asked is outlined, the pay
+// that did not run is crossed out beside a dashed mark, and the receipt is dashed until it prints.
+test('the checkout is readable in the colors of the system', async ({ page, payments }) => {
+  await withPreferences(page, { motion: 'off' });
+  await payments.open('experiment');
+  await payments.press('Add the instant transfer');
+  await payments.pay('Instant transfer');
+  await expect(payments.caption).toContainText('arrived at once');
+  await expect(payments.till.locator('xpath=..')).toHaveScreenshot('forced-colors-payments.png');
+});
