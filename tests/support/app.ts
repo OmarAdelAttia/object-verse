@@ -40,7 +40,7 @@ export interface PageGroup {
 const SHELL: PageGroup = { name: 'the shell', pages: ['', 'roadmap', 'nowhere'] };
 
 /** The address of every step of each lesson, one group for each lesson. */
-const LESSON_GROUPS: readonly PageGroup[] = readdirSync(lessons).map((lesson) => {
+export const LESSON_GROUPS: readonly PageGroup[] = readdirSync(lessons).map((lesson) => {
   const outline = JSON.parse(readFileSync(resolve(lessons, lesson, 'outline.json'), 'utf8')) as {
     readonly steps: readonly { readonly id: string }[];
   };

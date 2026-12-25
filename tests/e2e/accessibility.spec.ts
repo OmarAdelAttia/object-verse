@@ -4,6 +4,7 @@ import {
   expect,
   LESSON,
   LESSON_CHUNK,
+  LESSON_GROUPS,
   openPage,
   PAGE_GROUPS,
   PaymentDriver,
@@ -351,45 +352,56 @@ test.describe('axe finds no problem', () => {
 test.describe('the page adapts', () => {
   test.use({ bypassCSP: true });
 
+  // Developer mode shows code on buttons and in cards. Code is longer than the words of Real life
+  // and has no spaces to break at (backlog B-50). The pages around the lessons show no code.
+  const MODES = [
+    { mode: 'realLife', label: 'real life', groups: PAGE_GROUPS },
+    { mode: 'developer', label: 'developer', groups: LESSON_GROUPS },
+  ] as const;
+
   for (const locale of ['en', 'ar'] as const) {
-    for (const { name, pages } of PAGE_GROUPS) {
-      test(`to 320 pixels without cutting anything off, ${name}, ${locale}`, async ({ page }) => {
-        await page.setViewportSize({ width: 320, height: 640 });
-        await withPreferences(page, { motion: 'off' });
-        await buildTwoCars(page);
-        for (const path of pages) {
-          await openPage(page, `/${locale}/${path}`);
-          expect.soft(await cutOffContent(page), path || 'start page').toEqual([]);
-        }
-      });
+    for (const { mode, label, groups } of MODES) {
+      for (const { name, pages } of groups) {
+        const where = `${name}, ${locale}, ${label}`;
 
-      test(`to text twice the usual size on a phone, ${name}, ${locale}`, async ({ page }) => {
-        await page.setViewportSize({ width: 390, height: 844 });
-        await withPreferences(page, { motion: 'off' });
-        await buildTwoCars(page);
-        for (const path of pages) {
-          await openPage(page, `/${locale}/${path}`);
-          await page.addStyleTag({ content: 'html { font-size: 200% !important; }' });
-          expect.soft(await cutOffContent(page), path || 'start page').toEqual([]);
-        }
-      });
+        test(`to 320 pixels without cutting anything off, ${where}`, async ({ page }) => {
+          await page.setViewportSize({ width: 320, height: 640 });
+          await withPreferences(page, { motion: 'off', mode });
+          await buildTwoCars(page);
+          for (const path of pages) {
+            await openPage(page, `/${locale}/${path}`);
+            expect.soft(await cutOffContent(page), path || 'start page').toEqual([]);
+          }
+        });
 
-      test(`to wider text spacing and extra large text, ${name}, ${locale}`, async ({ page }) => {
-        await page.setViewportSize({ width: 390, height: 844 });
-        await withPreferences(page, { motion: 'off', textSize: 'extra-large' });
-        await buildTwoCars(page);
-        for (const path of pages) {
-          await openPage(page, `/${locale}/${path}`);
-          // The values of WCAG 2.2, success criterion 1.4.12.
-          await page.addStyleTag({
-            content: `
-            * { line-height: 1.5 !important; letter-spacing: 0.12em !important;
-                word-spacing: 0.16em !important; }
-            p { margin-block-end: 2em !important; }`,
-          });
-          expect.soft(await cutOffContent(page), path || 'start page').toEqual([]);
-        }
-      });
+        test(`to text twice the usual size on a phone, ${where}`, async ({ page }) => {
+          await page.setViewportSize({ width: 390, height: 844 });
+          await withPreferences(page, { motion: 'off', mode });
+          await buildTwoCars(page);
+          for (const path of pages) {
+            await openPage(page, `/${locale}/${path}`);
+            await page.addStyleTag({ content: 'html { font-size: 200% !important; }' });
+            expect.soft(await cutOffContent(page), path || 'start page').toEqual([]);
+          }
+        });
+
+        test(`to wider text spacing and extra large text, ${where}`, async ({ page }) => {
+          await page.setViewportSize({ width: 390, height: 844 });
+          await withPreferences(page, { motion: 'off', textSize: 'extra-large', mode });
+          await buildTwoCars(page);
+          for (const path of pages) {
+            await openPage(page, `/${locale}/${path}`);
+            // The values of WCAG 2.2, success criterion 1.4.12.
+            await page.addStyleTag({
+              content: `
+              * { line-height: 1.5 !important; letter-spacing: 0.12em !important;
+                  word-spacing: 0.16em !important; }
+              p { margin-block-end: 2em !important; }`,
+            });
+            expect.soft(await cutOffContent(page), path || 'start page').toEqual([]);
+          }
+        });
+      }
     }
   }
 
