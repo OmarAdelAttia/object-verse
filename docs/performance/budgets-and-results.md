@@ -1,6 +1,6 @@
 # Performance: budgets and results
 
-Downloads measured on December 25, 2026, with the fifth lesson, _Polymorphism_, then with B-50 and B-35, and then with the sixth lesson, _Object relationships_. Lighthouse was measured after the stabilization milestone, movement and memory with version 0.1.0, and each table says so. The bank, the coffee machines, the vehicles and the checkout move with CSS only and start no frame loop, so the measurements of movement still describe the only loop of the app.
+Downloads measured on December 25, 2026, with the fifth lesson, _Polymorphism_, then with B-50 and B-35, then with the sixth lesson, _Object relationships_, and then with B-52. Lighthouse was measured after the stabilization milestone, movement and memory with version 0.1.0, and each table says so. The bank, the coffee machines, the vehicles and the checkout move with CSS only and start no frame loop, so the measurements of movement still describe the only loop of the app.
 
 **These are laboratory results.** They come from one computer (a Mac with an Apple processor) and a local copy of the production build. Nobody has used a public version yet, so there are no results from real visitors.
 
@@ -10,31 +10,32 @@ Compressed KiB, first visit with an empty cache, counted in Chromium. `pnpm budg
 
 | Budget | Limit | English | Arabic | Stabilization, English | 0.1.0, English |
 | --- | --- | --- | --- | --- | --- |
-| Start page: scripts | 170 (the brief allows 200) | 164.3 | 165.7 | 158.8 | 194.1 |
-| Start page: everything | 1,024 | 259.7 | 347.6 | 253.5 | 288.8 |
+| Start page: scripts | 170 (the brief allows 200) | 161.8 | 163.2 | 158.8 | 194.1 |
+| Start page: everything | 1,024 | 257.2 | 345.0 | 253.5 | 288.8 |
 | Lesson _Classes and objects_ after the start page: scripts | 150 | 57.7 | 58.9 | 56.9 | 22.5 |
 | Lesson _Encapsulation_ after the start page: scripts | 150 | 30.4 | 32.2 | – | – |
 | Lesson _Abstraction_ after the start page: scripts | 150 | 29.5 | 31.4 | – | – |
-| Lesson _Inheritance_ after the start page: scripts | 150 | 33.7 | 35.6 | – | – |
-| Lesson _Polymorphism_ after the start page: scripts | 150 | 34.5 | 36.5 | – | – |
-| Lesson _Object relationships_ after the start page: scripts | 150 | 27.3 | 28.9 | – | – |
+| Lesson _Inheritance_ after the start page: scripts | 150 | 33.7 | 35.7 | – | – |
+| Lesson _Polymorphism_ after the start page: scripts | 150 | 34.5 | 36.6 | – | – |
+| Lesson _Object relationships_ after the start page: scripts | 150 | 27.4 | 28.9 | – | – |
 | Any lesson after the start page: pictures | 500 | 0 | 0 | 0 | 0 |
 | Texts of the interface, all dictionaries of a language | 60 | 8.3 | 10.4 | 4.0 | 4.2 |
 
-- **The start page grew by 1.0 KiB of scripts with the sixth lesson,** 1.0 KiB in Arabic too. It loads the outline of one more lesson, the router and the loader know one more, and the interface names six lessons. At this pace about five more lessons fit below our own limit, so B-52 should give the start page room first.
+- **B-52 took 2.5 KiB of scripts off the start page,** in English and in Arabic. Each lesson imported its outline, so the bundler made every outline a file of its own, and the start page loaded them all with the catalog: seven files with 3.7 KiB. The sessions now take their outline from the catalog (`outlineOf`), which brings the modules and all outlines in one file of 1.2 KiB, and a second file of 48 bytes hands it to the router, which loads it when a page needs it. Another outline adds 63 to 83 bytes to that file, where a file of its own cost about 0.5 KiB. Each lesson that is opened by a link got about 2.5 KiB smaller as well, and the lessons after the start page changed by at most 0.1 KiB.
+- **The start page grew by 1.0 KiB of scripts with the sixth lesson,** 1.0 KiB in Arabic too. It loaded the outline of one more lesson, the router and the loader know one more, and the interface names six lessons. At that pace about five more lessons would have fit below our own limit, which is why B-52 came next.
 - **The assembly laboratory is the smallest lesson,** with 27.3 KiB of script after the start page. Its pictures are lists and icons with CSS.
 - **B-35 added 0.2 KiB of scripts to the start page,** 0.3 KiB in Arabic. The highlighted `Statement` now breaks with the rule of `BreakableCode`, and both come in a file that the start page shares with the lessons (3.3 KiB instead of 3.1).
 - **B-50 changed the lessons by at most 0.1 KiB** and the start page not at all. Code on buttons now comes with the shared component `InlineCode`, and the ticket tree of _Inheritance_ has 0.1 KiB more styles for narrow trees.
-- **The start page grew by 0.9 KiB of scripts with the fifth lesson,** 0.8 KiB in Arabic, compared with `develop` measured the same day. It loads the outline of one more lesson (0.5 KiB), the router, the loader of lesson contents and the translations know one more lesson, and inline code in lesson texts offers line breaks now (`BreakableCode`, which the start page uses through `RichText`). A first version cost 0.6 KiB more: the media player imported `flushSync` from React DOM, so the bundler moved that module out of `index` into a file of its own that every page loaded. An effect does the same work now (P12 of the [review](../reviews/phase-2-polymorphism-review.md)).
+- **The start page grew by 0.9 KiB of scripts with the fifth lesson,** 0.8 KiB in Arabic, compared with `develop` measured the same day. It loaded the outline of one more lesson (0.5 KiB), the router, the loader of lesson contents and the translations know one more lesson, and inline code in lesson texts offers line breaks now (`BreakableCode`, which the start page uses through `RichText`). A first version cost 0.6 KiB more: the media player imported `flushSync` from React DOM, so the bundler moved that module out of `index` into a file of its own that every page loaded. An effect does the same work now (P12 of the [review](../reviews/phase-2-polymorphism-review.md)).
 - **Before that, it grew by 0.4 KiB of scripts with the state table for phones,** 0.5 KiB in Arabic. The table now measures whether its columns fit and otherwise shows each object in a table of its own ([ADR 0020](../decisions/0020-state-table-layout.md)). It sits in a file that the start page shares with every lesson (`UnchangedTag`), so each lesson that is opened by a link grew by the same amount.
-- **With the fourth lesson it grew by 0.8 KiB,** and by 3.4 KiB in all since the stabilization milestone, because it lists four open lessons and the interface has new texts. It loads the outline of every open lesson, about 0.5 KiB each, and the router, the loader of lesson contents and the translations know one more lesson (0.2 KiB). Since the stabilization milestone it moves its car with a small spring of our own instead of the animation library ([ADR 0015](../decisions/0015-animation.md)), which saved 35 KiB.
-- **Room:** 35.7 KiB to the limit of the brief, 5.7 KiB to our own, and 4.3 KiB in Arabic. We set our own limit lower so that the build fails long before the brief is broken. The difference is reserved for features that we do not know yet. Whoever needs it writes the reason here.
+- **With the fourth lesson it grew by 0.8 KiB,** and by 3.4 KiB in all since the stabilization milestone, because it lists four open lessons and the interface has new texts. It loaded the outline of every open lesson, about 0.5 KiB each, and the router, the loader of lesson contents and the translations know one more lesson (0.2 KiB). Since the stabilization milestone it moves its car with a small spring of our own instead of the animation library ([ADR 0015](../decisions/0015-animation.md)), which saved 35 KiB.
+- **Room:** 38.2 KiB to the limit of the brief, 8.2 KiB to our own, and 6.8 KiB in Arabic. We set our own limit lower so that the build fails long before the brief is broken. The difference is reserved for features that we do not know yet. Whoever needs it writes the reason here.
 - **The bank and the coffee machines each cost about half as much as the workshop, the vehicles 58 percent and the checkout 60.** Their pictures move with CSS, so they need no animation library. The vehicles and the checkout have two pictures each, the family and the tickets, the checkout and the media player, so their own files are the largest (10.7 and 10.4 KiB). All five lessons share the lesson page and the code view, which arrive with whichever lesson comes first.
 - **Every lesson grew by up to 0.2 KiB with the fifth.** The lesson page that they share shows quiz questions as rich text and breaks long code (0.1 KiB). The beats of the vehicles now come in a small file that they share with the checkout, which arrives with whichever of the two comes first, so the vehicles grew by 0.2 KiB.
 - **The coffee machines grew by 0.3 KiB.** The number format that they share with the vehicles now comes in a file of its own (0.3 KiB), which arrives with whichever of the two lessons comes first. Three icons that the bank shares with the coffee machines came in a file of their own in the same way with the third lesson.
 - **No pictures:** Cars, blueprint, cash machine, coffee machines, light switch, vehicles, tickets, checkout, media player and city are drawings and icons inside the scripts and styles. They cost almost nothing and stay sharp on every screen.
 - **Arabic is larger** because its font comes in two files in addition to the Latin one.
-- **A lesson that is opened by a link** loads everything it needs at once. With the sixth lesson, _Classes and objects_: 278.7 KiB in English and 367.8 KiB in Arabic (stabilization: 270.1 and 358.8). _Encapsulation_: 282.6 KiB in English and 372.2 KiB in Arabic. _Abstraction_: 281.5 KiB in English and 371.2 KiB in Arabic. _Inheritance_: 247.3 KiB in English and 337.1 KiB in Arabic. _Polymorphism_: 286.8 KiB in English and 376.7 KiB in Arabic. _Object relationships_: 277.4 KiB in English and 366.8 KiB in Arabic. Each of the first five grew by about 1.4 KiB with B-35 and the sixth lesson, as the start page did. Each of the first four grew by about 1 KiB with the fifth lesson, measured the same way on `develop` the same day. The bank shows its amounts in the code font from the first step, the coffee machines show the two statements that create them, and the checkout the four, so the 39.5 KiB of that font arrive at once. The workshop and the vehicles need it only later.
+- **A lesson that is opened by a link** loads everything it needs at once. With B-52, _Classes and objects_: 276.2 KiB in English and 365.3 KiB in Arabic (stabilization: 270.1 and 358.8). _Encapsulation_: 280.0 KiB in English and 369.7 KiB in Arabic. _Abstraction_: 279.0 KiB in English and 368.7 KiB in Arabic. _Inheritance_: 244.8 KiB in English and 334.6 KiB in Arabic. _Polymorphism_: 284.3 KiB in English and 374.2 KiB in Arabic. _Object relationships_: 274.9 KiB in English and 364.3 KiB in Arabic. Each got about 2.5 KiB smaller with B-52, as the start page did, after the first five had grown by about 1.4 KiB with B-35 and the sixth lesson. Each of the first four grew by about 1 KiB with the fifth lesson, measured the same way on `develop` the same day. The bank shows its amounts in the code font from the first step, the coffee machines show the two statements that create them, and the checkout the four, so the 39.5 KiB of that font arrive at once. The workshop and the vehicles need it only later.
 - **The texts of the interface** are counted by `pnpm i18n:report`, which includes the dictionary of every lesson.
 
 ### What the scripts contain
@@ -43,17 +44,18 @@ Compressed KiB, first visit with an empty cache, counted in Chromium. `pnpm budg
 
 | File | KiB | Contents |
 | --- | --- | --- |
-| `index` | 81.3 | React DOM (83%), parser for messages with plural forms (6%), the app frame |
+| `index` | 81.5 | React DOM (82%), parser for messages with plural forms (6%), the app frame |
 | `usePageMeta` | 53.9 | Router (63%), translation library (26%) |
-| `useMotionLevel` | 4.5 | Icons, rules of the simulation, settings |
-| `ClassesAndObjectsLesson` | 40.0 | Only with the car lesson. Animation library (86%) |
+| `useMotionLevel` | 4.7 | Icons, rules of the simulation, settings |
+| `ClassesAndObjectsLesson` | 40.1 | Only with the car lesson. Animation library (86%) |
 | `EncapsulationLesson` | 8.5 | Only with the bank. Its pictures, the meter and the programs it shows |
-| `AbstractionLesson` | 7.2 | Only with the coffee machines. Their pictures, the light switch and the programs they show |
+| `AbstractionLesson` | 7.3 | Only with the coffee machines. Their pictures, the light switch and the programs they show |
 | `InheritanceLesson` | 10.7 | Only with the vehicles. Their pictures, the tickets and the programs they show |
 | `PolymorphismLesson` | 10.4 | Only with the checkout. Its pictures, the media player and the programs it shows |
+| `ObjectRelationshipsLesson` | 7.7 | Only with the house and the team. Their pictures, the library and the programs they show |
 | `createCodeExamples` | 9.4 | The lesson page and the code view, which all lessons share. The bundler names a shared file after one of its parts |
 | `CarReadout` | 7.9 | Cars and their rules, which the start page and the car lesson share |
-| `UnchangedTag` | 3.1 | The state table, the code view and the timeline, which the start page and every lesson share |
+| `RichText` | 3.2 | The state table, the code view, the timeline and code in sentences, which the start page and every lesson share |
 
 **Where we could save next,** estimated from the report: messages that are read during the build, so that the browser does not need the parser (about 5 KiB). It is not needed while the room above is large enough.
 
@@ -61,7 +63,7 @@ Compressed KiB, first visit with an empty cache, counted in Chromium. `pnpm budg
 
 Version 13.9.0 with its standard settings. Phone means a slowed processor (4 times) and a simulated slow mobile network. Measured after the stabilization milestone, with the same commands as for 0.1.0.
 
-**Not measured for the bank, the coffee machines, the vehicles and the checkout.** On December 21, 2026, pnpm refused to install Lighthouse 13.9.0, because one of its dependencies, `chromium-bidi` 157.0.8090-0, showed a trust downgrade that pnpm rates as a possible takeover of the package. The setting `trustPolicy: no-downgrade` of this project asks for exactly that ([ADR 0018](../decisions/0018-versions-and-supply-chain.md)), and we did not override it. The package is not part of the app. With the coffee machines on December 22, we did not try again and changed nothing about the setting. Later that day, at the start of the lesson _Inheritance_, Lighthouse 13.9.1, then the newest version, was tried in an empty folder with the same two rules and without install scripts. pnpm refused it for the same `chromium-bidi` 157.0.8090-0.
+**Not measured for the bank, the coffee machines, the vehicles, the checkout and the assembly laboratory.** On December 21, 2026, pnpm refused to install Lighthouse 13.9.0, because one of its dependencies, `chromium-bidi` 157.0.8090-0, showed a trust downgrade that pnpm rates as a possible takeover of the package. The setting `trustPolicy: no-downgrade` of this project asks for exactly that ([ADR 0018](../decisions/0018-versions-and-supply-chain.md)), and we did not override it. The package is not part of the app. With the coffee machines on December 22, we did not try again and changed nothing about the setting. Later that day, at the start of the lesson _Inheritance_, Lighthouse 13.9.1, then the newest version, was tried in an empty folder with the same two rules and without install scripts. pnpm refused it for the same `chromium-bidi` 157.0.8090-0.
 
 On December 24, after the vehicles reached `main`, the check was repeated in the same way:
 
@@ -70,7 +72,7 @@ On December 24, after the vehicles reached `main`, the check was repeated in the
 - `chromium-bidi` itself has newer versions, the newest 162.0.8237-0 from the same day. Forcing one of them under `puppeteer-core`, which pins its version exactly, would make a combination that the makers of `puppeteer-core` have not released, so we did not do it.
 - Lighthouse 12.8.2, the last version 12, passes both rules. But `pnpm audit` finds 15 known vulnerabilities in it, four of them high, and one deprecated package. A different major version can also score differently, so its numbers would not be directly comparable with those of 13.9.0 below. It was not used either.
 
-On December 25, at the start of the lesson _Polymorphism_, pnpm refused Lighthouse 13.9.1 again for the same `chromium-bidi` 157.0.8090-0. When the lesson was recorded the same day, Lighthouse 13.9.1 and `puppeteer-core` 26.3.0 were still the newest versions, and `puppeteer-core` still pinned that `chromium-bidi`. When the lesson reached `main` and B-50 started, still on December 25, nothing had changed, although `chromium-bidi` itself had reached 161.0.8219-17. Nothing was overridden.
+On December 25, at the start of the lesson _Polymorphism_, pnpm refused Lighthouse 13.9.1 again for the same `chromium-bidi` 157.0.8090-0. When the lesson was recorded the same day, Lighthouse 13.9.1 and `puppeteer-core` 26.3.0 were still the newest versions, and `puppeteer-core` still pinned that `chromium-bidi`. When the lesson reached `main` and B-50 started, still on December 25, nothing had changed, although `chromium-bidi` itself had reached 161.0.8219-17. When lesson 7.1 had reached `main` and B-52 started, still on December 25, nothing had changed either, and the newest `chromium-bidi` was 162.0.8238-0. Nothing was overridden.
 
 Measure again when a `puppeteer-core` with a newer `chromium-bidi`, or a Lighthouse that no longer needs version 157.0.8090-0, is available, and try at the start of each milestone.
 

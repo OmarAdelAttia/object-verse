@@ -4,7 +4,7 @@ What changes for learners, instructors and developers. The format follows [Keep 
 
 ## 0.6.0 – not published yet
 
-Built on December 25, 2026, with the lesson _Object relationships_. A date follows when the version goes online.
+Built on December 25, 2026, with the lesson _Object relationships_, and then with room on the start page. A date follows when the version goes online.
 
 ### For learners
 
@@ -27,6 +27,7 @@ Built on December 25, 2026, with the lesson _Object relationships_. A date follo
 - The shared statements know a name that points to nothing yet (`empty`) and again (`release`), and objects handed over by their names, also as one list. TypeScript declares such a name once with `let house: House | null = null;`
 - A parity test of the house and the team in Python, in TypeScript and in the simulation, whose runners let the classes decide, and which reads the public names of `House` in both languages
 - The journey through the lesson, a keyboard test that keeps the focus on the button that changes its name, automatic accessibility checks of the states that appear after an action, and the lesson in the budgets
+- The start page loads the outlines of all lessons in one file instead of one file each, with 2.5 KiB less script, and so does every lesson that is opened by a link. A session takes its outline from `outlineOf` in the catalog, and the linter refuses an import of `outline.json` in a lesson (B-52)
 - Reference pictures of the laboratory on a phone and a desktop, in dark Arabic, in developer mode, the library, four frames of a house that is demolished, three of a team that is dissolved and two with reduced movement: 121 for each platform. The start page and the roadmap changed, because they name six open lessons
 
 ## 0.5.0 – not published yet

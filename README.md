@@ -115,7 +115,7 @@ On December 25, 2026, on one Mac, and the pictures also in the Linux container o
 | Browser tests | 449 in Chromium, Firefox and WebKit, among them every page with large text in both modes |
 | Pictures compared | 121 on macOS and 121 on Linux |
 | Lighthouse | 100 in all four categories, in the laboratory, for the start page and the first lesson. Not measured for the bank, the coffee machines, the vehicles, the checkout and the laboratory |
-| Size of the first page | 259.7 KiB in English, 347.6 KiB in Arabic |
+| Size of the first page | 257.2 KiB in English, 345.0 KiB in Arabic |
 | Accessibility | Automatic checks for WCAG 2.2 AA find nothing. Tests by people are [still open](docs/accessibility/manual-checklists.md) |
 
 ## Find your way

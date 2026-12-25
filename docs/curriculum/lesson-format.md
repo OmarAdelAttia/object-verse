@@ -199,7 +199,7 @@ Each of these cost time while the assembly laboratory was built.
 | A parity test passed with a broken `add`, because its runner asked `has` itself before it called `add` | Let the class decide: call the method whenever the page would, and compare the state before and after |
 | Arabic agrees with each player: «ما زال» for Sam, «ما زالت» for Mia, the dual for two players and the feminine for two women. The English messages have no such forms | Give the message the player or the gender of the group, and choose with ICU `select`. The English message wraps the same value in a `select` with only `other`, because the dictionaries must use the same values |
 | A table shows each object with the same fields, so a player shows the rooms and the players of the team as _does not apply_ | Accepted for now, because the fields are those of the code. It is long on a phone ([B-53](../product/backlog.md)) |
-| Every lesson adds about 0.5 KiB to the start page, which loads the outline of every open lesson. The start page has 164.3 of 170 KiB | Watch the room before each lesson ([B-52](../product/backlog.md)) |
+| Every lesson added about 0.5 KiB to the start page, because each outline came in a file of its own | Since [B-52](../product/backlog.md) a session takes its outline from `outlineOf` in the catalog, which brings all outlines in one file, and an outline adds less than 0.1 KiB. Still watch the room before each lesson: the start page has 161.8 of 170 KiB |
 
 ## Translating a lesson
 

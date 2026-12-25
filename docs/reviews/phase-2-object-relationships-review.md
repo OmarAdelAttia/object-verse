@@ -4,7 +4,7 @@
 
 **Date:** December 25, 2026. **Object:** Lesson 7.1 _Object relationships_ with the assembly laboratory and the library, and every change outside the lesson that it needed, after the [review of lesson 6.1](phase-2-polymorphism-review.md). The severities are those of the [phase 1 review](phase-1-review.md#how-to-read-the-tables), and the numbers start with R, so that they do not mix with earlier findings.
 
-**Result:** No known critical or high defect is left. The review found five medium defects and repaired all of them: a house that was drawn once more for its exit spilled over the team, the prediction described a state that the workbench did not show yet, the Arabic caption of a dissolved team did not agree with its players, the parity test could not see the rules of the team, and a sentence of the lesson said more about TypeScript than is true. One medium risk stays open: the start page has less and less room for the lessons to come (B-52). Of nine low findings, seven are repaired and two stay open. One statement waits for a reviewer.
+**Result:** No known critical or high defect is left. The review found five medium defects and repaired all of them: a house that was drawn once more for its exit spilled over the team, the prediction described a state that the workbench did not show yet, the Arabic caption of a dissolved team did not agree with its players, the parity test could not see the rules of the team, and a sentence of the lesson said more about TypeScript than is true. One medium risk stayed open: the start page had less and less room for the lessons to come. It was repaired afterwards with B-52. Of nine low findings, seven are repaired and two stay open. One statement waits for a reviewer.
 
 ## Principal software architect
 
@@ -14,7 +14,7 @@ The shared statements of the code panel learned three things: a name that points
 
 | # | Severity | Finding and evidence | File | Solution | Retest |
 | --- | --- | --- | --- | --- | --- |
-| R1 | Medium | The start page loads the outline of every open lesson, and it grew by 1.0 KiB of script with this lesson, to 164.3 of 170 KiB. At this pace, about five more lessons fit | `routes`, the outlines of the lessons | **Open** as B-52. The budget still holds and fails the build before it is broken | `pnpm budget` |
+| R1 | Medium | The start page loads the outline of every open lesson, and it grew by 1.0 KiB of script with this lesson, to 164.3 of 170 KiB. At this pace, about five more lessons fit | `routes`, the outlines of the lessons | **Repaired afterwards,** on December 25, 2026, with B-52: the sessions take their outline from the catalog, so all outlines arrive in one file. The start page has 161.8 KiB of script in English and 163.2 in Arabic, 2.5 KiB less, and another outline adds less than 0.1 KiB instead of about 0.5. A lint rule refuses an outline imported by a lesson | `pnpm budget` |
 
 ## Senior frontend engineer
 
@@ -94,7 +94,7 @@ The lesson has 349 texts in each language, and its pictures 73, counted as every
 | Duplicate logic | The rules exist three times on purpose: in the engine, in Python and in TypeScript. The parity test keeps them equal, also for requests that the page never offers |
 | Accessibility | Automatic checks pass, also with large text in both modes. The state table is long on a phone (B-53). This is not a claim of conformance |
 | Academic accuracy | 12 statements, 8 of them with a source that was read, 3 checked by running code, 1 open for a reviewer |
-| Speed | The smallest lesson after the start page. The start page has 5.7 KiB of room left (B-52) |
+| Speed | The smallest lesson after the start page. The start page had 5.7 KiB of room left, and 8.2 after B-52 |
 
 ## What this review cannot say
 

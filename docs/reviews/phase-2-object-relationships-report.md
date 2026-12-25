@@ -100,7 +100,7 @@ The column _Before the lesson_ is `develop` with B-35. The laboratory is the sma
 
 ## Review of the code
 
-The [review](phase-2-object-relationships-review.md) went through the lesson from the points of view of the last one. It found no critical and no high defect. The medium ones are a whole that spilled over its neighbor while it faded, a prediction that described a state before its button made it, Arabic captions that did not agree with their players, a parity test that could not see the rules of the team, and a sentence that said more about TypeScript than is true. All five are repaired. The room on the start page stays open as a risk (B-52). This was a **self-review**. A review by another developer is pending.
+The [review](phase-2-object-relationships-review.md) went through the lesson from the points of view of the last one. It found no critical and no high defect. The medium ones are a whole that spilled over its neighbor while it faded, a prediction that described a state before its button made it, Arabic captions that did not agree with their players, a parity test that could not see the rules of the team, and a sentence that said more about TypeScript than is true. All five are repaired. The room on the start page stayed open as a risk and was repaired afterwards with B-52. This was a **self-review**. A review by another developer is pending.
 
 ## Reviews by people
 
@@ -110,7 +110,7 @@ None. The academic package has [twelve questions](../curriculum/review-academic.
 
 - The definitions rest on a reference for UML class diagrams by Microsoft. The UML specification itself stays unread, because omg.org refuses automated access. A copy from the owner would let a reviewer check it.
 - On a phone, the state table lists every field for every object, so it is long (B-53). Generated lists of names in English write a comma before the last item, unlike the lesson texts (B-54).
-- The start page loads the outline of every open lesson and has 5.7 KiB of room left to our own limit (B-52).
+- The start page loaded the outline of every open lesson and had 5.7 KiB of room left to our own limit (B-52). That was repaired afterwards with B-52: all outlines arrive in one file, and the start page has 8.2 KiB of room.
 - Lighthouse was not run for the lessons since the stabilization milestone, because pnpm refuses version 13.9.1 for a trust downgrade of one of its dependencies.
 - One statement waits for the reviewer: that in code an aggregation often looks like a plain association.
 
