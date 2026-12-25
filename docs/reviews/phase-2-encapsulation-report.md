@@ -135,7 +135,7 @@ All pending, as after [phase 1](phase-1-report.md#reviews-by-people). Lesson 3.1
 - CI has never run on GitHub, because there is no repository yet. There is no license.
 - Lighthouse, movement and memory were not measured for the bank.
 - The Figma file has no screen of the bank. The [reference pictures](../../tests/visual/baselines/darwin-arm64/bank-desktop.png) and storyboards stand in.
-- Six low findings are open, among them a code line in the caption that can break inside a number with large text (E6, B-35).
+- Six low findings were open, among them a code line in the caption that could break inside a number with large text (E6). That one was repaired afterwards with B-35.
 - Phase 2 has one of its lessons. Navigation by modules in the left panel (B-19) and the lessons 3.2 to 3.4 (B-36) are still to come.
 - The `package.json` files still say 0.1.0. Versions and the dates in the changelog are set when a version goes online.
 

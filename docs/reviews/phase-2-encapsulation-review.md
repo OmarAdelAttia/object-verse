@@ -4,7 +4,7 @@
 
 **Date:** December 21, 2026. **Object:** Lesson 3.1 _Encapsulation_ with the bank, and every change outside the lesson that it needed, after the [stabilization milestone](stabilization-review.md). The severities are those of the [phase 1 review](phase-1-review.md#how-to-read-the-tables), and the numbers start with E, so that they do not mix with earlier findings.
 
-**Result:** No known critical or high defect is left. The automatic checks found one high defect, which is repaired: with large text on a phone, the bank cut off its checks and its amount field. Six low points stay open, each with its reason.
+**Result:** No known critical or high defect is left. The automatic checks found one high defect, which is repaired: with large text on a phone, the bank cut off its checks and its amount field. Six low points stayed open, each with its reason. One of them, E6, was repaired afterwards with B-35.
 
 ## Principal software architect
 
@@ -26,7 +26,7 @@ The bank draws its pictures with HTML, CSS and icons, without image files and wi
 | --- | --- | --- | --- | --- | --- |
 | E4 | Medium | The label "Inside the cash machine" needed two lines on a phone of 390 pixels and then overlapped the content of its frame | `CashMachine.tsx`, `CashMachine.module.scss` | A `fieldset` with a `legend`. The border runs through the label, whatever its height | Reference pictures `bank-phone` and `bank-ar-dark-phone` on both platforms, each one looked at |
 | E5 | Medium | In English, the list of changes held invisible direction marks between the numbers, so the search of the browser did not find "100, -30" | `BankState.tsx` | The marks only in right-to-left languages, where they keep "-30" in one piece and in reading order | `bankLesson.test.tsx`, "pays out after every check passed, and the list grows with the balance", in English, and "uses Western digits and keeps a list of changes in reading order", in Arabic. Broken once on purpose, with the marks in English. It failed |
-| E6 | Low | With text twice the usual size on a phone, the code line of the caption can break inside a number, as `withdraw(6` and `00)`. The slip and the code panel show the whole number | `features/learning/workbench/CaptionBar.tsx` | **Open,** backlog B-35 | – |
+| E6 | Low | With text twice the usual size on a phone, the code line of the caption can break inside a number, as `withdraw(6` and `00)`. The slip and the code panel show the whole number | `features/learning/workbench/CaptionBar.tsx` | **Repaired afterwards,** on December 25, 2026, with B-35: the code line breaks at a dot or after an opening parenthesis, `account` above `.withdraw(600)`, and a short argument stays with its call | – |
 | E7 | Low | At 1440 × 900 pixels, the state table of the bank begins below the visible part of the workbench, which scrolls in its own column. The picture above it shows the same balances, lists and rules | `features/learning/LessonPage.module.scss` | **Open** on purpose. Picture, caption and controls change with every request, so they come first | – |
 
 ## Senior backend engineer

@@ -110,11 +110,11 @@ On December 25, 2026, on one Mac, and the pictures also in the Linux container o
 
 |  | Result |
 | --- | --- |
-| Unit and component tests | 879, with 99.6% of all lines and 97.4% of all branches |
+| Unit and component tests | 883, with 99.6% of all lines and 97.4% of all branches |
 | Browser tests | 395 in Chromium, Firefox and WebKit, among them every page with large text in both modes |
 | Pictures compared | 107 on macOS and 107 on Linux |
 | Lighthouse | 100 in all four categories, in the laboratory, for the start page and the first lesson. Not measured for the bank, the coffee machines, the vehicles and the checkout |
-| Size of the first page | 258 KiB in English, 346 KiB in Arabic |
+| Size of the first page | 258.5 KiB in English, 346.3 KiB in Arabic |
 | Accessibility | Automatic checks for WCAG 2.2 AA find nothing. Tests by people are [still open](docs/accessibility/manual-checklists.md) |
 
 ## Find your way
