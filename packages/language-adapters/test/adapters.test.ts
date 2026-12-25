@@ -363,6 +363,41 @@ describe('syntax coloring', () => {
     ]);
   });
 
+  it('knows the words of inheritance and polymorphism in TypeScript', () => {
+    const words = (line: string) =>
+      kinds('typescript', line).filter((token) => !token.startsWith('plain:'));
+    expect(words('export class Truck extends Vehicle {')).toEqual([
+      'keyword:export',
+      'keyword:class',
+      'type:Truck',
+      'keyword:extends',
+      'type:Vehicle',
+    ]);
+    expect(words('super(6);')).toEqual(['constant:super', 'number:6']);
+    expect(words('protected override pay(amount: number): void {')).toEqual([
+      'keyword:protected',
+      'keyword:override',
+      'function:pay',
+      'keyword:void',
+    ]);
+    expect(words('function checkout(payment: PaymentMethod) {').slice(0, 2)).toEqual([
+      'keyword:function',
+      'function:checkout',
+    ]);
+    expect(words('for (const item of playlist) if (item instanceof Song) {')).toEqual([
+      'keyword:for',
+      'keyword:const',
+      'keyword:of',
+      'keyword:if',
+      'keyword:instanceof',
+      'type:Song',
+    ]);
+    expect(words('import { type CoffeeMachine } from "./coffee.ts";').slice(0, 2)).toEqual([
+      'keyword:import',
+      'keyword:type',
+    ]);
+  });
+
   it('colors a block comment in TypeScript, also before code on the same line', () => {
     expect(kinds('typescript', '/** Measures a sample while it waits. */')).toEqual([
       'comment:/** Measures a sample while it waits. */',

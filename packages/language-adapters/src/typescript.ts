@@ -7,11 +7,12 @@ const grammar: Grammar = {
   // block comment that is not closed on its line ends there, and the programs close each on its line.
   comment: /\/\/.*|\/\*.*?(?:\*\/|$)/y,
   keywords: new Set(
-    'catch class const constructor else export for from get if implements import interface let new private readonly return set static throw try while'.split(
+    'catch class const constructor else export extends for from function get if implements import instanceof interface let new of override private protected readonly return set static throw try type void while'.split(
       ' ',
     ),
   ),
-  constants: new Set(['true', 'false', 'null', 'undefined', 'this']),
+  // `super` names the base class as `this` names the object, so both look alike.
+  constants: new Set(['true', 'false', 'null', 'undefined', 'this', 'super']),
 };
 
 const camelCase = (name: string): string =>
