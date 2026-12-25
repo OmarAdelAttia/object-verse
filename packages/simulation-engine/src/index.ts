@@ -18,3 +18,7 @@ export * from './vehicles.ts';
 export * from './vehicle-code.ts';
 export * from './vehicle-narration.ts';
 export * from './tickets.ts';
+export * from './payments.ts';
+export * from './payment-code.ts';
+export * from './payment-narration.ts';
+export * from './media.ts';

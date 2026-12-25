@@ -45,6 +45,8 @@ export const typescriptAdapter: LanguageAdapter = {
       // JavaScript has no statement that destroys an object, so none is invented here.
       case 'forget':
         return `// ${name} is not used from here on`;
+      case 'function':
+        return `${name}(${[...statement.objects.map(camelCase), list(statement.values)].filter(Boolean).join(', ')});`;
     }
   },
   tokenize: (line) => tokenizeLine(line, grammar),

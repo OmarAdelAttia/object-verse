@@ -49,6 +49,8 @@ export const pythonAdapter: LanguageAdapter = {
       }
       case 'forget':
         return `del ${name}`;
+      case 'function':
+        return `${name}(${[...statement.objects.map(snakeCase), list(statement.values)].filter(Boolean).join(', ')})`;
     }
   },
   tokenize: (line) => tokenizeLine(line, grammar),

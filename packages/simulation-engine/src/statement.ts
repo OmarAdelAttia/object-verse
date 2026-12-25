@@ -38,7 +38,17 @@ export type Statement =
       readonly isReadOnly?: true;
     }
   /** The program gives up its name for an object. */
-  | { readonly kind: 'forget'; readonly name: string };
+  | { readonly kind: 'forget'; readonly name: string }
+  /**
+   * Calls a function of the program, such as `checkout(card, 18)`. Its arguments are objects of the
+   * program, given by their names, followed by values.
+   */
+  | {
+      readonly kind: 'function';
+      readonly name: string;
+      readonly objects: readonly string[];
+      readonly values: readonly Literal[];
+    };
 
 /** What a program does in one step of a recording. */
 export interface ExecutedCode {

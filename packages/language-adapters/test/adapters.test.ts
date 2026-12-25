@@ -93,6 +93,27 @@ describe('assignments', () => {
   });
 });
 
+describe('calls of a function of the program', () => {
+  it('hand over objects by name, then values', () => {
+    const pay = { kind: 'function', name: 'checkout', objects: ['card'], values: [18] } as const;
+    expect(getLanguageAdapter('python').write(pay)).toBe('checkout(card, 18)');
+    expect(getLanguageAdapter('typescript').write(pay)).toBe('checkout(card, 18);');
+  });
+
+  it('follow the naming of each language and may have no values', () => {
+    const show = {
+      kind: 'function',
+      name: 'show-all',
+      objects: ['work-phone'],
+      values: [],
+    } as const;
+    expect(getLanguageAdapter('python').write(show)).toBe('show_all(work_phone)');
+    expect(getLanguageAdapter('typescript').write(show)).toBe('showAll(workPhone);');
+    const nothing = { kind: 'function', name: 'start', objects: [], values: [] } as const;
+    expect(getLanguageAdapter('python').write(nothing)).toBe('start()');
+  });
+});
+
 describe('calls of a method that the object does not offer', () => {
   const call = { kind: 'call', name: 'capsules', method: 'grind', values: [] } as const;
 
