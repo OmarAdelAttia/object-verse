@@ -3,7 +3,9 @@ import type { LanguageAdapter } from './language-adapter.ts';
 import { tokenizeLine, type Grammar } from './tokenizer.ts';
 
 const grammar: Grammar = {
-  comment: /\/\/.*/y,
+  // A line comment, or a block comment up to its end. The view colors one line at a time, so a
+  // block comment that is not closed on its line ends there, and the programs close each on its line.
+  comment: /\/\/.*|\/\*.*?(?:\*\/|$)/y,
   keywords: new Set(
     'catch class const constructor else export for from get if implements import interface let new private readonly return set static throw try while'.split(
       ' ',

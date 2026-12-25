@@ -31,6 +31,22 @@ describe.each(lessons)('the code of %s', (lesson) => {
   const manifest = JSON.parse(read(`${folder}/manifest.json`)) as Manifest;
   const { code } = JSON.parse(read(`lessons/${lesson}/en.json`)) as LessonCode;
 
+  // The code view colors one line at a time, so a comment over several lines would show the words
+  // of its later lines as code.
+  it('opens and closes every block comment of its TypeScript files on one line', () => {
+    const files = readdirSync(resolve(content, folder, 'typescript')).filter((name) =>
+      name.endsWith('.ts'),
+    );
+    expect(files.length).toBeGreaterThan(0);
+    for (const file of files) {
+      read(`${folder}/typescript/${file}`)
+        .split('\n')
+        .forEach((line, index) => {
+          expect(line.split('/*').length, `${file}:${index + 1}`).toBe(line.split('*/').length);
+        });
+    }
+  });
+
   /** Runs every program shown in the lesson and compares what it prints with the printed answer. */
   describe.each(LANGUAGES)('%s programs', (language) => {
     it.each(manifest.programs.map((program) => [program.id, program[language]] as const))(

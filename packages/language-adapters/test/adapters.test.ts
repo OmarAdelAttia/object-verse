@@ -299,6 +299,26 @@ describe('syntax coloring', () => {
     ]);
   });
 
+  it('colors a block comment in TypeScript, also before code on the same line', () => {
+    expect(kinds('typescript', '/** Measures a sample while it waits. */')).toEqual([
+      'comment:/** Measures a sample while it waits. */',
+    ]);
+    expect(kinds('typescript', '/* first */ let x = 1;').slice(0, 2)).toEqual([
+      'comment:/* first */',
+      'keyword:let',
+    ]);
+    expect(kinds('typescript', '/* never closed')).toEqual(['comment:/* never closed']);
+    expect(kinds('typescript', 'const half = "/*" / 2;')).toEqual([
+      'keyword:const',
+      'plain:half',
+      'plain: = ',
+      'string:"/*"',
+      'plain:/',
+      'number:2',
+      'plain:;',
+    ]);
+  });
+
   it('keeps unusual characters intact', () => {
     const line = `x = "don't" / 'a' # ف`;
     const joined = getLanguageAdapter('python')
