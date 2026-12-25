@@ -28,6 +28,13 @@ export interface LessonSimulation<State, Command, Outcome> {
     readonly setup: readonly Command[];
     /** Whether the question can be answered with what is in the workbench now. */
     readonly isReady: (state: State) => boolean;
+    /**
+     * Requests that bring the workbench as the learner left it into the situation of the question,
+     * such as adding the one object that is still missing. When they make the question fit, the
+     * learner keeps what they did. Without them, or when they do not fit, the workbench starts
+     * again from `setup`.
+     */
+    readonly prepare?: (state: State) => readonly Command[];
     /** The event that the question is about. */
     readonly event: Command;
   };
@@ -168,9 +175,15 @@ export function createLessonSession<State, Command, Outcome>(
       revealPrediction: () =>
         change((session) => {
           // The experiment has to show what was asked. If the workbench no longer fits the
-          // question, it starts again from the situation that the question describes.
-          const isReady = prediction.isReady(session.timeline.current.state);
-          const prepared = isReady ? session.timeline : replay(prediction.setup);
+          // question, and the lesson cannot complete it, it starts again from the situation that
+          // the question describes.
+          const fits = ({ current }: Timeline<State, Command, Outcome>) =>
+            prediction.isReady(current.state);
+          const completed = (prediction.prepare?.(session.timeline.current.state) ?? []).reduce(
+            (timeline, command) => timeline.dispatch(command),
+            session.timeline,
+          );
+          const prepared = [session.timeline, completed].find(fits) ?? replay(prediction.setup);
           const timeline = prepared.dispatch(prediction.event);
           const tasks = simulation.tasksAchievedBy(timeline.current);
           return { timeline, tasks, selected: null, predictionRevealed: true };

@@ -112,6 +112,50 @@ describe('the prediction', () => {
   });
 });
 
+describe('completing the workshop for the prediction', () => {
+  // A lesson that adds the missing second car instead of starting again with two new ones.
+  const completing = {
+    ...carSimulation,
+    prediction: {
+      ...carSimulation.prediction,
+      prepare: ({ cars }: { readonly cars: readonly unknown[] }) =>
+        cars.length === 1 ? [build] : [],
+    },
+  };
+  const repaintA: FactoryCommand = { type: 'repaint', carId: 'car-1', color: 'green' };
+
+  function openCompleting(...commands: FactoryCommand[]) {
+    const session = createLessonSession(completing, new MemoryRepository());
+    commands.forEach((command) => session.getState().run(command));
+    return session.getState;
+  }
+
+  it('keeps what the learner did when the added requests make the question fit', () => {
+    const state = openCompleting(build, repaintA);
+    state().revealPrediction();
+    expect(state().timeline.commands).toEqual([build, repaintA, build, startA]);
+    const [a, b] = state().timeline.current.state.cars;
+    expect(a).toMatchObject({ engineOn: true, color: 'green' });
+    expect(b).toMatchObject({ engineOn: false });
+  });
+
+  it('starts again from the setup when the added requests do not make it fit', () => {
+    const state = openCompleting(build, startA);
+    state().revealPrediction();
+    expect(state().timeline.commands).toEqual([build, build, startA]);
+    expect(state().timeline.current.state.cars.map(({ engineOn }) => engineOn)).toEqual([
+      true,
+      false,
+    ]);
+  });
+
+  it('adds nothing when the workshop fits already', () => {
+    const state = openCompleting(build, build);
+    state().revealPrediction();
+    expect(state().timeline.commands).toEqual([build, build, startA]);
+  });
+});
+
 describe('tasks', () => {
   it('remembers what the learner has tried, even after the workshop is cleared', () => {
     const { state, progress } = open(build, build, startA, startA);
