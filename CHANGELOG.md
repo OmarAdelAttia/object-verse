@@ -16,6 +16,7 @@ Built on December 25, 2026, with the lesson _Names and objects_, the first part 
 - In _Developer_ mode the boards are frames on the call stack and the shelf is the heap: `backup = today` binds a second name and copies nothing, `today = Sample()` binds the name to a new object and leaves the old one as it was, and `measure(today)` runs in a frame of its own. The caption says what each language does: Python stops with an `AttributeError` at a name that refers to `None`, TypeScript does not compile such a line, CPython frees most objects that nothing reaches at once, and a JavaScript engine when its collector runs
 - An arrow runs from each label to its jar, also from right to left in Arabic and on a phone, and every label says the same in words
 - Nine terms, where the comparison with labels and jars stops being true, when two names should share one object, seven quiz questions with an explanation for every answer and three interview questions, in English and Arabic
+- In lesson _Object relationships_ the plot and the team stand side by side when the picture is wide enough. Both parts of its new example show the same library: a novel recycled in one part is gone in the other, a library closed in one part is closed in the other, and each button keeps the focus after a press and says so when its whole is gone already
 
 ### For instructors
 
@@ -24,7 +25,7 @@ Built on December 25, 2026, with the lesson _Names and objects_, the first part 
 - Labels on jars as the [analogy](docs/curriculum/analogies.md) of a reference, a small board for a call frame and a jar that no label points to for an unreachable object, and where each stops being true
 - Lesson 8.1 already shows one call with a parameter and an object that nothing reaches, which the plan gives to lessons 8.2 and 8.4, because the visualizer needs both to show what a name is ([curriculum](docs/curriculum/curriculum.md#module-8-memory-and-object-lifecycle))
 - The [manual checklists](docs/accessibility/manual-checklists.md) have a path through the labels and the jars, with rows for NVDA, zoom, reduced movement, high contrast, Arabic and reflow, and the [demo script](docs/demo-script.md) a part of three minutes for the seventh lesson
-- The texts of the other six lessons did not change
+- The texts of the other six lessons did not change, except for the library of lesson 7.1. Its two parts now tell what each button changes, and when its whole is gone already. The [translation review](docs/curriculum/review-translation-ar.md) has one more uncertain point about them, and row 32 of the [manual checklists](docs/accessibility/manual-checklists.md) reads the new sentence
 
 ### For developers
 
@@ -36,6 +37,8 @@ Built on December 25, 2026, with the lesson _Names and objects_, the first part 
 - The journey through the lesson, a keyboard test, automatic accessibility checks of the states that appear after an action, tests of the geometry of the arrows, and the lesson in the budgets
 - Reference pictures of the laboratory on a phone and a desktop, in dark Arabic, in developer mode, a label without a jar, the waiting lab in the colors of the system, the documents, four frames of a label that moves, two of a reading, five of a measurement and two with reduced movement: 143 for each platform. The start page and the roadmap changed, because they name seven open lessons, and so did the two pictures that show one of them behind a dialog or a loading page
 - [Storyboards 25 to 29](docs/animations/storyboards.md#storyboards-of-version-07), and the backlog items B-57 to B-62 for what the lesson found in earlier lessons and left for later
+- A test of the styles compiles every Sass module and refuses a rule inside a container query that styles the container itself, which never applies. It found the stage of lesson 7.1, whose columns are now a layout of their own inside the container
+- The library of lesson 7.1 is one store for both parts, as the documents of lesson 8.1 are, and [storyboard 24](docs/animations/storyboards.md#24-the-same-question-with-a-book-and-a-library) describes it as built. The drivers of the browser tests find the whole stage of lessons 7.1 and 8.1 in one place, so that a change of its layout is repaired once. Fourteen reference pictures of lesson 7.1 changed on each platform
 
 ## 0.6.0 – not published yet
 

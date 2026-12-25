@@ -98,7 +98,7 @@ For a presentation at the university. One person speaks and clicks. Rehearse it 
 | 1:05 | _Predict_: choose an answer, then _Dissolve the team without Sam_ | "Sam left the team, and then the team is dissolved. Is Sam gone? No, all three are still there. The team only held its players." |
 | 1:30 | _Experiment_: _Take the kitchen out_, then _Put the team together_ and _Sam leaves_ | "The house keeps its kitchen. It offers no way to take a room out, and that is what keeps the rooms its own. Sam may leave the team and is still a player." |
 | 1:55 | Choose _Developer_, then _Read the code_ | "The house makes its rooms in its constructor. The team gets players that the program made before it. After `house = None` nothing reaches the house, and only the house reached its rooms, so the language may remove all four. `mia`, `sam` and `lea` still reach the players." |
-| 2:25 | _Try a new example_: _Recycle the novel_, then _Close the library_ | "The same question with a book and a library. The novel takes its pages along, and the books stay when the library closes." |
+| 2:25 | _Try a new example_: _Recycle the novel_, then _Close the library_ | "The same question with a book and a library. The novel takes its pages along, and the atlas stays when the library closes. Both parts show the same library." |
 | 2:45 | Leave the page as it is | "A test gives the same requests to the classes in Python, in TypeScript and to this simulation, and compares the rooms and the players after every step. It also asks both languages whether the house hands out a room. Neither does." |
 
 ## Three more minutes: the seventh lesson

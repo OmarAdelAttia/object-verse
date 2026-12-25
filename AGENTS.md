@@ -100,6 +100,7 @@ Each of these has cost time once.
 | The React Compiler lint calls `timeline.current` a ref inside `useMemo` | Compute it in a function outside the component |
 | Safari does not focus a button that is clicked | Never ask which element has the focus. Use `useContinueAt` |
 | High contrast removes background colors | Draw with borders or system colors, and check the picture `forced-colors`. The plate that the browser paints behind text covers a border close to it, so a letter in a small circle needs a line that fits inside, as `.avatar` in `AssemblyStage.module.scss` has |
+| Columns set inside a container query never appear | A container query cannot style its own container. Query the container and set the columns on an element inside it, as `.layout` in `MemoryStage.module.scss`. `styles.test.ts` refuses such a rule in every module |
 | A measured position is off after a movement | `getBoundingClientRect` includes transforms, and the parts of a stage arrive with `translate`. Measure the layout with `offsetLeft`, `offsetTop`, `offsetWidth` and `offsetHeight`, as `laidOut` in `ArrowLayer.tsx` does |
 | A text of a lesson shows its backticks or stars | Show every sentence of a lesson with `RichText`. Titles, names of steps and buttons stay without marks. `lesson.spec.ts` finds a mark on every page of every lesson |
 | An optional property does not accept `undefined` (`exactOptionalPropertyTypes`) | Leave the property out |
@@ -123,6 +124,7 @@ Each of these has cost time once.
 | Links such as "Lesson" also match longer names | Ask for `exact: true` |
 | Chromium emulates `forced-colors: active` | It only answers the media query and keeps every color. Judge high contrast in Firefox with `browser.display.document_color_use` set to 2, as `forced-colors.spec.ts` does |
 | A picture looks fine at 390 pixels | The accessibility test also tries text twice the usual size on a phone, on every page of every lesson, in _Real life_ and _Developer_. Lay out in `rem`, so that columns stack when the text grows, and write code with `InlineCode`. Look at the result too: a name that breaks every three letters passes the test |
+| A picture of a stage loses its frame after a change of the layout | A test that takes the stage as the parent of a part takes the new inner element instead. Use `stage` of the drivers in `tests/support/app.ts`, and compare the size of a changed picture with the old one |
 | An animation that a step starts needs reference frames | Wait until the first frame exists, then freeze it with `freezeAt` from `visual.spec.ts`, and look at every frame |
 | WebKit reports an error of the security policy after a screenshot | Playwright causes it. Two groups of tests switch the policy off for that reason, all others must not |
 

@@ -4,12 +4,12 @@ How ObjectVerse speaks several languages, and how to add the next one. The reaso
 
 ## State
 
-`pnpm i18n:report` prints this table. It fails if a language that visitors can choose is incomplete.
+`pnpm i18n:report` counts the texts and the lessons behind this table, and it fails if a language that visitors can choose is incomplete. The counts grow with every lesson, so they stay in the report and not here.
 
 | Language | Code | Direction | State | Translation review |
 | --- | --- | --- | --- | --- |
 | English | `en` | Left to right | Available | Original |
-| Arabic | `ar` | Right to left | Available, 235 of 235 interface texts and 1 of 1 lessons | Translated by AI, review by a person pending |
+| Arabic | `ar` | Right to left | Available, with every interface text and every open lesson | Translated by AI, review by a person pending |
 | French, German, Spanish | `fr`, `de`, `es` | Left to right | Planned for phase 2 | – |
 | Japanese, Simplified and Traditional Chinese | `ja`, `zh-CN`, `zh-TW` | Left to right | Planned for phase 2 | – |
 

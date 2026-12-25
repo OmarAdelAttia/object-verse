@@ -513,20 +513,20 @@ The lesson _Object relationships_ asks one question of two wholes: what happens 
 
 | Field |  |
 | --- | --- |
-| Educational objective | The question works for new objects: does the part go with its whole? A book makes its pages, and a library gets its books from outside |
-| Initial state | A library with two books on its shelf, one of them open with its pages |
-| Final state | After _Recycle the book_: the book is gone and its pages with it. After _Close the library_: the library is dashed and holds nothing, and its books stand on their own beside it with the mark _Still here_ |
-| Learner action | Presses one of the two buttons, in the step that applies the idea |
-| State transitions | The two removals of storyboards 21 and 22, with other names. Each is refused when its whole is gone already |
-| Timeline | The beats of storyboards 21 and 22 |
+| Educational objective | The question works for new objects: does the part go with its whole? A book is printed with its pages, and a library collects books that were printed elsewhere |
+| Initial state | The library holds the novel with three pages and the atlas with two. Both parts of the step show this one library |
+| Final state | After _Recycle the novel_: the novel is gone, and its pages with it. After _Close the library_: the library is dashed, holds nothing and has the mark _Closed_, and its books stand on their own below it, each with the mark _Still here_. After both, only the atlas stands there, in both parts |
+| Learner action | Presses _Recycle the novel_ in the first part and _Close the library_ in the second, in either order |
+| State transitions | Recycling removes the novel with its pages. Closing removes the library and leaves its books, and the novel can still be recycled afterwards. A second press finds its whole gone already, changes nothing and says so. The library stays as it is when the learner leaves the step and comes back, until the page is loaded again. _Start the lesson over_ keeps it as well, which B-63 repairs |
+| Timeline | None. The change shows at once, and the marks _Closed_ and _Still here_ carry it. The movement of a whole that goes is shown in storyboards 21 and 22 |
 | Camera direction | Fixed |
-| Easing | The standard curve |
-| Code synchronization | In developer mode the book is `book: Book`, which makes `Page` objects in its constructor, and the library is `library: Library([book, atlas])`, which holds books that the program made before it. The statement of the last action is shown below |
-| Narration or captions | _The book was recycled. Its pages went with it._ / _The library closed. Its books are still there._ |
-| Text equivalent | The sentence below the picture, which also names what is left |
-| Reduced-motion alternative | Fades only |
-| Performance budget | CSS only. Ends by itself after 1.2 s |
-| Frames to record | Covered by storyboards 21 and 22 |
+| Easing | None |
+| Code synchronization | In developer mode the books are `novel: Book` and `atlas: Book`, and the library is `library: Library`. When it closes, its name becomes `library = None` in Python or `library = null` in TypeScript, in place of the mark _Closed_. The buttons read `novel = None` and `library = None`, with `null` in TypeScript. After a press, in both modes, the line of the press stands in the row of its button, with a semicolon in TypeScript |
+| Narration or captions | Each part speaks only of its own button, so a press in one part is not announced in the other. That is why the second part speaks of the atlas alone, which the first part cannot change. The first part: _The novel has three pages, the atlas two._ After the press: _The novel was recycled. Its pages went with it, because nothing else had them._ After a second press, or when the learner comes back: _The novel was recycled already, and its pages went with it. Nothing is left to recycle._ The second part: _The atlas stands in the library, with its two pages._ After the press: _The library closed. The atlas is still there and can go to another library._ After a second press, or when the learner comes back: _The library closed already. The atlas is still there and can go to another library._ |
+| Text equivalent | The sentence below the picture, which screen readers announce, the marks _Closed_ and _Still here_, and the names of the books in the list of each part |
+| Reduced-motion alternative | Nothing moves in any setting |
+| Performance budget | No movement. One store keeps the library for both parts and records nothing |
+| Frames to record | `library.png`: both parts after both presses, on a desktop, so that both show the same library |
 
 ## Storyboards of version 0.7
 

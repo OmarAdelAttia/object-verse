@@ -97,7 +97,7 @@ Building this lesson showed five defects that were there before it. None of them
 
 | Item | Found | Plan |
 | --- | --- | --- |
-| B-57 | Lesson 7.1 has the container query of N1, and the library of its transfer step the instances of N5. Storyboard 24 names a button and two captions that the library does not have | One branch for lesson 7.1, with its pictures on both platforms |
+| B-57 | Lesson 7.1 has the container query of N1, and the library of its transfer step the instances of N5. Storyboard 24 names a button and two captions that the library does not have | **Repaired afterwards** on `fix/relationships-stage-columns`, with its pictures on both platforms: R20 to R22 of the [review of lesson 7.1](phase-2-object-relationships-review.md#found-after-the-review) |
 | B-58 | The coloring of doc comments in TypeScript, N15 | One branch |
 | – | Five lessons showed the marks of some of their texts, N16 | Repaired before this lesson, on `fix/marks-in-lesson-texts` |
 | B-60 | The documentation of Python and cppreference moved two addresses that the sources of lessons 3.1 and 6.1, the claims and the curriculum cite. Both still redirect | At the next check of the sources |

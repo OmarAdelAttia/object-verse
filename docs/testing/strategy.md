@@ -32,6 +32,7 @@ The browsers need to be installed once, with `pnpm exec playwright install`. Por
 | Rules | Vitest in Node | Cars, factory, bank, meter, coffee machines, light switch, vehicles, tickets, payments, media player, timeline, grading, themes, adapters, content | `packages/*/test` |
 | Truth | Vitest with real Python and Node, and the TypeScript compiler | Every program prints exactly the output that the lesson shows. The classes of each lesson in Python and in TypeScript and the simulation give the same results. Every TypeScript program compiles, and a line that the lesson says the compiler refuses is refused | `packages/language-adapters/test`, `content/code-examples/tsconfig.json` |
 | Screens | Testing Library with the whole app | Buttons, texts, focus, errors, saving | `apps/web/test` |
+| Styles | Vitest with Sass and PostCSS | No rule inside a container query styles the container itself, where it would never apply | [`styles.test.ts`](../../apps/web/test/styles.test.ts) |
 | Journeys | Playwright in three browsers | What a student does from start to end | `tests/e2e` |
 | Limits | Playwright in Chromium | Real download sizes, no work while nothing moves | `tests/budget` |
 | Appearance | Playwright screenshots | Layout, colors, focus rings, frames of the storyboards | `tests/visual` |
