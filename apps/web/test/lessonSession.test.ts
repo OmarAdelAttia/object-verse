@@ -5,6 +5,7 @@ import { hasStarted } from '@/domain/lessonSteps.ts';
 import { carSimulation, selectedCar } from '@/features/lessons/classes-and-objects/session.ts';
 import type { ProgressRepository } from '@/services/progressRepository.ts';
 import { createLessonSession } from '@/stores/createLessonSession.ts';
+import { createTransferStore } from '@/stores/createTransferStore.ts';
 
 class MemoryRepository implements ProgressRepository {
   saved: LessonProgress | null;
@@ -255,6 +256,32 @@ describe('saving', () => {
     expect(progress()).toMatchObject({ lastStep: 'experiment', tasks: [], completed: [] });
     expect(selectedCar(state())).toBeUndefined();
     expect(repository.saved?.commands).toEqual([]);
+  });
+});
+
+describe('the store of a new example', () => {
+  const libraryOf = (session: ReturnType<typeof open>['session']) =>
+    createTransferStore<{ isClosed: boolean; close: () => void }>(session, (set) => ({
+      isClosed: false,
+      close: () => set({ isClosed: true }),
+    }));
+
+  it('keeps its state while the learner works, and starts over with the lesson', () => {
+    const { session, state } = open(build);
+    const library = libraryOf(session);
+    library.getState().close();
+    state().run(startA);
+    state().seek(0);
+    state().answerTransfer('two-phones', 'both');
+    state().submitQuiz();
+    state().clear();
+    expect(library.getState().isClosed).toBe(true);
+
+    state().startOver();
+    expect(library.getState().isClosed).toBe(false);
+    // What it can do stays, because the first state brings its actions along.
+    library.getState().close();
+    expect(library.getState().isClosed).toBe(true);
   });
 });
 

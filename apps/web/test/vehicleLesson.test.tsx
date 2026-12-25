@@ -248,6 +248,20 @@ describe('the prediction of the vehicle family', () => {
 });
 
 describe('the tickets of a bus company', () => {
+  it('start over with the lesson, at the first fare', async () => {
+    const { user, startOver } = await openStep('transfer');
+    const fares = () => screen.getByRole('group', { name: 'Fare in Ticket' });
+    await user.click(within(fares()).getByRole('button', { name: '12' }));
+    await startOver();
+    expect(within(fares()).getByRole('button', { name: '12' })).toHaveAttribute(
+      'aria-pressed',
+      'false',
+    );
+    expect(
+      screen.getByText('Ticket asks a fare of 10. Change the fare and watch the four prices.'),
+    ).toHaveAttribute('role', 'status');
+  });
+
   it('follow a new fare, and climb two levels for the student ticket', async () => {
     const { user } = await openStep('transfer');
     // The page has other status messages, which are empty while nothing happens.

@@ -297,6 +297,22 @@ describe('the prediction of the checkout', () => {
 });
 
 describe('the media player', () => {
+  it('starts over with the lesson, with three items in both parts', async () => {
+    const { user, startOver } = await openStep('transfer');
+    await user.click(screen.getByRole('button', { name: 'Add a radio station' }));
+    await startOver();
+    for (const group of screen.getAllByRole('group', { name: 'Play' })) {
+      expect(
+        within(group)
+          .getAllByRole('button')
+          .map(({ textContent }) => textContent),
+      ).toEqual(['Song', 'Film', 'Podcast']);
+    }
+    expect(
+      screen.getByText('The player has three items. Add a radio station and play it.'),
+    ).toHaveAttribute('role', 'status');
+  });
+
   /** The page has other status messages, which are empty while nothing happens. */
   const sentences = () =>
     screen

@@ -7,12 +7,17 @@ import { ProgramView } from '../ProgramView.tsx';
 import { useLesson, useSession } from '../lessonContext.ts';
 import styles from './Steps.module.scss';
 
-/** The same idea on new ground. The rule appears once every part has an answer. */
+/**
+ * The same idea on new ground. The rule appears once every part has an answer. A learner who starts
+ * the lesson over finds the pictures as at first: a new round mounts them again, which forgets what
+ * they keep for themselves, and the stores of the new example start over with the session.
+ */
 export function TransferStep({ lesson: { transfer } }: Pick<LessonData, 'lesson'>) {
   const { t } = useTranslation();
   const { session, TransferPicture } = useLesson();
   const { answerTransfer } = session.getState();
   const answers = useSession(({ progress }) => progress.transfer);
+  const round = useSession(({ progress }) => progress.round);
   const isComplete = transfer.parts.every(({ id }) => answers[id]);
 
   return (
@@ -27,7 +32,7 @@ export function TransferStep({ lesson: { transfer } }: Pick<LessonData, 'lesson'
                 <RichText>{part.intro}</RichText>
               </p>
             )}
-            <TransferPicture part={part.id} answer={answer} />
+            <TransferPicture key={round} part={part.id} answer={answer} />
             <AnswerChoices
               question={part}
               selected={answer}

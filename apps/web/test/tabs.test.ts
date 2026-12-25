@@ -5,6 +5,7 @@ import { carSimulation } from '@/features/lessons/classes-and-objects/session.ts
 import { LocalProgressRepository } from '@/services/progressRepository.ts';
 import { JsonStorage } from '@/services/storage.ts';
 import { createLessonSession } from '@/stores/createLessonSession.ts';
+import { createTransferStore } from '@/stores/createTransferStore.ts';
 import { PREFERENCES_KEY, usePreferences } from '@/stores/preferences.ts';
 
 const build: FactoryCommand = { type: 'manufacture' };
@@ -18,8 +19,10 @@ class TwoTabs {
   readonly #news: { key: string; value: string }[] = [];
   writes = 0;
 
-  readonly one = this.#open(0);
-  readonly other = this.#open(1);
+  /** The session of each tab, for stores that follow it. */
+  readonly sessions = [this.#open(0), this.#open(1)] as const;
+  readonly one = this.sessions[0].getState;
+  readonly other = this.sessions[1].getState;
 
   #open(tab: 0 | 1) {
     const values = this.#tabs[tab];
@@ -32,7 +35,7 @@ class TwoTabs {
       },
     };
     const repository = new LocalProgressRepository(new JsonStorage(store));
-    return createLessonSession(carSimulation, repository).getState;
+    return createLessonSession(carSimulation, repository);
   }
 
   /** Delivers all news, including the answers to them. Both tabs then see the last value. */
@@ -106,6 +109,20 @@ describe('a lesson in two tabs', () => {
     }
   });
 
+  it('starts the new example over when the other tab starts the lesson over', () => {
+    const { other, sessions, ...tabs } = open();
+    const library = createTransferStore<{ isClosed: boolean; close: () => void }>(
+      sessions[0],
+      (set) => ({ isClosed: false, close: () => set({ isClosed: true }) }),
+    );
+    library.getState().close();
+    other().startOver();
+    // This tab has not heard of it yet.
+    expect(library.getState().isClosed).toBe(true);
+    tabs.settle();
+    expect(library.getState().isClosed).toBe(false);
+  });
+
   it('falls silent once both know the same', () => {
     const tabs = new TwoTabs();
     tabs.one().run(build);
@@ -120,7 +137,12 @@ describe('a lesson in two tabs', () => {
 
   function open() {
     const tabs = new TwoTabs();
-    return { one: tabs.one, other: tabs.other, settle: () => tabs.settle() };
+    return {
+      one: tabs.one,
+      other: tabs.other,
+      sessions: tabs.sessions,
+      settle: () => tabs.settle(),
+    };
   }
 });
 

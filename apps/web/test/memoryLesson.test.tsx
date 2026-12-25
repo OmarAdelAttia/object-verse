@@ -303,6 +303,22 @@ describe('the documents of the transfer step', () => {
   const sentence = (section: HTMLElement, text: string) =>
     expect(within(section).getByText(text)).toHaveAttribute('role', 'status');
 
+  it('starts over with the lesson, with the mistake and without a copy', async () => {
+    const { user, startOver } = await openStep('transfer');
+    await user.click(screen.getByRole('button', { name: 'Correct the spelling through the link' }));
+    await user.click(screen.getByRole('button', { name: 'Make a copy and change it' }));
+    await startOver();
+    sentence(
+      part('A link to the document'),
+      'Your link leads to the shared document. Its text has a spelling mistake.',
+    );
+    sentence(
+      part('A copy of the document'),
+      'Your link leads to the shared document. You have no copy of your own yet.',
+    );
+    expect(within(part('A copy of the document')).getByText('Helo')).toBeInTheDocument();
+  });
+
   it('corrects the shared document through the link, and keeps the copy apart', async () => {
     const { user } = await openStep('transfer');
     const link = part('A link to the document');

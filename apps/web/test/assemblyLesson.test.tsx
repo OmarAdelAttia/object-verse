@@ -211,6 +211,18 @@ describe('the library of the transfer step', () => {
     );
   });
 
+  it('starts over with the lesson, with the novel and an open library', async () => {
+    const { press, startOver } = await openStep('transfer');
+    await press('Recycle the novel', 'Close the library');
+    await startOver();
+    sentence(lab('Pages of a book'), 'The novel has three pages, the atlas two.');
+    sentence(lab('Books of a library'), 'The atlas stands in the library, with its two pages.');
+    for (const title of ['Pages of a book', 'Books of a library']) {
+      expect(within(lab(title)).getByText('The novel')).toBeInTheDocument();
+      expect(within(lab(title)).queryByText('Closed')).toBeNull();
+    }
+  });
+
   it('lets the novel go with its pages after the library closed', async () => {
     const { press } = await openStep('transfer');
     const pages = lab('Pages of a book');

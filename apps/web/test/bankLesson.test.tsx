@@ -213,6 +213,15 @@ describe('the quiz of the bank', () => {
 });
 
 describe('the meter', () => {
+  it('starts over with the lesson, with the rule holding in both meters', async () => {
+    const { user, startOver } = await openStep('transfer');
+    const [weakSpot] = screen.getAllByRole('group', { name: 'Buttons of the meter' });
+    await user.click(within(weakSpot!).getByRole('button', { name: 'Set credit to 100' }));
+    expect(screen.getAllByText('The rule holds: 20 = 20 − 0')).toHaveLength(1);
+    await startOver();
+    expect(screen.getAllByText('The rule holds: 20 = 20 − 0')).toHaveLength(2);
+  });
+
   it('breaks its rule with set credit, and keeps it once set credit is gone', async () => {
     const { user } = await openStep('transfer');
     const [weakSpot, repair] = screen.getAllByRole('group', { name: 'Buttons of the meter' });

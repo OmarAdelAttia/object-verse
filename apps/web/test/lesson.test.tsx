@@ -406,6 +406,15 @@ describe('reading the code', () => {
 });
 
 describe('the new example', () => {
+  it('starts over with the lesson, without an answer and without ringing', async () => {
+    const { user, startOver } = await openStep('transfer');
+    await user.click(screen.getAllByRole('radio', { name: 'Both phones' })[0]!);
+    expect(screen.getAllByText('Ringing')).toHaveLength(1);
+    await startOver();
+    expect(screen.queryByText('Ringing')).not.toBeInTheDocument();
+    expect(screen.getAllByRole('radio', { name: 'Both phones' })[0]).not.toBeChecked();
+  });
+
   it('lets one of two phones ring, and one phone with two names', async () => {
     const { user } = await openStep('transfer');
     expect(screen.queryByText('Ringing')).not.toBeInTheDocument();

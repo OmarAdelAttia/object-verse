@@ -38,5 +38,10 @@ export async function renderApp(address: string) {
   );
   const follow = (link: string) =>
     arriveAfter(() => user.click(screen.getByRole('link', { name: link })));
-  return { router, user, follow };
+  /** Starts the open lesson over, with its button and the confirmation. */
+  const startOver = async () => {
+    await user.click(screen.getByRole('button', { name: 'Start the lesson over' }));
+    await user.click(screen.getByRole('button', { name: 'Clear and start over' }));
+  };
+  return { router, user, follow, startOver };
 }

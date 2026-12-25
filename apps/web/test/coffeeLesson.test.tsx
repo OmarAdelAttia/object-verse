@@ -224,6 +224,19 @@ describe('the prediction of the coffee machines', () => {
 });
 
 describe('the light switch', () => {
+  it('starts over with the lesson, and keeps the housing of the machines', async () => {
+    useHousing.setState({ isTransparent: true });
+    const { user, startOver } = await openStep('transfer');
+    const switches = () => screen.getAllByRole('button', { name: 'Switch' });
+    await user.click(switches()[0]!);
+    expect(switches()[0]).toHaveAttribute('aria-pressed', 'true');
+    await startOver();
+    for (const each of switches()) expect(each).toHaveAttribute('aria-pressed', 'false');
+    expect(screen.getAllByText('The light is off.')).toHaveLength(2);
+    // Like the language of the code, the housing is a choice of the view.
+    expect(useHousing.getState().isTransparent).toBe(true);
+  });
+
   it('keeps working with another bulb, until a bulb breaks its promise', async () => {
     const { user } = await openStep('transfer');
     const [swap, promise] = screen.getAllByRole('group', { name: 'Bulb in the lamp' });
