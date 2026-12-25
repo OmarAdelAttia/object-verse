@@ -1,0 +1,93 @@
+{
+  "class": {
+    "python": "python/sample.py",
+    "typescript": "typescript/sample.ts"
+  },
+  "programs": [
+    {
+      "id": "lab",
+      "python": {
+        "file": "python/lab.py",
+        "output": [
+          "[12]",
+          "[] [12]",
+          "[7]"
+        ]
+      },
+      "typescript": {
+        "file": "typescript/lab.ts",
+        "output": [
+          "[ 12 ]",
+          "[] [ 12 ]",
+          "[ 7 ]"
+        ]
+      }
+    },
+    {
+      "id": "documents",
+      "python": {
+        "file": "python/documents.py",
+        "output": [
+          "Hello",
+          "Hello Hi"
+        ]
+      },
+      "typescript": {
+        "file": "typescript/documents.ts",
+        "output": [
+          "Hello",
+          "Hello Hi"
+        ]
+      }
+    },
+    {
+      "id": "backup-wrong",
+      "python": {
+        "file": "python/backup_wrong.py",
+        "output": [
+          "[12, 15]",
+          "True"
+        ]
+      },
+      "typescript": {
+        "file": "typescript/backup-wrong.ts",
+        "output": [
+          "[ 12, 15 ]",
+          "true"
+        ]
+      }
+    },
+    {
+      "id": "backup-right",
+      "python": {
+        "file": "python/backup_right.py",
+        "output": [
+          "[12]",
+          "False"
+        ]
+      },
+      "typescript": {
+        "file": "typescript/backup-right.ts",
+        "output": [
+          "[ 12 ]",
+          "false"
+        ]
+      }
+    },
+    {
+      "id": "quiz-alias",
+      "python": {
+        "file": "python/quiz_alias.py",
+        "output": [
+          "[4]"
+        ]
+      },
+      "typescript": {
+        "file": "typescript/quiz-alias.ts",
+        "output": [
+          "[ 4 ]"
+        ]
+      }
+    }
+  ]
+}

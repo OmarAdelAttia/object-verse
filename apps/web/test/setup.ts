@@ -9,6 +9,8 @@ import { useVehicleSession } from '@/features/lessons/inheritance/session.ts';
 import { useTicketFare } from '@/features/lessons/inheritance/ticketFare.ts';
 import { usePlayer } from '@/features/lessons/polymorphism/player.ts';
 import { usePaymentSession } from '@/features/lessons/polymorphism/session.ts';
+import { useDocuments } from '@/features/lessons/names-and-objects/documents.ts';
+import { useMemorySession } from '@/features/lessons/names-and-objects/session.ts';
 import { useAssemblySession } from '@/features/lessons/object-relationships/session.ts';
 import { usePreferences } from '@/stores/preferences.ts';
 
@@ -33,6 +35,8 @@ beforeEach(() => {
   useTicketFare.setState(useTicketFare.getInitialState(), true);
   usePaymentSession.setState(usePaymentSession.getInitialState(), true);
   useAssemblySession.setState(useAssemblySession.getInitialState(), true);
+  useMemorySession.setState(useMemorySession.getInitialState(), true);
+  useDocuments.setState(useDocuments.getInitialState(), true);
   usePlayer.setState(usePlayer.getInitialState(), true);
   usePreferences.setState(usePreferences.getInitialState(), true);
 });

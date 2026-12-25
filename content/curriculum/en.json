@@ -47,7 +47,8 @@
   },
   "memory-and-lifecycle": {
     "title": "Memory and object lifecycle",
-    "summary": "References, copies and what happens to objects nobody needs."
+    "summary": "References, copies and what happens to objects nobody needs.",
+    "lessons": { "names-and-objects": "Names and objects" }
   },
   "solid": {
     "title": "SOLID principles",

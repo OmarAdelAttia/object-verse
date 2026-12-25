@@ -104,6 +104,11 @@ const LESSONS = [
     link: 'main a[href="/{locale}/learn/object-relationships"]',
     firstStep: 'parts',
   },
+  {
+    name: 'Names and objects',
+    link: 'main a[href="/{locale}/learn/names-and-objects"]',
+    firstStep: 'labels',
+  },
 ];
 
 for (const locale of ['en', 'ar']) {

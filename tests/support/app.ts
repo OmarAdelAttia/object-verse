@@ -17,6 +17,8 @@ import arabicVehicleLesson from '../../content/lessons/inheritance/ar.json' with
 import arabicPaymentLesson from '../../content/lessons/polymorphism/ar.json' with { type: 'json' };
 import arabicAssemblyLesson from '../../content/lessons/object-relationships/ar.json' with { type: 'json' };
 import englishAssemblyLesson from '../../content/lessons/object-relationships/en.json' with { type: 'json' };
+import arabicMemoryLesson from '../../content/lessons/names-and-objects/ar.json' with { type: 'json' };
+import englishMemoryLesson from '../../content/lessons/names-and-objects/en.json' with { type: 'json' };
 import englishCoffeeLesson from '../../content/lessons/abstraction/en.json' with { type: 'json' };
 import englishBankLesson from '../../content/lessons/encapsulation/en.json' with { type: 'json' };
 import englishVehicleLesson from '../../content/lessons/inheritance/en.json' with { type: 'json' };
@@ -30,6 +32,7 @@ export const COFFEE_LESSON = 'learn/abstraction';
 export const VEHICLE_LESSON = 'learn/inheritance';
 export const PAYMENT_LESSON = 'learn/polymorphism';
 export const ASSEMBLY_LESSON = 'learn/object-relationships';
+export const MEMORY_LESSON = 'learn/names-and-objects';
 
 const lessons = resolve(import.meta.dirname, '../../content/lessons');
 
@@ -113,6 +116,7 @@ interface Fixtures {
   readonly vehicles: VehicleDriver;
   readonly payments: PaymentDriver;
   readonly assembly: AssemblyDriver;
+  readonly memory: MemoryDriver;
 }
 
 export const test = base.extend<Fixtures>({
@@ -152,6 +156,9 @@ export const test = base.extend<Fixtures>({
   },
   assembly: async ({ page }, use) => {
     await use(new AssemblyDriver(page));
+  },
+  memory: async ({ page }, use) => {
+    await use(new MemoryDriver(page));
   },
 });
 
@@ -362,5 +369,28 @@ export class AssemblyDriver extends LessonDriver {
    */
   part(name: string): Locator {
     return this.workshop.getByRole('group', { name, exact: true }).first();
+  }
+}
+
+const MEMORY_TEXTS = {
+  en: { workbench: englishMemoryLesson.workbench.title },
+  ar: { workbench: arabicMemoryLesson.workbench.title },
+};
+
+/** Speaks the language of the research laboratory: labels on boards that point to jars on a shelf. */
+export class MemoryDriver extends LessonDriver {
+  constructor(page: Page, locale: keyof typeof MEMORY_TEXTS = 'en') {
+    super(page, MEMORY_LESSON, MEMORY_TEXTS[locale].workbench);
+  }
+
+  /** A board, the shelf or a jar, by the name that the picture gives it. */
+  part(name: string): Locator {
+    return this.workshop.getByRole('group', { name, exact: true });
+  }
+
+  /** Presses buttons of one label, which are the same for each label: `Today`, or `today` in code. */
+  async through(label: string, ...buttons: readonly string[]): Promise<void> {
+    const group = this.workshop.getByRole('group', { name: label, exact: true });
+    for (const name of buttons) await group.getByRole('button', { name, exact: true }).click();
   }
 }

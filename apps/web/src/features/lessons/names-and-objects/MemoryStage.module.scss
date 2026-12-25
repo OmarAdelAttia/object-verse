@@ -1,0 +1,391 @@
+@use '../../../styles/beats' as *;
+
+/// A change plays in beats: at 0 the request starts, at 1 a moved arrow is drawn or a reading
+/// arrives, at 2 a jar that nothing reaches any more fades, and at 3 an empty shelf says so.
+/// Everything ends after about a second.
+
+// The arrows are measured inside the stage, so it is their positioned parent. A container query
+// cannot style its own container, so the columns are a grid of their own inside it.
+.stage {
+  container: memory / inline-size;
+  position: relative;
+  padding: var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-stage-wall);
+}
+
+.layout {
+  display: grid;
+  gap: var(--space-4);
+
+  // One above the other, the arrows run along the end of the line, in this space.
+  padding-inline-end: 2.25rem;
+}
+
+// Side by side when both fit, with room between them for the arrows. In `rem`, so that the columns
+// stack when the text grows.
+@container memory (inline-size >= 32rem) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+    column-gap: 3.5rem;
+    padding-inline-end: 0;
+  }
+}
+
+.stack,
+.heap {
+  display: grid;
+  gap: var(--space-2);
+  min-inline-size: 0;
+}
+
+.columnName {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+}
+
+// The newest board lies on top. A board that just went keeps its row above the board of the
+// program for its exit, so that nothing moves until the next step.
+.frames {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.board {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-2);
+  border: 2px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+
+  &[data-kind='measure'] {
+    border-color: var(--color-primary);
+  }
+
+  &[data-refused] {
+    border-color: var(--color-warning);
+  }
+}
+
+.boardName {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-2);
+  margin: 0;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+}
+
+.mark {
+  display: inline-flex;
+  padding: 0 var(--space-2);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-full);
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+}
+
+.labels,
+.jars,
+.readings {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.labels {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-2);
+  padding: var(--space-1) var(--space-2);
+  border: 1.5px solid var(--color-primary);
+  border-radius: var(--radius-sm);
+  background: var(--color-primary-soft);
+
+  &[data-empty] {
+    border-style: dashed;
+    border-color: var(--color-border-strong);
+    background: var(--color-surface-sunken);
+  }
+
+  &[data-refused] {
+    border-color: var(--color-warning);
+    background: var(--color-warning-soft);
+  }
+
+  &[data-sees] {
+    border-color: var(--color-success);
+    background: var(--color-success-soft);
+  }
+}
+
+.labelName {
+  font-weight: var(--weight-semibold);
+}
+
+.target {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.pointer {
+  flex: none;
+
+  :global([dir='rtl']) & {
+    scale: -1 1;
+  }
+}
+
+// One jar below the other, each facing the boards, so that no arrow crosses a jar.
+.jars {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-4);
+
+  // Room for the lids.
+  padding-block-start: var(--space-2);
+}
+
+.place {
+  display: grid;
+  inline-size: 100%;
+}
+
+.jar {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: var(--space-1);
+  inline-size: min(100%, 13rem);
+  min-block-size: 4.5rem;
+  padding: var(--space-2);
+  border: 2px solid var(--color-border-strong);
+  border-radius: var(--radius-sm) var(--radius-sm) var(--radius-lg) var(--radius-lg);
+  background: var(--color-surface);
+
+  // The lid.
+  &::before {
+    position: absolute;
+    inset-block-start: calc(-0.45rem - 2px);
+    inset-inline: 18%;
+    block-size: 0.45rem;
+    border: 2px solid var(--color-border-strong);
+    border-block-end: none;
+    border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+    background: var(--color-surface-sunken);
+    content: '';
+  }
+}
+
+.jarName {
+  margin: 0;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+
+  code {
+    color: var(--color-text-muted);
+    font-weight: var(--weight-medium);
+  }
+}
+
+.readings {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+
+.reading {
+  padding: 0 var(--space-2);
+  border: 1px solid var(--color-primary);
+  border-radius: var(--radius-full);
+  background: var(--color-primary-soft);
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--weight-semibold);
+}
+
+.readingsCode {
+  font-size: var(--text-sm);
+  overflow-wrap: anywhere;
+}
+
+.noReadings {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+}
+
+.empty {
+  justify-self: start;
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  border: 1.5px dashed var(--color-border-strong);
+  border-radius: var(--radius-md);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+// A jar or a board that just went, drawn once more for its exit, as wide as it was. Without movement
+// it is not drawn.
+.leaving {
+  display: none;
+  position: relative;
+  inline-size: 100%;
+  pointer-events: none;
+}
+
+.unreachable {
+  position: absolute;
+  inset-block-start: calc(-1 * var(--space-3));
+  inset-inline-start: var(--space-2);
+
+  // Within the jar, whose lid it hangs on.
+  max-inline-size: calc(min(100%, 13rem) - 2 * var(--space-2));
+  padding: 0 var(--space-2);
+  border: 1px solid var(--color-danger);
+  border-radius: var(--radius-full);
+  background: var(--color-danger-soft);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+}
+
+:global([data-motion='full']),
+:global([data-motion='reduced']) {
+  .leaving {
+    display: grid;
+    animation: vanish 0.3s var(--ease-standard) 2 * $beat forwards;
+
+    // Solid for one beat, then dashed: nothing reaches it any more. The lid keeps its line.
+    .jar,
+    .board {
+      border-style: dashed;
+      animation: solid 1 * $beat;
+    }
+  }
+
+  .unreachable {
+    animation: appear 0.2s var(--ease-standard) 1 * $beat backwards;
+  }
+
+  .empty[data-after-exit] {
+    animation: appear 0.3s var(--ease-standard) 3 * $beat backwards;
+  }
+
+  .jar[data-new],
+  .board[data-new] {
+    animation: appear 0.3s var(--ease-standard) backwards;
+  }
+
+  .jar [data-added] {
+    animation: appear 0.25s var(--ease-standard) at(reading) backwards;
+  }
+
+  .label[data-sees] {
+    animation: noticed 0.3s var(--ease-standard) at(reading, 0.5) backwards;
+  }
+}
+
+:global([data-motion='full']) {
+  .jar[data-new] {
+    animation: arrive 0.3s var(--ease-standard) backwards;
+  }
+
+  .board[data-new] {
+    animation: layOn 0.3s var(--ease-standard) backwards;
+  }
+
+  .label[data-refused],
+  .board[data-refused] {
+    animation: shake 0.3s var(--ease-standard);
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes vanish {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes solid {
+  from,
+  to {
+    border-style: solid;
+  }
+}
+
+@keyframes noticed {
+  from {
+    border-color: var(--color-primary);
+    background: var(--color-primary-soft);
+  }
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    translate: 0 -0.5rem;
+  }
+}
+
+// A new board is laid on top of the stack.
+@keyframes layOn {
+  from {
+    opacity: 0;
+    translate: 0 -0.75rem;
+  }
+}
+
+@keyframes shake {
+  25% {
+    translate: -3px 0;
+  }
+
+  75% {
+    translate: 3px 0;
+  }
+}
+
+@media (forced-colors: active) {
+  .board,
+  .board[data-kind='measure'],
+  .board[data-refused],
+  .label,
+  .label[data-refused],
+  .label[data-sees],
+  .jar,
+  .jar::before,
+  .reading,
+  .unreachable {
+    border-color: CanvasText;
+  }
+
+  // The colors of the system have no amber and no green, so what a step is about gets the mark
+  // that it gets in the other lessons: the label or board that refused, the labels that noticed.
+  .board[data-refused],
+  .label[data-refused],
+  .label[data-sees] {
+    outline: 2px solid Highlight;
+  }
+}

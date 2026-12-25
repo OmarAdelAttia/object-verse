@@ -1,0 +1,589 @@
+{
+  "schemaVersion": 2,
+  "id": "names-and-objects",
+  "locale": "en",
+  "review": {
+    "content": "draft",
+    "translation": "original"
+  },
+  "title": "Names and objects",
+  "question": "When a sample gets a second label, how many samples are there?",
+  "summary": "Hang labels on jars in a research laboratory, give one jar a second label, move and unhook labels, and watch a measurement bring a label of its own for as long as it runs.",
+  "minutes": 20,
+  "objectives": [
+    "Explain that a variable is a name that refers to an object, and that assigning one name to another copies no object.",
+    "Predict what a second name shows after a change made through the first, and tell a second name from a copy.",
+    "Describe how a call gets a frame of its own with the names of its parameters, and what is left of the frame when the call returns.",
+    "Use the model of a call stack and a heap to tell which objects a program can still reach, and say where the model stops being exact."
+  ],
+  "prerequisites": [
+    "Real life view: none. The lesson Classes and objects helps.",
+    "Developer view: classes, objects and methods, as in the lesson Classes and objects. Object relationships introduces unreachable objects, which this lesson takes further."
+  ],
+  "steps": {
+    "labels": {
+      "navLabel": "Labels and jars",
+      "title": "One jar, two labels",
+      "realLife": [
+        "In this laboratory, nobody writes on a jar. The samples stand in jars on a shelf, and the labels hang on a board. Each label points to one jar, or to none.",
+        "Under **Today**, press **New sample**. Then, under **Backup**, press **Same jar as Today**. Count the jars on the shelf."
+      ],
+      "developer": [
+        "A variable is a name that refers to an object. `today = Sample()` makes a new `Sample` and binds the name `today` to it. `backup = today` binds a second name to the same object, and makes no second sample.",
+        "Run `today = Sample()`, `today = new Sample();` in TypeScript, and then `backup = today`. Count the `Sample` objects."
+      ],
+      "tasks": [
+        {
+          "id": "new-sample",
+          "label": "Hang a label on a new sample"
+        },
+        {
+          "id": "second-label",
+          "label": "Hang a second label on the same jar"
+        }
+      ]
+    },
+    "predict": {
+      "navLabel": "Predict",
+      "title": "Make a prediction",
+      "realLife": [
+        "The button below makes sure that Today and Backup point to the same jar, and then adds the reading 12 through Today.",
+        "Decide before you press it: what does Backup show afterwards?"
+      ],
+      "developer": [
+        "The button below runs whatever is missing of `today = Sample()` and `backup = today`, and then `today.add(12)`.",
+        "Decide before you press it: what is in `backup.readings` afterwards?"
+      ]
+    },
+    "move": {
+      "navLabel": "Move a label",
+      "title": "Move a label, keep the jar",
+      "realLife": [
+        "Add a reading through Backup, and look at Today: both show it, because they point to the same jar.",
+        "Now press **New sample** under Today. Today moves to a new, empty jar. Backup still points to the first jar, with all its readings."
+      ],
+      "developer": [
+        "`backup.add(9)` changes the object that `backup` refers to. Through `today`, the same object shows the new reading.",
+        "`today = Sample()` binds `today` to a new object. An assignment rebinds a name and leaves the object that the name referred to before as it was: `backup` still refers to it."
+      ],
+      "tasks": [
+        {
+          "id": "add-reading",
+          "label": "Add a reading through one label"
+        },
+        {
+          "id": "move-label",
+          "label": "Move a label to a new sample"
+        }
+      ]
+    },
+    "experiment": {
+      "navLabel": "Experiment",
+      "title": "A jar that nobody can find, a label for a while",
+      "realLife": [
+        "Unhook a label from its jar. If no other label points to that jar, nobody can ever find it again, and the jar may be cleared away.",
+        "Then press **Measure it** under a label. The measurement brings a small board of its own, with the label Sample on the same jar. Press **Finish the measurement**, and its board is gone again."
+      ],
+      "developer": [
+        "`backup = None`, `backup = null;` in TypeScript, lets `backup` refer to no sample. A `Sample` that no name reaches any more is unreachable, and the language may free it. CPython frees most such objects at once, and the picture does the same.",
+        "`measure(today)` calls a function. The call gets a frame of its own, in which the parameter `sample` refers to the same object as `today`. When `measure` returns, its frame and the name `sample` are gone, and the reading that it added stays in the object."
+      ],
+      "tasks": [
+        {
+          "id": "drop-label",
+          "label": "Unhook a label from its jar"
+        },
+        {
+          "id": "measure",
+          "label": "Measure a sample"
+        }
+      ]
+    },
+    "concepts": {
+      "navLabel": "Name the ideas",
+      "title": "Give the ideas their names",
+      "realLife": [
+        "You have already used every idea on this page. Here are the words programmers have for them."
+      ],
+      "developer": [
+        "Each term has a plain explanation, a formal definition and the place where it appears in this lesson."
+      ]
+    },
+    "code": {
+      "navLabel": "Read the code",
+      "title": "The same idea in code",
+      "realLife": [
+        "Here are the jar and the measurement, written for a computer. You do not have to memorize anything. Hang, move and unhook labels, and see which lines light up."
+      ],
+      "developer": [
+        "`Sample` keeps a list of readings of its own, and `add` appends to it. `measure` is a function outside the class: its parameter `sample` is one more name for the object that the caller passes.",
+        "Watch the marked part: a new sample marks the constructor, a reading marks `add`, and a measurement marks `measure`. Moving and unhooking a label mark nothing, because they only bind a name and run no method."
+      ]
+    },
+    "replay": {
+      "navLabel": "Replay it",
+      "title": "Go back in time",
+      "realLife": [
+        "Everything you did was recorded. Press **Play** to watch it again, or move one step at a time.",
+        "Stop at the moment a label moved to a new jar. Which jar did the other label point to, before and after?"
+      ],
+      "developer": [
+        "The timeline keeps the complete state after every step. Moving through it does not undo or repeat anything. It only chooses which recorded state to show.",
+        "Compare the state before and after `today = Sample()`. Which object does `backup` refer to in both?"
+      ],
+      "tasks": [
+        {
+          "id": "step-back",
+          "label": "Go back at least one step"
+        },
+        {
+          "id": "step-forward",
+          "label": "Move forward again"
+        }
+      ]
+    },
+    "transfer": {
+      "navLabel": "Try a new example",
+      "title": "The same idea with a shared document",
+      "realLife": [
+        "A colleague shares a document with you. You can open it through a link, or make a copy of your own.",
+        "Correct a word through the link, and then change your copy. Who sees which change?"
+      ],
+      "developer": [
+        "`link = shared` is a second name for one `Document`. `own = Document(shared.text)` makes a new object that starts with the same text.",
+        "Change the text through `link` and through `own`, and ask which name shows which text."
+      ]
+    },
+    "quiz": {
+      "navLabel": "Check yourself",
+      "title": "Check yourself",
+      "realLife": [
+        "Seven short questions. Afterwards you get an explanation for every answer, including the ones you did not choose. Repeat it as often as you like."
+      ],
+      "developer": [
+        "Seven short questions, one of them about running code. Afterwards you get an explanation for every answer, including the ones you did not choose."
+      ]
+    }
+  },
+  "workbench": {
+    "title": "Research laboratory",
+    "clear": "Start again with an empty shelf",
+    "emptyProgram": "No label points to a jar yet."
+  },
+  "prediction": {
+    "question": "Today and Backup point to the same jar, and the reading 12 is added through Today. What does Backup show?",
+    "options": [
+      {
+        "id": "as-it-was",
+        "label": "No reading, because Backup has a sample of its own",
+        "feedback": "Backup has no sample of its own. It is a second label on the same jar, so it shows what was added through Today."
+      },
+      {
+        "id": "with-reading",
+        "label": "The reading 12, because both labels point to one jar",
+        "feedback": "You were right. There is only one jar. A reading added through one label is there for every label that points to it."
+      },
+      {
+        "id": "error",
+        "label": "Nothing can be added, because a jar may not have two labels",
+        "feedback": "Any number of labels may point to one jar, as any number of names may refer to one object."
+      }
+    ],
+    "correct": "with-reading",
+    "reveal": "Add the reading through Today"
+  },
+  "concepts": [
+    {
+      "id": "reference",
+      "term": "Reference",
+      "englishTerm": "Reference",
+      "simple": "What connects a name to an object, like the arrow from a label to its jar. A variable holds a reference to an object, not the object itself.",
+      "formal": "Names refer to objects. A variable is simply a name that refers to an object, and assigning one name to another copies no object. In JavaScript, objects are a reference type.",
+      "here": "`today` and `backup` hold references. The picture draws each one as an arrow from a name to a `Sample`.",
+      "mixUp": "A name that cannot be rebound does not make its object unchangeable. `const` in TypeScript fixes the reference, not the object: the sample of a `const` name can still get readings.",
+      "sources": ["python-frames", "python-faq-list", "mdn-compare-objects", "mdn-const"]
+    },
+    {
+      "id": "alias",
+      "term": "Alias",
+      "englishTerm": "Alias",
+      "simple": "A second name for the same object, like a second label on the same jar.",
+      "formal": "Several names, in one scope or in several, are bound to the same object. When the object can change, a change made through one name is visible through every other name.",
+      "here": "After `backup = today`, `backup` is an alias of `today`: `backup.readings` shows the reading added through `today`.",
+      "mixUp": "An alias is not a copy. If a second, independent object is wanted, the program has to make one, as `Sample(today.readings)` does.",
+      "sources": ["python-names-objects", "python-faq-list"]
+    },
+    {
+      "id": "identity",
+      "term": "Identity",
+      "englishTerm": "Identity",
+      "simple": "What makes an object this object and not another, even when both hold the same readings. It never changes while the object exists.",
+      "formal": "Every object has an identity that never changes once it has been created. `x is y` in Python, and `x === y` for objects in TypeScript, is true only if both are the same object.",
+      "here": "`backup is today` is `True` after `backup = today`, and `False` after `backup = Sample(today.readings)`, although both samples hold the same readings.",
+      "mixUp": "Equal readings do not make two samples one. Asking whether two names refer to one object, with `is` or `===`, is a different question from asking whether two values are equal.",
+      "sources": ["python-identity", "python-is", "mdn-strict-equality"]
+    },
+    {
+      "id": "reference-semantics",
+      "term": "Reference semantics",
+      "englishTerm": "Reference semantics",
+      "simple": "Assigning or passing an object hands over a reference to it, so the receiver works with the same object, not with a copy.",
+      "formal": "Assignment binds a name to an object and copies nothing. A function that receives an object works on that object, so if it changes the object, the caller sees the change.",
+      "here": "`measure(today)` passes a reference: `sample` refers to the same object as `today`, so the reading 7 that `measure` adds is still there after it returns.",
+      "mixUp": "Passing a reference is not call by reference. If `measure` bound `sample` to another object, `today` would still refer to the old one: the name of the caller and the name of the parameter are separate names.",
+      "sources": ["python-names-objects", "python-faq-call", "mdn-functions-parameters"]
+    },
+    {
+      "id": "value-semantics",
+      "term": "Value semantics",
+      "englishTerm": "Value semantics",
+      "simple": "Every variable seems to have a value of its own, so changing one never changes another. Numbers behave this way.",
+      "formal": "With value semantics, each name has a value of its own, as if assignment copied it. A value that cannot change behaves this way even when names share it: Python numbers, strings and tuples are immutable objects, and an operation that transforms one returns a new object. In JavaScript, numbers and strings are primitives, immutable values that are not objects.",
+      "here": "The readings 12, 9 and 7 are numbers. Nothing can change the number 12: adding a reading puts one more number into the list, and only the list changes.",
+      "mixUp": "In Python, numbers are objects too, and names share them as they share any object. They only seem to be copied, because no operation can change them: `x = x + 1` binds `x` to a new number.",
+      "sources": ["python-faq-list", "python-faq-numbers", "python-mutable", "mdn-primitive"]
+    },
+    {
+      "id": "pointer",
+      "term": "Pointer",
+      "englishTerm": "Pointer",
+      "simple": "A value that holds the address of an object in memory. In C++, a program can declare pointers and work with them.",
+      "formal": "In C++, a pointer that points to an object represents the address of the first byte in memory occupied by the object. The Python tutorial says that aliases behave like pointers in some respects: passing an object only passes a pointer in the implementation.",
+      "here": "No `Sample` in this lesson shows an address. The picture numbers the objects instead, object #1 and object #2, and those numbers belong to the picture, not to the language.",
+      "mixUp": "An identity is not a promise of an address. `id()` is guaranteed to be unique and constant while the object exists. That it is the address in memory is a detail of CPython, and two objects that do not exist at the same time may have the same `id()`.",
+      "sources": ["cpp-pointer", "python-names-objects", "python-id"]
+    },
+    {
+      "id": "frame",
+      "term": "Frame",
+      "englishTerm": "Frame",
+      "simple": "The workspace of one call. It holds the names of the call, such as its parameters, and it is taken off the stack when the call ends.",
+      "formal": "A code block is executed in an execution frame, and a name bound in a block is a local variable of that block. In JavaScript, an execution context, also known as a stack frame, holds the bindings of the parameters and local variables of a call, and it is popped when the function returns.",
+      "here": "`measure(today)` gets a frame of its own, drawn as a second board on top of the first. In it, `sample` refers to the object that `today` refers to. When `measure` returns, its frame is taken off, and `sample` with it.",
+      "mixUp": "A frame holds names, not objects. When the frame goes, only its names go. An object that a name outside the frame still refers to stays.",
+      "sources": ["python-frames", "mdn-execution-model"]
+    },
+    {
+      "id": "stack-and-heap",
+      "term": "Call stack and heap",
+      "englishTerm": "Call stack and heap",
+      "simple": "A common model of the memory of a program: the call stack holds a frame for every call that is running, the newest on top, and the heap holds the objects.",
+      "formal": "In the model that the JavaScript documentation uses, the heap is a large, mostly unstructured region of memory that fills as objects are created, and the call stack holds the execution contexts, last in, first out. Python keeps all its objects in a private heap, managed by the Python memory manager.",
+      "here": "In the picture, the call stack holds the frame of the program at the bottom, with the frame of `measure` on top of it while it runs. The heap holds every `Sample` that a name can still reach.",
+      "mixUp": "The model does not say where a particular machine keeps each byte. It says what a program can rely on: a frame is taken off the stack when its call returns, and an object stays at least as long as something reaches it.",
+      "sources": ["mdn-execution-model", "python-heap", "python-unreachable"]
+    },
+    {
+      "id": "unreachable-object",
+      "term": "Unreachable object",
+      "englishTerm": "Unreachable object",
+      "simple": "An object that no name and no other object reaches any more. The program can never use it again, so the language may free its memory.",
+      "formal": "Objects are never explicitly destroyed. When they become unreachable, they may be garbage-collected: starting from the roots of the program, the garbage collector finds every object that can still be reached and collects the others.",
+      "here": "After `today = Sample()` and `backup = None`, no name refers to the first sample any more. The picture lets it leave at once, as CPython does with most such objects.",
+      "mixUp": "Unreachable does not mean freed at once. CPython frees most such objects at once, a JavaScript engine when its collector runs, and a program should not depend on the moment.",
+      "sources": ["python-unreachable", "mdn-reachability"]
+    }
+  ],
+  "analogyLimits": {
+    "intro": "Labels and jars are a helpful picture, but they are not the whole truth.",
+    "points": [
+      "You can see which jar a real label points to, and where that jar stands on the shelf. Python and TypeScript promise no place: a program follows a reference to its object, asks whether two references lead to the same object, or moves a name to another object.",
+      "A cleaner in a real laboratory asks whether a sample is still needed. The language only asks whether something still reaches it, and it frees an unreachable object when it chooses: CPython at once for most objects, a JavaScript engine when its collector runs.",
+      "The picture draws the readings inside the jar. In Python, the list of readings is an object of its own that the sample refers to, and each number in it is an object that cannot change. In TypeScript, the numbers are primitive values."
+    ]
+  },
+  "code": {
+    "parts": [
+      {
+        "id": "sample",
+        "label": "The sample",
+        "text": "A sample makes a list of its own for its readings. Even when it is given readings to start with, it copies them into the new list."
+      },
+      {
+        "id": "add",
+        "label": "Adding a reading",
+        "text": "Appends a number to the list of this sample. Every name that refers to the sample sees it."
+      },
+      {
+        "id": "measure",
+        "label": "The measurement",
+        "text": "A function outside the class. While it runs, its parameter `sample` is one more name for the object that the caller passed, and the reading that it adds stays when it returns."
+      }
+    ],
+    "example": {
+      "program": "lab",
+      "intro": "The program gives a sample a second name, moves the first name to a new sample, lets the second name point to nothing and measures. The output below was produced by running this program."
+    },
+    "pitfall": {
+      "title": "A common mistake: a backup that is only a second name",
+      "intro": "This program means to keep a backup of the readings before it adds more. It looks right, but it makes no backup at all.",
+      "wrong": {
+        "program": "backup-wrong",
+        "label": "The backup is a second name"
+      },
+      "right": {
+        "program": "backup-right",
+        "label": "The backup is a new sample"
+      },
+      "explanation": "`backup = today` makes no second sample, so the reading 15 shows up in the backup too, and `is`, `===` in TypeScript, confirms that both names refer to one object. `Sample(today.readings)` makes a new sample with a list of its own, so later readings of `today` stay out of it."
+    }
+  },
+  "whenToUse": {
+    "title": "When should two names share one object?",
+    "gains": [
+      "Every part of the program that holds the object sees the same, current state, and nothing has to be kept in step.",
+      "Passing an object is cheap: only a reference is handed over, however large the object is."
+    ],
+    "costs": [
+      "A change made through one name reaches every other name, also where nobody expected it.",
+      "To know what a name shows, you have to know every other name that refers to the same object."
+    ],
+    "use": [
+      "Several parts of a program have to work on one thing, like one shared document or one account.",
+      "A function is meant to change the object that it is given, as `measure` adds its reading."
+    ],
+    "avoid": [
+      "Do not hand out an object that the receiver must not change. Hand out a copy, or an object that cannot change.",
+      "Do not use assignment to keep a backup or a starting state. Make a new object, as `Sample(today.readings)` does."
+    ]
+  },
+  "transfer": {
+    "parts": [
+      {
+        "id": "link",
+        "title": "A link to the document",
+        "intro": "Correct the spelling through the link.",
+        "question": "You corrected a word through the link. What does your colleague see in the shared document?",
+        "options": [
+          {
+            "id": "corrected",
+            "label": "The corrected word, because the link leads to the same document",
+            "feedback": "Right. A link is a second way to the same document. There is only one document, and it changed."
+          },
+          {
+            "id": "old",
+            "label": "The old word, because you changed only your link",
+            "feedback": "A link has no text of its own. It leads to the document, so the change is in the document itself."
+          },
+          {
+            "id": "both",
+            "label": "Two versions, one for each of you",
+            "feedback": "Nothing was copied. There is still one document, and both of you see it as it is now."
+          }
+        ],
+        "correct": "corrected"
+      },
+      {
+        "id": "copy",
+        "title": "A copy of the document",
+        "intro": "Make a copy of your own, and change it.",
+        "question": "You changed your copy. What does the shared document show?",
+        "options": [
+          {
+            "id": "unchanged",
+            "label": "Its own text, untouched by your change",
+            "feedback": "Right. The copy is a new document. A change to it does not reach the original."
+          },
+          {
+            "id": "changed",
+            "label": "Your change, because the copy came from it",
+            "feedback": "A copy starts with the same text, but it is a document of its own. Changing it leaves the original alone."
+          },
+          {
+            "id": "gone",
+            "label": "Nothing, because the copy replaced it",
+            "feedback": "Making a copy does not touch the original. The two documents exist side by side."
+          }
+        ],
+        "correct": "unchanged"
+      }
+    ],
+    "rule": "A **second name** for an object shows every change made through the first. A **copy** is a new object, and a change to it stays with it.",
+    "program": "documents"
+  },
+  "quiz": [
+    {
+      "id": "alias-change",
+      "concept": "alias",
+      "question": "What does this program print?",
+      "program": "quiz-alias",
+      "options": [
+        {
+          "id": "four",
+          "label": "A list with the reading 4",
+          "feedback": "Correct. `second` is a second name for the sample that `first` refers to, so the reading added through `second` is in it."
+        },
+        {
+          "id": "empty",
+          "label": "An empty list",
+          "feedback": "It would be empty if `second = first` made a copy. It only binds a second name to the same sample."
+        },
+        {
+          "id": "error",
+          "label": "An error, because `second` is not a sample",
+          "feedback": "`second` refers to the sample that `first` refers to, so `second.add(4)` works."
+        }
+      ],
+      "correct": "four"
+    },
+    {
+      "id": "move",
+      "concept": "reference",
+      "question": "After `backup = today`, the program runs `today = Sample()`. Which sample does `backup` refer to?",
+      "options": [
+        {
+          "id": "first",
+          "label": "The first sample, as before",
+          "feedback": "Correct. `today = Sample()` binds only `today` to a new object. It changes neither `backup` nor the first sample."
+        },
+        {
+          "id": "new",
+          "label": "The new sample, because `backup` follows `today`",
+          "feedback": "Names do not follow each other. `backup = today` copied the reference once, and afterwards the two names are independent."
+        },
+        {
+          "id": "none",
+          "label": "None, because the first sample is gone",
+          "feedback": "The first sample is not gone: `backup` still refers to it, so the program can still reach it."
+        }
+      ],
+      "correct": "first"
+    },
+    {
+      "id": "numbers",
+      "concept": "value-semantics",
+      "question": "`x = 12`, then `y = x`, then `x = x + 1`. What is `y` now?",
+      "options": [
+        {
+          "id": "twelve",
+          "label": "12",
+          "feedback": "Correct. `x + 1` is a new number, and only `x` is given it. Nothing can change the number 12, so `y` is still 12."
+        },
+        {
+          "id": "thirteen",
+          "label": "13",
+          "feedback": "That would need the number 12 to change. Numbers cannot change: `x = x + 1` gives `x` a new number, and `y` keeps 12."
+        },
+        {
+          "id": "error",
+          "label": "An error, because two names share one number",
+          "feedback": "Any number of names may refer to one number. Sharing it is safe, because nothing can change it."
+        }
+      ],
+      "correct": "twelve"
+    },
+    {
+      "id": "identity",
+      "concept": "identity",
+      "question": "`backup = Sample(today.readings)` makes a sample with the same readings. What is `backup is today`?",
+      "options": [
+        {
+          "id": "false",
+          "label": "`False`, because they are two objects",
+          "feedback": "Correct. Equal readings do not make one object. `Sample(...)` always makes a new one."
+        },
+        {
+          "id": "true",
+          "label": "`True`, because the readings are the same",
+          "feedback": "`is` asks whether both names refer to one object, not whether the readings are equal. `backup` refers to a new sample."
+        },
+        {
+          "id": "error",
+          "label": "An error, because samples cannot be compared",
+          "feedback": "Any two objects can be compared with `is`, and `===` in TypeScript. Here the answer is `False`."
+        }
+      ],
+      "correct": "false"
+    },
+    {
+      "id": "reachable",
+      "concept": "unreachable-object",
+      "question": "`today` and `backup` refer to one sample. Then the program runs `today = None`. What happens to the sample?",
+      "options": [
+        {
+          "id": "stays",
+          "label": "It stays, because `backup` still refers to it",
+          "feedback": "Correct. An object stays reachable as long as any name, or any other reachable object, refers to it."
+        },
+        {
+          "id": "freed",
+          "label": "It is freed, because `today` let go of it",
+          "feedback": "One name letting go is not enough. `backup` still reaches the sample."
+        },
+        {
+          "id": "copy",
+          "label": "`backup` gets a copy of it",
+          "feedback": "Nothing is copied. `backup` refers to the same sample as before."
+        }
+      ],
+      "correct": "stays"
+    },
+    {
+      "id": "frame",
+      "concept": "frame",
+      "question": "`measure(today)` has returned. What is left of the name `sample`?",
+      "options": [
+        {
+          "id": "gone",
+          "label": "Nothing: it went with the frame of the call",
+          "feedback": "Correct. `sample` was a name of the call. The frame and its names are gone, and the sample stays, because `today` refers to it."
+        },
+        {
+          "id": "stays",
+          "label": "It still refers to the sample",
+          "feedback": "`sample` was a parameter of the call, and nothing in `measure` keeps it after the return. Only `today` refers to the sample now."
+        },
+        {
+          "id": "both-gone",
+          "label": "The name is gone, and the sample with it",
+          "feedback": "Only the name went with the frame. The object was never in the frame, and `today` still reaches it."
+        }
+      ],
+      "correct": "gone"
+    },
+    {
+      "id": "pointer",
+      "concept": "pointer",
+      "question": "In CPython, `id(today)` is the address of the sample in memory. What does the language itself promise about `id()`?",
+      "options": [
+        {
+          "id": "unique",
+          "label": "A number that is unique and constant while the object exists",
+          "feedback": "Correct. That the number is the address is a detail of CPython, and once the object is gone, another object may get the same number."
+        },
+        {
+          "id": "address",
+          "label": "The address of the object, in every Python",
+          "feedback": "That is a detail of CPython, not a promise of the language. The language promises a number that is unique and constant while the object exists."
+        },
+        {
+          "id": "forever",
+          "label": "A number that no other object will ever have",
+          "feedback": "Two objects that do not exist at the same time may have the same `id()`. The number is unique only among the objects that exist."
+        }
+      ],
+      "correct": "unique"
+    }
+  ],
+  "praise": "Every answer is correct. You can tell a second name from a copy, and you know what is left of a call when it returns.",
+  "interview": [
+    {
+      "question": "What happens when you assign one variable to another in Python or JavaScript?",
+      "answer": "For an object, nothing is copied. The second variable is bound to the same object, so a change through either name shows through both. If I need an independent object, I make one, for example with a constructor or a copy method."
+    },
+    {
+      "question": "Does Python pass arguments by value or by reference?",
+      "answer": "Neither, strictly. Python passes by assignment: the parameter is bound to the object that the caller passed. If the function changes that object, the caller sees it. If it binds the parameter to another object, the caller's name does not change, so it is not call by reference."
+    },
+    {
+      "question": "What is the difference between the stack and the heap?",
+      "answer": "In the usual model, the call stack holds a frame for each running call, with its local names, and a frame is taken off when its call returns. The heap holds the objects, which stay at least as long as something reaches them. It is a model: a language promises behavior, not where each byte lives."
+    }
+  ],
+  "recap": [
+    "A variable is a name that refers to an object. Assigning it to another name makes a second name for the same object, not a copy.",
+    "A change made through one name is visible through every name that refers to the same object. To keep a separate state, make a new object.",
+    "A call gets a frame with names of its own. When it returns, the frame is taken off the stack, and the objects that other names reach stay.",
+    "An object that nothing reaches any more may be freed by the language. Numbers and strings cannot change, so it is safe for names to share them."
+  ]
+}

@@ -1,0 +1,61 @@
+@use '../../styles/beats' as *;
+
+/// The layer lies over its container and never takes a click or the focus.
+.layer {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.line {
+  fill: none;
+  stroke: var(--arrow-color, var(--color-primary));
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.head {
+  fill: var(--arrow-color, var(--color-primary));
+}
+
+// A new arrow is drawn from its start in one beat, and its head appears when the line arrives.
+:global([data-motion='full']) .arrow[data-new] {
+  .line {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: draw 0.35s var(--ease-standard) at(arrow) forwards;
+  }
+
+  .head {
+    animation: appear 0.15s linear at(arrow, 1.1) backwards;
+  }
+}
+
+// Without movement, a new arrow only fades in, at the same beat.
+:global([data-motion='reduced']) .arrow[data-new] {
+  animation: appear 0.2s linear at(arrow) backwards;
+}
+
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (forced-colors: active) {
+  .line {
+    stroke: CanvasText;
+  }
+
+  .head {
+    fill: CanvasText;
+  }
+}

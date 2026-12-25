@@ -53,7 +53,7 @@
     "phase": 2,
     "level": "intermediate",
     "requires": ["classes-and-objects"],
-    "lessons": []
+    "lessons": ["names-and-objects"]
   },
   {
     "id": "solid",

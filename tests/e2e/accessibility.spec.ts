@@ -5,6 +5,7 @@ import {
   LESSON,
   LESSON_CHUNK,
   LESSON_GROUPS,
+  MemoryDriver,
   openPage,
   PAGE_GROUPS,
   PaymentDriver,
@@ -290,6 +291,38 @@ test.describe('axe finds no problem', () => {
       expect.soft(await violations(page), 'book and library').toEqual([]);
     });
 
+    test(`in states of the research laboratory that only appear after an action, ${theme}`, async ({
+      page,
+      memory,
+    }) => {
+      await withPreferences(page, { theme, motion: 'off' });
+      await memory.open('experiment');
+      await memory.through('Today', 'Add a reading');
+      await expect(memory.caption).toContainText('there is no sample to work with');
+      expect.soft(await violations(page), 'a refused reading').toEqual([]);
+      await memory.through('Today', 'New sample', 'Add a reading');
+      await memory.through('Backup', 'Same jar as Today', 'Add a reading');
+      expect.soft(await violations(page), 'two labels on one jar').toEqual([]);
+      await memory.through('Today', 'Measure it');
+      await memory.through('Backup', 'Unhook');
+      await expect(memory.caption).toContainText('The lab waits');
+      expect.soft(await violations(page), 'a measurement, and a lab that waits').toEqual([]);
+      await memory.through('Today', 'Finish the measurement', 'New sample');
+      await memory.through('Backup', 'Unhook');
+      await expect(memory.caption).toContainText('It is cleared from the shelf');
+      expect.soft(await violations(page), 'a jar that nobody can find').toEqual([]);
+      await memory.choose('Developer');
+      await page.getByRole('tab', { name: 'Code' }).click();
+      expect.soft(await violations(page), 'developer mode, code').toEqual([]);
+      await page.getByRole('tab', { name: 'State' }).click();
+      expect.soft(await violations(page), 'developer mode, state').toEqual([]);
+      await memory.choose('Real life');
+
+      await memory.open('transfer');
+      await memory.press('Correct the spelling through the link', 'Make a copy and change it');
+      expect.soft(await violations(page), 'link and copy').toEqual([]);
+    });
+
     test(`in states of the checkout that only appear after an action, ${theme}`, async ({
       page,
       payments,
@@ -510,6 +543,54 @@ test.describe('the page adapts', () => {
         expect(await hiddenWidthOf(area)).toBeLessThanOrEqual(1);
         expect.soft(await cutOffContent(page)).toEqual([]);
       });
+    }
+  }
+
+  // A measurement adds a board, and two jars hold readings: the fullest the laboratory gets. The
+  // buttons of each label come in the same order: new, same jar, unhook, reading, measure.
+  const LABELS = {
+    en: { realLife: ['Today', 'Backup'], developer: ['today', 'backup'] },
+    ar: { realLife: ['اليوم', 'احتياط'], developer: ['today', 'backup'] },
+  } as const;
+
+  for (const locale of ['en', 'ar'] as const) {
+    for (const mode of ['realLife', 'developer'] as const) {
+      for (const { width, textSize, label } of [
+        { width: 320, textSize: 'normal', label: '320 pixels' },
+        { width: 390, textSize: 'extra-large', label: 'extra large text on a phone' },
+      ] as const) {
+        test(`to ${label} with a measurement and two jars, ${locale}, ${mode}`, async ({
+          page,
+        }) => {
+          await page.setViewportSize({ width, height: 640 });
+          await withPreferences(page, {
+            motion: 'off',
+            textSize,
+            mode,
+            programmingLanguage: 'typescript',
+          });
+          const memory = new MemoryDriver(page, locale);
+          await memory.open('experiment', locale);
+          const press = (name: 0 | 1, button: number) =>
+            memory.workshop
+              .getByRole('group', { name: LABELS[locale][mode][name], exact: true })
+              .getByRole('button')
+              .nth(button)
+              .click();
+          for (const [name, button] of [
+            [0, 0],
+            [1, 1],
+            [0, 3],
+            [1, 3],
+            [0, 0],
+            [0, 4],
+          ] as const) {
+            await press(name, button);
+          }
+          await expect(memory.caption).toContainText('7');
+          expect.soft(await cutOffContent(page)).toEqual([]);
+        });
+      }
     }
   }
 

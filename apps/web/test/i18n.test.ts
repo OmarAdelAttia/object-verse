@@ -55,6 +55,25 @@ function values(elements: readonly MessageFormatElement[]): string[] {
   return [...new Set(found)].sort();
 }
 
+/**
+ * Keys whose message puts the count of a plural right before a value, as an unquoted `#{jar}` does:
+ * inside a plural, ICU reads `#` as the count, so "object #{jar}" would say "object 12" for the
+ * object 2 of one name. The sign itself is written `'#'`.
+ */
+function countsBeforeValues(elements: readonly MessageFormatElement[]): number {
+  return elements.reduce((found, element, index) => {
+    const isGlued = element.type === TYPE.pound && elements[index + 1]?.type === TYPE.argument;
+    const inside =
+      element.type === TYPE.select || element.type === TYPE.plural
+        ? Object.values(element.options).reduce(
+            (sum, option) => sum + countsBeforeValues(option.value),
+            0,
+          )
+        : 0;
+    return found + (isGlued ? 1 : 0) + inside;
+  }, 0);
+}
+
 describe('dictionaries', () => {
   const english = messagesIn(DEFAULT_LOCALE);
 
@@ -84,6 +103,11 @@ describe('dictionaries', () => {
       for (const [key, message] of own) {
         expect(values(parse(message)), key).toEqual(values(parse(english.get(key) ?? '')));
       }
+    });
+
+    it('never puts the count of a plural right before a value', () => {
+      const glued = [...own].filter(([, message]) => countsBeforeValues(parse(message)) > 0);
+      expect(glued.map(([key]) => key)).toEqual([]);
     });
   });
 

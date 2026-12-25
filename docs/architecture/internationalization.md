@@ -42,6 +42,8 @@ Switching the language keeps the page, the cars, the position in the recording a
 "unaffected": "{count, plural, one {لم تتغيّر السيارة {cars}.} two {لم تتغيّر السيارتان {cars}.} other {لم تتغيّر السيارات {cars}.}}"
 ```
 
+**The sign `#` inside a plural is the count.** ICU replaces it with the number that chose the form, so `object #{jar}` inside a plural would say "object 12" for object 2 when the count is 1. A sign that is meant as a sign is quoted, `object '#'{jar}`. A test in [`i18n.test.ts`](../../apps/web/test/i18n.test.ts) refuses every message that puts an unquoted `#` right before an argument.
+
 **Lists** are joined by the browser (`Intl.ListFormat`): "A, B, and C" in English, "A وB" in Arabic.
 
 **Digits:** Arabic texts use Western digits. The number in a sentence then looks like the same number in the code beside it.
@@ -63,6 +65,7 @@ resources: {
   inheritance: typeof inheritance;
   polymorphism: typeof polymorphism;
   'object-relationships': typeof objectRelationships;
+  'names-and-objects': typeof namesAndObjects;
 };
 ```
 

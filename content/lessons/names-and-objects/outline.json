@@ -1,0 +1,46 @@
+{
+  "id": "names-and-objects",
+  "steps": [
+    {
+      "id": "labels",
+      "kind": "workbench",
+      "tasks": ["new-sample", "second-label"]
+    },
+    {
+      "id": "predict",
+      "kind": "predict"
+    },
+    {
+      "id": "move",
+      "kind": "workbench",
+      "tasks": ["add-reading", "move-label"]
+    },
+    {
+      "id": "experiment",
+      "kind": "workbench",
+      "tasks": ["drop-label", "measure"]
+    },
+    {
+      "id": "concepts",
+      "kind": "concepts"
+    },
+    {
+      "id": "code",
+      "kind": "code"
+    },
+    {
+      "id": "replay",
+      "kind": "replay",
+      "tasks": ["step-back", "step-forward"]
+    },
+    {
+      "id": "transfer",
+      "kind": "transfer",
+      "questions": ["link", "copy"]
+    },
+    {
+      "id": "quiz",
+      "kind": "quiz"
+    }
+  ]
+}

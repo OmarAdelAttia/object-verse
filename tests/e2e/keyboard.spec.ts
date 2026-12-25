@@ -336,3 +336,43 @@ test('the house and the team can be built and removed with the keyboard alone', 
   await expect(joins).toBeFocused();
   expect(await hasVisibleFocus(joins), 'focus on "Sam joins"').toBe(true);
 });
+
+test('labels, a measurement and the documents work with the keyboard alone', async ({
+  page,
+  memory,
+  browserName,
+}) => {
+  const tab = keyFor(browserName);
+  await withPreferences(page, { motion: 'off' });
+  await memory.open('experiment');
+  const today = memory.workshop.getByRole('group', { name: 'Today', exact: true });
+  const button = (name: string) => today.getByRole('button', { name, exact: true });
+
+  // Every label keeps its five buttons, so the focus stays where the learner pressed.
+  await tabTo(page, button('New sample'), tab);
+  expect(await hasVisibleFocus(button('New sample')), 'focus on "New sample"').toBe(true);
+  await page.keyboard.press('Enter');
+  await expect(memory.caption).toContainText('A new sample stands in jar 1');
+  await expect(button('New sample')).toBeFocused();
+
+  // The button that starts the measurement finishes it, in the same place.
+  await tabTo(page, button('Measure it'), tab);
+  await page.keyboard.press('Space');
+  await expect(memory.caption).toContainText('The measurement started');
+  await expect(button('Finish the measurement')).toBeFocused();
+  expect(await hasVisibleFocus(button('Finish the measurement')), 'focus on "Finish"').toBe(true);
+  await page.keyboard.press('Enter');
+  await expect(memory.caption).toContainText('The measurement is finished');
+  await expect(button('Measure it')).toBeFocused();
+
+  // The buttons of the documents stay after a press, so the focus does not fall to the page.
+  await memory.open('transfer');
+  const correct = page.getByRole('button', {
+    name: 'Correct the spelling through the link',
+    exact: true,
+  });
+  await tabTo(page, correct, tab);
+  await page.keyboard.press('Enter');
+  await expect(page.getByText(/^You corrected the shared document itself/)).toBeVisible();
+  await expect(correct).toBeFocused();
+});

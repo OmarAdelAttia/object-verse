@@ -5,6 +5,7 @@ import type abstraction from '@/locales/en/abstraction.json';
 import type classesAndObjects from '@/locales/en/classes-and-objects.json';
 import type encapsulation from '@/locales/en/encapsulation.json';
 import type inheritance from '@/locales/en/inheritance.json';
+import type namesAndObjects from '@/locales/en/names-and-objects.json';
 import type objectRelationships from '@/locales/en/object-relationships.json';
 import type polymorphism from '@/locales/en/polymorphism.json';
 import type ui from '@/locales/en/ui.json';
@@ -21,6 +22,7 @@ declare module 'i18next' {
       inheritance: typeof inheritance;
       polymorphism: typeof polymorphism;
       'object-relationships': typeof objectRelationships;
+      'names-and-objects': typeof namesAndObjects;
     };
   }
 }

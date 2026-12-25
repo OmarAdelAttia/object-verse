@@ -1,0 +1,63 @@
+.panel {
+  display: grid;
+  gap: var(--space-3);
+}
+
+// The names, in the style of the table of the objects below it.
+.table {
+  inline-size: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-sm);
+
+  th,
+  td {
+    padding: 0.375rem var(--space-3);
+    border-block-end: 1px solid var(--color-border);
+    text-align: start;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+  }
+
+  tbody tr:last-child > * {
+    border-block-end: 0;
+  }
+
+  thead th {
+    color: var(--color-text-muted);
+    font-weight: var(--weight-medium);
+  }
+
+  tbody th,
+  td:last-child {
+    font-weight: var(--weight-semibold);
+  }
+
+  // A changed value has a marker as well as a color.
+  [data-changed] {
+    background: var(--color-primary-soft);
+
+    &::before {
+      content: '';
+      display: inline-block;
+      inline-size: 0.5em;
+      block-size: 0.5em;
+      margin-inline-end: 0.5em;
+      background: var(--color-primary);
+      border-radius: 1px;
+      vertical-align: 0.1em;
+    }
+  }
+}
+
+.caption {
+  padding: var(--space-2) var(--space-3) 0.375rem;
+  border-block-end: 1px solid var(--color-border);
+  text-align: start;
+  font-weight: var(--weight-semibold);
+}
+
+@media (forced-colors: active) {
+  .table [data-changed]::before {
+    background: CanvasText;
+  }
+}
