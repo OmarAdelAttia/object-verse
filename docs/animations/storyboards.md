@@ -439,14 +439,14 @@ The lesson _Object relationships_ asks one question of two wholes: what happens 
 | --- | --- |
 | Educational objective | Both wholes have parts, but they got them in different ways. The house makes its rooms when it is built, and nothing else holds them. The team is put together from players who existed before it |
 | Initial state | An empty plot with the sign _No house yet_. Beside it a bench with three players, Mia, Sam and Lea, and an empty frame _No team yet_ |
-| Final state | The house stands on the plot with its three rooms inside its walls: the kitchen, the living room and the bedroom, each marked _Made by the house_. The frame of the team holds a badge for each player, joined by a line to the player, who keeps standing on the bench with the mark _In the team_ |
+| Final state | The house stands on the plot with its three rooms inside its walls: the kitchen, the living room and the bedroom, each marked _Made by the house_. The frame of the team holds a badge with a link for each player, and each player keeps standing on the bench with the mark _In the team_ |
 | Learner action | Presses _Build the house_, then _Put the team together_ |
 | State transitions | `build` creates the house, and the house creates its three rooms. `form` creates the team with the three players, who exist already. Both are refused, with the reason in words, when the house or the team exists already |
-| Timeline | The house: at 0 s the walls rise, at 0.3 s the kitchen appears inside them, at 0.45 s the living room and at 0.6 s the bedroom. Everything ends after 0.9 s. The team: at 0 s the frame appears, at 0.3 s three lines grow from it to the players, and at 0.6 s the badges get their names. Everything ends after 0.9 s |
+| Timeline | The house: at 0 s the walls rise, at 0.3 s the kitchen appears inside them, at 0.45 s the living room and at 0.6 s the bedroom. Everything ends after 0.9 s. The team: at 0 s the frame appears, and its badges appear one after another at 0.3 s, 0.45 s and 0.6 s. Everything ends after 0.9 s |
 | Camera direction | Fixed. The plot, the bench and the frame of the team keep their places in every step, so that the parts can be compared |
 | Easing | The standard curve. The walls rise without bouncing |
 | Code synchronization | In developer mode the house is `house: House` and each room `Room("kitchen")` and so on, inside its walls. The class marks the line in which the house makes its rooms, `self._rooms = [Room("kitchen"), …]`. The team is `team: Team`, and each player `mia: Player` and so on, created by the program before the team. The program gains `house = House()` and `team = Team([mia, sam, lea])` |
-| Narration or captions | _The house was built, and it made its three rooms itself. Nothing else has them._ After the team: _The team was put together from Mia, Sam and Lea, who were there before it._ |
+| Narration or captions | _The house was built, and it made its three rooms itself: the kitchen, the living room and the bedroom. Nothing else has them._ After the team: _The team was put together from Mia, Sam and Lea, who were there before it._ |
 | Text equivalent | The caption, the marks of the rooms and the players, the state table and the transcript |
 | Reduced-motion alternative | The same beats with fades only. Nothing rises or grows |
 | Performance budget | CSS only. Ends by itself after 0.9 s |
@@ -469,7 +469,7 @@ The lesson _Object relationships_ asks one question of two wholes: what happens 
 | Text equivalent | The caption, the mark _Nothing reaches it_, the state table without the house and its rooms, and the transcript |
 | Reduced-motion alternative | The same beats with fades and changes of color only. The mark _Nothing reaches it_ stays for the same time |
 | Performance budget | CSS only. Ends by itself after 1.2 s |
-| Frames to record | 0.15 s with the line fading, 0.45 s with the dashed house and its mark, 0.75 s while it fades, and 1.2 s with the empty plot. With reduced movement, 0.45 s and 1.2 s |
+| Frames to record | 0.15 s with the house as before, 0.45 s with the dashed house and its mark, 0.75 s while it fades, and 1.2 s with the empty plot. With reduced movement, 0.45 s and 1.2 s |
 
 ### 22. The team is dissolved, and the players stay
 
@@ -477,7 +477,7 @@ The lesson _Object relationships_ asks one question of two wholes: what happens 
 | --- | --- |
 | Educational objective | When a whole goes, the parts that exist on their own stay. They were there before it, and other names still reach them |
 | Initial state | As at the end of storyboard 20 |
-| Final state | The frame says _No team yet_, and its lines are gone. Mia, Sam and Lea still stand on the bench, now with the mark _Still here_ |
+| Final state | The frame says _No team yet_, and its badges are gone. Mia, Sam and Lea still stand on the bench, now with the mark _Still here_ |
 | Learner action | Presses _Dissolve the team_ |
 | State transitions | `dissolve` removes the team, and the players keep existing. `form` can put them together again. Dissolving is refused when there is no team |
 | Timeline | At 0 s the frame with its badges is drawn once more for its exit. At 0.3 s it turns dashed. At 0.6 s it fades, and each player gets the mark _Still here_. At 0.9 s the sign _No team yet_ appears. Everything ends after 1.2 s |
@@ -487,7 +487,7 @@ The lesson _Object relationships_ asks one question of two wholes: what happens 
 | Narration or captions | _The team was dissolved. Mia, Sam and Lea are still here and can play in another team._ |
 | Text equivalent | The caption, the marks _Still here_, the state table with the three players and the transcript |
 | Reduced-motion alternative | The same beats with fades only |
-| Performance budget | CSS only. Ends by itself after 0.9 s |
+| Performance budget | CSS only. Ends by itself after 1.2 s |
 | Frames to record | 0.15 s before the change shows, 0.45 s with the dashed frame, and 1.2 s with the marks and the sign. The fades of reduced movement are recorded for the house in storyboard 21 |
 
 ### 23. The house keeps its rooms, and a player may leave
@@ -496,18 +496,18 @@ The lesson _Object relationships_ asks one question of two wholes: what happens 
 | --- | --- |
 | Educational objective | A whole decides what may be taken from it. This house hands out no room, which is what keeps its rooms its own. A player may leave the team and is still a player |
 | Initial state | The house and the team stand, as at the end of storyboard 20 |
-| Final state | After _Take the kitchen out_: the house is unchanged, and the kitchen shakes once inside its walls with the mark _Kept by the house_. After _Sam leaves the team_: the line to Sam is gone, Sam stands on the bench with _Still here_, and the team plays on with Mia and Lea |
-| Learner action | Presses _Take the kitchen out_, then _Sam leaves the team_ |
-| State transitions | `take` with a room is refused, because the house offers no way to take a room. `take` with a player removes the player from the team and leaves the player as before. Taking a player who is not in the team is refused |
-| Timeline | The refusal: at 0 s the kitchen shakes once, at 0.3 s the mark appears, everything ends after 0.6 s. Leaving: at 0 s the line to Sam shrinks, at 0.3 s Sam gets _Still here_, everything ends after 0.6 s |
+| Final state | After _Take the kitchen out_: the house is unchanged, and the kitchen has the color of a warning and the mark _Kept by the house_. After _Sam leaves_: the badge of Sam is gone from the frame, Sam stands on the bench with _Still here_, and the team plays on with Mia and Lea |
+| Learner action | Presses _Take the kitchen out_, then _Sam leaves_ |
+| State transitions | `take` with a room is refused, because the house offers no way to take a room (`kept-by-house`), and without a house there is nothing to take (`no-house`). `leave` takes a player out of the team and leaves the player as before, and `join` brings the player back. Leaving is refused for a player who is not in the team (`not-in-team`), joining for one who is in it already (`in-team-already`), and both when there is no team (`no-team`) |
+| Timeline | The refusal: at 0 s the kitchen takes the color of a warning and the mark _Kept by the house_, and shakes once. Everything ends after 0.3 s. Leaving: at 0 s the badge of Sam is gone, and at 0.6 s Sam gets _Still here_. Everything ends after 0.9 s |
 | Camera direction | Fixed |
 | Easing | The standard curve. The shake is short and small |
 | Code synchronization | The refusal is no error of the language: the class `House` simply offers no method that gives a room away, and `_rooms` is its own. The code panel says so, and the caption shows the line that is not in the class. Leaving is `team.remove(sam)` |
 | Narration or captions | _The house keeps its rooms. It offers no way to take the kitchen out._ Then: _Sam left the team and is still on the bench. The team plays on with Mia and Lea._ |
 | Text equivalent | The caption, the marks, the state table and the transcript |
-| Reduced-motion alternative | The kitchen does not shake. Its outline turns the color of a refusal for the same time |
-| Performance budget | CSS only. Ends by itself after 0.6 s |
-| Frames to record | 0.15 s while the kitchen shakes, and 0.45 s with its mark |
+| Reduced-motion alternative | The kitchen does not shake. It takes the color of a warning and the mark _Kept by the house_ as with movement, and the mark of Sam fades in |
+| Performance budget | CSS only. Ends by itself after 0.9 s |
+| Frames to record | The kitchen that the house keeps, in the colors of the page and in those of the system, because its color and its mark are the change. A frame inside the shake would show little: the kitchen moves 3 pixels and is back in its place halfway through |
 
 ### 24. The same question with a book and a library
 
