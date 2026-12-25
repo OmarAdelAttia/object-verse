@@ -6,17 +6,18 @@
 
 ObjectVerse shows every event in four ways at once: as a picture, as a sentence, as a table and as code. Learners predict first, then try it, then go back in time to see why. It works in English and Arabic, with the keyboard alone, and without any movement.
 
-> **State: version 0.6, in progress.** Six lessons are complete: _Classes and objects_, _Encapsulation_, _Abstraction_, _Inheritance_, _Polymorphism_ and _Object relationships_. Their texts are drafts: no instructor and no translator has reviewed them yet, and the app says so. The project is not online.
+> **State: version 0.7, in progress.** Seven lessons are complete: _Classes and objects_, _Encapsulation_, _Abstraction_, _Inheritance_, _Polymorphism_, _Object relationships_ and _Names and objects_. Their texts are drafts: no instructor and no translator has reviewed them yet, and the app says so. The project is not online.
 
 ## What works today
 
-- **Five complete lessons** of nine steps each: prediction, experiment, terms, code, time travel, a new example and a quiz with explanations. Each one links to the next
+- **Seven complete lessons** of nine steps each: prediction, experiment, terms, code, time travel, a new example and a quiz with explanations. Each one links to the next
 - **_Classes and objects_** with a car workshop: up to four independent cars, refusals that give a reason, and a new example with phones
 - **_Encapsulation_** with a bank: a cash box whose balance anybody can write, a cash machine that checks every request before it pays out, and a prepaid meter as a new example
 - **_Abstraction_** with two coffee machines: a bean machine and a capsule machine with the same buttons, housings that can be made transparent, a program that breaks when the machine changes, and a light switch with three bulbs as a new example
 - **_Inheritance_** with a vehicle family: a car, a motorcycle and a truck that share what `Vehicle` writes once, calls that climb visibly through the classes, a truck built in two parts, and bus tickets as a new example
 - **_Polymorphism_** with a checkout: a card, cash, a phone wallet and a bank transfer that answer one call each in their own way, also when they say no, an instant transfer that joins without a change in the checkout, and a media player as a new example
 - **_Object relationships_** with an assembly laboratory: a house that makes its rooms and a team put together from players who were there before it. The rooms go with the house, and the players stay when the team goes. A book and a library are the new example
+- **_Names and objects_** with a research laboratory: labels that point to jars of samples, a second label on the same jar that shows every reading, a label that moves while its jar stays, a jar that no label reaches any more, and a measurement on a board of its own. In _Developer_ the boards are the call stack and the shelf is the heap. A shared document, through a link and as a copy, is the new example
 - **A timeline** in every lesson that goes back to every moment
 - **Two kinds of explanation,** _Real life_ and _Developer_, and code in Python and TypeScript
 - **English and Arabic,** including the layout from right to left
@@ -43,7 +44,11 @@ ObjectVerse shows every event in four ways at once: as a picture, as a sentence,
 | --- | --- |
 | ![The checkout with five ways to pay after it asked the instant transfer to pay, without asking what it is. The receipt says that the money arrived at once. The row of the instant transfer, a kind of bank transfer, shows its own way to pay instead of the one of the bank transfer, which is crossed out and marked Did not run. The four other ways to pay show No change](tests/visual/baselines/linux-arm64/payments-desktop.png) | ![The checkout in Arabic, mirrored, in the dark theme. Cash holds only 12, less than the bill of 18, so its receipt says that the cash is not enough. Nothing changed](tests/visual/baselines/linux-arm64/payments-ar-dark-desktop.png) |
 
-**Not there yet:** the other lessons of modules 2 to 6, the other 14 modules, accounts, more languages, a code editor, 3D. See the [roadmap](ROADMAP.md).
+| A measurement runs on a board of its own, and the lab waits | In _Developer_ and dark, a measurement on the call stack and the heap |
+| --- | --- |
+| ![The research laboratory in the step Experiment. The board of the measurement lies above the board of the lab, which waits for the measurement. Its label Sample and the label Today point to jar 2, which got the reading 7. Backup points to jar 1, which holds the reading 9](tests/visual/baselines/linux-arm64/memory-desktop.png) | ![The research laboratory in Developer with TypeScript, in the dark theme. On the call stack, the frame of measure lies on the frame of the program, which waits until measure returns. sample and today refer to object #2, which got the reading 7, and backup refers to object #1. Below, the program so far with the line measure(today) marked](tests/visual/baselines/linux-arm64/memory-developer.png) |
+
+**Not there yet:** the other lessons of modules 2 to 8, the other 12 modules, accounts, more languages, a code editor, 3D. See the [roadmap](ROADMAP.md).
 
 ## Run it
 
@@ -92,30 +97,30 @@ flowchart LR
 One simulation decides, and every view only shows the recorded step. The views cannot contradict each other.
 
 - React 19, TypeScript, Vite, Sass, Zustand, i18next, Motion. No server.
-- The rules of the cars, the bank, the coffee machines, the vehicles, the checkout and the assembly laboratory are a package without any screen code: [`packages/simulation-engine`](packages/simulation-engine/src)
+- The rules of the cars, the bank, the coffee machines, the vehicles, the checkout, the assembly laboratory and the research laboratory are a package without any screen code: [`packages/simulation-engine`](packages/simulation-engine/src)
 - The lessons are data, not code: [`content/lessons`](content/lessons)
-- Read more in the [architecture overview](docs/architecture/overview.md), in the 20 [decisions](docs/decisions/README.md), and in [how this code uses the ideas it teaches](docs/architecture/patterns.md)
+- Read more in the [architecture overview](docs/architecture/overview.md), in the 21 [decisions](docs/decisions/README.md), and in [how this code uses the ideas it teaches](docs/architecture/patterns.md)
 
 ## Four hard problems
 
 | Problem | Solution |
 | --- | --- |
-| An animation can look right and teach something false | The same actions run in the simulation, in the Python class and in the TypeScript class. Tests for the [cars](packages/language-adapters/test/parity.test.ts), the [bank](packages/language-adapters/test/bank-parity.test.ts), the [coffee machines](packages/language-adapters/test/coffee-parity.test.ts), the [vehicles](packages/language-adapters/test/vehicle-parity.test.ts), the [checkout](packages/language-adapters/test/payment-parity.test.ts) and the [house and the team](packages/language-adapters/test/assembly-parity.test.ts) compare every result |
+| An animation can look right and teach something false | The same actions run in the simulation, in the Python class and in the TypeScript class. Tests for the [cars](packages/language-adapters/test/parity.test.ts), the [bank](packages/language-adapters/test/bank-parity.test.ts), the [coffee machines](packages/language-adapters/test/coffee-parity.test.ts), the [vehicles](packages/language-adapters/test/vehicle-parity.test.ts), the [checkout](packages/language-adapters/test/payment-parity.test.ts), the [house and the team](packages/language-adapters/test/assembly-parity.test.ts) and the [labels and jars](packages/language-adapters/test/memory-parity.test.ts) compare every result |
 | Time travel must show what really was, not a guess | Each step keeps a complete, frozen state. Saving stores only the actions and replays them ([decision](docs/decisions/0004-timeline.md)) |
-| A picture excludes people who cannot see it | Every step is also a sentence, a table and a transcript. The [keyboard test](tests/e2e/keyboard.spec.ts) completes the whole first lesson and uses the bank, the coffee machines, the vehicle family, the tickets, the checkout, the media player and the house and the team without a pointer |
+| A picture excludes people who cannot see it | Every step is also a sentence, a table and a transcript. The [keyboard test](tests/e2e/keyboard.spec.ts) completes the whole first lesson and uses the bank, the coffee machines, the vehicle family, the tickets, the checkout, the media player, the house and the team, and the labels with a measurement and the shared documents without a pointer |
 | Arabic runs from right to left, code from left to right | The layout follows the language, code and timeline keep their direction ([how](docs/architecture/internationalization.md)) |
 
 ## Quality, measured
 
-On December 25, 2026, on one Mac, and the pictures also in the Linux container of CI. Details and limits are in the [report of the sixth lesson](docs/reviews/phase-2-object-relationships-report.md).
+On December 25, 2026, on one Mac, and the pictures also in the Linux container of CI. Details and limits are in the [report of the seventh lesson](docs/reviews/phase-2-names-and-objects-report.md).
 
 |  | Result |
 | --- | --- |
-| Unit and component tests | 977, with 99.7% of all lines and 97.4% of all branches |
-| Browser tests | 449 in Chromium, Firefox and WebKit, among them every page with large text in both modes |
-| Pictures compared | 121 on macOS and 121 on Linux |
-| Lighthouse | 100 in all four categories, in the laboratory, for the start page and the first lesson. Not measured for the bank, the coffee machines, the vehicles, the checkout and the laboratory |
-| Size of the first page | 257.2 KiB in English, 345.0 KiB in Arabic |
+| Unit and component tests | 1,090, with 99.7% of all lines and 97.4% of all branches |
+| Browser tests | 558 in Chromium, Firefox and WebKit, among them every page with large text in both modes |
+| Pictures compared | 143 on macOS and 143 on Linux |
+| Lighthouse | 100 in all four categories, in the laboratory, for the start page and the first lesson. Not measured for lessons 3.1 to 8.1 |
+| Size of the first page | 257.5 KiB in English, 345.3 KiB in Arabic |
 | Accessibility | Automatic checks for WCAG 2.2 AA find nothing. Tests by people are [still open](docs/accessibility/manual-checklists.md) |
 
 ## Find your way

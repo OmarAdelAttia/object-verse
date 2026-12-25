@@ -199,7 +199,7 @@ Each of these cost time while the assembly laboratory was built.
 | A parity test passed with a broken `add`, because its runner asked `has` itself before it called `add` | Let the class decide: call the method whenever the page would, and compare the state before and after |
 | Arabic agrees with each player: «ما زال» for Sam, «ما زالت» for Mia, the dual for two players and the feminine for two women. The English messages have no such forms | Give the message the player or the gender of the group, and choose with ICU `select`. The English message wraps the same value in a `select` with only `other`, because the dictionaries must use the same values |
 | A table shows each object with the same fields, so a player shows the rooms and the players of the team as _does not apply_ | Accepted for now, because the fields are those of the code. It is long on a phone ([B-53](../product/backlog.md)) |
-| Every lesson added about 0.5 KiB to the start page, because each outline came in a file of its own | Since [B-52](../product/backlog.md) a session takes its outline from `outlineOf` in the catalog, which brings all outlines in one file, and an outline adds less than 0.1 KiB. Still watch the room before each lesson: the start page has 161.8 of 170 KiB |
+| Every lesson added about 0.5 KiB to the start page, because each outline came in a file of its own | Since [B-52](../product/backlog.md) a session takes its outline from `outlineOf` in the catalog, which brings all outlines in one file, and an outline adds less than 0.1 KiB. Still watch the room before each lesson: the start page had 161.8 of 170 KiB, and 162.1 after the seventh lesson ([B-61](../product/backlog.md#phase-2-core-concepts)) |
 
 Found after the lesson was recorded:
 
@@ -209,6 +209,34 @@ Found after the lesson was recorded:
 | Storyboards 20 to 23 described lines between the team and its players, and leaving the team as `take`, which the laboratory never had | Compare each storyboard with the reference pictures and the engine before the lesson is recorded |
 | No reference picture showed the kitchen that the house keeps, although its color and its mark are the whole change | Give every state that changes only how something looks a picture of its own |
 | In the colors of the system, the browser paints a plate behind text. It cut the circles around the letters of the players | Give a letter in a small circle a line that fits inside it, and add each lesson to `forced-colors.spec.ts` |
+
+### What the seventh lesson taught
+
+Each of these cost time while the research laboratory was built.
+
+| Trap | What to do |
+| --- | --- |
+| The stage set its columns inside its own container query. A container query never styles its own container, so the boards and the shelf would always have stood one above the other | Query the container and set the columns on an element inside it, as `.layout` in [`MemoryStage.module.scss`](../../apps/web/src/features/lessons/names-and-objects/MemoryStage.module.scss) does |
+| The arrows were missing after the first render. The layer measured in its layout effect, which runs before the ref of its parent is set | Let the layer measure the `parentElement` of its own element, as [`ArrowLayer.tsx`](../../apps/web/src/features/visualizer/ArrowLayer.tsx) does |
+| The labels never played their animation. A beat that is not defined as a custom property makes the whole `animation` shorthand invalid, and the browser drops it without a word | Set every beat that a part may use on the root of the stage with `atBeats`, also those that only some steps use |
+| Inside a plural, ICU reads `#` as the count, so _object #{jar}_ said "object 12" for object 2 | Quote the sign, `'#'`. A test in [`i18n.test.ts`](../../apps/web/test/i18n.test.ts) refuses an unquoted `#` right before an argument |
+| The two parts of the transfer step are two instances of its picture, so the second part did not show the correction made in the first, and a button that was disabled after its press lost the focus | Keep what both parts show in one store, like [`documents.ts`](../../apps/web/src/features/lessons/names-and-objects/documents.ts), let each part speak only of its own button, and keep the button enabled |
+| A jar that left the shelf was narrower than the others, and the dashed border of its exit also dashed its lid | Give the leaving element `inline-size: 100%`, and let the animation change only the border of the jar |
+| Python and TypeScript react to a request through a name that leads to nothing in different ways | Prove the reaction of each language in the parity test, and let the caption name it: an `AttributeError` while Python runs, errors 18047 and 2345 of the compiler before TypeScript runs |
+| The accessible name of the board of the lab included its mark _Waits for the measurement_ | Name a group by its heading only, and keep a mark of its state outside the name |
+| In the colors of the system, the label or board that refused and the labels that noticed a reading looked like all the others, because those colors have no amber and no green | Give them an outline in `Highlight`, and record the lesson in [`forced-colors.spec.ts`](../../tests/visual/forced-colors.spec.ts) |
+| `getByText` found no statement in the code view, because the colored tokens split its text | Match the line with a function over its whole text |
+| A test called `withPreferences` once more in its body, and nothing changed. The helper stores preferences only when none are stored, so the call of `beforeEach` wins | Put a test that needs other preferences into a `describe` of its own |
+
+Found in the lessons before while this one was built:
+
+| Trap | What to do |
+| --- | --- |
+| Lesson 7.1 has the container query of the first row above, and the library of its transfer step the instances of the fifth. Storyboard 24 no longer described the library as built | Fixed together in [B-57](../product/backlog.md#phase-2-core-concepts) |
+| Some texts of a lesson were shown as plain text, so five lessons showed backticks and stars, and in this one long code in such a text ran out of its line with large text | Show every sentence through `RichText`. Repaired on `fix/marks-in-lesson-texts`, and [`lesson.spec.ts`](../../tests/e2e/lesson.spec.ts) finds a mark on every page of every lesson |
+| The TypeScript programs since lesson 3.1 show their doc comments `/** … */` colored as code, because the tokenizer knows only `//` | [B-58](../product/backlog.md#phase-2-core-concepts) |
+| In Arabic, «القارورة» stood at the end of one line and its number at the start of the next. The same can happen in every message that puts a number after a word | [B-59](../product/backlog.md#phase-2-core-concepts) |
+| The tests of the pictures numbered the new storyboards 24 to 26, and storyboard 24 existed already. The table of downloads still showed the texts of the interface as after the fifth lesson | Number the storyboards before the tests cite them, and copy the numbers of `pnpm i18n:report` when the lesson is recorded |
 
 ## Translating a lesson
 

@@ -2,7 +2,7 @@
 
 An everyday picture opens the door to an idea, and then it starts to mislead. Every lesson therefore says where its analogy ends. This list is the starting point for lesson authors.
 
-**State:** Draft. The analogies of modules 2 to 6, classes and objects, encapsulation, abstraction, inheritance and polymorphism, are used in lessons so far. An instructor has not reviewed the list.
+**State:** Draft. The analogies of modules 2 to 8, classes and objects, encapsulation, abstraction, inheritance, polymorphism, object relationships and memory, are used in lessons so far. An instructor has not reviewed the list.
 
 **How to use it**
 
@@ -29,7 +29,9 @@ An everyday picture opens the door to an idea, and then it starts to mislead. Ev
 | Association | A doctor treating patients | Both people remember the relationship. In code, each direction has to be stored and kept consistent | A driver and a car, a teacher and a course |
 | Dependency | A photographer using a camera | A photographer keeps the camera for years. A dependency may last for a single method call | A cook who reads a recipe, a traveler at a ticket machine |
 | Exception | An ATM rejecting an invalid withdrawal | The ATM shows a message and waits. An exception leaves the current work and travels through the callers until one of them handles it | A parcel that comes back, a canceled train |
-| Reference | Two contact entries identifying the same person | A contact entry holds a copied number, which can be out of date. A reference leads to the object itself | Two keys for one locker, two links to one shared document |
+| Reference | Labels on the jars of a laboratory: each label points to one jar, and a second label can point to the same jar. Used in lesson 8.1 | You can see where a real jar stands. Python and TypeScript promise no place: a program only follows a reference, compares two, or moves a name to another object. The picture draws the readings inside the jar, while in Python the list is an object of its own | Two links to one shared document, the transfer of lesson 8.1. Two contact entries for the same person, although an entry holds a copied number that can be out of date, while a reference leads to the object itself |
+| Call frame | A small board of its own for one measurement, laid on top of the board of the lab and taken away when the measurement is finished. Used in lesson 8.1 | The board holds labels only, never jars. A real board could keep a jar on it, but a frame holds names, and an object that a name outside the frame still reaches stays | The note pad of one phone call, the order slip of one table in a restaurant |
+| Unreachable object | A jar that no label points to any more: nobody can ever find it again, so it is cleared from the shelf. Used in lesson 8.1 | A cleaner asks whether a sample is still needed. The language only asks whether something still reaches the object, and it frees the object when it chooses: CPython at once for most objects, a JavaScript engine when its collector runs | A locker whose keys are all lost, a file that no folder lists any more |
 | Immutability | A finalized receipt that needs a new document for a correction | Paper can still be altered by hand. An immutable object offers no operation for that, but it may refer to something that can change | A printed boarding pass, a written chess position |
 
 ## SOLID

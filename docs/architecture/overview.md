@@ -29,7 +29,7 @@ Versions 0.1 and 0.2 have no server of their own. Nothing that a learner does le
 flowchart TD
   web["apps/web<br>React interface"]
   adapters["language-adapters<br>Python, TypeScript"]
-  engine["simulation-engine<br>cars, phones, bank, coffee machines, vehicles, payments, time travel, sentences"]
+  engine["simulation-engine<br>cars, phones, bank, coffee machines, vehicles, payments, assembly, memory, time travel, sentences"]
   education["educational-content<br>lesson schema, quiz grading"]
   tokens["design-tokens<br>themes, contrast rules"]
   content["content/<br>lessons, programs, curriculum, sources"]
@@ -94,7 +94,7 @@ sequenceDiagram
 4. The repository stores the commands and not the pictures. Running them again rebuilds every state.
 5. Another tab of the same lesson hears of the change, merges it with what it knows and shows the result ([ADR 0017](../decisions/0017-merging-progress.md)).
 
-The bank of the lesson _Encapsulation_ takes the same path with its own parts: `BankControls`, `useBankSession` and `BankEngine`, and so do the coffee machines of the lesson _Abstraction_ with `CoffeeControls`, `useCoffeeSession` and `CoffeeEngine`, the vehicle family of the lesson _Inheritance_ with `VehicleControls`, `useVehicleSession` and `VehicleEngine`, the checkout of the lesson _Polymorphism_ with `CheckoutControls`, `usePaymentSession` and `PaymentEngine`, and the assembly laboratory of the lesson _Object relationships_ with `AssemblyControls`, `useAssemblySession` and `AssemblyEngine`. The timeline, the repository and the views of the lesson page are shared. Making the housings transparent is a choice of the view, not an action: it lives in a store of its own, [`housing.ts`](../../apps/web/src/features/lessons/abstraction/housing.ts), and never reaches the timeline.
+The bank of the lesson _Encapsulation_ takes the same path with its own parts: `BankControls`, `useBankSession` and `BankEngine`, and so do the coffee machines of the lesson _Abstraction_ with `CoffeeControls`, `useCoffeeSession` and `CoffeeEngine`, the vehicle family of the lesson _Inheritance_ with `VehicleControls`, `useVehicleSession` and `VehicleEngine`, the checkout of the lesson _Polymorphism_ with `CheckoutControls`, `usePaymentSession` and `PaymentEngine`, the assembly laboratory of the lesson _Object relationships_ with `AssemblyControls`, `useAssemblySession` and `AssemblyEngine`, and the research laboratory of the lesson _Names and objects_ with `MemoryControls`, `useMemorySession` and `MemoryEngine`. The timeline, the repository and the views of the lesson page are shared. The arrows from names to objects come from [`ArrowLayer`](../../apps/web/src/features/visualizer/ArrowLayer.tsx), which any picture can use: the engine knows nothing of places, and the layer measures where the marked parts stand after each layout ([ADR 0021](../decisions/0021-arrows-measured-from-the-page.md)). Making the housings transparent is a choice of the view, not an action: it lives in a store of its own, [`housing.ts`](../../apps/web/src/features/lessons/abstraction/housing.ts), and never reaches the timeline.
 
 ## How a page is loaded
 
@@ -103,7 +103,7 @@ The bank of the lesson _Encapsulation_ takes the same path with its own parts: `
 | 1 | A small script sets the saved theme before the first paint | [`index.html`](../../apps/web/index.html) |
 | 2 | The router reads the language from the address and loads its dictionary | [`router.tsx`](../../apps/web/src/app/router.tsx) |
 | 3 | The page and its content are downloaded together, each as a file of its own. A lesson also brings its own dictionary | [`content.ts`](../../apps/web/src/services/content.ts) |
-| 4 | Only the lesson _Classes and objects_ brings the animation library. The bank, the coffee machines, the vehicle family, the checkout and the assembly laboratory move with CSS keyframes, and the start page moves its car with a spring of our own ([ADR 0015](../decisions/0015-animation.md)) | [`MotionProvider.tsx`](../../apps/web/src/features/visualizer/MotionProvider.tsx), [`CashMachine.module.scss`](../../apps/web/src/features/lessons/encapsulation/CashMachine.module.scss), [`CoffeeMachine.module.scss`](../../apps/web/src/features/lessons/abstraction/CoffeeMachine.module.scss), [`VehicleStage.module.scss`](../../apps/web/src/features/lessons/inheritance/VehicleStage.module.scss), [`CheckoutStage.module.scss`](../../apps/web/src/features/lessons/polymorphism/CheckoutStage.module.scss), [`spring.ts`](../../apps/web/src/features/visualizer/spring.ts) |
+| 4 | Only the lesson _Classes and objects_ brings the animation library. The bank, the coffee machines, the vehicle family, the checkout, the assembly laboratory and the research laboratory move with CSS keyframes, and the start page moves its car with a spring of our own ([ADR 0015](../decisions/0015-animation.md)) | [`MotionProvider.tsx`](../../apps/web/src/features/visualizer/MotionProvider.tsx), [`CashMachine.module.scss`](../../apps/web/src/features/lessons/encapsulation/CashMachine.module.scss), [`CoffeeMachine.module.scss`](../../apps/web/src/features/lessons/abstraction/CoffeeMachine.module.scss), [`VehicleStage.module.scss`](../../apps/web/src/features/lessons/inheritance/VehicleStage.module.scss), [`CheckoutStage.module.scss`](../../apps/web/src/features/lessons/polymorphism/CheckoutStage.module.scss), [`MemoryStage.module.scss`](../../apps/web/src/features/lessons/names-and-objects/MemoryStage.module.scss), [`spring.ts`](../../apps/web/src/features/visualizer/spring.ts) |
 
 On a slow connection the logo stands in for the first page, and a click that takes longer than 0.4 seconds is answered with "Loading the page…".
 
@@ -165,7 +165,7 @@ The brief suggests ten abstractions and asks to create them only where they solv
 
 | Suggested | What we have | Why |
 | --- | --- | --- |
-| `SimulationEngine` | Interface with seven implementations | Cars, phones, the bank, the coffee machines, the vehicle family, the checkout and the assembly laboratory share time travel |
+| `SimulationEngine` | Interface with eight implementations | Cars, phones, the bank, the coffee machines, the vehicle family, the checkout, the assembly laboratory and the research laboratory share time travel |
 | `LanguageAdapter` | Interface with two implementations | More languages follow in phase 2 |
 | `ProgressRepository` | Interface with one implementation, and another one in the tests | The API follows in phase 6 |
 | `AssessmentEngine` | The function `gradeQuiz` | Grading has one rule |

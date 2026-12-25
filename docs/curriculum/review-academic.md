@@ -1,8 +1,8 @@
-# Academic review packages: lessons 2.1, 3.1, 4.1, 5.1 and 6.1
+# Academic review packages: lessons 2.1, 3.1, 4.1, 5.1, 6.1, 7.1 and 8.1
 
 For an instructor who teaches object-oriented programming. Each lesson has its own package and can be reviewed alone.
 
-**Status: pending for all five lessons.** Nobody has reviewed them yet. Until that happens, the app calls their texts drafts.
+**Status: pending for all seven lessons.** Nobody has reviewed them yet. Until that happens, the app calls their texts drafts.
 
 **Time needed:** about 60 minutes for each lesson. **Not needed:** any knowledge of the project or of web development.
 
@@ -164,6 +164,34 @@ How to start the app is described in the [README](../../README.md#run-it).
 | 11 | Is the advice in _When should a whole own its parts?_ sound, in particular not to decide by how close the parts feel? |  |
 | 12 | Does the lesson fit your course? Which terms do you use differently? |  |
 
+## Lesson 8.1: Names and objects
+
+### What to look at
+
+1. Open the lesson as a student would: start page → module 8, _Memory and object lifecycle_. It takes about 20 minutes. Use _Real life_ for the first half and _Developer_ for the second, with Python first and then TypeScript.
+2. In the research laboratory, make a sample through _Today_, give _Backup_ the same jar and add a reading. Then give _Today_ a new sample, unhook _Backup_ and measure a sample.
+3. In _Developer_, ask a name that refers to nothing for a reading, once in Python and once in TypeScript.
+4. In the step _Try a new example_, correct the shared document through the link, then change your copy.
+5. Answer two quiz questions wrongly on purpose and read the feedback.
+6. Read its part of the [claim table](claims-and-sources.md#lesson-81-names-and-objects). Rows 13 to 16 were checked by running the programs, the others by reading the sources.
+
+### Questions
+
+| # | Question | Answer |
+| --- | --- | --- |
+| 1 | Are the nine terms correct, and kept apart well enough for a first course: reference, alias, identity, reference semantics, value semantics, pointer, frame, call stack and heap, unreachable object? |  |
+| 2 | The lesson calls the call stack and the heap a model, which does not say where a machine keeps each byte. Is that the right level for a first course? |  |
+| 3 | Concept _Value semantics_ says that Python numbers are objects that names share, and that they only seem to be copied because no operation can change them. Is that accurate, and helpful at this point? |  |
+| 4 | Concept _Reference semantics_ says that passing a reference is not call by reference, as the Python documentation says of passing by assignment. Is the wording right for TypeScript too? |  |
+| 5 | A jar that no label reaches leaves in the same step. _Developer_ says that CPython frees most such objects at once and a JavaScript engine when its collector runs. Is that correct, and is the simplification acceptable? |  |
+| 6 | Concept _Pointer_ explains a term of C++ in a lesson about Python and TypeScript, says that `id()` is the address only in CPython, and the picture numbers the objects instead. Is it right to name pointers here at all? |  |
+| 7 | _Developer_ shows one refusal for two different reasons: Python would stop with an `AttributeError` while the program runs, and TypeScript would not compile the line. Is that fair to both languages? |  |
+| 8 | Are the three limits of the comparison with labels and jars the important ones? Is one missing? |  |
+| 9 | Is the transfer fair: a link to a shared document, and a copy of it? |  |
+| 10 | Does each quiz question test the concept it names? In particular: is question 7 about `id()` right for a first course? |  |
+| 11 | Is the advice in _When should two names share one object?_ sound, in particular to hand out a copy or an object that cannot change? |  |
+| 12 | Does the lesson fit your course? Which terms do you use differently? |  |
+
 ## Record a finding
 
 | # | Lesson, step and text | Problem | Severity (wrong, misleading, unclear, wish) | Suggested text | Source |
@@ -179,6 +207,8 @@ How to start the app is described in the [README](../../README.md#run-it).
 | 4.1 Abstraction | [ ] | [ ] | [ ] |
 | 5.1 Inheritance | [ ] | [ ] | [ ] |
 | 6.1 Polymorphism | [ ] | [ ] | [ ] |
+| 7.1 Object relationships | [ ] | [ ] | [ ] |
+| 8.1 Names and objects | [ ] | [ ] | [ ] |
 
 | Name | Position and institution | Date |
 | ---- | ------------------------ | ---- |

@@ -528,22 +528,120 @@ The lesson _Object relationships_ asks one question of two wholes: what happens 
 | Performance budget | CSS only. Ends by itself after 1.2 s |
 | Frames to record | Covered by storyboards 21 and 22 |
 
+## Storyboards of version 0.7
+
+The lesson _Names and objects_ is the first part of the memory visualizer. The boards of labels stand for the call stack and the shelf of jars for the heap, and an arrow runs from each label to the jar it points to. Like the checkout and the assembly laboratory, a change plays in beats of 0.3 s, with CSS keyframes that the recorded step starts ([ADR 0015](../decisions/0015-animation.md)): at 0 the request starts, at 1 a moved arrow is drawn or a reading arrives, at 2 a jar or a board that nothing reaches any more fades, and at 3 an empty shelf says so. The arrows are measured on the page, as [ADR 0021](../decisions/0021-arrows-measured-from-the-page.md) says. They are hidden from screen readers, because every label also says in words which jar it points to. The longest change ends after 1.2 s, so the laboratory has no button that stops movement (rule 3).
+
+### 25. Two labels on one jar
+
+| Field |  |
+| --- | --- |
+| Educational objective | A label is not the sample. Two labels can point to one jar, and a reading added through one of them shows through the other, because there is only one jar |
+| Initial state | The board of the lab with the labels Today and Backup, which point to no jar, and an empty shelf with the sign _No sample yet_ |
+| Final state | Jar 1 stands on the shelf with the reading 12. Today and Backup both say _→ Jar 1_, and an arrow runs from each of them to the jar. Both labels are green, because both show the new reading |
+| Learner action | Presses _New sample_ under Today, then _Same jar as Today_ under Backup, then _Add a reading_ under Today. In the step _Predict_, the button _Add the reading through Today_ does what is missing of the first two and then adds the reading, after the learner has chosen an answer |
+| State transitions | `create` puts a new sample in a new jar and points the label to it. `alias` points a label where the other label points, and adds no jar. `add` puts the reading of the label into its jar: 12 through Today and 9 through Backup. An `alias` to the jar that the label points to already changes nothing and says so. `add` is refused when the label points to no jar (storyboard 28) |
+| Timeline | A new jar: at 0 s it appears on the shelf, and the label names it at once. At 0.3 s the arrow of the label is drawn to the jar, and its head appears at 0.63 s. Everything ends after 0.8 s. A second label: its arrow is drawn in the same way at 0.3 s. A reading: at 0.3 s it appears in the jar, and at 0.45 s every label that points to the jar turns green. Everything ends after 0.75 s |
+| Camera direction | Fixed. The boards stand at the start of the line and the shelf at its end, so in Arabic the shelf is on the left. On a narrow screen the shelf stands below the boards, and the arrows run along the end of the line |
+| Easing | The standard curve. A new jar comes down by 0.5 rem as it appears. Arrows that end at one jar arrive at different heights, so that each head stays visible |
+| Code synchronization | In developer mode the board is the _Frame of the program_ with the names `today` and `backup`, the shelf is the _Heap_, and each jar is an object, such as _object #1_ `Sample` with `readings: [12]`. The buttons are the statements themselves: `today = Sample()`, `today = new Sample()` in TypeScript, then `backup = today` and `today.add(12)`. The code panel marks the constructor of `Sample` for a new sample and the method `add` for a reading. Pointing a name somewhere runs no method, so `backup = today` marks nothing |
+| Narration or captions | _A new sample stands in jar 1, and Today points to it._ Then: _Backup now points to jar 1, the same jar as Today. No jar was added._ Then: _Through Today, jar 1 got the reading 12. Backup points to the same jar and shows the reading too._ In developer mode the last one says: _12 was appended to the readings of object #1 through today. backup refers to the same object and sees the reading too._ |
+| Text equivalent | The caption, the words _→ Jar 1_ on each label, the state table with the labels and the samples at this step, and the transcript |
+| Reduced-motion alternative | The same beats with fades only. The jar does not come down, and an arrow fades in at 0.3 s instead of being drawn |
+| Performance budget | CSS only. Ends by itself after 0.8 s |
+| Frames to record | The reading through Today: 0.3 s before it shows, and 0.6 s with the reading and both labels turning green |
+
+### 26. A label moves, and a jar that no label reaches goes
+
+| Field |  |
+| --- | --- |
+| Educational objective | Pointing a label to a new sample moves the label, not the jar. The jar keeps its readings for every other label that points to it. A jar that no label points to any more can never be found again, so the lab clears it away |
+| Initial state | Today points to Jar 1, and Backup to no jar |
+| Final state | Today points to Jar 2, a new and empty jar. Jar 1 is gone from the shelf |
+| Learner action | Presses _New sample_ under Today a second time. A jar goes in the same way when the learner presses _Unhook_ under its last label, or points that label to the jar of the other one |
+| State transitions | `create`, `alias` and `release` move only the label. A jar that no label reaches after the change leaves the shelf in the same step. A jar that another label still reaches stays, and the caption says which label keeps it |
+| Timeline | At 0 s Jar 2 appears on the shelf, Today says _→ Jar 2_, and the old arrow of Today is gone. At 0.3 s the new arrow is drawn to Jar 2, with its head at 0.63 s. At the same time Jar 1, drawn once more for its exit and hidden from screen readers, turns dashed and gets the mark _No label points here_. At 0.6 s it fades. Its place on the shelf stays empty until the next step, so that nothing jumps. When the shelf is empty afterwards, its sign _No sample yet_ appears at 0.9 s. Everything ends after 0.9 s, or after 1.2 s with the sign |
+| Camera direction | Fixed. A jar keeps its place on the shelf as long as it exists |
+| Easing | The standard curve. The jar that goes does not fall or shrink. It turns dashed and fades, because the lesson is about who can still find it |
+| Code synchronization | The program gains `today = Sample()` once more, `today = new Sample()` in TypeScript. In developer mode Jar 1 is _object #1_, and its mark says _Unreachable_. The caption adds when the language frees such an object: CPython at once, a JavaScript engine when its collector runs. The picture clears the jar at once in both languages, which the [claims of the lesson](../curriculum/claims-and-sources.md#lesson-81-names-and-objects) list as a simplification |
+| Narration or captions | _Today now points to a new sample in jar 2. Jar 1 did not move._ When Backup still points to Jar 1, the caption goes on: _Jar 1 stays on the shelf, because Backup still points to it._ When no label does: _No label points to jar 1 any more, so nobody can find it again. It is cleared from the shelf._ |
+| Text equivalent | The caption, the words on each label, the state table without the jar that went, and the transcript |
+| Reduced-motion alternative | The same beats with fades and the change of the border only. The new jar does not come down, and the arrow fades in at 0.3 s |
+| Performance budget | CSS only. Ends by itself after 1.2 s at most |
+| Frames to record | Today moving from Jar 1, which no other label reaches, to a new jar: 0.15 s while Jar 2 appears, 0.45 s with the arrow half drawn and Jar 1 dashed with its mark, 0.75 s while Jar 1 fades, and 1.2 s with the end state |
+
+### 27. A measurement with a board of its own
+
+| Field |  |
+| --- | --- |
+| Educational objective | A call gets a frame of its own, with names of its own. Its parameter points to the same jar as the label that it was given, so no jar is copied. When the call returns, its board goes with its label, and the reading stays in the jar, because the jar never belonged to the board |
+| Initial state | Today points to Jar 1 |
+| Final state | During the measurement: the board of the measurement lies on top of the board of the lab, its label Sample points to Jar 1 as well, the jar has the reading 7, and the board of the lab says _Waits for the measurement_. After _Finish the measurement_: the board of the measurement is gone, and Jar 1 keeps the reading 7 |
+| Learner action | Presses _Measure it_ under Today, then _Finish the measurement_ |
+| State transitions | `call` lays a board on top whose label Sample points to the jar of the label, and adds the reading 7 to that jar. It is refused when the label points to no jar. While the measurement runs, every request except `return` is refused, because the lab waits (storyboard 28). `return` removes the board with its label, and is refused when no measurement runs |
+| Timeline | The call: at 0 s the board is laid on top of the stack. At 0.3 s the arrow of Sample is drawn to the jar, with its head at 0.63 s. At 0.6 s the reading 7 appears in the jar. Everything ends after 0.85 s. The return: at 0 s the arrow of Sample is gone, and the board, drawn once more for its exit and hidden from screen readers, still looks as before. At 0.3 s it turns dashed, and at 0.6 s it fades. Everything ends after 0.9 s |
+| Camera direction | Fixed. The newest board lies on top, as on a stack. The board of the lab moves down at once to make room for it, and the place of a board that went stays empty until the next step |
+| Easing | The standard curve. The board of the measurement comes down by 0.75 rem as it is laid on |
+| Code synchronization | In developer mode the board of the measurement is the _Frame of measure_ with the parameter `sample`, and the board of the program _Waits until measure returns_. The button _Measure it_ is `measure(today)`, and the code panel marks the function `measure`, whose `sample.add(7)` adds the reading. The return is no statement of the program: the button _Return from measure_ ends the function, and its frame with it |
+| Narration or captions | _The measurement started with a board of its own. Its label Sample points to jar 1, the jar of Today, and the reading 7 went into it._ Then: _The measurement is finished, and its board went with the label Sample. Jar 1 keeps the reading, because Today still points to it._ |
+| Text equivalent | The caption, the mark _Waits for the measurement_, the state table, which lists the labels of both boards, and the transcript |
+| Reduced-motion alternative | The same beats with fades only. The board does not come down, and the arrow fades in at 0.3 s |
+| Performance budget | CSS only. Ends by itself after 0.9 s |
+| Frames to record | The call: 0.15 s while the board is laid on, 0.45 s with the arrow of Sample half drawn, and 0.75 s while the reading appears. The return: 0.3 s with the dashed board, and 0.75 s while it fades. With reduced movement: 0.45 s while the arrow fades in, and 0.75 s while the reading appears |
+
+### 28. A label without a jar, and a lab that waits
+
+| Field |  |
+| --- | --- |
+| Educational objective | A label that points to no jar has no sample to work with, so its request changes nothing. Python stops with an `AttributeError` at such a line, and TypeScript does not compile it. While a measurement runs, the lab can only wait for it |
+| Initial state | Backup points to no jar. Or a measurement runs |
+| Final state | Nothing changed. The label without a jar, or the board of the lab, has the color of a warning, and the caption says why |
+| Learner action | Presses _Add a reading_ or _Measure it_ under a label that points to no jar. Or presses any button of the lab while a measurement runs |
+| State transitions | `add` and `call` are refused with `no-object` when the label points to no jar. Every request except `return` is refused with `measuring` while a measurement runs. Neither changes the state, and the program gains no line |
+| Timeline | At 0 s the label or the board takes the color of a warning and shakes once. Everything ends after 0.3 s |
+| Camera direction | Fixed |
+| Easing | The standard curve. The shake is short and small, 3 pixels to each side |
+| Code synchronization | In developer mode the caption names the reaction of each language: _backup refers to None, so there is no Sample to work with. Python would stop with an AttributeError. Nothing changed._ In TypeScript it says that the line would not compile. [`memory-parity.test.ts`](../../packages/language-adapters/test/memory-parity.test.ts) runs both programs and confirms both reactions |
+| Narration or captions | _Backup points to no jar, so there is no sample to work with. Nothing changed._ While a measurement runs: _The lab waits until the measurement is finished. Nothing changed._ |
+| Text equivalent | The caption, the unchanged state table and the transcript |
+| Reduced-motion alternative | Nothing shakes. The color of the warning appears as with movement |
+| Performance budget | CSS only. Ends by itself after 0.3 s |
+| Frames to record | The label without a jar after _Add a reading_, in the colors of the page. The waiting lab in the colors of the system, which have no color for a warning, so an outline in the color of the selection marks the board. A frame inside the shake would show little |
+
+### 29. The same idea with a shared document
+
+| Field |  |
+| --- | --- |
+| Educational objective | The idea works outside the lab. A link to a shared document is a second name for it, so a correction through the link is in the document that the colleague sees. A copy is a document of its own, and its change stays with it |
+| Initial state | Your link leads to the shared document, whose text has a spelling mistake: _Helo_ |
+| Final state | After _Correct the spelling through the link_: the shared document says _Hello_, with a green background as the change. After _Make a copy and change it_: your copy stands below it with a dashed border and says _Hi_, and the shared document keeps its text |
+| Learner action | Presses _Correct the spelling through the link_ in the first part of the step and _Make a copy and change it_ in the second, and answers the question of each part |
+| State transitions | None in the engine. One store keeps whether the document was corrected and whether a copy exists, so both parts of the step show the same documents. Each part speaks only of what its own button changed |
+| Timeline | None. A change shows at once, and the changed text keeps its green background |
+| Camera direction | Fixed. The link stands above the shared document, and the copy appears below it |
+| Easing | None |
+| Code synchronization | The program `documents` of the step prints `Hello` and then `Hello Hi`, in Python and in TypeScript. In developer mode the link is `link` and the documents are `shared: Document` and `own: Document`. Each button is the first line that it runs, such as `own = Document(shared.text)` in Python, and after a press all its lines are shown below it |
+| Narration or captions | _You corrected the shared document itself through the link, so your colleague sees the correction too._ Then: _Your copy is a document of its own. Its change did not reach the shared document._ |
+| Text equivalent | The sentence below the documents, which a screen reader announces, and the texts of the documents themselves |
+| Reduced-motion alternative | Nothing moves, with any setting |
+| Performance budget | No animation |
+| Frames to record | The end state after both buttons, on the whole page |
+
 ## How the storyboards are checked
 
 | Question | Check |
 | --- | --- |
-| Does every frame look as planned? | Forty-three frames are reference pictures: five each of storyboards 1, 2, 7, 10, 13, 14 and 18, and two each of storyboards 7, 10, 14 and 18 with reduced movement. A test stops the animation at exactly that millisecond. The end states that storyboards 11, 12, 15, 17 and 19 ask for are pictures of their own: each coffee machine after _By hand_, both light switches, the tickets, the refusal of the cash and the media player |
+| Does every frame look as planned? | Sixty-five frames are reference pictures: five each of storyboards 1, 2, 7, 10, 13, 14, 18 and 27, four each of storyboards 21 and 26, three of storyboard 22 and two of storyboard 25, and two each of storyboards 7, 10, 14, 18, 21 and 27 with reduced movement. A test stops the animation at exactly that millisecond. The end states that storyboards 11, 12, 15, 17, 19, 23, 24, 28 and 29 ask for are pictures of their own: each coffee machine after _By hand_, both light switches, the tickets, the refusal of the cash, the media player, the kitchen that the house keeps, the book and the library, the label without a jar, the waiting lab and the laboratory of the house in the colors of the system, and the two documents |
 | Does the picture show the right state? | One object feeds the picture, the table, the code and the sentence, and tests compare them |
 | Does it stop? | One test counts the frames that our script asks for with a parked, a driving and a paused car. Another one pauses both demonstrations on the start page and compares pictures |
 | Does the lesson work without it? | The complete journey of each lesson runs a second time with animation off |
 
 ## Outlines of the planned experiences
 
-Each becomes a complete storyboard before it is built. The outline fixes the question, because a picture without one turns into decoration. The bank machine became storyboards 7 to 9, the coffee machine storyboards 10 to 12, the vehicles storyboards 13 to 15, the checkout storyboards 16 to 19, and the assembly laboratory of object relationships storyboards 20 to 24.
+Each becomes a complete storyboard before it is built. The outline fixes the question, because a picture without one turns into decoration. The bank machine became storyboards 7 to 9, the coffee machine storyboards 10 to 12, the vehicles storyboards 13 to 15, the checkout storyboards 16 to 19, the assembly laboratory of object relationships storyboards 20 to 24, and the first part of the memory visualizer storyboards 25 to 29.
 
 | Experience | Question of the learner | What the learner does | The moment that has to be visible |
 | --- | --- | --- | --- |
-| Memory visualizer | Where does a variable point? | Assigns, copies and drops references | An arrow moves and the object does not. An object without arrows becomes unreachable |
 | SOLID refactoring | Why is this code hard to change? | Makes one change before and after the refactoring | The number of touched classes shrinks while the tests stay green |
 | Design patterns | Which problem does this pattern solve? | Adds a requirement to a program with and without the pattern | Which part changes, and which part does not have to |
 | Time travel debugging | When did this value become wrong? | Walks backward from the wrong output | Code, call stack, variables and output belong to the same step |

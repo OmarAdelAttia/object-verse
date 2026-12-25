@@ -2,7 +2,7 @@
 
 Ten phases lead from one lesson to a complete learning platform. Each one ends with a version that runs, can be shown alone, and is worth using even if the next phase never comes.
 
-**State on December 25, 2026:** Phases 0 and 1 are built, and so is the stabilization milestone that followed them. Phase 2 has begun: its lessons _Encapsulation_, _Abstraction_, _Inheritance_ and _Polymorphism_ are built. Reviews by people are pending for all five lessons.
+**State on December 25, 2026:** Phases 0 and 1 are built, and so is the stabilization milestone that followed them. Phase 2 has begun: its lessons _Encapsulation_, _Abstraction_, _Inheritance_, _Polymorphism_, _Object relationships_ and _Names and objects_ are built, the first lesson of each of the modules 3 to 8. Reviews by people are pending for all seven lessons.
 
 The phases come from chapter 37 of the [brief](PROJECT_SPEC.md). The next tasks in detail are in the [backlog](docs/product/backlog.md), and the current state is in [PROGRESS.md](PROGRESS.md).
 
@@ -10,7 +10,7 @@ The phases come from chapter 37 of the [brief](PROJECT_SPEC.md). The next tasks 
 | --- | --- | --- |
 | 0 Discovery and architecture | – (documents and designs) | Done |
 | 1 First lesson | build two cars, change one and explain why the other stays the same | Built, human reviews pending |
-| 2 Core concepts | learn the four pillars of OOP, relationships and memory by experiment | **In progress:** encapsulation, abstraction, inheritance, polymorphism and object relationships built, human reviews pending |
+| 2 Core concepts | learn the four pillars of OOP, relationships and memory by experiment | **In progress:** encapsulation, abstraction, inheritance, polymorphism, object relationships and memory built, one lesson each, human reviews pending |
 | 3 Programming laboratory | write code, compare languages and travel through recorded programs | Planned |
 | 4 SOLID and design patterns | watch bad designs being repaired, and compare all 23 patterns | Planned |
 | 5 Object City | explore a city in 3D where every building teaches an idea | Planned |
@@ -65,7 +65,7 @@ _Classes and objects_ in English and Arabic, with the car workshop, time travel,
 **Biggest risk:** Starting everything at once. We recommend three steps, each with a version of its own:
 
 1. Encapsulation with the bank machine, complete, as the second lesson. It shows what lessons have in common. **Built on December 21, 2026** ([report](docs/reviews/phase-2-encapsulation-report.md)), human reviews pending.
-2. The other modules, one after the other. Abstraction with the coffee machines came first, as lesson 4.1. **Built on December 22, 2026** ([report](docs/reviews/phase-2-abstraction-report.md)), human reviews pending. The owner set the order of the next ones on the same day: inheritance, polymorphism, object relationships, memory. Inheritance with the vehicle family is lesson 5.1. **Built on December 22, 2026** ([report](docs/reviews/phase-2-inheritance-report.md)), human reviews pending. Polymorphism with the checkout is lesson 6.1. **Built on December 24 and 25, 2026** ([report](docs/reviews/phase-2-polymorphism-report.md)), human reviews pending. Object relationships with the assembly laboratory is lesson 7.1. **Built on December 25, 2026** ([report](docs/reviews/phase-2-object-relationships-report.md)), human reviews pending.
+2. The other modules, one after the other. Abstraction with the coffee machines came first, as lesson 4.1. **Built on December 22, 2026** ([report](docs/reviews/phase-2-abstraction-report.md)), human reviews pending. The owner set the order of the next ones on the same day: inheritance, polymorphism, object relationships, memory. Inheritance with the vehicle family is lesson 5.1. **Built on December 22, 2026** ([report](docs/reviews/phase-2-inheritance-report.md)), human reviews pending. Polymorphism with the checkout is lesson 6.1. **Built on December 24 and 25, 2026** ([report](docs/reviews/phase-2-polymorphism-report.md)), human reviews pending. Object relationships with the assembly laboratory is lesson 7.1. **Built on December 25, 2026** ([report](docs/reviews/phase-2-object-relationships-report.md)), human reviews pending. Memory with the memory visualizer is lesson 8.1, _Names and objects_. **Built on December 25, 2026** ([report](docs/reviews/phase-2-names-and-objects-report.md)), human reviews pending. With it, each module in the order of the owner has its first lesson. Next come the defects that it found in earlier lessons (B-57 to B-59), and then the rest of phase 2 in the order of the [backlog](docs/product/backlog.md#phase-2-core-concepts), starting with the other languages of the code (B-17).
 3. Translations, themes and pages, when the texts no longer change.
 
 **Finished when** every open lesson meets the [Definition of Done](docs/product/definition-of-done.md), and a compatibility matrix says for each programming language what is verified and what is not.

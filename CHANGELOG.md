@@ -2,6 +2,41 @@
 
 What changes for learners, instructors and developers. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org).
 
+## 0.7.0 – not published yet
+
+Built on December 25, 2026, with the lesson _Names and objects_, the first part of the memory visualizer. A date follows when the version goes online.
+
+### For learners
+
+- Lesson _Names and objects_ in nine steps and about 20 minutes: labels on jars, prediction, a label that moves, a jar that nobody can find and a measurement, terms, code, time travel, a new example with a shared document, quiz
+- In a research laboratory, labels on a board point to jars on a shelf. A second label points to the same jar, and a reading added through one label shows through the other, because there is only one jar
+- A label that moves to a new sample leaves its jar to the other labels. A jar that no label points to any more can never be found again, and the lab clears it away
+- A measurement brings a small board of its own, whose label Sample points to the same jar. The lab waits until it is finished, and then the board goes with its label, while the reading stays in the jar
+- A request through a label that points to no jar changes nothing and says why
+- In _Developer_ mode the boards are frames on the call stack and the shelf is the heap: `backup = today` binds a second name and copies nothing, `today = Sample()` binds the name to a new object and leaves the old one as it was, and `measure(today)` runs in a frame of its own. The caption says what each language does: Python stops with an `AttributeError` at a name that refers to `None`, TypeScript does not compile such a line, CPython frees most objects that nothing reaches at once, and a JavaScript engine when its collector runs
+- An arrow runs from each label to its jar, also from right to left in Arabic and on a phone, and every label says the same in words
+- Nine terms, where the comparison with labels and jars stops being true, when two names should share one object, seven quiz questions with an explanation for every answer and three interview questions, in English and Arabic
+
+### For instructors
+
+- Lesson 8.1 in the [review package](docs/curriculum/review-academic.md), with twelve questions, and in the [translation review](docs/curriculum/review-translation-ar.md), with nine new rows of terms and six more uncertain points
+- [Claims and sources](docs/curriculum/claims-and-sources.md#lesson-81-names-and-objects) of lesson 8.1: 16 statements, 12 with the passage that was read, 4 checked by running the programs, and five simplifications made on purpose
+- Labels on jars as the [analogy](docs/curriculum/analogies.md) of a reference, a small board for a call frame and a jar that no label points to for an unreachable object, and where each stops being true
+- Lesson 8.1 already shows one call with a parameter and an object that nothing reaches, which the plan gives to lessons 8.2 and 8.4, because the visualizer needs both to show what a name is ([curriculum](docs/curriculum/curriculum.md#module-8-memory-and-object-lifecycle))
+- The [manual checklists](docs/accessibility/manual-checklists.md) have a path through the labels and the jars, with rows for NVDA, zoom, reduced movement, high contrast, Arabic and reflow, and the [demo script](docs/demo-script.md) a part of three minutes for the seventh lesson
+- The texts of the other six lessons did not change
+
+### For developers
+
+- `MemoryEngine` in `packages/simulation-engine`, with code and sentences for every request. A sample that no name leads to any more leaves the state in the same step, and the outcome names it, so that the picture can draw its exit
+- `ArrowLayer` in `features/visualizer` draws arrows between the parts of a picture, measured on the page, in both directions of writing and along the end of the line on narrow screens ([ADR 0021](docs/decisions/0021-arrows-measured-from-the-page.md))
+- The shared statements write a second name for a name that exists already, `backup = today;` in TypeScript (`alias` with `isAssignment`)
+- A parity test of the labels and jars in Python, in TypeScript and in the simulation. In Python its runner holds only weak references, so it compares the step in which CPython frees a sample, and it reads the frame of the running `measure`. It also proves how each language reacts to a request through a name that leads to nothing
+- A test of the dictionaries refuses an unquoted `#` right before an argument inside a plural, where ICU reads it as the count
+- The journey through the lesson, a keyboard test, automatic accessibility checks of the states that appear after an action, tests of the geometry of the arrows, and the lesson in the budgets
+- Reference pictures of the laboratory on a phone and a desktop, in dark Arabic, in developer mode, a label without a jar, the waiting lab in the colors of the system, the documents, four frames of a label that moves, two of a reading, five of a measurement and two with reduced movement: 143 for each platform. The start page and the roadmap changed, because they name seven open lessons, and so did the two pictures that show one of them behind a dialog or a loading page
+- [Storyboards 25 to 29](docs/animations/storyboards.md#storyboards-of-version-07), and the backlog items B-57 to B-62 for what the lesson found in earlier lessons and left for later
+
 ## 0.6.0 – not published yet
 
 Built on December 25, 2026, with the lesson _Object relationships_, and then with room on the start page, a follow-up of the lesson, and code and bold in every text of a lesson. A date follows when the version goes online.

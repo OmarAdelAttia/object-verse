@@ -7,7 +7,7 @@ Ten checks that need a person. Each takes 10 to 30 minutes.
 ## Before you start
 
 1. Run the production version: `pnpm build`, then `pnpm preview`. Open `http://localhost:4173/en`.
-2. Delete the saved progress: _Start the lesson over_ in each of the six lessons.
+2. Delete the saved progress: _Start the lesson over_ in each of the seven lessons.
 3. Note the version, device, browser and assistive technology in the [record](#record).
 4. For each step, write **pass**, **problem** or **could not check**, and one sentence about what happened.
 
@@ -84,6 +84,18 @@ The lesson _Object relationships_ has a path of its own:
 6. In _Try a new example_, recycle the novel, then close the library.
 7. Answer the quiz.
 
+### The path through the labels and the jars
+
+The lesson _Names and objects_ has a path of its own:
+
+1. Open _Names and objects_ from the roadmap.
+2. In _Labels and jars_, press _New sample_ under Today, then _Same jar as Today_ under Backup, and count the jars on the shelf.
+3. In _Predict_, choose an answer, then press _Add the reading through Today_.
+4. In _Move a label_, add a reading through Backup and look at Today. Then press _New sample_ under Today, and find out where Backup points now.
+5. In _Experiment_, press _Unhook_ under Backup. Then press _Measure it_ under Today, try a button of Backup while the measurement runs, and press _Finish the measurement_.
+6. In _Try a new example_, correct the spelling through the link, then make a copy and change it.
+7. Answer the quiz.
+
 ## 1. NVDA
 
 Windows, Firefox and Chrome. Best done by somebody who uses NVDA every day.
@@ -123,6 +135,14 @@ Windows, Firefox and Chrome. Best done by somebody who uses NVDA every day.
 | 31 | Put the team together, then press _Sam leaves_ | "Sam left the team and is still on the bench. The team plays on with Mia and Lea." is read once. The focus stays on the button, which is now called _Sam joins_ |
 | 32 | In _Try a new example_, press _Recycle the novel_, then _Close the library_ | "The novel was recycled. Its pages went with it, because nothing else had them." is read, then "The novel went with its pages. The atlas is still there, with its two pages." |
 | 33 | Follow the path through the house and the team without looking | Possible without help |
+| 34 | In the lesson about labels and jars, press _New sample_ under Today | "A new sample stands in jar 1, and Today points to it." is read once, and the focus stays |
+| 35 | Press _Same jar as Today_ under Backup, then _Add a reading_ under Today | "Backup now points to jar 1, the same jar as Today. No jar was added." is read, then "Through Today, jar 1 got the reading 12. Backup points to the same jar and shows the reading too." |
+| 36 | After the path to _Experiment_, press _Unhook_ under Backup | "Backup is unhooked and points to no jar now." and "No label points to jar 1 any more, so nobody can find it again. It is cleared from the shelf." are read once. The jar that fades out is not read |
+| 37 | Press _Measure it_ under Today | "The measurement started with a board of its own. Its label Sample points to jar 2, the jar of Today, and the reading 7 went into it." is read once. The focus stays on the button, which is now called _Finish the measurement_ |
+| 38 | While the measurement runs, press _New sample_ under Backup | "The lab waits until the measurement is finished. Nothing changed." is read once, and "Waits for the measurement" can be found on the board of the lab by reading on |
+| 39 | Press _Finish the measurement_ | "The measurement is finished, and its board went with the label Sample. Jar 2 keeps the reading, because Today still points to it." is read once. The board that fades out is not read |
+| 40 | In _Try a new example_, press _Correct the spelling through the link_ | "You corrected the shared document itself through the link, so your colleague sees the correction too." is read once, and the focus stays |
+| 41 | Follow the path through the labels and the jars without looking | Possible without help |
 
 ## 2. VoiceOver on macOS
 
@@ -157,7 +177,7 @@ Any browser. Put the mouse away. In Safari, use `Option+Tab`, or allow Tab for a
 | 2 | Zoom 400% | One column. Only code scrolls sideways. A state table whose columns do not fit gives each object a table of its own |
 | 3 | Follow steps 2 to 4 of the main path at 400% | The result of an action is easy to find |
 | 4 | Browser set to a larger standard font, or Firefox with _Zoom text only_ | Text grows and is not cut off |
-| 5 | A phone with text twice the usual size, in _Developer_: the bank, the vehicles and their tickets, the checkout and the media player, the house and the team | Code stays inside its buttons and wraps at a dot or after an opening bracket. A class name breaks inside only when it alone is longer than its line, and stays readable |
+| 5 | A phone with text twice the usual size, in _Developer_: the bank, the vehicles and their tickets, the checkout and the media player, the house and the team, the boards of the research laboratory | Code stays inside its buttons and wraps at a dot or after an opening bracket. A class name breaks inside only when it alone is longer than its line, and stays readable |
 
 ## 5. Reduced motion
 
@@ -178,6 +198,8 @@ Any browser. Put the mouse away. In Safari, use `Option+Tab`, or allow Tab for a
 | 13 | Demolish the house with _Reduced_ | The house and its rooms turn dashed and get the mark _Nothing reaches it_, then fade without moving. The sign _No house yet_ appears only after them |
 | 14 | Press _Take the kitchen out_ with _Reduced_ | The kitchen does not shake. It takes the color of a warning and the mark _Kept by the house_ |
 | 15 | Demolish the house and dissolve the team with _Off_ | Each whole is gone at once, the signs _No house yet_ and _No team yet_ are there, every player says _Still here_, and nothing is missing |
+| 16 | Press _Measure it_ with _Reduced_ | The board of the measurement and the arrow of Sample fade in without moving, and the reading 7 appears only after the arrow |
+| 17 | Unhook the last label of a jar, then measure and finish the measurement, with _Off_ | The jar and the board are gone at once, the caption says why, and nothing is missing |
 
 ## 6. High contrast
 
@@ -194,7 +216,8 @@ Windows, with _Settings, Accessibility, Contrast themes_. Edge and Firefox.
 | 7 | Blueprints of the vehicles with the marks _Not here_, _Ran first_ and _Did not run_, and the ticket lab | Each mark can be read without color, and the class whose method ran can be recognized |
 | 8 | Rows of the checkout with the marks _Asked to pay_ and _Did not run_, a way to pay that says no, the receipt, the tail of the speech bubble, and the media player | Each mark and each answer can be read without color, the `pay` that did not run is recognizably crossed out, and the tail is a triangle |
 | 9 | The house with its rooms, the team with its badges, the marks _In the team_ and _Still here_ on the bench, a house that is demolished with _Nothing reaches it_, the kitchen with _Kept by the house_, and the library with _Closed_ | Each mark can be read without color, a whole that nothing reaches turns dashed before it fades, the kitchen that the house keeps carries its mark, and the circles of the players are complete |
-| 10 | Focus | Always visible |
+| 10 | The boards and the shelf with their arrows, a jar with _No label points here_, the labels that show a new reading, a refused label and the board of the lab that waits for the measurement | Each mark can be read without color, the arrows are visible, a jar that no label reaches turns dashed before it fades, and the labels that noticed a reading and the label or board that refused are outlined |
+| 11 | Focus | Always visible |
 
 ## 7. Screen readers on phones
 
@@ -225,7 +248,8 @@ By somebody who reads Arabic.
 | 8 | Read the wheels, speeds and crates of the vehicles, and a caption with class names | Each number stays with its unit, such as 20 كم/س, and class names read from left to right |
 | 9 | Read the money of the ways to pay, the receipt of cash after it got change back, and the code beside the caption | Each number stays with its words, and code reads from left to right |
 | 10 | Read the rooms of the house, the names of the players in a caption, and the code beside the caption | Each name stays whole, three players read «ميا وسام وليا» in the order of the team, and code reads from left to right |
-| 11 | Read all texts of one step | Natural Arabic. Please use the [translation review](../curriculum/review-translation-ar.md) for texts |
+| 11 | Read the boards, the jars, a caption with a jar number, and the code beside the caption | The arrows run along the left side, each label stays whole, and code reads from left to right. A line can still break between a jar and its number ([B-59](../product/backlog.md)) |
+| 12 | Read all texts of one step | Natural Arabic. Please use the [translation review](../curriculum/review-translation-ar.md) for texts |
 
 ## 9. Touch devices
 
@@ -254,6 +278,7 @@ A window of 1280 pixels at 400% zoom, or 320 pixels in the developer tools.
 | 7 | The vehicle family in _Real life_ and _Developer_, and the ticket lab | Every blueprint and every vehicle is complete. Names and units do not break in the middle |
 | 8 | The checkout with five ways to pay in _Real life_ and _Developer_, and the media player | Every row is complete, its parts stack, and names do not break in the middle |
 | 9 | The house and the team in _Real life_ and _Developer_, and the library | Both wholes, the bench and the library are complete, the buttons wrap, and names do not break in the middle |
+| 10 | The research laboratory in _Real life_ and _Developer_, with a measurement and two jars, and the shared documents | The boards and the shelf are complete, one above the other, the arrows cover no name, and the buttons wrap |
 
 ## Record
 
@@ -261,4 +286,4 @@ Copy one row for each run. A problem also becomes an issue, with the checklist a
 
 | Date | Version | Checklist | Person | Device, browser, assistive technology | Result | Problems |
 | --- | --- | --- | --- | --- | --- | --- |
-| – | 0.1.0, 0.2.0, 0.3.0, 0.4.0, 0.5.0, 0.6.0 | 1 to 10 | – | – | **Pending** | – |
+| – | 0.1.0, 0.2.0, 0.3.0, 0.4.0, 0.5.0, 0.6.0, 0.7.0 | 1 to 10 | – | – | **Pending** | – |

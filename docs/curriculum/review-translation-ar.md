@@ -4,7 +4,7 @@ For a reader who speaks Arabic as a first language, reads English well and knows
 
 **Status: pending.** The Arabic texts were translated with AI. No person has reviewed them, and the app says so in the lesson.
 
-**Time needed:** about 90 minutes for lesson 2.1 with the interface, and about 60 more for each of lessons 3.1, 4.1, 5.1 and 6.1.
+**Time needed:** about 90 minutes for lesson 2.1 with the interface, and about 60 more for each of lessons 3.1 to 8.1.
 
 ## What to read
 
@@ -16,11 +16,12 @@ For a reader who speaks Arabic as a first language, reads English well and knows
 | Lesson 5.1 | `/ar/learn/inheritance` | `content/lessons/inheritance/ar.json` and `apps/web/src/locales/ar/inheritance.json` |
 | Lesson 6.1 | `/ar/learn/polymorphism` | `content/lessons/polymorphism/ar.json` and `apps/web/src/locales/ar/polymorphism.json` |
 | Lesson 7.1 | `/ar/learn/object-relationships` | `content/lessons/object-relationships/ar.json` and `apps/web/src/locales/ar/object-relationships.json` |
+| Lesson 8.1 | `/ar/learn/names-and-objects` | `content/lessons/names-and-objects/ar.json` and `apps/web/src/locales/ar/names-and-objects.json` |
 | Interface | Everywhere under `/ar` | `apps/web/src/locales/ar/ui.json` |
 | Roadmap | `/ar/roadmap` | `content/curriculum/ar.json` |
 | Information for study participants | – | [`participant-sheets.ar.md`](../research/participant-sheets.ar.md) |
 
-Every file has an English version with the same structure beside it. In the app, the language switch shows the same page in the other language and keeps the cars, the bank, the coffee machines, the vehicles or the checkout as they are.
+Every file has an English version with the same structure beside it. In the app, the language switch shows the same page in the other language and keeps the cars, the bank, the coffee machines, the vehicles, the checkout, the assembly laboratory or the research laboratory as they are.
 
 ## Terms
 
@@ -106,6 +107,15 @@ The lesson shows the English term beside the Arabic one. Please confirm the term
 | team, player, bench | الفريق، اللاعب، المقعد |  |  |
 | demolish, dissolve | هدم، حلّ |  |  |
 | book, page, library, novel, atlas | الكتاب، الصفحة، المكتبة، الرواية، الأطلس |  |  |
+| reference | المرجع |  |  |
+| alias | الاسم المستعار |  |  |
+| identity | الهوية |  |  |
+| reference semantics, value semantics | دلالة المرجع، دلالة القيمة |  |  |
+| pointer | المؤشّر |  |  |
+| frame | الإطار |  |  |
+| call stack, heap | مكدّس الاستدعاءات، الكومة |  |  |
+| label, jar, shelf, sample, reading | البطاقة، القارورة، الرفّ، العيّنة، القراءة |  |  |
+| board, measurement, shared document, link, copy | اللوحة، القياس، المستند المشترك، الرابط، النسخة |  |  |
 
 ## Points we are unsure about
 
@@ -135,6 +145,12 @@ The lesson shows the English term beside the Arabic one. Please confirm the term
 24. A mixed group is addressed in the masculine plural, as in «ميا وسام وليا ما زالوا هنا». Is that the usual choice in teaching material?
 25. Is الاعتمادية the term your students know for dependency, or is التبعية more common?
 26. Is التحقيق understood for realization, a class that implements an interface?
+27. Lesson 8.1 calls its two labels اليوم and احتياط, without a sign that they are names, as the code calls them `today` and `backup`. Can a sentence such as «صار اليوم يشير إلى عيّنة جديدة» be read as "today it points to a new sample"? Would quotation marks or another name be clearer?
+28. The verbs agree with the names, which are masculine, as in «اليوم يشير», and with the label where it is named, which is feminine, as in «لا تشير إليها أي بطاقة». Two names take the dual, «ما زالا يشيران إليها». Are these forms right and natural?
+29. Is القارورة the word for the jar of a sample in a laboratory, or would your students expect another one?
+30. The buttons are «عيّنة جديدة», «إلى قارورة {other}», for example «إلى قارورة احتياط», «افصل», «أضف قراءة», «قِسها» and «أنهِ القياس». Is it clear that «إلى قارورة احتياط» moves the label to the jar that احتياط points to?
+31. In _Developer_, the board of the measurement is «إطار measure» and the program waits with «ينتظر حتى تعود measure», with the name of the function in English. Do these read naturally?
+32. Is الكومة understood for the heap of a program, next to مكدّس الاستدعاءات for the call stack?
 
 ## Checks
 

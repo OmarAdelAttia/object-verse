@@ -2,7 +2,7 @@
 
 19 modules lead from a first variable to software architecture. This document says what each module teaches, what learners can do afterwards and how that is checked.
 
-**State:** The first lessons of modules 2, 3, 4, 5 and 6 are open. Everything else is planned and not written yet.
+**State:** The first lessons of modules 2 to 8 are open. Everything else is planned and not written yet.
 
 The app reads the module list from [`content/curriculum/modules.json`](../../content/curriculum/modules.json). Tests check that it has 19 modules, that every prerequisite exists and that no prerequisites form a circle. If this document and that file disagree, the file is right.
 
@@ -302,17 +302,19 @@ Phase 2 · Intermediate · Builds on module 2
 - mark in a drawing which objects can be collected, and explain why counting references misses a cycle,
 - release a resource at a known moment with the means of the language.
 
-| Lesson | Topics |
-| --- | --- |
-| 8.1 Names and objects | References, pointers, aliasing, value semantics, reference semantics, stack and heap as conceptual models |
-| 8.2 Handing objects over | Parameter passing, pass by value, pass by reference, language-specific parameter behavior |
-| 8.3 Copies | Shallow copying, deep copying, mutability, immutability, serialization and deserialization |
-| 8.4 When nobody needs it | Object reachability, garbage collection, reference counting, circular references, memory leaks |
-| 8.5 Giving things back | Resource ownership, RAII, smart pointers, context managers, deterministic cleanup, resource disposal, object pools |
+| Lesson | Topics | Status |
+| --- | --- | --- |
+| 8.1 Names and objects | References, pointers, aliasing, value semantics, reference semantics, stack and heap as conceptual models | Open, draft |
+| 8.2 Handing objects over | Parameter passing, pass by value, pass by reference, language-specific parameter behavior | Planned |
+| 8.3 Copies | Shallow copying, deep copying, mutability, immutability, serialization and deserialization | Planned |
+| 8.4 When nobody needs it | Object reachability, garbage collection, reference counting, circular references, memory leaks | Planned |
+| 8.5 Giving things back | Resource ownership, RAII, smart pointers, context managers, deterministic cleanup, resource disposal, object pools | Planned |
+
+Lesson 8.1 already shows one call with a parameter and a jar that nothing reaches, which this plan gives to lessons 8.2 and 8.4. The visualizer needs both to show what a name is: one that leads to no object any more, and one that exists only while a call runs. Lesson 8.2 goes on with a parameter that is bound to another object and with other languages, and lesson 8.4 with reference counting, cycles and leaks.
 
 - **Experience:** A memory visualizer with variables, references, objects, call frames and reachability. Each simplification carries a label that says what a real runtime does differently.
 - **Assessment:** The learner repairs a shared list, then a cycle, then a file that stays open.
-- **Starting points:** [Python `copy`](https://docs.python.org/3/library/copy.html), [Python `gc`](https://docs.python.org/3/library/gc.html), [Python `contextlib`](https://docs.python.org/3/library/contextlib.html), [.NET garbage collection](https://learn.microsoft.com/en-us/dotnet/standard/garbage-collection/fundamentals), [C++ RAII](https://en.cppreference.com/w/cpp/language/raii), [Rust ownership](https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html).
+- **Starting points:** The sources of lesson 8.1 are in the [claim table](claims-and-sources.md#lesson-81-names-and-objects). For the others: [Python `copy`](https://docs.python.org/3/library/copy.html), [Python `gc`](https://docs.python.org/3/library/gc.html), [Python `contextlib`](https://docs.python.org/3/library/contextlib.html), [.NET garbage collection](https://learn.microsoft.com/en-us/dotnet/standard/garbage-collection/fundamentals), [C++ RAII](https://en.cppreference.com/w/cpp/language/raii), [Rust ownership](https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html).
 
 ## Module 9: SOLID principles
 

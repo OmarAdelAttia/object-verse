@@ -142,6 +142,23 @@ classDiagram
     +returned: string
     +reason: not-enough, not-added or added-already
   }
+  class MemoryEngine
+  class MemoryState {
+    +names: the sample of today and of backup, or null
+    +measuring: the sample of the parameter, or null
+    +samples: Sample[]
+    +nextId: number
+  }
+  class Sample {
+    +id: number
+    +readings: number[]
+  }
+  class MemoryOutcome {
+    +status: accepted or refused
+    +type: create, alias, release, add, call or return
+    +released: Sample[]
+    +reason: measuring, no-object or not-measuring
+  }
   SimulationEngine <|.. CarFactoryEngine
   SimulationEngine <|.. ReferenceLabEngine
   SimulationEngine <|.. BankEngine
@@ -149,6 +166,7 @@ classDiagram
   SimulationEngine <|.. VehicleEngine
   SimulationEngine <|.. PaymentEngine
   SimulationEngine <|.. AssemblyEngine
+  SimulationEngine <|.. MemoryEngine
   Timeline --> "1" SimulationEngine : asks
   Timeline *-- "1..*" TimelineStep : records
   CarFactoryEngine ..> Car : builds and calls
@@ -167,6 +185,9 @@ classDiagram
   PaymentsState *-- "4..5" PaymentSnapshot
   AssemblyEngine ..> AssemblyState : builds and removes wholes
   AssemblyEngine ..> AssemblyOutcome : names what went and what stayed
+  MemoryEngine ..> MemoryState : points names and lets samples go
+  MemoryEngine ..> MemoryOutcome : names the samples that were let go
+  MemoryState *-- "0..*" Sample
 ```
 
 The bank keeps two ledgers of the same shape. The account is rebuilt with `BankAccount.restore` and changes only through its methods. The cash box is a plain snapshot that the engine changes without asking any rule, which is the point of the lesson.
@@ -177,11 +198,13 @@ The vehicles keep only what a learner sees on each object: its wheels, its speed
 
 The ways to pay keep only their money. The class of each object, the class that it extends, and the words in which each class says yes or no are fixed rules of the engine (`PAYMENT_CLASS_OF`, `PAYMENT_BASE_OF`, `PAYMENT_ANSWERS`), and not state. A payment names the class whose `pay` ran, the class above whose `pay` it replaced, if there is one, the answer, the money before and after, what cash handed over, and what `pay` returns in the programs of the lesson, word for word. A `pay` that says no is a call as well: it ran, its answer is a refusal, and the money stays the same. The media player of the transfer step has no timeline: `playCall` names the class whose `play` runs for one item and how the item plays.
 
+The labels and jars keep which sample each name of the program leads to, the frame of `measure` while it runs, and every sample that a name leads to, with its readings. The reading that each name adds and the reading of a measurement are fixed rules of the engine (`READINGS`, `MEASURED`), and not state. A sample that no name leads to any more is not kept. The outcome of the step names it under `released`, as it was when it was let go, and the picture draws it once more for its exit. Ids count from 1 and are never given twice, so a jar number never comes back for another sample. The shared documents of the transfer step have no timeline: one store keeps whether the document was corrected and whether a copy exists.
+
 Everything in a step is read-only. A new action creates a new step and a new timeline.
 
 ## Saved on the device
 
-One entry for the preferences and one for each lesson, in the local storage of the browser. A finished lesson _Classes and objects_ needed about 750 bytes in version 0.1.0, and every further action about 40. Version 2 adds about 90 bytes for the round and the counts of changes. The entries of the bank, the coffee machines, the vehicles, the checkout and the assembly laboratory have not been measured. The fare of the ticket lab and the playlist of the media player are not saved and last until the page is closed. The library of lesson 7.1 is not saved either, and starts again whenever its step is opened.
+One entry for the preferences and one for each lesson, in the local storage of the browser. A finished lesson _Classes and objects_ needed about 750 bytes in version 0.1.0, and every further action about 40. Version 2 adds about 90 bytes for the round and the counts of changes. The entries of the bank, the coffee machines, the vehicles, the checkout, the assembly laboratory and the research laboratory have not been measured. The fare of the ticket lab, the playlist of the media player and the shared documents of lesson 8.1 are not saved and last until the page is closed. The library of lesson 7.1 is not saved either, and starts again whenever its step is opened.
 
 **`objectverse.preferences`**
 
