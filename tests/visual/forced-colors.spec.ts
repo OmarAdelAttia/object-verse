@@ -40,3 +40,23 @@ test('the checkout is readable in the colors of the system', async ({ page, paym
   await expect(payments.caption).toContainText('arrived at once');
   await expect(payments.till.locator('xpath=..')).toHaveScreenshot('forced-colors-payments.png');
 });
+
+// The laboratory draws its wholes with lines as well: the house and the team are framed, the marks
+// are pills with a border, and the letter of each player sits inside a complete circle.
+test('the assembly laboratory is readable in the colors of the system', async ({
+  page,
+  assembly,
+}) => {
+  await withPreferences(page, { motion: 'off' });
+  await assembly.open('experiment');
+  await assembly.press(
+    'Build the house',
+    'Put the team together',
+    'Sam leaves',
+    'Take the kitchen out',
+  );
+  await expect(assembly.caption).toContainText('It offers no way to take the kitchen out');
+  await expect(assembly.part('The plot').locator('xpath=..')).toHaveScreenshot(
+    'forced-colors-assembly.png',
+  );
+});

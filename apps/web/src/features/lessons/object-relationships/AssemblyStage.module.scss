@@ -299,4 +299,10 @@
   .unreachable {
     border-color: CanvasText;
   }
+
+  // The browser paints an opaque plate behind text in these colors. A line as tall as the circle
+  // would cover its border, so the letter of an avatar gets a line that fits inside it.
+  .avatar {
+    line-height: 1;
+  }
 }
