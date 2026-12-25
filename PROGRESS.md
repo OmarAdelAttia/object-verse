@@ -26,7 +26,7 @@ December 25, 2026, with lesson 6.1, all green on one Mac, with the pictures also
 | Formatting, documents, code rules, types | Passed. 72 documents, no lint error or warning, five projects |
 | Unit and component tests | 875 passed, 99.6% of all lines, 97.3% of all branches |
 | Journeys in three browsers | 305 passed, 76 skipped on purpose |
-| Budgets | 11 passed. The checkout adds 34.1 KiB of script, and the start page has 163.1 KiB ([sizes](docs/performance/budgets-and-results.md#downloads)) |
+| Budgets | 11 passed. The checkout adds 34.4 KiB of script, and the start page has 163.1 KiB ([sizes](docs/performance/budgets-and-results.md#downloads)) |
 | Pictures | 59 tests passed on macOS and 59 in the Linux container, 107 pictures each |
 | `pnpm audit` | No known vulnerability, no deprecated package |
 
