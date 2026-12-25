@@ -31,7 +31,7 @@ Where to begin for common changes is listed in the [architecture overview](docs/
 
 ## Code
 
-- **Rules of the taught world** (cars, the bank, the meter, the coffee machines, the light switch, the vehicles and the tickets) belong into `packages/simulation-engine`. A component never decides what happens.
+- **Rules of the taught world** (cars, the bank, the meter, the coffee machines, the light switch, the vehicles, the tickets, the ways to pay and the media player) belong into `packages/simulation-engine`. A component never decides what happens.
 - **Components draw a recorded step.** They do not keep what can be calculated, and they ask the simulation for limits such as the top speed.
 - **A lesson** lives in its own folder in `apps/web/src/features/lessons`. It imports nothing from another lesson, and gives the shared lesson page the parts it asks for ([adding a lesson](docs/curriculum/lesson-format.md#adding-a-lesson)).
 - **Layers:** A file imports only from its own layer and the ones [before it](docs/architecture/overview.md#layers-of-the-web-app). The linter checks this.

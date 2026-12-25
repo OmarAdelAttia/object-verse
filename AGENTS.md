@@ -69,9 +69,9 @@ More are in the [testing strategy](docs/testing/strategy.md#commands).
 
 **After**
 
-8. Review the code from the points of view of the [last review](docs/reviews/phase-2-inheritance-review.md). Repair everything critical and high.
+8. Review the code from the points of view of the [last review](docs/reviews/phase-2-polymorphism-review.md). Repair everything critical and high.
 9. Run `pnpm verify`, `pnpm test:visual`, `pnpm test:visual:linux` and `pnpm audit`. Keep the numbers.
-10. Write a report like the [last one](docs/reviews/phase-2-inheritance-report.md): features, decisions, files, commands, tests, coverage, accessibility, speed, pictures, review, human reviews, limits, remaining work, next phase.
+10. Write a report like the [last one](docs/reviews/phase-2-polymorphism-report.md): features, decisions, files, commands, tests, coverage, accessibility, speed, pictures, review, human reviews, limits, remaining work, next phase.
 11. Update [PROGRESS.md](PROGRESS.md), [ROADMAP.md](ROADMAP.md), the backlog and the [changelog](CHANGELOG.md).
 
 ## Traps
@@ -104,7 +104,7 @@ Each of these has cost time once.
 | TypeScript 6, Sass 1 and intl-messageformat 12 look outdated | Their peers forbid the newer ones, see [ADR 0018](docs/decisions/0018-versions-and-supply-chain.md) |
 | A package is younger than a day | pnpm refuses it (`minimumReleaseAge`). Wait, or let one version through with `minimumReleaseAgeExclude` and remove it afterwards |
 | pnpm refuses a tool because of a "trust downgrade" | `trustPolicy: no-downgrade` does that on purpose. Do not override it without the owner. It stopped Lighthouse 13.9.0 on December 21, 2026 ([results](docs/performance/budgets-and-results.md#lighthouse)) |
-| You build a lesson | Read what the [second](docs/curriculum/lesson-format.md#what-the-second-lesson-taught), the [third](docs/curriculum/lesson-format.md#what-the-third-lesson-taught) and the [fourth lesson](docs/curriculum/lesson-format.md#what-the-fourth-lesson-taught) taught first: numbers in messages, direction marks, animations started by a step, labels on frames, text twice the usual size, status messages, selectors in CSS modules, choices of the view, fades without movement, spaces between the parts of a line, beats, long code in narrow cards, the height of the workbench |
+| You build a lesson | Read what the [second](docs/curriculum/lesson-format.md#what-the-second-lesson-taught), the [third](docs/curriculum/lesson-format.md#what-the-third-lesson-taught), the [fourth](docs/curriculum/lesson-format.md#what-the-fourth-lesson-taught) and the [fifth lesson](docs/curriculum/lesson-format.md#what-the-fifth-lesson-taught) taught first: numbers in messages, direction marks, animations started by a step, labels on frames, text twice the usual size, status messages, selectors in CSS modules, choices of the view, fades without movement, spaces between the parts of a line, beats, long code in narrow cards, the height of the workbench, rows for many objects, layouts that follow the size of the text, tails in forced colors, predictions that keep the work, sentences that agree with the earlier lessons |
 
 ### When you test
 

@@ -1,6 +1,6 @@
 # Motion system and storyboards
 
-Movement in ObjectVerse explains something, or it is not there. This page holds the rules, the storyboards of everything that moves in versions 0.1 to 0.3, and the outlines for what comes next.
+Movement in ObjectVerse explains something, or it is not there. This page holds the rules, the storyboards of everything that moves in versions 0.1 to 0.5, and the outlines for what comes next.
 
 ## Rules
 
@@ -349,22 +349,101 @@ The lesson _Inheritance_. Like the bank and the coffee machines, its pictures mo
 | Performance budget | CSS only. Ends by itself after 0.25 s |
 | Frames to record | The second part after a fare of 14 in the first and a question to the student ticket |
 
+## Storyboards of version 0.5
+
+The lesson _Polymorphism_. Its pictures move with CSS keyframes that the recorded step starts, as in versions 0.2 to 0.4 ([ADR 0015](../decisions/0015-animation.md)). A payment plays in five beats of 0.3 s, which [`checkoutPicture.ts`](../../apps/web/src/features/lessons/polymorphism/checkoutPicture.ts) names: the checkout asks, the object that was handed over is asked, its own `pay` runs, its money changes or it says no, and the receipt prints the answer. The lessons that count in beats share one helper for them since this version, [`beats.ts`](../../apps/web/src/features/visualizer/beats.ts) with [`_beats.scss`](../../apps/web/src/styles/_beats.scss). Every mark stays after the movement, so the order of a payment can still be read. A payment ends after 1.45 s, so the checkout has no button that stops movement (rule 3).
+
+### 16. One call, four answers
+
+| Field |  |
+| --- | --- |
+| Educational objective | The checkout asks every way to pay with the same words and never asks what it got. Each object answers with the `pay` of its own class, so one call does four different things |
+| Initial state | The checkout with the bill of 18, the speech bubble _Pay 18, please._ and a receipt that says _Nobody has paid yet._ Below it, one row for each way to pay: the card with 40, cash with 30, the phone wallet with 25 and the bank transfer with 60, each with the rule that its class writes |
+| Final state | After paying by card: the row of the card is outlined and has the mark _Asked to pay_ on its top edge. Its rule _Asks the bank to agree_ is filled and marked as the one that ran, its money reads 22, and the receipt says _Approved by the bank_. The other rows say _No change_ |
+| Learner action | Chooses a way to pay under _Hand over_ and presses _Pay 18_. The choice is a group of radio buttons, so it is one stop for the Tab key, and the arrow keys move within it |
+| State transitions | `checkout(card, 18)` calls `pay(18)` of the object that it got. The card asks the bank, which agrees while the money covers the bill. Cash hands over notes of 10 and takes the change: 20, and 2 back. The wallet shows a code to scan. The money of the bank transfer is pending until the next day |
+| Timeline | At 0 s the bubble rises into place. At 0.3 s the row that was handed over gets its outline, and _Asked to pay_ pops onto its edge. At 0.6 s its rule fills with color and gets the mark that it ran. At 0.9 s the old amount slides up and out while the new one slides in from below. At 1.2 s the receipt takes on the color of the answer, which comes out of the top of the slip as from a printer. Everything ends after 1.45 s |
+| Camera direction | Fixed. The rows keep their places, and the receipt keeps its size between payments, so the page does not jump |
+| Easing | The standard curve. The mark pops a little past its size and settles |
+| Code synchronization | In developer mode the bubble holds the one line `return payment.pay(bill)`, the same for every way to pay. Each row names its object and its class, such as `card: Card`, with `pay(amount)`, and the receipt shows what `pay` returned, such as `"approved"`. The program gains `checkout(card, 18)`, and the code tab marks the `pay` that ran |
+| Narration or captions | _The checkout asked the card to pay, without asking what it is. It answered in its own way. The bank approved the payment of 18. The card has 22 left._ |
+| Text equivalent | The caption, the mark of the rule that ran, which screen readers read as _ran_, the state table and the transcript |
+| Reduced-motion alternative | The same beats with fades and changes of color only. Nothing rises, pops or slides |
+| Performance budget | CSS only. Ends by itself after 1.45 s |
+| Frames to record | Every payment plays the same five beats, so the movement is recorded once, in storyboard 18 |
+
+### 17. Each says no in its own way
+
+| Field |  |
+| --- | --- |
+| Educational objective | A refusal is an answer too. Each way to pay says no in the words of its own class, and the checkout asked in the same way as before |
+| Initial state | As at the end of storyboard 16 |
+| Final state | After cash is asked a second time: its row is outlined with _Asked to pay_, and its rule ran. Its money stays at 12 with a cross beside it, which screen readers read as _Not enough_. The receipt turns to the color of a refusal and says _Not enough cash_ |
+| Learner action | Pays again with a way to pay whose money no longer covers the bill. The button stays enabled, because the refusal is what the step teaches |
+| State transitions | The bank declines the card, cash is short, the wallet asks to be topped up first, and the bank refuses a transfer. A refusal changes no money |
+| Timeline | The five beats of storyboard 16. At 0.9 s the cross appears instead of a new amount, and at 1.08 s it shakes for 0.3 s |
+| Camera direction | Fixed |
+| Easing | The standard curve. The shake is ease-in-out |
+| Code synchronization | The receipt shows the value that `pay` returned, such as `"not enough cash"`, and the program gains the call |
+| Narration or captions | _The checkout asked the cash to pay, without asking what it is. It answered in its own way. The purse holds only 12, less than the bill. Nothing changed._ |
+| Text equivalent | The caption, the cross with its words for screen readers, the state table and the transcript |
+| Reduced-motion alternative | The cross fades in at the same beat and does not shake |
+| Performance budget | CSS only. Ends by itself after 1.45 s |
+| Frames to record | The end state in dark Arabic, on a phone and on a desktop |
+
+### 18. A new kind pays, and the checkout stays the same
+
+| Field |  |
+| --- | --- |
+| Educational objective | A new class can join without a change to the code that calls it. The instant transfer is a kind of bank transfer whose own `pay` replaces the one that it inherits, and the checkout runs it without asking what it got |
+| Initial state | As at the end of storyboard 16, with an empty place below the bank transfer that says _Instant transfer: Not added yet_, and the button _Add the instant transfer_ |
+| Final state | The instant transfer hangs below the bank transfer on a line. Its row is outlined with _Asked to pay_. Its own rule _Sends the money, which arrives at once_ ran and carries the tag _Instead of the bank transfer_. Below it stand _From the bank transfer_, _Did not run_ and the rule of the bank transfer, crossed out. Its money reads 42, and the receipt says _Arrived at once_ |
+| Learner action | Presses _Add the instant transfer_, which moves the focus to _Pay 18_, and pays with the instant transfer. The prediction step asks first what will happen |
+| State transitions | Adding creates `InstantTransfer(60)` and changes neither the checkout nor the other classes. `checkout(instant, 18)` runs the `pay` of `InstantTransfer`, which overrides the one of `BankTransfer` |
+| Timeline | When it is added, the new row slides down into its place and fades in within 0.3 s, with the mark _New_, and the receipt says _A new way to pay was added. The checkout did not change._ When it pays, the five beats of storyboard 16 follow. At 0.6 s, while its own rule fills, the inherited rule is crossed out and _Did not run_ fades in |
+| Camera direction | Fixed. The other rows keep their places |
+| Easing | The standard curve |
+| Code synchronization | In developer mode the row names `instant: InstantTransfer` with `extends BankTransfer`, or `InstantTransfer(BankTransfer)` in Python. Its method reads `override pay(amount)` in TypeScript and `pay(amount)` in Python, with the tag _overrides_, and the receipt shows `"arrived"`. The code tab marks the method that overrides |
+| Narration or captions | _The checkout asked the instant transfer to pay, without asking what it is. It is a kind of bank transfer with its own way to pay, so the way of the ordinary bank transfer did not run. The transfer of 18 arrived at once. The account has 42 left._ |
+| Text equivalent | The caption, the marks _ran_ and _Did not run_, the state table and the transcript |
+| Reduced-motion alternative | The same beats with fades only. The new row fades in where it stands |
+| Performance budget | CSS only. Ends by itself after 1.45 s |
+| Frames to record | 0.15, 0.45, 0.75, 1.05 and 1.5 s of the payment, and 0.45 and 1.05 s with reduced movement |
+
+### 19. The same idea with a media player
+
+| Field |  |
+| --- | --- |
+| Educational objective | Polymorphism is not about payments. A player presses Play on every item of its playlist without asking what it is, each kind plays in its own way, and a new kind joins without a change to the player |
+| Initial state | Two parts of one step, each with the same tree: `Media` above, and below it on a line the song, the film and the podcast, each _a kind of media_. The song uses the play of Media, the film and the podcast have _Its own play_. The first part offers _Add a radio station_ |
+| Final state | First part: the radio station has joined with the mark _New_, and the sentence says _A radio station joined the playlist. The player did not change._ Second part, after Play on the podcast: its own play is filled, _Continues where you stopped_ stands below it, and the play of Media is crossed out and says _Did not run_ |
+| Learner action | Presses _Add a radio station_, which moves the focus to Play on the radio station, and Play on any item. Both parts show the one playlist |
+| State transitions | The song writes no play, so the play of `Media` runs. Every other kind runs its own |
+| Timeline | The card that played fades in within 0.25 s, and its marks 0.15 s later |
+| Camera direction | Fixed |
+| Easing | The standard curve |
+| Code synchronization | The statement beside the buttons, such as `podcast.play()` or `playlist.append(Radio())`. In developer mode the cards name their classes and show `play()` or `override play()` |
+| Narration or captions | _The podcast ran its own play: it continues where you stopped. The player did not ask what it is._ It is a status message, so a screen reader announces it while the focus stays on the button |
+| Text equivalent | The sentence and the marks _ran_ and _Did not run_ |
+| Reduced-motion alternative | The same fade, which does not move. Without movement the cards change at once |
+| Performance budget | CSS only. Ends by itself after 0.4 s |
+| Frames to record | Both parts after adding the radio station and playing the podcast |
+
 ## How the storyboards are checked
 
 | Question | Check |
 | --- | --- |
-| Does every frame look as planned? | Thirty-six frames are reference pictures: five each of storyboards 1, 2, 7, 10, 13 and 14, and two each of storyboards 7, 10 and 14 with reduced movement. A test stops the animation at exactly that millisecond. The end states that storyboards 11, 12 and 15 ask for are pictures of their own: each coffee machine after _By hand_, both light switches and the tickets |
+| Does every frame look as planned? | Forty-three frames are reference pictures: five each of storyboards 1, 2, 7, 10, 13, 14 and 18, and two each of storyboards 7, 10, 14 and 18 with reduced movement. A test stops the animation at exactly that millisecond. The end states that storyboards 11, 12, 15, 17 and 19 ask for are pictures of their own: each coffee machine after _By hand_, both light switches, the tickets, the refusal of the cash and the media player |
 | Does the picture show the right state? | One object feeds the picture, the table, the code and the sentence, and tests compare them |
 | Does it stop? | One test counts the frames that our script asks for with a parked, a driving and a paused car. Another one pauses both demonstrations on the start page and compares pictures |
 | Does the lesson work without it? | The complete journey of each lesson runs a second time with animation off |
 
 ## Outlines of the planned experiences
 
-Each becomes a complete storyboard before it is built. The outline fixes the question, because a picture without one turns into decoration. The bank machine became storyboards 7 to 9, the coffee machine storyboards 10 to 12, and the vehicles storyboards 13 to 15.
+Each becomes a complete storyboard before it is built. The outline fixes the question, because a picture without one turns into decoration. The bank machine became storyboards 7 to 9, the coffee machine storyboards 10 to 12, the vehicles storyboards 13 to 15, and the checkout storyboards 16 to 19.
 
 | Experience | Question of the learner | What the learner does | The moment that has to be visible |
 | --- | --- | --- | --- |
-| Polymorphism, checkout | How does one line of code do four different things? | Pays the same bill by card, cash, wallet and transfer | The same call leads to a different method, depending on the object |
 | Object relationships, assembly laboratory | What happens to the parts when the whole disappears? | Dissolves a team, demolishes a house | The rooms go with the house, and the players stay |
 | Memory visualizer | Where does a variable point? | Assigns, copies and drops references | An arrow moves and the object does not. An object without arrows becomes unreachable |
 | SOLID refactoring | Why is this code hard to change? | Makes one change before and after the refactoring | The number of touched classes shrinks while the tests stay green |

@@ -16,7 +16,7 @@ The files come from [Fontsource](https://fontsource.org) and are used without an
 
 ## Icons
 
-Play, pause, steps, arrows and similar signs are from [Lucide](https://lucide.dev), ISC License, Copyright 2026 Lucide Icons and Contributors. Some of them are derived from Feather, MIT License, Copyright 2013-present Cole Bemis.
+Play, pause, steps, arrows and similar signs, and the small pictures beside the objects of the lessons, such as the card, the bank, the receipt and the radio station of the lesson _Polymorphism_, are from [Lucide](https://lucide.dev), ISC License, Copyright 2026 Lucide Icons and Contributors. Some of them are derived from Feather, MIT License, Copyright 2013-present Cole Bemis.
 
 ## Libraries in the app
 

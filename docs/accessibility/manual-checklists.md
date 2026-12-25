@@ -7,7 +7,7 @@ Ten checks that need a person. Each takes 10 to 30 minutes.
 ## Before you start
 
 1. Run the production version: `pnpm build`, then `pnpm preview`. Open `http://localhost:4173/en`.
-2. Delete the saved progress: _Start the lesson over_ in each of the four lessons.
+2. Delete the saved progress: _Start the lesson over_ in each of the five lessons.
 3. Note the version, device, browser and assistive technology in the [record](#record).
 4. For each step, write **pass**, **problem** or **could not check**, and one sentence about what happened.
 
@@ -60,6 +60,18 @@ The lesson _Inheritance_ has a path of its own:
 6. In _Try a new example_, change the fare, then ask the student ticket for its price.
 7. Answer the quiz.
 
+### The path through the checkout
+
+The lesson _Polymorphism_ has a path of its own:
+
+1. Open _Polymorphism_ from the roadmap.
+2. In _Four ways to pay_, pay with the card, cash, the phone wallet and the bank transfer, and find out how each one answered.
+3. In _When it says no_, pay with cash and with the phone wallet until each of them says no.
+4. In _Predict_, choose an answer, then pay with the instant transfer.
+5. In _Experiment_, pay with the ordinary bank transfer, then with the instant transfer until it says no.
+6. In _Try a new example_, add a radio station, then press _Play_ on each item.
+7. Answer the quiz.
+
 ## 1. NVDA
 
 Windows, Firefox and Chrome. Best done by somebody who uses NVDA every day.
@@ -88,6 +100,11 @@ Windows, Firefox and Chrome. Best done by somebody who uses NVDA every day.
 | 20 | Press _Load_ for the car | "The call looked in Car and then in Vehicle, and neither writes load. The program stops with an error. Nothing changed." is read, and "Not here" can be found on both blueprints by reading on |
 | 21 | In _Try a new example_, choose the fare 12 | "The fare in Ticket is now 12. Prices: Ticket 12, reduced ticket 6, student ticket 6, free ticket 0." is read once |
 | 22 | Follow the path through the vehicles without looking | Possible without help |
+| 23 | In the checkout lesson, hand over the card and press _Pay 18_ | "The checkout asked the card to pay, without asking what it is. It answered in its own way. The bank approved the payment of 18. The card has 22 left." is read once, and the focus stays |
+| 24 | In _When it says no_, pay with cash | "The checkout asked the cash to pay, without asking what it is. It answered in its own way. The purse holds only 12, less than the bill. Nothing changed." is read once |
+| 25 | In _Predict_, choose an answer and press _Pay with the instant transfer_ | "The checkout asked the instant transfer to pay, without asking what it is. It is a kind of bank transfer with its own way to pay, so the way of the ordinary bank transfer did not run. The transfer of 18 arrived at once. The account has 42 left." is read, and "Did not run" can be found in the row of the instant transfer by reading on |
+| 26 | In _Try a new example_, press _Add a radio station_, then press the radio station | "A radio station joined the playlist. The player did not change." is read, and the focus moves to the radio station. Pressing it reads "The radio station ran its own play: it joins the live broadcast. The player did not ask what it is." |
+| 27 | Follow the path through the checkout without looking | Possible without help |
 
 ## 2. VoiceOver on macOS
 
@@ -137,6 +154,8 @@ Any browser. Put the mouse away. In Safari, use `Option+Tab`, or allow Tab for a
 | 8 | The same with _Off_ | The steps, the result and the cup appear at once, and nothing is missing |
 | 9 | Build the truck and let the car honk with _Reduced_ | The parts of the truck and the marks on the blueprints appear one after another without moving, and none shows before its turn |
 | 10 | The same with _Off_ | The parts, the marks and the sound appear at once, and nothing is missing |
+| 11 | Pay with the instant transfer with _Reduced_ | The request of the checkout, the row, the `pay` that ran, the money and the receipt appear one after another without moving, and none shows before its turn |
+| 12 | The same with _Off_ | Everything appears at once, and nothing is missing |
 
 ## 6. High contrast
 
@@ -151,7 +170,8 @@ Windows, with _Settings, Accessibility, Contrast themes_. Edge and Firefox.
 | 5 | Lamps of the cash machine, the slip and the meter | Passed, failed and not checked can be told apart without color. A refused slip is recognizable |
 | 6 | Lamps and keys of the coffee machines, the crossed key and the bulbs of the light switch | Done, failed and not reached can be told apart without color. A lit bulb can be told from a dark one |
 | 7 | Blueprints of the vehicles with the marks _Not here_, _Ran first_ and _Did not run_, and the ticket lab | Each mark can be read without color, and the class whose method ran can be recognized |
-| 8 | Focus | Always visible |
+| 8 | Rows of the checkout with the marks _Asked to pay_ and _Did not run_, a way to pay that says no, the receipt, the tail of the speech bubble, and the media player | Each mark and each answer can be read without color, the `pay` that did not run is recognizably crossed out, and the tail is a triangle |
+| 9 | Focus | Always visible |
 
 ## 7. Screen readers on phones
 
@@ -180,7 +200,8 @@ By somebody who reads Arabic.
 | 6 | Read the list of changes of the cash box after a withdrawal | The amounts stay in the order in which they happened, and a minus stays with its number |
 | 7 | Read the water gauges of both coffee machines and the code calls in the caption | Each number stays with its word, and code reads from left to right |
 | 8 | Read the wheels, speeds and crates of the vehicles, and a caption with class names | Each number stays with its unit, such as 20 كم/س, and class names read from left to right |
-| 9 | Read all texts of one step | Natural Arabic. Please use the [translation review](../curriculum/review-translation-ar.md) for texts |
+| 9 | Read the money of the ways to pay, the receipt of cash after it got change back, and the code beside the caption | Each number stays with its words, and code reads from left to right |
+| 10 | Read all texts of one step | Natural Arabic. Please use the [translation review](../curriculum/review-translation-ar.md) for texts |
 
 ## 9. Touch devices
 
@@ -207,6 +228,7 @@ A window of 1280 pixels at 400% zoom, or 320 pixels in the developer tools.
 | 5 | Cash box and cash machine | Both are complete, side by side or one above the other. The amount field fits |
 | 6 | Both coffee machines with open housings, and their buttons | Both machines are complete. The buttons wrap and stay readable |
 | 7 | The vehicle family in _Real life_ and _Developer_, and the ticket lab | Every blueprint and every vehicle is complete. Names and units do not break in the middle |
+| 8 | The checkout with five ways to pay in _Real life_ and _Developer_, and the media player | Every row is complete, its parts stack, and names do not break in the middle |
 
 ## Record
 
@@ -214,4 +236,4 @@ Copy one row for each run. A problem also becomes an issue, with the checklist a
 
 | Date | Version | Checklist | Person | Device, browser, assistive technology | Result | Problems |
 | --- | --- | --- | --- | --- | --- | --- |
-| – | 0.1.0, 0.2.0, 0.3.0, 0.4.0 | 1 to 10 | – | – | **Pending** | – |
+| – | 0.1.0, 0.2.0, 0.3.0, 0.4.0, 0.5.0 | 1 to 10 | – | – | **Pending** | – |

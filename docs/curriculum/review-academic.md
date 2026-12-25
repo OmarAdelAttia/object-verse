@@ -1,8 +1,8 @@
-# Academic review packages: lessons 2.1, 3.1, 4.1 and 5.1
+# Academic review packages: lessons 2.1, 3.1, 4.1, 5.1 and 6.1
 
 For an instructor who teaches object-oriented programming. Each lesson has its own package and can be reviewed alone.
 
-**Status: pending for all four lessons.** Nobody has reviewed them yet. Until that happens, the app calls their texts drafts.
+**Status: pending for all five lessons.** Nobody has reviewed them yet. Until that happens, the app calls their texts drafts.
 
 **Time needed:** about 60 minutes for each lesson. **Not needed:** any knowledge of the project or of web development.
 
@@ -110,6 +110,33 @@ How to start the app is described in the [README](../../README.md#run-it).
 | 10 | Is the advice in "When is inheritance worth it?" sound, in particular the trailer that may never accelerate as a reason not to inherit? |  |
 | 11 | Does the lesson fit your course? Which terms do you use differently? |  |
 
+## Lesson 6.1: Polymorphism
+
+### What to look at
+
+1. Open the lesson as a student would: start page → module 6, _Polymorphism_. It takes about 20 minutes. Use _Real life_ for the first half and _Developer_ for the second.
+2. Pay with each way to pay, then again with cash and the phone wallet until they say no. Add the instant transfer, pay with it and with the ordinary bank transfer, and compare the receipts.
+3. In the step _Try a new example_, add the radio station and press Play on each item.
+4. Answer two quiz questions wrongly on purpose and read the feedback.
+5. Read its part of the [claim table](claims-and-sources.md#lesson-61-polymorphism). Rows 14 and 17 are open, and row 4 rests on a scanned copy of the paper by Liskov.
+
+### Questions
+
+| # | Question | Answer |
+| --- | --- | --- |
+| 1 | Are the seven terms correct, and kept apart well enough for a first course: polymorphism, subtype polymorphism, interface-based polymorphism, overriding, run-time polymorphism, declared and run-time type, asking for the type? |  |
+| 2 | The lesson teaches one kind, the same call answered by different classes, and leaves overloading, generics and coercion to lesson 6.3. Is that a fair first scope, and does the mix-up of _Polymorphism_ name the other kinds correctly? |  |
+| 3 | The interface is a protocol in Python and an interface in TypeScript, and the lesson says that a class fits both by its members, while Java and C# need the class, or a class that it inherits from, to declare the interface. Is this correct, and is it too much before lesson 6.4, which is planned for typing? |  |
+| 4 | The lesson says that a call looks for the method by its name, from the class of the object upward, and runs the first one that it finds, as lesson 5.1 showed. It leaves method tables and choices made by the compiler to lesson 6.2. Is that enough for a first course? |  |
+| 5 | The instant transfer replaces the `pay` of the bank transfer, and the picture marks that `pay` as _Did not run_. Is it clear enough that an ordinary bank transfer still runs its own `pay`? |  |
+| 6 | Is the pitfall fair: a checkout that asks for the type with `isinstance` or `instanceof`, treats the instant transfer like an ordinary transfer and fails for the wallet? The lesson adds that such tests are not wrong in themselves |  |
+| 7 | Are the three limits of the checkout analogy the important ones? Is one missing? |  |
+| 8 | Is the media player a fair transfer: a song that uses the play of `Media`, a film and a podcast with a play of their own, and a radio station that joins without a change in the player? |  |
+| 9 | Does each quiz question test the concept it names? Can a wrong option be defended as correct? |  |
+| 10 | The mix-up of _Subtype polymorphism_ names the Liskov substitution principle, which lesson 9.3 teaches. Does this look ahead help, or does it distract? |  |
+| 11 | Is the advice in _When is polymorphism worth it?_ sound, in particular that a refund is not a payment with a negative bill? |  |
+| 12 | Does the lesson fit your course? Which terms do you use differently? |  |
+
 ## Record a finding
 
 | # | Lesson, step and text | Problem | Severity (wrong, misleading, unclear, wish) | Suggested text | Source |
@@ -124,6 +151,7 @@ How to start the app is described in the [README](../../README.md#run-it).
 | 3.1 Encapsulation | [ ] | [ ] | [ ] |
 | 4.1 Abstraction | [ ] | [ ] | [ ] |
 | 5.1 Inheritance | [ ] | [ ] | [ ] |
+| 6.1 Polymorphism | [ ] | [ ] | [ ] |
 
 | Name | Position and institution | Date |
 | ---- | ------------------------ | ---- |

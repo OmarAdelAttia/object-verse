@@ -2,7 +2,7 @@
 
 19 modules lead from a first variable to software architecture. This document says what each module teaches, what learners can do afterwards and how that is checked.
 
-**State:** The first lessons of modules 2, 3, 4 and 5 are open. Everything else is planned and not written yet.
+**State:** The first lessons of modules 2, 3, 4, 5 and 6 are open. Everything else is planned and not written yet.
 
 The app reads the module list from [`content/curriculum/modules.json`](../../content/curriculum/modules.json). Tests check that it has 19 modules, that every prerequisite exists and that no prerequisites form a circle. If this document and that file disagree, the file is right.
 
@@ -238,7 +238,7 @@ Phase 2 (first lesson open, the others planned) · Beginner · Builds on module 
 
 ## Module 6: Polymorphism
 
-Phase 2 · Intermediate · Builds on modules 4 and 5
+Phase 2 (first lesson open, the others planned) · Intermediate · Builds on modules 4 and 5
 
 **Goal:** Let one call do the right thing for different kinds of objects.
 
@@ -250,16 +250,17 @@ Phase 2 · Intermediate · Builds on modules 4 and 5
 - tell overloading from overriding,
 - say which of three languages accepts a given program, and why (nominal, structural or duck typing).
 
-| Lesson | Topics |
-| --- | --- |
-| 6.1 One call, many payments | Subtype polymorphism, interface-based polymorphism, runtime polymorphism, method overriding |
-| 6.2 Finding the right method | Virtual methods, dynamic dispatch, dynamic method resolution, late binding, early binding, static dispatch, compile-time polymorphism, virtual method tables as an implementation example |
-| 6.3 The other kinds | Ad hoc polymorphism, method overloading, operator overloading, parametric polymorphism, generics, coercion polymorphism |
-| 6.4 Does it fit? | Nominal typing, structural typing, duck typing, single dispatch, multiple dispatch |
+| Lesson | Topics | State |
+| --- | --- | --- |
+| 6.1 Polymorphism | Subtype polymorphism, interface-based polymorphism, runtime polymorphism, method overriding, declared and run-time type, and why asking an object for its type breaks with every new kind | Open, draft |
+| 6.2 Finding the right method | Virtual methods, dynamic dispatch, dynamic method resolution, late binding, early binding, static dispatch, compile-time polymorphism, virtual method tables as an implementation example | Planned |
+| 6.3 The other kinds | Ad hoc polymorphism, method overloading, operator overloading, parametric polymorphism, generics, coercion polymorphism | Planned |
+| 6.4 Does it fit? | Nominal typing, structural typing, duck typing, single dispatch, multiple dispatch | Planned |
 
-- **Experience:** A checkout that pays by card, cash, digital wallet or bank transfer through the same call.
-- **Assessment:** The learner adds a fifth payment method without touching the checkout.
-- **Starting points:** Cardelli and Wegner 1985 ([doi:10.1145/6041.6042](https://doi.org/10.1145/6041.6042)), [C# polymorphism](https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/object-oriented/polymorphism), [TypeScript type compatibility](https://www.typescriptlang.org/docs/handbook/type-compatibility.html), [Python `functools`](https://docs.python.org/3/library/functools.html) (`singledispatch`).
+- **Experience:** One checkout asks a card, cash, a phone wallet and a bank transfer for the same bill with one call, and each pays, or says no, in its own way. An instant transfer, a kind of bank transfer, joins without a change in the checkout, and its own way to pay replaces the one that it inherits.
+- **Assessment:** Prediction about the instant transfer that joins the checkout. Two transfer questions about a media player: a radio station joins without a change in the player, and the podcast plays in its own way. Seven quiz questions, two of them about running code, one about a checkout that asks for the type and one about a gift voucher that joins without a change in the checkout.
+- **Language notes:** Python chooses every method while the program runs and checks no annotation. TypeScript checks the declared type before the program runs, and under the rule `noImplicitOverride` it asks for `override`. C# overrides only members that the base class marks as `virtual` or `abstract`. Java and C# accept an object as an interface type only if its class, or a class that it inherits from, declares that interface.
+- **Starting points:** The sources of lesson 6.1 are in the [claim table](claims-and-sources.md#lesson-61-polymorphism). For the others: Cardelli and Wegner 1985 ([doi:10.1145/6041.6042](https://doi.org/10.1145/6041.6042)), [TypeScript type compatibility](https://www.typescriptlang.org/docs/handbook/type-compatibility.html), [Python `functools`](https://docs.python.org/3/library/functools.html) (`singledispatch`).
 
 ## Module 7: Object relationships
 

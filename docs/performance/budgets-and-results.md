@@ -1,6 +1,6 @@
 # Performance: budgets and results
 
-Downloads measured on December 25, 2026, with the fourth lesson, _Inheritance_, and the state table that gives each object a table of its own when the columns do not fit (B-49). Lighthouse was measured after the stabilization milestone, movement and memory with version 0.1.0, and each table says so. The bank, the coffee machines and the vehicles move with CSS only and start no frame loop, so the measurements of movement still describe the only loop of the app.
+Downloads measured on December 25, 2026, with the fifth lesson, _Polymorphism_. Lighthouse was measured after the stabilization milestone, movement and memory with version 0.1.0, and each table says so. The bank, the coffee machines, the vehicles and the checkout move with CSS only and start no frame loop, so the measurements of movement still describe the only loop of the app.
 
 **These are laboratory results.** They come from one computer (a Mac with an Apple processor) and a local copy of the production build. Nobody has used a public version yet, so there are no results from real visitors.
 
@@ -10,23 +10,26 @@ Compressed KiB, first visit with an empty cache, counted in Chromium. `pnpm budg
 
 | Budget | Limit | English | Arabic | Stabilization, English | 0.1.0, English |
 | --- | --- | --- | --- | --- | --- |
-| Start page: scripts | 170 (the brief allows 200) | 162.2 | 163.6 | 158.8 | 194.1 |
-| Start page: everything | 1,024 | 257.4 | 345.2 | 253.5 | 288.8 |
-| Lesson _Classes and objects_ after the start page: scripts | 150 | 57.6 | 58.8 | 56.9 | 22.5 |
-| Lesson _Encapsulation_ after the start page: scripts | 150 | 30.3 | 32.2 | – | – |
-| Lesson _Abstraction_ after the start page: scripts | 150 | 29.5 | 31.3 | – | – |
-| Lesson _Inheritance_ after the start page: scripts | 150 | 33.5 | 35.5 | – | – |
+| Start page: scripts | 170 (the brief allows 200) | 163.1 | 164.4 | 158.8 | 194.1 |
+| Start page: everything | 1,024 | 258.3 | 346.1 | 253.5 | 288.8 |
+| Lesson _Classes and objects_ after the start page: scripts | 150 | 57.7 | 58.9 | 56.9 | 22.5 |
+| Lesson _Encapsulation_ after the start page: scripts | 150 | 30.4 | 32.2 | – | – |
+| Lesson _Abstraction_ after the start page: scripts | 150 | 29.5 | 31.4 | – | – |
+| Lesson _Inheritance_ after the start page: scripts | 150 | 33.7 | 35.7 | – | – |
+| Lesson _Polymorphism_ after the start page: scripts | 150 | 34.1 | 36.2 | – | – |
 | Any lesson after the start page: pictures | 500 | 0 | 0 | 0 | 0 |
-| Texts of the interface, all dictionaries of a language | 60 | 7.0 | 8.9 | 4.0 | 4.2 |
+| Texts of the interface, all dictionaries of a language | 60 | 8.3 | 10.4 | 4.0 | 4.2 |
 
-- **The start page grew by 0.4 KiB of scripts with the state table for phones,** 0.5 KiB in Arabic. The table now measures whether its columns fit and otherwise shows each object in a table of its own ([ADR 0020](../decisions/0020-state-table-layout.md)). It sits in a file that the start page shares with every lesson (`UnchangedTag`), so each lesson that is opened by a link grew by the same amount.
-- **Before that, it grew by 0.8 KiB with the fourth lesson,** and by 3.4 KiB in all since the stabilization milestone, because it lists four open lessons and the interface has new texts. It loads the outline of every open lesson, about 0.5 KiB each, and the router, the loader of lesson contents and the translations know one more lesson (0.2 KiB). Since the stabilization milestone it moves its car with a small spring of our own instead of the animation library ([ADR 0015](../decisions/0015-animation.md)), which saved 35 KiB.
-- **Room:** 37.8 KiB to the limit of the brief, 7.8 KiB to our own, and 6.4 KiB in Arabic. We set our own limit lower so that the build fails long before the brief is broken. The difference is reserved for features that we do not know yet. Whoever needs it writes the reason here.
-- **The bank and the coffee machines each cost about half as much as the workshop, the vehicles 58 percent.** Their pictures move with CSS, so they need no animation library. The vehicles have two pictures, the family and the tickets, so their own file is the largest of the three (10.8 KiB). All four lessons share the lesson page and the code view, which arrive with whichever lesson comes first.
+- **The start page grew by 0.9 KiB of scripts with the fifth lesson,** 0.8 KiB in Arabic, compared with `develop` measured the same day. It loads the outline of one more lesson (0.5 KiB), the router, the loader of lesson contents and the translations know one more lesson, and inline code in lesson texts offers line breaks now (`BreakableCode`, which the start page uses through `RichText`). A first version cost 0.6 KiB more: the media player imported `flushSync` from React DOM, so the bundler moved that module out of `index` into a file of its own that every page loaded. An effect does the same work now (P12 of the [review](../reviews/phase-2-polymorphism-review.md)).
+- **Before that, it grew by 0.4 KiB of scripts with the state table for phones,** 0.5 KiB in Arabic. The table now measures whether its columns fit and otherwise shows each object in a table of its own ([ADR 0020](../decisions/0020-state-table-layout.md)). It sits in a file that the start page shares with every lesson (`UnchangedTag`), so each lesson that is opened by a link grew by the same amount.
+- **With the fourth lesson it grew by 0.8 KiB,** and by 3.4 KiB in all since the stabilization milestone, because it lists four open lessons and the interface has new texts. It loads the outline of every open lesson, about 0.5 KiB each, and the router, the loader of lesson contents and the translations know one more lesson (0.2 KiB). Since the stabilization milestone it moves its car with a small spring of our own instead of the animation library ([ADR 0015](../decisions/0015-animation.md)), which saved 35 KiB.
+- **Room:** 36.9 KiB to the limit of the brief, 6.9 KiB to our own, and 5.6 KiB in Arabic. We set our own limit lower so that the build fails long before the brief is broken. The difference is reserved for features that we do not know yet. Whoever needs it writes the reason here.
+- **The bank and the coffee machines each cost about half as much as the workshop, the vehicles 58 percent and the checkout 59.** Their pictures move with CSS, so they need no animation library. The vehicles and the checkout have two pictures each, the family and the tickets, the checkout and the media player, so their own files are the largest (10.7 and 10.4 KiB). All five lessons share the lesson page and the code view, which arrive with whichever lesson comes first.
+- **Every lesson grew by up to 0.2 KiB with the fifth.** The lesson page that they share shows quiz questions as rich text and breaks long code (0.1 KiB). The beats of the vehicles now come in a small file that they share with the checkout, which arrives with whichever of the two comes first, so the vehicles grew by 0.2 KiB.
 - **The coffee machines grew by 0.3 KiB.** The number format that they share with the vehicles now comes in a file of its own (0.3 KiB), which arrives with whichever of the two lessons comes first. Three icons that the bank shares with the coffee machines came in a file of their own in the same way with the third lesson.
-- **No pictures:** Cars, blueprint, cash machine, coffee machines, light switch, vehicles, tickets and city are drawings inside the scripts and styles. They cost almost nothing and stay sharp on every screen.
+- **No pictures:** Cars, blueprint, cash machine, coffee machines, light switch, vehicles, tickets, checkout, media player and city are drawings and icons inside the scripts and styles. They cost almost nothing and stay sharp on every screen.
 - **Arabic is larger** because its font comes in two files in addition to the Latin one.
-- **A lesson that is opened by a link** loads everything it needs at once. _Classes and objects_: 276.3 KiB in English and 365.4 KiB in Arabic (stabilization: 270.1 and 358.8). _Encapsulation_: 280.2 KiB in English and 369.8 KiB in Arabic. _Abstraction_: 279.1 KiB in English and 368.8 KiB in Arabic. _Inheritance_: 244.7 KiB in English and 334.5 KiB in Arabic. The bank shows its amounts in the code font from the first step, and the coffee machines show the two statements that create them, so the 39.5 KiB of that font arrive at once. The workshop and the vehicles need it only later.
+- **A lesson that is opened by a link** loads everything it needs at once. _Classes and objects_: 277.3 KiB in English and 366.3 KiB in Arabic (stabilization: 270.1 and 358.8). _Encapsulation_: 281.1 KiB in English and 370.8 KiB in Arabic. _Abstraction_: 280.0 KiB in English and 369.7 KiB in Arabic. _Inheritance_: 245.8 KiB in English and 335.6 KiB in Arabic. _Polymorphism_: 284.9 KiB in English and 374.8 KiB in Arabic. Each of the first four grew by about 1 KiB with the fifth lesson, measured the same way on `develop` the same day. The bank shows its amounts in the code font from the first step, the coffee machines show the two statements that create them, and the checkout the four, so the 39.5 KiB of that font arrive at once. The workshop and the vehicles need it only later.
 - **The texts of the interface** are counted by `pnpm i18n:report`, which includes the dictionary of every lesson.
 
 ### What the scripts contain
@@ -35,16 +38,17 @@ Compressed KiB, first visit with an empty cache, counted in Chromium. `pnpm budg
 
 | File | KiB | Contents |
 | --- | --- | --- |
-| `index` | 81.1 | React DOM (83%), parser for messages with plural forms (6%), the app frame |
+| `index` | 81.3 | React DOM (83%), parser for messages with plural forms (6%), the app frame |
 | `usePageMeta` | 53.9 | Router (63%), translation library (26%) |
 | `useMotionLevel` | 4.5 | Icons, rules of the simulation, settings |
 | `ClassesAndObjectsLesson` | 40.0 | Only with the car lesson. Animation library (86%) |
 | `EncapsulationLesson` | 8.5 | Only with the bank. Its pictures, the meter and the programs it shows |
 | `AbstractionLesson` | 7.2 | Only with the coffee machines. Their pictures, the light switch and the programs they show |
-| `InheritanceLesson` | 10.8 | Only with the vehicles. Their pictures, the tickets and the programs they show |
-| `createCodeExamples` | 9.3 | The lesson page and the code view, which all lessons share. The bundler names a shared file after one of its parts |
+| `InheritanceLesson` | 10.7 | Only with the vehicles. Their pictures, the tickets and the programs they show |
+| `PolymorphismLesson` | 10.4 | Only with the checkout. Its pictures, the media player and the programs it shows |
+| `createCodeExamples` | 9.4 | The lesson page and the code view, which all lessons share. The bundler names a shared file after one of its parts |
 | `CarReadout` | 7.9 | Cars and their rules, which the start page and the car lesson share |
-| `UnchangedTag` | 3.0 | The state table, the code view and the timeline, which the start page and every lesson share |
+| `UnchangedTag` | 3.1 | The state table, the code view and the timeline, which the start page and every lesson share |
 
 **Where we could save next,** estimated from the report: messages that are read during the build, so that the browser does not need the parser (about 5 KiB). It is not needed while the room above is large enough.
 
@@ -52,7 +56,7 @@ Compressed KiB, first visit with an empty cache, counted in Chromium. `pnpm budg
 
 Version 13.9.0 with its standard settings. Phone means a slowed processor (4 times) and a simulated slow mobile network. Measured after the stabilization milestone, with the same commands as for 0.1.0.
 
-**Not measured for the bank, the coffee machines and the vehicles.** On December 21, 2026, pnpm refused to install Lighthouse 13.9.0, because one of its dependencies, `chromium-bidi` 157.0.8090-0, showed a trust downgrade that pnpm rates as a possible takeover of the package. The setting `trustPolicy: no-downgrade` of this project asks for exactly that ([ADR 0018](../decisions/0018-versions-and-supply-chain.md)), and we did not override it. The package is not part of the app. With the coffee machines on December 22, we did not try again and changed nothing about the setting. Later that day, at the start of the lesson _Inheritance_, Lighthouse 13.9.1, then the newest version, was tried in an empty folder with the same two rules and without install scripts. pnpm refused it for the same `chromium-bidi` 157.0.8090-0.
+**Not measured for the bank, the coffee machines, the vehicles and the checkout.** On December 21, 2026, pnpm refused to install Lighthouse 13.9.0, because one of its dependencies, `chromium-bidi` 157.0.8090-0, showed a trust downgrade that pnpm rates as a possible takeover of the package. The setting `trustPolicy: no-downgrade` of this project asks for exactly that ([ADR 0018](../decisions/0018-versions-and-supply-chain.md)), and we did not override it. The package is not part of the app. With the coffee machines on December 22, we did not try again and changed nothing about the setting. Later that day, at the start of the lesson _Inheritance_, Lighthouse 13.9.1, then the newest version, was tried in an empty folder with the same two rules and without install scripts. pnpm refused it for the same `chromium-bidi` 157.0.8090-0.
 
 On December 24, after the vehicles reached `main`, the check was repeated in the same way:
 
@@ -60,6 +64,8 @@ On December 24, after the vehicles reached `main`, the check was repeated in the
 - An older version 13 does not help. Every version 13 asks for `puppeteer-core` 26, and all four of its releases, 26.0.0 to 26.3.0, pin exactly this `chromium-bidi`.
 - `chromium-bidi` itself has newer versions, the newest 162.0.8237-0 from the same day. Forcing one of them under `puppeteer-core`, which pins its version exactly, would make a combination that the makers of `puppeteer-core` have not released, so we did not do it.
 - Lighthouse 12.8.2, the last version 12, passes both rules. But `pnpm audit` finds 15 known vulnerabilities in it, four of them high, and one deprecated package. A different major version can also score differently, so its numbers would not be directly comparable with those of 13.9.0 below. It was not used either.
+
+On December 25, at the start of the lesson _Polymorphism_, pnpm refused Lighthouse 13.9.1 again for the same `chromium-bidi` 157.0.8090-0. When the lesson was recorded the same day, Lighthouse 13.9.1 and `puppeteer-core` 26.3.0 were still the newest versions, and `puppeteer-core` still pinned that `chromium-bidi`. Nothing was overridden.
 
 Measure again when a `puppeteer-core` with a newer `chromium-bidi`, or a Lighthouse that no longer needs version 157.0.8090-0, is available, and try at the start of each milestone.
 
@@ -115,11 +121,11 @@ Elements and event listeners do not pile up, so nothing is left behind when a ca
 | Measure | Where |
 | --- | --- |
 | Every page, language and lesson is a separate file that is loaded when needed | [`router.tsx`](../../apps/web/src/app/router.tsx), [`content.ts`](../../apps/web/src/services/content.ts), [`i18n.ts`](../../apps/web/src/i18n/i18n.ts) |
-| The start page moves its car with a spring of our own. The animation library comes only with the lesson _Classes and objects_, and only the parts we use. The bank, the coffee machines and the vehicles move with CSS keyframes ([ADR 0015](../decisions/0015-animation.md)) | [`spring.ts`](../../apps/web/src/features/visualizer/spring.ts), [`MotionProvider.tsx`](../../apps/web/src/features/visualizer/MotionProvider.tsx), [`CashMachine.module.scss`](../../apps/web/src/features/lessons/encapsulation/CashMachine.module.scss), [`CoffeeMachine.module.scss`](../../apps/web/src/features/lessons/abstraction/CoffeeMachine.module.scss), [`VehicleStage.module.scss`](../../apps/web/src/features/lessons/inheritance/VehicleStage.module.scss) |
+| The start page moves its car with a spring of our own. The animation library comes only with the lesson _Classes and objects_, and only the parts we use. The bank, the coffee machines, the vehicles and the checkout move with CSS keyframes ([ADR 0015](../decisions/0015-animation.md)) | [`spring.ts`](../../apps/web/src/features/visualizer/spring.ts), [`MotionProvider.tsx`](../../apps/web/src/features/visualizer/MotionProvider.tsx), [`CashMachine.module.scss`](../../apps/web/src/features/lessons/encapsulation/CashMachine.module.scss), [`CoffeeMachine.module.scss`](../../apps/web/src/features/lessons/abstraction/CoffeeMachine.module.scss), [`VehicleStage.module.scss`](../../apps/web/src/features/lessons/inheritance/VehicleStage.module.scss) |
 | Wheels and road move without rendering React again. The loop ends when the last car stops | [`useDrive.ts`](../../apps/web/src/features/cars/useDrive.ts) |
 | Movement uses transformations and transparency, which do not change the layout | [Storyboards](../animations/storyboards.md) |
 | Fonts come from our own address, only with the needed characters, and text is visible before they arrive | [Design system](../design/design-system.md#tokens) |
-| Drawings instead of photos | [`cars`](../../apps/web/src/features/cars), [`encapsulation`](../../apps/web/src/features/lessons/encapsulation), [`abstraction`](../../apps/web/src/features/lessons/abstraction), [`inheritance`](../../apps/web/src/features/lessons/inheritance) |
+| Drawings instead of photos | [`cars`](../../apps/web/src/features/cars), [`encapsulation`](../../apps/web/src/features/lessons/encapsulation), [`abstraction`](../../apps/web/src/features/lessons/abstraction), [`inheritance`](../../apps/web/src/features/lessons/inheritance), [`polymorphism`](../../apps/web/src/features/lessons/polymorphism) |
 | Files with a hash in their name are kept for a year, `index.html` is checked each time | [`responseHeaders.ts`](../../apps/web/responseHeaders.ts), [hosting](../deployment/hosting.md) |
 | The theme is set before the first paint. On slow connections a logo appears after 0.4 seconds, and every click gets an answer | [`index.html`](../../apps/web/index.html), [`Late.tsx`](../../apps/web/src/components/Late.tsx) |
 
@@ -132,7 +138,7 @@ Elements and event listeners do not pile up, so nothing is left behind when a ca
 | Reaction to input (INP, target 200 ms) | It is defined for real visits. The laboratory value closest to it is TBT | With visitors who agree to a measurement, phase 9 |
 | A cheap Android phone | No device was available | Before the public launch, with the [touch checklist](../accessibility/manual-checklists.md#9-touch-devices) |
 | A real mobile network | The site is not online | After the first launch |
-| Lighthouse for the lessons _Encapsulation_, _Abstraction_ and _Inheritance_ | pnpm refused Lighthouse 13.9.0 and 13.9.1 because of a trust downgrade of one of their dependencies, last checked on December 24, 2026 ([Lighthouse](#lighthouse)) | When a version without the warning is available |
+| Lighthouse for the lessons _Encapsulation_, _Abstraction_, _Inheritance_ and _Polymorphism_ | pnpm refused Lighthouse 13.9.0 and 13.9.1 because of a trust downgrade of one of their dependencies, last checked on December 25, 2026 ([Lighthouse](#lighthouse)) | When a version without the warning is available |
 | Frames and memory in the bank, the coffee machines and the vehicles | Their pictures move with CSS keyframes. No code of these lessons asks for animation frames or starts a timer, and each request ends after 1.85 seconds at the latest ([storyboard 7](../animations/storyboards.md#7-the-cash-machine-checks-a-request), [storyboard 10](../animations/storyboards.md#10-the-same-button-two-insides), [storyboard 14](../animations/storyboards.md#14-a-call-climbs-from-car-to-vehicle)) | With the next lesson that has a frame loop |
 
 ## Budgets for later parts

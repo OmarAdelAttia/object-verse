@@ -4,7 +4,7 @@ For a reader who speaks Arabic as a first language, reads English well and knows
 
 **Status: pending.** The Arabic texts were translated with AI. No person has reviewed them, and the app says so in the lesson.
 
-**Time needed:** about 90 minutes for lesson 2.1 with the interface, and about 60 more for each of lessons 3.1, 4.1 and 5.1.
+**Time needed:** about 90 minutes for lesson 2.1 with the interface, and about 60 more for each of lessons 3.1, 4.1, 5.1 and 6.1.
 
 ## What to read
 
@@ -14,11 +14,12 @@ For a reader who speaks Arabic as a first language, reads English well and knows
 | Lesson 3.1 | `/ar/learn/encapsulation` | `content/lessons/encapsulation/ar.json` and `apps/web/src/locales/ar/encapsulation.json` |
 | Lesson 4.1 | `/ar/learn/abstraction` | `content/lessons/abstraction/ar.json` and `apps/web/src/locales/ar/abstraction.json` |
 | Lesson 5.1 | `/ar/learn/inheritance` | `content/lessons/inheritance/ar.json` and `apps/web/src/locales/ar/inheritance.json` |
+| Lesson 6.1 | `/ar/learn/polymorphism` | `content/lessons/polymorphism/ar.json` and `apps/web/src/locales/ar/polymorphism.json` |
 | Interface | Everywhere under `/ar` | `apps/web/src/locales/ar/ui.json` |
 | Roadmap | `/ar/roadmap` | `content/curriculum/ar.json` |
 | Information for study participants | – | [`participant-sheets.ar.md`](../research/participant-sheets.ar.md) |
 
-Every file has an English version with the same structure beside it. In the app, the language switch shows the same page in the other language and keeps the cars, the bank, the coffee machines or the vehicles as they are.
+Every file has an English version with the same structure beside it. In the app, the language switch shows the same page in the other language and keeps the cars, the bank, the coffee machines, the vehicles or the checkout as they are.
 
 ## Terms
 
@@ -76,6 +77,16 @@ The lesson shows the English term beside the Arabic one. Please confirm the term
 | cargo bed, crate | صندوق الحمولة، الصندوق |  |  |
 | fare, reduced ticket, student ticket, free ticket | الأجرة، التذكرة المخفّضة، تذكرة الطالب، التذكرة المجانية |  |  |
 | polymorphism | تعدد الأشكال |  |  |
+| subtype polymorphism | تعدد الأشكال بالأنواع الفرعية |  |  |
+| interface-based polymorphism | تعدد الأشكال عبر الواجهات |  |  |
+| run-time polymorphism | تعدد الأشكال وقت التشغيل |  |  |
+| declared type, run-time type | النوع المعلَن، النوع وقت التشغيل |  |  |
+| asking for the type | السؤال عن النوع |  |  |
+| protocol (Python) | البروتوكول |  |  |
+| checkout, bill, receipt | صندوق الدفع، الفاتورة، الإيصال |  |  |
+| card, cash, phone wallet | بطاقة، نقود، محفظة هاتف |  |  |
+| bank transfer, instant transfer | تحويل بنكي، تحويل فوري |  |  |
+| media player, playlist, radio station, podcast | مشغّل وسائط، قائمة التشغيل، محطة إذاعة، بودكاست |  |  |
 | reference | المرجع | المؤشّر (معنى مختلف) |  |
 | assignment | الإسناد | التعيين |  |
 | statement | التعليمة | العبارة |  |
@@ -101,6 +112,11 @@ The lesson shows the English term beside the Arabic one. Please confirm the term
 14. The buttons of lesson 5.1 are short imperatives, سرِّع، اكبح، زمِّر، حمِّل, and the class names stay in English inside Arabic sentences, for example «لا يكتب Car الطريقة honk». Do both read naturally?
 15. The horns say beep and toot in English, because the code returns these words. Is that acceptable?
 16. Lesson 5.1 writes both «بـsuper» and «عبر super» for a call through super. Should one form be used throughout?
+17. Lesson 6.1 calls the checkout of a shop صندوق الدفع. Is it clear that a checkout is meant and not a box?
+18. The ways to pay have no article on the buttons and the rows (بطاقة، نقود، محفظة هاتف), and one in sentences (البطاقة، النقود). Does that read naturally?
+19. Is «سُلِّم 20، والباقي 2» natural on the receipt of cash, which hands over 20 and gets 2 back?
+20. The marks «نُفّذت» and «لم تُنفَّذ» refer to الطريقة, and the instant transfer carries «بدلًا من التحويل البنكي» beside its own way to pay. Do the marks and the tag fit together?
+21. Is بودكاست the word your students use, or would they expect مدوّنة صوتية?
 
 ## Checks
 

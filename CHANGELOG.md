@@ -4,17 +4,44 @@ What changes for learners, instructors and developers. The format follows [Keep 
 
 ## 0.5.0 – not published yet
 
-Started on December 25, 2026, with a state table for many objects on phones, which the checkout of the lesson _Polymorphism_ needs. A date follows when the version goes online.
+Started on December 25, 2026, with a state table for many objects on phones, which the checkout of the lesson _Polymorphism_ needs, and continued the same day with that lesson. A date follows when the version goes online.
 
 ### For learners
 
 - When the objects do not fit side by side, the state table gives every object a table of its own, one below the other, instead of cutting off the last column. Three vehicles on a phone show every value without scrolling sideways. Where the columns fit, as two objects mostly do, nothing changes
+- Lesson _Polymorphism_ in nine steps and about 20 minutes: one checkout with four ways to pay, refusals, prediction, experiment, terms, code, time travel, a new example with a media player, quiz
+- One checkout asks a card, cash, a phone wallet and a bank transfer for the same bill with one call, `pay`, and never asks what it got. Each answers in the way of its own class: the bank approves the card, cash is handed over in notes and gets change back, the phone wallet pays after a scan, and a bank transfer is pending until the next day
+- Each says no in its own way, when its money is less than the bill: the bank declines the card, the purse is short, the wallet asks to be topped up, and the bank refuses a transfer
+- An instant transfer, a kind of bank transfer, joins as a fifth way to pay without a change in the checkout. Its money arrives at once, and the picture marks the `pay` of `BankTransfer` that did not run
+- A media player presses _Play_ on a song, a film and a podcast without asking what they are, and a radio station joins without a change in the player
+- Seven terms, where the comparison with a checkout stops being true, when polymorphism is worth it, seven quiz questions with an explanation for every answer and three interview questions, in English and Arabic
+- Quiz questions that name code show it as code. Three questions each of the lessons _Abstraction_ and _Inheritance_ showed their backticks
+- Long code in a sentence breaks after an opening parenthesis or before the dot of a member, when the line is too narrow for it, in every lesson
+
+### For instructors
+
+- Lesson 6.1 in the [review package](docs/curriculum/review-academic.md), with twelve questions, and in the [translation review](docs/curriculum/review-translation-ar.md), with ten new rows of terms and five more uncertain points
+- [Claims and sources](docs/curriculum/claims-and-sources.md#lesson-61-polymorphism) of lesson 6.1: 17 statements, 13 of them with the passage that was read, two checked by running the programs alone, two open for a reviewer, and six simplifications made on purpose
+- The checkout as an [analogy](docs/curriculum/analogies.md), and where it stops being true
+- The self-review corrected two mix-ups of lesson 6.1 before it was committed: a call looks for its method from the class of the object upward, as lesson 5.1 shows, and in Java and C# a class also implements the interfaces of the classes that it inherits from. Two new sources support the second: the Java Language Specification and the C# language specification
+- The texts of the other four lessons did not change
 
 ### For developers
 
 - `StateTable` measures whether its columns fit, before the browser shows them and whenever the room or the table changes size, and otherwise shows one table per object with the name of the object as its caption ([ADR 0020](docs/decisions/0020-state-table-layout.md)). Only the empty space after the last value may be cut off. It adds 0.4 KiB of script to the start page
 - Browser tests at 320 pixels and with extra large text measure the area of the state table itself, in English and Arabic, with three vehicles and with four cars, and automatic accessibility checks cover the tables of single objects. The keyboard test of a state table that scrolls was replaced, because nothing has to be scrolled any more
 - Reference pictures: the vehicles on a phone changed, and the state of three vehicles in dark Arabic on a phone 320 pixels wide is new: 91 for each platform
+- `PaymentEngine` with five ways to pay, and the media player of the transfer step (`playCall`), in `packages/simulation-engine`, with code and sentences for every call. The shared statements know a call of a function, such as `checkout(card, 18)`, in Python and TypeScript
+- A prediction can complete the workbench with `prepare`, such as adding the one object that is still missing, instead of starting it again from `setup`. Revealing the answer keeps what the learner did before
+- Lessons that count their movement in beats share the code for it: `atBeats()` in `features/visualizer/beats.ts` and `at()` in `styles/_beats.scss`, used by the vehicles and the checkout
+- `BreakableCode` offers a line break in code after an opening parenthesis and before the dot of a member. `RichText` uses it for all inline code, and quiz questions are rich text, like their answers
+- The tail of a speech bubble stays a triangle in forced colors, in the lessons _Inheritance_ and _Polymorphism_. It had become a square
+- A parity test of the payments in Python, in TypeScript and in the simulation: scenarios that reach every answer and every request that the page never offers, the edge of the money of every way to pay, the program of the code panel with its receipts, and the media classes of the transfer step
+- Reference pictures of the checkout at three sizes, in dark Arabic at two sizes, in developer mode, with five ways to pay on a phone 320 pixels wide, with replaced colors in Firefox, the media player, five frames of an instant transfer that pays and two of it with reduced movement: 107 for each platform
+- `pnpm budget` also checks the fifth lesson
+- Automatic accessibility checks in states of the checkout that only appear after an action, and the tests of large text and of 320 pixels with five ways to pay. The keyboard test uses the checkout and the media player without a pointer
+- [What the fifth lesson taught](docs/curriculum/lesson-format.md#what-the-fifth-lesson-taught): 13 traps for the next lesson
+- Lighthouse 13.9.1 was refused again at the start of the lesson, and nothing overrides the rule ([measurements](docs/performance/budgets-and-results.md#lighthouse))
 
 ## 0.4.0 – not published yet
 

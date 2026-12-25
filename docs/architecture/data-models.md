@@ -1,6 +1,6 @@
 # Data models
 
-Part 1 describes what the app really uses, version 0.4 included. Part 2 is the plan for accounts and a database. **Nothing in part 2 exists yet.**
+Part 1 describes what the app really uses, version 0.5 included. Part 2 is the plan for accounts and a database. **Nothing in part 2 exists yet.**
 
 # Part 1: What exists
 
@@ -110,11 +110,33 @@ classDiagram
     +sounds: Honk[]
     +reason: built-already, not-built, no-such-method or full
   }
+  class PaymentEngine
+  class PaymentsState {
+    +card, cash, wallet, transfer: PaymentSnapshot
+    +instant: PaymentSnapshot or null until it is added
+  }
+  class PaymentSnapshot {
+    +money: number
+  }
+  class PaymentOutcome {
+    +status: accepted or refused
+    +type: pay or add
+    +target: PaymentObject
+    +owner: PaymentClass
+    +overrides: PaymentClass or null
+    +answer: PaymentAnswer
+    +from: number
+    +to: number
+    +handed: number or null
+    +returned: string
+    +reason: not-enough, not-added or added-already
+  }
   SimulationEngine <|.. CarFactoryEngine
   SimulationEngine <|.. ReferenceLabEngine
   SimulationEngine <|.. BankEngine
   SimulationEngine <|.. CoffeeEngine
   SimulationEngine <|.. VehicleEngine
+  SimulationEngine <|.. PaymentEngine
   Timeline --> "1" SimulationEngine : asks
   Timeline *-- "1..*" TimelineStep : records
   CarFactoryEngine ..> Car : builds and calls
@@ -128,6 +150,9 @@ classDiagram
   VehicleEngine ..> VehiclesState : builds and changes
   VehicleEngine ..> VehicleOutcome : names the classes
   VehiclesState *-- "0..3" VehicleSnapshot
+  PaymentEngine ..> PaymentsState : counts the money
+  PaymentEngine ..> PaymentOutcome : names whose pay ran
+  PaymentsState *-- "4..5" PaymentSnapshot
 ```
 
 The bank keeps two ledgers of the same shape. The account is rebuilt with `BankAccount.restore` and changes only through its methods. The cash box is a plain snapshot that the engine changes without asking any rule, which is the point of the lesson.
@@ -136,11 +161,13 @@ The coffee machines keep only their water. Which steps a machine runs, and which
 
 The vehicles keep only what a learner sees on each object: its wheels, its speed and, on the truck, its crates. Which class writes which method, which methods call the one above with `super` and which fields each constructor sets are fixed rules of the engine (`OWN_METHODS`, `EXTENDS_BASE`, `OWN_FIELDS`, `BASE_OF`), and not state. A build names the parts of the constructors in the order in which they set their fields, the base class first. A call names the classes in which it looked for the method and the methods that ran, in the order in which they started, because the picture shows the call climbing to them. The tickets of the transfer step have no timeline: `priceCall` gives the price, the classes searched and the methods that ran for one fare.
 
+The ways to pay keep only their money. The class of each object, the class that it extends, and the words in which each class says yes or no are fixed rules of the engine (`PAYMENT_CLASS_OF`, `PAYMENT_BASE_OF`, `PAYMENT_ANSWERS`), and not state. A payment names the class whose `pay` ran, the class above whose `pay` it replaced, if there is one, the answer, the money before and after, what cash handed over, and what `pay` returns in the programs of the lesson, word for word. A `pay` that says no is a call as well: it ran, its answer is a refusal, and the money stays the same. The media player of the transfer step has no timeline: `playCall` names the class whose `play` runs for one item and how the item plays.
+
 Everything in a step is read-only. A new action creates a new step and a new timeline.
 
 ## Saved on the device
 
-One entry for the preferences and one for each lesson, in the local storage of the browser. A finished lesson _Classes and objects_ needed about 750 bytes in version 0.1.0, and every further action about 40. Version 2 adds about 90 bytes for the round and the counts of changes. The entries of the bank, the coffee machines and the vehicles have not been measured. The fare of the ticket lab is not saved and lasts until the page is closed.
+One entry for the preferences and one for each lesson, in the local storage of the browser. A finished lesson _Classes and objects_ needed about 750 bytes in version 0.1.0, and every further action about 40. Version 2 adds about 90 bytes for the round and the counts of changes. The entries of the bank, the coffee machines, the vehicles and the checkout have not been measured. The fare of the ticket lab and the playlist of the media player are not saved and last until the page is closed.
 
 **`objectverse.preferences`**
 

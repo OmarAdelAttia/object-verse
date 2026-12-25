@@ -12,7 +12,7 @@ It is written for students who know classes and objects and want to see what the
 | [Dependency injection](#dependency-injection) | `createLessonSession` |
 | [Command](#command) | `FactoryCommand` |
 | [Memento](#memento) | `Car.snapshot`, `BankAccount.snapshot`, `Timeline` |
-| [Strategy](#strategy) | Five engines, one timeline |
+| [Strategy](#strategy) | Six engines, one timeline |
 | [Observer](#observer) | The lesson store |
 | [Adapter](#adapter) | `JsonStorage`, `LanguageAdapter` |
 | [Factory](#factory) | `Car.restore`, `BankAccount.restore`, `JsonStorage.forBrowser` |
@@ -64,7 +64,7 @@ export interface SimulationEngine<State, Command, Outcome> {
 }
 ```
 
-**What it gives us:** Cars, phones, the bank, the coffee machines and the vehicle family use the same timeline, and so the same time travel, saving and merging of tabs.
+**What it gives us:** Cars, phones, the bank, the coffee machines, the vehicle family and the checkout use the same timeline, and so the same time travel, saving and merging of tabs.
 
 **The third lesson is about this idea.** Two coffee machines keep one contract and work differently inside, and a program that uses only the contract works with both. From the class of the lesson, [`coffee.ts`](../../content/code-examples/abstraction/typescript/coffee.ts):
 
@@ -91,7 +91,7 @@ export class Timeline<State, Command, Outcome> {
 
 The interface is composed in the same way: the workshop puts together a stage, a caption, controls, a timeline and tabs. The code of the app has no `extends` between classes, apart from the example programs of the fourth lesson, which teach it.
 
-**Where inheritance is right.** The browser tests have one family of classes. A driver of a lesson opens its steps, presses buttons and reads the caption. The drivers of the bank, the coffee machines and the vehicles are kinds of it: each one can do everything that a driver of a lesson does and only adds the buttons of its own lesson. From [`app.ts`](../../tests/support/app.ts):
+**Where inheritance is right.** The browser tests have one family of classes. A driver of a lesson opens its steps, presses buttons and reads the caption. The drivers of the bank, the coffee machines, the vehicles and the checkout are kinds of it: each one can do everything that a driver of a lesson does and only adds the buttons of its own lesson. From [`app.ts`](../../tests/support/app.ts):
 
 ```ts tests/support/app.ts
 export class VehicleDriver extends LessonDriver {
@@ -191,8 +191,9 @@ The same timeline works with different rules. Which rules apply is decided by th
 | `BankEngine` | ask a cash box and a cash machine for money | The lesson _Encapsulation_ |
 | `CoffeeEngine` | brew with two machines that keep one contract | The lesson _Abstraction_ |
 | `VehicleEngine` | build three vehicles of one family and follow each call to the method that runs | The lesson _Inheritance_ |
+| `PaymentEngine` | pay one bill in five ways through one call | The lesson _Polymorphism_ |
 
-`Timeline` contains no `if` that asks which of the five it has. That is the core of the Strategy pattern: one place that needs an answer, and interchangeable ways to find it.
+`Timeline` contains no `if` that asks which of the six it has. That is the core of the Strategy pattern: one place that needs an answer, and interchangeable ways to find it. The [fifth lesson](../curriculum/curriculum.md#module-6-polymorphism) teaches the same idea with a checkout: it asks every way to pay with one call, `pay`, and each answers in the way of its own class.
 
 ## Observer
 
@@ -305,7 +306,7 @@ We took the rule about the direction of dependencies and left the rest. Use case
 
 Structure pays off when you test. Because the rules need no browser, a test can try six thousand random actions in a fraction of a second. Because the repository is injected, a test can fill up the storage with one line.
 
-One test is special for a teaching project. It runs the Python class, the TypeScript class and the simulation with the same actions and compares every state ([`parity.test.ts`](../../packages/language-adapters/test/parity.test.ts)). The code that a learner reads behaves like the car that a learner sees. The bank has the same test for its cash box and its account ([`bank-parity.test.ts`](../../packages/language-adapters/test/bank-parity.test.ts)), the coffee machines for both of their classes ([`coffee-parity.test.ts`](../../packages/language-adapters/test/coffee-parity.test.ts)), and the vehicle family for its four classes ([`vehicle-parity.test.ts`](../../packages/language-adapters/test/vehicle-parity.test.ts)). More in the [testing strategy](../testing/strategy.md).
+One test is special for a teaching project. It runs the Python class, the TypeScript class and the simulation with the same actions and compares every state ([`parity.test.ts`](../../packages/language-adapters/test/parity.test.ts)). The code that a learner reads behaves like the car that a learner sees. The bank has the same test for its cash box and its account ([`bank-parity.test.ts`](../../packages/language-adapters/test/bank-parity.test.ts)), the coffee machines for both of their classes ([`coffee-parity.test.ts`](../../packages/language-adapters/test/coffee-parity.test.ts)), the vehicle family for its four classes ([`vehicle-parity.test.ts`](../../packages/language-adapters/test/vehicle-parity.test.ts)), and the checkout for its five ways to pay and the media classes of its transfer step ([`payment-parity.test.ts`](../../packages/language-adapters/test/payment-parity.test.ts)). More in the [testing strategy](../testing/strategy.md).
 
 ## Accessibility
 

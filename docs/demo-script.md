@@ -25,7 +25,7 @@ For a presentation at the university. One person speaks and clicks. Rehearse it 
 | 1:50 | Choose _Developer_, then the tab _Code_, then _TypeScript_ | "The same cars, now for programmers. These are the statements behind my clicks, in Python, and here in TypeScript. The idea stays, the spelling changes." |
 | 2:10 | Press _العربية_ | "And the same moment in Arabic, from right to left. My cars are still here, and the English terms stand next to the Arabic ones." |
 | 2:25 | Leave the page as it is | "How do we know that the animation tells the truth? A test runs the Python class, the TypeScript class and this simulation with the same actions, and compares every result. If one of them differed, the test would fail." |
-| 2:45 | Open _Roadmap_ | "This is the first of four open lessons, in a course with nineteen modules. An instructor has not reviewed the texts yet. That is our next step, and you are invited to help. Thank you." |
+| 2:45 | Open _Roadmap_ | "This is the first of five open lessons, in a course with nineteen modules. An instructor has not reviewed the texts yet. That is our next step, and you are invited to help. Thank you." |
 
 ## Three more minutes: the second lesson
 
@@ -72,6 +72,20 @@ For a presentation at the university. One person speaks and clicks. Rehearse it 
 | 2:20 | _Try a new example_: change the fare from 10 to 12 | "One change in Ticket, three new prices. The free ticket stays at 0, because it replaced the price completely. That is the strength of inheritance, and its risk." |
 | 2:45 | Leave the page as it is | "A test gives the same requests to the classes in Python, in TypeScript and to this simulation, and compares the classes whose methods ran. It also runs the ticket classes with every fare of the lab." |
 
+## Three more minutes: the fifth lesson
+
+**The one thing to remember:** One call can serve many kinds of objects. The checkout asks every way to pay the same question, each object answers in the way of its own class, and so a new kind joins without a change in the checkout.
+
+| Time | Do | Say |
+| --- | --- | --- |
+| 0:00 | On the roadmap, open the lesson of module 6, _Polymorphism_ | "A checkout asks every customer for the same thing: pay 18, please. It does not say how." |
+| 0:15 | _Four ways to pay_: hand over the card, cash, the phone wallet and the bank transfer, each with _Pay 18_ | "One request, four answers. The bank approves the card, cash hands over 20 and gets 2 back, the wallet shows a code to scan, and the transfer arrives tomorrow. The checkout never asked what it got." |
+| 0:45 | _When it says no_: pay with cash and with the phone wallet once more | "Both say no, in their own words: the purse is short, and the wallet asks to be topped up. The checkout asked the same question both times." |
+| 1:05 | _Predict_: choose an answer, then _Pay with the instant transfer_ | "The shop adds an instant transfer, a kind of bank transfer, and changes nothing at the checkout. It still works, and the instant transfer's own way to pay runs: the money arrives at once. The way of the ordinary transfer is marked: did not run." |
+| 1:30 | Choose _Developer_, then _Read the code_ | "The checkout has one line, `payment.pay(bill)`, and knows nothing but the interface. `InstantTransfer` names `BankTransfer` in its first line and writes only `pay`. Below is the common mistake: a checkout that asks for the type sends the instant transfer the old way and fails on the phone wallet." |
+| 2:05 | _Try a new example_: _Add a radio station_, then press _Radio station_ | "The same idea with a media player. It presses Play without asking what an item is. The radio station joins the live broadcast, and the player did not change." |
+| 2:35 | Leave the page as it is | "A test gives the same payments to the classes in Python, in TypeScript and to this simulation, and compares the answers, the money and whose pay ran. It also runs the program of the code panel and compares its receipts." |
+
 ## Questions that are likely
 
 | Question | Answer |
@@ -81,11 +95,12 @@ For a presentation at the university. One person speaks and clicks. Rehearse it 
 | Why a cash machine? | Everybody knows that nobody can type a new balance into it. The lesson says where the comparison ends: a real cash machine is only a window to an account that a bank keeps elsewhere, and the rules are simplified, without overdraft, fees or daily limits |
 | Why coffee machines? | Everybody has used one without knowing what happens inside. The lesson says where the comparison ends: one machine has one inside, while one interface can have many implementations at the same time, and the steps only stand for real work, because the classes only count the water |
 | Why vehicles? | Everybody knows that a truck is a vehicle. The lesson says where the comparison ends: in everyday life that sentence only describes a truck, while in code it ties the classes together, a real truck is built in one go while the constructors run one after the other, and the speeds and the three crates are invented numbers |
+| Why a checkout? | Everybody has paid at a checkout that does not ask how. The lesson says where the comparison ends: a cashier sees what is handed over, while the checkout in the code does not know which object it got and should not ask. Real payments involve banks, fees and laws, while each way to pay here only counts its own money, and whether a bank offers instant transfers depends on the bank and the country |
 | Does it teach better than a lecture? | We do not know. The material for testing it with students is ready, but no test has taken place |
 | What did AI do? | Say it openly. The texts and the review so far were made with AI, and the app marks them as drafts |
 | Can blind students use it? | Every event exists as a sentence, as a table and as a transcript, and everything works with the keyboard. A person who uses a screen reader has not tested it yet |
 | What was the hardest part? | That picture, text, state and code never contradict each other. All of them read the same recorded step |
-| How is it built? | React and TypeScript, without a server. The rules of the cars, the bank, the coffee machines and the vehicles are a package of their own that knows nothing about the screen |
+| How is it built? | React and TypeScript, without a server. The rules of the cars, the bank, the coffee machines, the vehicles and the checkout are a package of their own that knows nothing about the screen |
 
 ## If something goes wrong
 
@@ -93,8 +108,8 @@ For a presentation at the university. One person speaks and clicks. Rehearse it 
 | --- | --- |
 | Another website opens | Another program uses port 4173. Open the address that the terminal shows |
 | The cars do not move | _Display_, _Animation_, _Full_. The device probably asks for reduced movement |
-| The workshop, the bank, the coffee machines or the vehicles are not as at the start | _Start the lesson over_ on the left |
-| Nothing works | Show the pictures and say the same sentences: [start](../tests/visual/baselines/darwin-arm64/start-desktop.png), [changed state](../tests/visual/baselines/darwin-arm64/changed-state-desktop.png), [refusal](../tests/visual/baselines/darwin-arm64/refused.png), [developer view](../tests/visual/baselines/darwin-arm64/developer.png), [Arabic](../tests/visual/baselines/darwin-arm64/changed-state-ar-dark-desktop.png). For the bank: [cash box below zero and a refused request](../tests/visual/baselines/darwin-arm64/bank-desktop.png), [the checks of the cash machine](../tests/visual/baselines/darwin-arm64/cash-machine-1500ms.png), [the meter](../tests/visual/baselines/darwin-arm64/meter.png). For the coffee machines: [a missing step](../tests/visual/baselines/darwin-arm64/coffee-desktop.png), [steps called from outside](../tests/visual/baselines/darwin-arm64/coffee-developer.png), [the light switch](../tests/visual/baselines/darwin-arm64/switch.png). For the vehicles: [the truck built in two parts](../tests/visual/baselines/darwin-arm64/truck-built-1400ms.png), [a call that climbs from Car to Vehicle](../tests/visual/baselines/darwin-arm64/car-honk-1500ms.png), [the tickets](../tests/visual/baselines/darwin-arm64/tickets.png) |
+| The workshop, the bank, the coffee machines, the vehicles or the checkout are not as at the start | _Start the lesson over_ on the left |
+| Nothing works | Show the pictures and say the same sentences: [start](../tests/visual/baselines/darwin-arm64/start-desktop.png), [changed state](../tests/visual/baselines/darwin-arm64/changed-state-desktop.png), [refusal](../tests/visual/baselines/darwin-arm64/refused.png), [developer view](../tests/visual/baselines/darwin-arm64/developer.png), [Arabic](../tests/visual/baselines/darwin-arm64/changed-state-ar-dark-desktop.png). For the bank: [cash box below zero and a refused request](../tests/visual/baselines/darwin-arm64/bank-desktop.png), [the checks of the cash machine](../tests/visual/baselines/darwin-arm64/cash-machine-1500ms.png), [the meter](../tests/visual/baselines/darwin-arm64/meter.png). For the coffee machines: [a missing step](../tests/visual/baselines/darwin-arm64/coffee-desktop.png), [steps called from outside](../tests/visual/baselines/darwin-arm64/coffee-developer.png), [the light switch](../tests/visual/baselines/darwin-arm64/switch.png). For the vehicles: [the truck built in two parts](../tests/visual/baselines/darwin-arm64/truck-built-1400ms.png), [a call that climbs from Car to Vehicle](../tests/visual/baselines/darwin-arm64/car-honk-1500ms.png), [the tickets](../tests/visual/baselines/darwin-arm64/tickets.png). For the checkout: [the instant transfer, whose inherited way to pay did not run](../tests/visual/baselines/darwin-arm64/payments-desktop.png), [an instant transfer while it pays](../tests/visual/baselines/darwin-arm64/instant-pays-1050ms.png), [the media player](../tests/visual/baselines/darwin-arm64/player.png) |
 
 ## With one minute only
 

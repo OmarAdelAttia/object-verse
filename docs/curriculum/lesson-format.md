@@ -151,8 +151,8 @@ Each of these cost time while the vehicle family was built.
 | Trap | What to do |
 | --- | --- |
 | A screen reader read the parts of a row as one word, such as "6 wheels0 km/h" or "LoadNot found". Items of a flex row look apart, but nothing separates their text | Put a space as text between the parts, `{' '}` in JSX, also before a part that only sometimes appears. The component tests read the text without the hidden parts (`spoken()` in `vehicleLesson.test.tsx`) |
-| The parts of one request need an order, and the delays were scattered over several style files | Count the request in beats once, in [`familyPicture.ts`](../../apps/web/src/features/lessons/inheritance/familyPicture.ts). `atBeats()` hands each beat to the styles as a custom property, and `at()` in `_timing.scss` turns it into a delay. Each part keeps its look when the movement is over, so the order can still be read afterwards |
-| Code such as `super().__init__(4)` broke inside a name in a narrow card | Offer a break after each dot with `<wbr>`, as `Breakable` in `VehicleStage.tsx` does |
+| The parts of one request need an order, and the delays were scattered over several style files | Count the request in beats once, in [`familyPicture.ts`](../../apps/web/src/features/lessons/inheritance/familyPicture.ts). [`atBeats()`](../../apps/web/src/features/visualizer/beats.ts) hands each beat to the styles as a custom property, and `at()` in [`_beats.scss`](../../apps/web/src/styles/_beats.scss) turns it into a delay. Both are shared by every lesson that counts in beats. Each part keeps its look when the movement is over, so the order can still be read afterwards |
+| Code such as `super().__init__(4)` broke inside a name in a narrow card | Offer a break after each dot with `<wbr>`, as `Breakable` in `VehicleStage.tsx` does. Since the fifth lesson the shared [`BreakableCode`](../../apps/web/src/components/BreakableCode.tsx) offers breaks after an opening parenthesis and before the dot of a member, for every lesson |
 | A tag that appears and disappears, such as _No change_, moved everything below it | Lay it over the picture, where it takes no room |
 | An object that does not exist yet was marked as unchanged | Mark only what exists. An empty place says _Not built yet_ instead |
 | A cell for a field that an object does not have showed a dash or 0 | Name the absence in words, such as _No cargo bed_. `isAbsent` of the state table writes it in italics |
@@ -164,6 +164,26 @@ Each of these cost time while the vehicle family was built.
 | The pitfall named a compiler error, TS2377, that no test asked the compiler for | Let a test ask the compiler for every error number that a text names, as [`vehicle-parity.test.ts`](../../packages/language-adapters/test/vehicle-parity.test.ts) does, and find the number in the text of every language |
 | Firefox breaks `km/h` after the slash in a narrow card | Still open. A word joiner would prevent it, but it also changes every text that tests compare |
 | On a phone, the state table of three vehicles was wider than the screen, and the column of the truck was cut off | Repaired with B-49: when the columns do not fit, every object gets a table of its own ([ADR 0020](../decisions/0020-state-table-layout.md)). Still look at the table at 320 pixels with every object built, in both languages |
+
+### What the fifth lesson taught
+
+Each of these cost time while the checkout was built.
+
+| Trap | What to do |
+| --- | --- |
+| Five objects did not fit side by side as cards, and a sixth would not fit either | One row for each object, as on the checkout page of a shop. A wide stage lines the parts of the rows up in columns of fixed widths in `rem`, under headings, so they align without measuring their content. A narrow one stacks them and names each part. This is the way of [B-46](../product/backlog.md) for lessons with many objects |
+| A mark inside a row, such as _Asked to pay_ or _No change_, took room and moved the parts of the row | Put marks on the top edge of the row, in the space between the rows |
+| A row in _Developer_ named only the class, so two objects of one class would look the same | Name the object with its class, as a declaration does: `card: Card` |
+| The rows passed at 320 pixels and failed with text twice the usual size, because a column of the money sized `auto` left 36 pixels for the name | Switch the layout of a row with a container query in `rem`, here 18 rem, so that it follows the size of the text, and stack the parts below it. Run the tests `the page adapts` for a new lesson early, not only in the full check |
+| Long code in a sentence, such as `class InstantTransfer(BankTransfer)`, ran out of its line with large text | Lesson texts break inline code after an opening parenthesis and before the dot of a member, with [`BreakableCode`](../../apps/web/src/components/BreakableCode.tsx), and anywhere as a last resort. Use it for code in narrow places too. `VehicleStage.tsx` still has an older helper that breaks after each dot |
+| Questions of a quiz that name code showed their backticks, since lesson 4.1 | The question is rich text now, as the answers already were |
+| The tests with large text run in _Real life_. In _Developer_, buttons with code still run out of their box in lessons 3.1, 5.1 and 6.1 | Open as [B-50](../product/backlog.md) |
+| The parts of a method, its label, the mark _Did not run_ and its text, ran together for screen readers, as in the fourth lesson | The same rule: a space as text between the parts. `spoken()` in `paymentLesson.test.tsx` checks the words in both modes |
+| The tail of a speech bubble, drawn with borders, became a square in forced colors, because the browser painted its transparent sides too | Set `forced-color-adjust: none` on the tail and give only its visible side `CanvasText`. The sound bubbles of the fourth lesson had the same fault |
+| Revealing the prediction started the workbench again and threw away what the learner had paid | A prediction can complete the workbench with `prepare`, such as adding the one object that is still missing. It starts again from `setup` only when that does not make the question fit |
+| A sentence written for the first visit was wrong when the learner came back after adding the radio station | Let a sentence read the state that it describes, here `hasRadio` in [`player.ts`](../../apps/web/src/features/lessons/polymorphism/player.ts) |
+| A mix-up said that the class of an object leads straight to its method, although lesson 5.1 shows the call climb through the classes. Another one said that Java and C# need the class itself to declare an interface | Read what the earlier lessons say about a topic before a new sentence touches it, and find a source for every language that a sentence names. The review of lesson 6.1 found both ([P13 and P14](../reviews/phase-2-polymorphism-review.md#computer-science-professor)) |
+| The column beside the text had to hold five rows in both languages and both programming languages | Measure it at 1440 × 900 in English and Arabic, in _Real life_ and in _Developer_ with Python and TypeScript, before the layout is final |
 
 ## Translating a lesson
 
