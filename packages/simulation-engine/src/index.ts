@@ -25,3 +25,6 @@ export * from './media.ts';
 export * from './assembly.ts';
 export * from './assembly-code.ts';
 export * from './assembly-narration.ts';
+export * from './memory.ts';
+export * from './memory-code.ts';
+export * from './memory-narration.ts';
