@@ -2,6 +2,33 @@
 
 What changes for learners, instructors and developers. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org).
 
+## 0.6.0 – not published yet
+
+Built on December 25, 2026, with the lesson _Object relationships_. A date follows when the version goes online.
+
+### For learners
+
+- Lesson _Object relationships_ in nine steps and about 20 minutes: a house with its rooms and a team with its players, both removed, prediction, experiment, terms, code, time travel, a new example with a book and a library, quiz
+- A house makes its three rooms when it is built, and a team is put together from Mia, Sam and Lea, who were there before it. When the house is demolished, its rooms go with it, because nothing else had them. When the team is dissolved, the players stay on the bench
+- The house keeps its kitchen: it offers no way to take a room out. A player can leave the team and join it again, and stays a player either way
+- In _Developer_ mode the same moment is reachability: after `house = None` nothing reaches the house, and only the house reached its rooms, while `mia`, `sam` and `lea` still reach the players
+- Seven terms, where the comparison with a house and a team stops being true, when a whole should own its parts, seven quiz questions with an explanation for every answer and three interview questions, in English and Arabic. The Arabic chooses the gender of each player, and the dual for two players
+
+### For instructors
+
+- Lesson 7.1 in the [review package](docs/curriculum/review-academic.md), with twelve questions, and in the [translation review](docs/curriculum/review-translation-ar.md), with twelve new rows of terms and five more uncertain points
+- [Claims and sources](docs/curriculum/claims-and-sources.md#lesson-71-object-relationships) of lesson 7.1: 12 statements, 8 with the passage that was read, 3 checked by running the programs, 1 open for a reviewer, and four simplifications made on purpose. The UML specification could not be read, so no claim cites it
+- Lesson 7.1 introduces aggregation and composition, which the plan first gave to lesson 7.2, because removing a whole is the experience of the module
+- The texts of the other five lessons did not change
+
+### For developers
+
+- `AssemblyEngine` in `packages/simulation-engine`, with code and sentences for every request. `assemblyStatement` gives each request one statement, which the code panel and the buttons of developer mode both write
+- The shared statements know a name that points to nothing yet (`empty`) and again (`release`), and objects handed over by their names, also as one list. TypeScript declares such a name once with `let house: House | null = null;`
+- A parity test of the house and the team in Python, in TypeScript and in the simulation, whose runners let the classes decide, and which reads the public names of `House` in both languages
+- The journey through the lesson, a keyboard test that keeps the focus on the button that changes its name, automatic accessibility checks of the states that appear after an action, and the lesson in the budgets
+- Reference pictures of the laboratory on a phone and a desktop, in dark Arabic, in developer mode, the library, four frames of a house that is demolished, three of a team that is dissolved and two with reduced movement: 121 for each platform. The start page and the roadmap changed, because they name six open lessons
+
 ## 0.5.0 – not published yet
 
 Started on December 25, 2026, with a state table for many objects on phones, which the checkout of the lesson _Polymorphism_ needs, and continued the same day with that lesson, with code on buttons that fits with large text, and with code lines that break in the right places. A date follows when the version goes online.

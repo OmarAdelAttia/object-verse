@@ -15,6 +15,7 @@ For a reader who speaks Arabic as a first language, reads English well and knows
 | Lesson 4.1 | `/ar/learn/abstraction` | `content/lessons/abstraction/ar.json` and `apps/web/src/locales/ar/abstraction.json` |
 | Lesson 5.1 | `/ar/learn/inheritance` | `content/lessons/inheritance/ar.json` and `apps/web/src/locales/ar/inheritance.json` |
 | Lesson 6.1 | `/ar/learn/polymorphism` | `content/lessons/polymorphism/ar.json` and `apps/web/src/locales/ar/polymorphism.json` |
+| Lesson 7.1 | `/ar/learn/object-relationships` | `content/lessons/object-relationships/ar.json` and `apps/web/src/locales/ar/object-relationships.json` |
 | Interface | Everywhere under `/ar` | `apps/web/src/locales/ar/ui.json` |
 | Roadmap | `/ar/roadmap` | `content/curriculum/ar.json` |
 | Information for study participants | – | [`participant-sheets.ar.md`](../research/participant-sheets.ar.md) |
@@ -93,6 +94,18 @@ The lesson shows the English term beside the Arabic one. Please confirm the term
 | code | الشيفرة | الكود، الرماز |  |
 | output | الخرج | الناتج، المخرجات |  |
 | blueprint | المخطّط |  |  |
+| association | الارتباط | الترابط، الاقتران |  |
+| aggregation | التجميع | التكتيل |  |
+| dependency | الاعتمادية | التبعية |  |
+| generalization | التعميم |  |  |
+| realization | التحقيق | الإدراك، التنفيذ |  |
+| unreachable object | كائن لا يمكن الوصول إليه | كائن غير قابل للوصول |  |
+| garbage collector | جامع المهملات | جامع القمامة |  |
+| whole, part | الكل، الجزء |  |  |
+| house, room, plot | البيت، الغرفة، قطعة الأرض |  |  |
+| team, player, bench | الفريق، اللاعب، المقعد |  |  |
+| demolish, dissolve | هدم، حلّ |  |  |
+| book, page, library, novel, atlas | الكتاب، الصفحة، المكتبة، الرواية، الأطلس |  |  |
 
 ## Points we are unsure about
 
@@ -117,6 +130,11 @@ The lesson shows the English term beside the Arabic one. Please confirm the term
 19. Is «سُلِّم 20، والباقي 2» natural on the receipt of cash, which hands over 20 and gets 2 back?
 20. The marks «نُفّذت» and «لم تُنفَّذ» refer to الطريقة, and the instant transfer carries «بدلًا من التحويل البنكي» beside its own way to pay. Do the marks and the tag fit together?
 21. Is بودكاست the word your students use, or would they expect مدوّنة صوتية?
+22. Lesson 7.1 names the workbench مختبر العلاقات, so that it does not use التجميع or التركيب, which are terms of the lesson. Is that clear?
+23. The players Mia and Lea are women and Sam is a man. The messages choose the gender of verbs and marks by the player, such as «ما زال هنا» for Sam and «ما زالت هنا» for Mia, and use the dual for two players, such as «ميا وليا ما زالتا هنا». Are all forms right?
+24. A mixed group is addressed in the masculine plural, as in «ميا وسام وليا ما زالوا هنا». Is that the usual choice in teaching material?
+25. Is الاعتمادية the term your students know for dependency, or is التبعية more common?
+26. Is التحقيق understood for realization, a class that implements an interface?
 
 ## Checks
 

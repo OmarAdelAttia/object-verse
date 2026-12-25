@@ -429,6 +429,105 @@ The lesson _Polymorphism_. Its pictures move with CSS keyframes that the recorde
 | Performance budget | CSS only. Ends by itself after 0.4 s |
 | Frames to record | Both parts after adding the radio station and playing the podcast |
 
+## Storyboards of version 0.6
+
+The lesson _Object relationships_ asks one question of two wholes: what happens to the parts when the whole disappears? The house makes its rooms itself, and the team is put together from players who were there before it. Every change plays in beats of 0.3 seconds, like the checkout.
+
+### 20. A house brings its rooms, a team gathers its players
+
+| Field |  |
+| --- | --- |
+| Educational objective | Both wholes have parts, but they got them in different ways. The house makes its rooms when it is built, and nothing else holds them. The team is put together from players who existed before it |
+| Initial state | An empty plot with the sign _No house yet_. Beside it a bench with three players, Mia, Sam and Lea, and an empty frame _No team yet_ |
+| Final state | The house stands on the plot with its three rooms inside its walls: the kitchen, the living room and the bedroom, each marked _Made by the house_. The frame of the team holds a badge for each player, joined by a line to the player, who keeps standing on the bench with the mark _In the team_ |
+| Learner action | Presses _Build the house_, then _Put the team together_ |
+| State transitions | `build` creates the house, and the house creates its three rooms. `form` creates the team with the three players, who exist already. Both are refused, with the reason in words, when the house or the team exists already |
+| Timeline | The house: at 0 s the walls rise, at 0.3 s the kitchen appears inside them, at 0.45 s the living room and at 0.6 s the bedroom. Everything ends after 0.9 s. The team: at 0 s the frame appears, at 0.3 s three lines grow from it to the players, and at 0.6 s the badges get their names. Everything ends after 0.9 s |
+| Camera direction | Fixed. The plot, the bench and the frame of the team keep their places in every step, so that the parts can be compared |
+| Easing | The standard curve. The walls rise without bouncing |
+| Code synchronization | In developer mode the house is `house: House` and each room `Room("kitchen")` and so on, inside its walls. The class marks the line in which the house makes its rooms, `self._rooms = [Room("kitchen"), …]`. The team is `team: Team`, and each player `mia: Player` and so on, created by the program before the team. The program gains `house = House()` and `team = Team([mia, sam, lea])` |
+| Narration or captions | _The house was built, and it made its three rooms itself. Nothing else has them._ After the team: _The team was put together from Mia, Sam and Lea, who were there before it._ |
+| Text equivalent | The caption, the marks of the rooms and the players, the state table and the transcript |
+| Reduced-motion alternative | The same beats with fades only. Nothing rises or grows |
+| Performance budget | CSS only. Ends by itself after 0.9 s |
+| Frames to record | The movement of the parts is recorded in storyboards 21 and 22 |
+
+### 21. The house is demolished, and its rooms go with it
+
+| Field |  |
+| --- | --- |
+| Educational objective | When a whole goes, the parts that only it had go with it. Nothing else reaches them any more |
+| Initial state | As at the end of storyboard 20 |
+| Final state | The plot is empty again and says _No house yet_. The rooms went with the house. The players and the team did not change |
+| Learner action | Presses _Demolish the house_ |
+| State transitions | `demolish` removes the house, and with it its rooms. It is refused when there is no house |
+| Timeline | At 0 s the house still stands as before, drawn once more for its exit and hidden from screen readers, which hear the caption. At 0.3 s the house and its rooms turn dashed and get the mark _Nothing reaches it_. At 0.6 s they fade out together. At 0.9 s the sign _No house yet_ appears where the house stood, and the plot keeps the height of the house until the next step. Everything ends after 1.2 s |
+| Camera direction | Fixed |
+| Easing | The standard curve. Nothing falls or breaks: the lesson is about who reaches the rooms, not about rubble |
+| Code synchronization | The program gains `house = None` in Python and `house = null` in TypeScript. In developer mode the name `house` points to nothing. Nothing in the program refers to the house now, and only the house referred to its rooms, so none of the four can be reached. Python and JavaScript may then remove them, at a moment that each implementation chooses |
+| Narration or captions | _The house was demolished. Its rooms went with it, because nothing else had them._ In developer mode: _`house` points to nothing now. Nothing reaches the house, and only the house reached its rooms, so the language may remove all four._ |
+| Text equivalent | The caption, the mark _Nothing reaches it_, the state table without the house and its rooms, and the transcript |
+| Reduced-motion alternative | The same beats with fades and changes of color only. The mark _Nothing reaches it_ stays for the same time |
+| Performance budget | CSS only. Ends by itself after 1.2 s |
+| Frames to record | 0.15 s with the line fading, 0.45 s with the dashed house and its mark, 0.75 s while it fades, and 1.2 s with the empty plot. With reduced movement, 0.45 s and 1.2 s |
+
+### 22. The team is dissolved, and the players stay
+
+| Field |  |
+| --- | --- |
+| Educational objective | When a whole goes, the parts that exist on their own stay. They were there before it, and other names still reach them |
+| Initial state | As at the end of storyboard 20 |
+| Final state | The frame says _No team yet_, and its lines are gone. Mia, Sam and Lea still stand on the bench, now with the mark _Still here_ |
+| Learner action | Presses _Dissolve the team_ |
+| State transitions | `dissolve` removes the team, and the players keep existing. `form` can put them together again. Dissolving is refused when there is no team |
+| Timeline | At 0 s the frame with its badges is drawn once more for its exit. At 0.3 s it turns dashed. At 0.6 s it fades, and each player gets the mark _Still here_. At 0.9 s the sign _No team yet_ appears. Everything ends after 1.2 s |
+| Camera direction | Fixed |
+| Easing | The standard curve |
+| Code synchronization | The program gains `team = None` or `team = null`. `mia`, `sam` and `lea` still refer to their players, so they stay reachable, and the state table still shows them |
+| Narration or captions | _The team was dissolved. Mia, Sam and Lea are still here and can play in another team._ |
+| Text equivalent | The caption, the marks _Still here_, the state table with the three players and the transcript |
+| Reduced-motion alternative | The same beats with fades only |
+| Performance budget | CSS only. Ends by itself after 0.9 s |
+| Frames to record | 0.15 s before the change shows, 0.45 s with the dashed frame, and 1.2 s with the marks and the sign. The fades of reduced movement are recorded for the house in storyboard 21 |
+
+### 23. The house keeps its rooms, and a player may leave
+
+| Field |  |
+| --- | --- |
+| Educational objective | A whole decides what may be taken from it. This house hands out no room, which is what keeps its rooms its own. A player may leave the team and is still a player |
+| Initial state | The house and the team stand, as at the end of storyboard 20 |
+| Final state | After _Take the kitchen out_: the house is unchanged, and the kitchen shakes once inside its walls with the mark _Kept by the house_. After _Sam leaves the team_: the line to Sam is gone, Sam stands on the bench with _Still here_, and the team plays on with Mia and Lea |
+| Learner action | Presses _Take the kitchen out_, then _Sam leaves the team_ |
+| State transitions | `take` with a room is refused, because the house offers no way to take a room. `take` with a player removes the player from the team and leaves the player as before. Taking a player who is not in the team is refused |
+| Timeline | The refusal: at 0 s the kitchen shakes once, at 0.3 s the mark appears, everything ends after 0.6 s. Leaving: at 0 s the line to Sam shrinks, at 0.3 s Sam gets _Still here_, everything ends after 0.6 s |
+| Camera direction | Fixed |
+| Easing | The standard curve. The shake is short and small |
+| Code synchronization | The refusal is no error of the language: the class `House` simply offers no method that gives a room away, and `_rooms` is its own. The code panel says so, and the caption shows the line that is not in the class. Leaving is `team.remove(sam)` |
+| Narration or captions | _The house keeps its rooms. It offers no way to take the kitchen out._ Then: _Sam left the team and is still on the bench. The team plays on with Mia and Lea._ |
+| Text equivalent | The caption, the marks, the state table and the transcript |
+| Reduced-motion alternative | The kitchen does not shake. Its outline turns the color of a refusal for the same time |
+| Performance budget | CSS only. Ends by itself after 0.6 s |
+| Frames to record | 0.15 s while the kitchen shakes, and 0.45 s with its mark |
+
+### 24. The same question with a book and a library
+
+| Field |  |
+| --- | --- |
+| Educational objective | The question works for new objects: does the part go with its whole? A book makes its pages, and a library gets its books from outside |
+| Initial state | A library with two books on its shelf, one of them open with its pages |
+| Final state | After _Recycle the book_: the book is gone and its pages with it. After _Close the library_: the library is dashed and holds nothing, and its books stand on their own beside it with the mark _Still here_ |
+| Learner action | Presses one of the two buttons, in the step that applies the idea |
+| State transitions | The two removals of storyboards 21 and 22, with other names. Each is refused when its whole is gone already |
+| Timeline | The beats of storyboards 21 and 22 |
+| Camera direction | Fixed |
+| Easing | The standard curve |
+| Code synchronization | In developer mode the book is `book: Book`, which makes `Page` objects in its constructor, and the library is `library: Library([book, atlas])`, which holds books that the program made before it. The statement of the last action is shown below |
+| Narration or captions | _The book was recycled. Its pages went with it._ / _The library closed. Its books are still there._ |
+| Text equivalent | The sentence below the picture, which also names what is left |
+| Reduced-motion alternative | Fades only |
+| Performance budget | CSS only. Ends by itself after 1.2 s |
+| Frames to record | Covered by storyboards 21 and 22 |
+
 ## How the storyboards are checked
 
 | Question | Check |
@@ -440,11 +539,10 @@ The lesson _Polymorphism_. Its pictures move with CSS keyframes that the recorde
 
 ## Outlines of the planned experiences
 
-Each becomes a complete storyboard before it is built. The outline fixes the question, because a picture without one turns into decoration. The bank machine became storyboards 7 to 9, the coffee machine storyboards 10 to 12, the vehicles storyboards 13 to 15, and the checkout storyboards 16 to 19.
+Each becomes a complete storyboard before it is built. The outline fixes the question, because a picture without one turns into decoration. The bank machine became storyboards 7 to 9, the coffee machine storyboards 10 to 12, the vehicles storyboards 13 to 15, the checkout storyboards 16 to 19, and the assembly laboratory of object relationships storyboards 20 to 24.
 
 | Experience | Question of the learner | What the learner does | The moment that has to be visible |
 | --- | --- | --- | --- |
-| Object relationships, assembly laboratory | What happens to the parts when the whole disappears? | Dissolves a team, demolishes a house | The rooms go with the house, and the players stay |
 | Memory visualizer | Where does a variable point? | Assigns, copies and drops references | An arrow moves and the object does not. An object without arrows becomes unreachable |
 | SOLID refactoring | Why is this code hard to change? | Makes one change before and after the refactoring | The number of touched classes shrinks while the tests stay green |
 | Design patterns | Which problem does this pattern solve? | Adds a requirement to a program with and without the pattern | Which part changes, and which part does not have to |

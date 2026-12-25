@@ -111,6 +111,17 @@ classDiagram
     +reason: built-already, not-built, no-such-method or full
   }
   class PaymentEngine
+  class AssemblyEngine
+  class AssemblyState {
+    +house: rooms, or null
+    +team: players, or null
+  }
+  class AssemblyOutcome {
+    +status: accepted or refused
+    +type: build, demolish, form, dissolve, take, leave or join
+    +rooms or players: what went or stayed
+    +reason: built-already, no-house, formed-already, no-team, kept-by-house, not-in-team or in-team-already
+  }
   class PaymentsState {
     +card, cash, wallet, transfer: PaymentSnapshot
     +instant: PaymentSnapshot or null until it is added
@@ -137,6 +148,7 @@ classDiagram
   SimulationEngine <|.. CoffeeEngine
   SimulationEngine <|.. VehicleEngine
   SimulationEngine <|.. PaymentEngine
+  SimulationEngine <|.. AssemblyEngine
   Timeline --> "1" SimulationEngine : asks
   Timeline *-- "1..*" TimelineStep : records
   CarFactoryEngine ..> Car : builds and calls
@@ -153,6 +165,8 @@ classDiagram
   PaymentEngine ..> PaymentsState : counts the money
   PaymentEngine ..> PaymentOutcome : names whose pay ran
   PaymentsState *-- "4..5" PaymentSnapshot
+  AssemblyEngine ..> AssemblyState : builds and removes wholes
+  AssemblyEngine ..> AssemblyOutcome : names what went and what stayed
 ```
 
 The bank keeps two ledgers of the same shape. The account is rebuilt with `BankAccount.restore` and changes only through its methods. The cash box is a plain snapshot that the engine changes without asking any rule, which is the point of the lesson.

@@ -54,7 +54,7 @@ flowchart TD
 | Lesson | `/:locale/learn/<lesson>/:step` | Nine steps, each with an address of its own. `/:locale/learn/<lesson>` opens the step where the learner stopped. The last step links to the next lesson, the first step to the previous one |
 | Page not found | anything else | Keeps the navigation and says what may have happened |
 
-Open lessons: `classes-and-objects` (module 2), `encapsulation` (module 3), `abstraction` (module 4), `inheritance` (module 5) and `polymorphism` (module 6). Version 0.1 had only the first of them, version 0.2 the first two, version 0.3 the first three and version 0.4 the first four.
+Open lessons: `classes-and-objects` (module 2), `encapsulation` (module 3), `abstraction` (module 4), `inheritance` (module 5), `polymorphism` (module 6) and `object-relationships` (module 7). Version 0.1 had only the first of them, version 0.2 the first two, version 0.3 the first three, version 0.4 the first four and version 0.5 the first five.
 
 A planned language such as `/fr/roadmap` leads to the same page in English with a notice. An unknown step shows "page not found" and no empty lesson.
 

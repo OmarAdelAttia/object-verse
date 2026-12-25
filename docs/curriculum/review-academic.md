@@ -137,6 +137,33 @@ How to start the app is described in the [README](../../README.md#run-it).
 | 11 | Is the advice in _When is polymorphism worth it?_ sound, in particular that a refund is not a payment with a negative bill? |  |
 | 12 | Does the lesson fit your course? Which terms do you use differently? |  |
 
+## Lesson 7.1: Object relationships
+
+### What to look at
+
+1. Open the lesson as a student would: start page → module 7, _Object relationships_. It takes about 20 minutes. Use _Real life_ for the first half and _Developer_ for the second.
+2. Build the house and put the team together, then demolish the house and dissolve the team. Try to take the kitchen out, and let a player leave and join again.
+3. In the step _Try a new example_, recycle the novel and close the library.
+4. Answer two quiz questions wrongly on purpose and read the feedback.
+5. Read its part of the [claim table](claims-and-sources.md#lesson-71-object-relationships). The definitions come from a reference for UML class diagrams by Microsoft, not from the UML specification, which could not be read. Row 12 is open.
+
+### Questions
+
+| # | Question | Answer |
+| --- | --- | --- |
+| 1 | Are the seven terms correct, and kept apart well enough for a first course: association, aggregation, composition, dependency, generalization, realization, unreachable object? |  |
+| 2 | The curriculum planned aggregation and composition for lesson 7.2. Lesson 7.1 introduces them, because removing a whole is the experience of the module. Is that a fair order? |  |
+| 3 | The lesson does not say that UML deletes the parts with their composite. In Python and TypeScript it shows the same moment through reachability: nothing reaches the house any more, and only the house reached its rooms. Is that correct, and is it the right picture for a first course? |  |
+| 4 | Is the refusal fair: the house keeps its rooms because the class `House` offers no method that hands one out, which the lesson calls a decision of the class and not a rule of the language? |  |
+| 5 | The mix-up of _Aggregation_ says that in code an aggregation often looks exactly like a plain association. Is that accurate, or too strong? |  |
+| 6 | Is the pitfall fair: a team that makes its players, so that two teams make two players named Sam? |  |
+| 7 | Are the three limits of the comparison with a house and a team the important ones? Is one missing? |  |
+| 8 | Is the transfer fair: a book that makes its pages, and a library that holds books from outside? |  |
+| 9 | Does each quiz question test the concept it names? In particular: is _a car has an engine_ correctly answered as an association whose kind depends on whether the engine may outlive the car? |  |
+| 10 | The lesson uses is a, has a and uses a as plain words, without a source. Do your students know them, and is the warning that has a is not is a enough? |  |
+| 11 | Is the advice in _When should a whole own its parts?_ sound, in particular not to decide by how close the parts feel? |  |
+| 12 | Does the lesson fit your course? Which terms do you use differently? |  |
+
 ## Record a finding
 
 | # | Lesson, step and text | Problem | Severity (wrong, misleading, unclear, wish) | Suggested text | Source |

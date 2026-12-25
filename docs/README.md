@@ -78,6 +78,8 @@ Everything that is written about ObjectVerse, by topic. If you have never seen t
 | [Review of phase 2, inheritance](reviews/phase-2-inheritance-review.md) | Which defects did the review of the fourth lesson find? |
 | [Report of phase 2, polymorphism](reviews/phase-2-polymorphism-report.md) | What does the fifth lesson bring, with results, and what is open? |
 | [Review of phase 2, polymorphism](reviews/phase-2-polymorphism-review.md) | Which defects did the review of the fifth lesson find? |
+| [Report of phase 2, object relationships](reviews/phase-2-object-relationships-report.md) | What does the sixth lesson bring, with results, and what is open? |
+| [Review of phase 2, object relationships](reviews/phase-2-object-relationships-review.md) | Which defects did the review of the sixth lesson find? |
 
 ---
 
@@ -114,7 +116,7 @@ The [report](reviews/phase-1-report.md#what-was-built) goes through the list. Th
 
 ### Phase 2 (chapter 37)
 
-In progress. Four lessons are built, _Encapsulation_ with the bank machine, _Abstraction_ with the coffee machines, _Inheritance_ with the vehicle family and _Polymorphism_ with the checkout. Their reports go through what was asked: [encapsulation](reviews/phase-2-encapsulation-report.md#what-was-asked-and-what-was-done), [abstraction](reviews/phase-2-abstraction-report.md#what-was-asked-and-what-was-done), [inheritance](reviews/phase-2-inheritance-report.md#what-was-asked-and-what-was-done), [polymorphism](reviews/phase-2-polymorphism-report.md#what-was-asked-and-what-was-done). The rest of the phase is in the [backlog](product/backlog.md#phase-2-core-concepts).
+In progress. Five lessons are built, _Encapsulation_ with the bank machine, _Abstraction_ with the coffee machines, _Inheritance_ with the vehicle family, _Polymorphism_ with the checkout and _Object relationships_ with the assembly laboratory. Their reports go through what was asked: [encapsulation](reviews/phase-2-encapsulation-report.md#what-was-asked-and-what-was-done), [abstraction](reviews/phase-2-abstraction-report.md#what-was-asked-and-what-was-done), [inheritance](reviews/phase-2-inheritance-report.md#what-was-asked-and-what-was-done), [polymorphism](reviews/phase-2-polymorphism-report.md#what-was-asked-and-what-was-done), [object relationships](reviews/phase-2-object-relationships-report.md#what-was-asked-and-what-was-done). The rest of the phase is in the [backlog](product/backlog.md#phase-2-core-concepts).
 
 ### Portfolio (chapter 35)
 
@@ -127,7 +129,7 @@ In progress. Four lessons are built, _Encapsulation_ with the bank machine, _Abs
 | Technical documentation | This page |
 | Design system, animation and internationalization documentation | [Design system](design/design-system.md), [motion](animations/storyboards.md), [internationalization](architecture/internationalization.md) |
 | Architecture Decision Records | [20 decisions](decisions/README.md) |
-| Testing strategy, coverage report | [Testing](testing/strategy.md), [latest results](reviews/phase-2-polymorphism-report.md#results). `pnpm test:coverage` writes the details to `coverage/` |
+| Testing strategy, coverage report | [Testing](testing/strategy.md), [latest results](reviews/phase-2-object-relationships-report.md#results). `pnpm test:coverage` writes the details to `coverage/` |
 | Accessibility report, performance report | [Criteria and evidence](accessibility/strategy.md#criteria-and-evidence), [performance](performance/budgets-and-results.md) |
 | Developer setup, contribution guidelines | [Contributing](../CONTRIBUTING.md#set-up) |
 | Docker configuration | **Phase 6.** A website of plain files needs no container ([backlog](product/backlog.md#put-off-on-purpose)) |
@@ -136,6 +138,6 @@ In progress. Four lessons are built, _Encapsulation_ with the bank machine, _Abs
 | Product demonstration script | [Demonstration](demo-script.md) |
 | Engineering case study | **Phase 9.** It needs results from real learners |
 | Technical challenges and solutions | [Four hard problems](../README.md#four-hard-problems), the reviews of [phase 1](reviews/phase-1-review.md), of the [stabilization](reviews/stabilization-review.md) and of phase 2 for [encapsulation](reviews/phase-2-encapsulation-review.md), [abstraction](reviews/phase-2-abstraction-review.md), [inheritance](reviews/phase-2-inheritance-review.md) and [polymorphism](reviews/phase-2-polymorphism-review.md) |
-| Documented limitations | [Known limits](reviews/phase-2-polymorphism-report.md#known-limits) |
+| Documented limitations | [Known limits](reviews/phase-2-object-relationships-report.md#known-limits) |
 | Asset attribution and licensing | [Attribution](../ATTRIBUTION.md) |
 | "Architecture of ObjectVerse" | [The ideas in this code](architecture/patterns.md). A page inside the app follows in phase 3 |

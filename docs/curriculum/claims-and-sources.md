@@ -188,6 +188,34 @@ Every factual statement of the open lessons with the passage that supports it. P
 | `pay` returns a word, such as `"approved"` | Real payment systems return records with codes. A word keeps the receipt readable and the same in both languages |
 | The browser shows a simulation of the code | The _Code_ tab says so. No learner code and no Python runs in the browser |
 
+## Lesson 7.1: Object relationships
+
+The UML specification itself, version 2.5.1, could not be read: omg.org answered every automated request on December 25, 2026 with HTTP 403. No claim cites it. The definitions come from a reference for UML class diagrams by Microsoft, and the lifetime of objects from the documentation of Python and JavaScript.
+
+| # | Claim | Where in the lesson | Source and section | Check | Reviewer, date, status |
+| --- | --- | --- | --- | --- | --- |
+| 1 | An association is a relationship between the members of two classifiers | Concept _Association_ | Microsoft, [UML Class Diagrams: Reference](https://learn.microsoft.com/en-us/previous-versions/visualstudio/visual-studio-2015/modeling/uml-class-diagrams-reference) (Visual Studio 2015), Reading Class Diagrams | Read | none, draft |
+| 2 | An aggregation is an association that represents shared ownership. Its owner end is marked as shared | Concept _Aggregation_, quiz questions 2 and 4 | Microsoft, [UML Class Diagrams: Reference](https://learn.microsoft.com/en-us/previous-versions/visualstudio/visual-studio-2015/modeling/uml-class-diagrams-reference) (Visual Studio 2015), Reading Class Diagrams | Read | none, draft |
+| 3 | A composition is an association that represents a whole-part relationship. Its owner end is marked as composite | Concept _Composition_, quiz question 1, interview | Microsoft, [UML Class Diagrams: Reference](https://learn.microsoft.com/en-us/previous-versions/visualstudio/visual-studio-2015/modeling/uml-class-diagrams-reference) (Visual Studio 2015), Reading Class Diagrams | Read | none, draft |
+| 4 | A dependent classifier might have to change when the classifier that it depends on changes | Concept _Dependency_, quiz question 6 | Microsoft, [UML Class Diagrams: Reference](https://learn.microsoft.com/en-us/previous-versions/visualstudio/visual-studio-2015/modeling/uml-class-diagrams-reference) (Visual Studio 2015), Reading Class Diagrams | Read | none, draft |
+| 5 | In a generalization the specific classifier inherits part of its definition from the general one, and an object of a subclass can be used wherever one of the base class is expected | Concept _Generalization_, quiz question 5 | Microsoft, [UML Class Diagrams: Reference](https://learn.microsoft.com/en-us/previous-versions/visualstudio/visual-studio-2015/modeling/uml-class-diagrams-reference) (Visual Studio 2015), Reading Class Diagrams · Oracle, [The Java Tutorials, Inheritance](https://docs.oracle.com/javase/tutorial/java/IandI/subclasses.html), Casting Objects: "a MountainBike is a Bicycle" | Read | none, draft |
+| 6 | In a realization a class implements the operations and attributes that an interface defines | Concept _Realization_, quiz question 7 | Microsoft, [UML Class Diagrams: Reference](https://learn.microsoft.com/en-us/previous-versions/visualstudio/visual-studio-2015/modeling/uml-class-diagrams-reference) (Visual Studio 2015), Reading Class Diagrams | Read | none, draft |
+| 7 | Objects are never destroyed explicitly. When they become unreachable they may be garbage-collected, and the implementation decides when. CPython collects most such objects as soon as they become unreachable | Concepts _Composition_ and _Unreachable object_, steps 2 and 3, quiz question 3, interview, recap | Python Software Foundation, [Data model 3.1](https://docs.python.org/3/reference/datamodel.html), with its CPython implementation detail | Read | none, draft |
+| 8 | A garbage collector finds every object that can be reached from the roots and collects the others | Concept _Unreachable object_ | Mozilla, [MDN Memory management](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Memory_management), Mark-and-sweep algorithm | Read | none, draft |
+| 9 | The house makes its rooms in its constructor and offers no method that hands one out. `take_room` raises an `AttributeError` in Python, and TypeScript does not compile `takeRoom` | Steps 1 and 4, _Code_ tab | [`assembly-parity.test.ts`](../../packages/language-adapters/test/assembly-parity.test.ts) reads the public names of `House` in both languages and runs the line of the code panel in both | Run | none, draft |
+| 10 | After `team = None`, the names `mia`, `sam` and `lea` still reach the players, and a player who left a team is still there after the team is gone | Steps 2, 3 and 4, prediction, quiz question 4 | The programs `street` and `quiz-left`, which [`examples.test.ts`](../../packages/language-adapters/test/examples.test.ts) runs in both languages · the parity test, with every request of the page | Run | none, draft |
+| 11 | When a team makes its players itself, two teams make two different players with one name | _Code_ tab, the common mistake | The programs `own-players-wrong` and `shared-players-right`, run in both languages | Run | none, draft |
+| 12 | In code, the difference between an aggregation and a plain association is often only the intention of the author | Concept _Aggregation_, mix-up, limits of the comparison | None. A statement about practice, taken from the [analogy](analogies.md) and left to the reviewer | Open | none, draft |
+
+### Deliberate simplifications
+
+| Simplification | Why it is acceptable here |
+| --- | --- |
+| The lesson does not say that UML deletes the parts with their composite, although many texts do | That passage of the specification could not be read. In Python and TypeScript the lesson shows the same moment through reachability, which its sources describe |
+| The house has exactly three rooms, and a team is always put together from the same three players | The question is what goes and what stays, not how many parts a whole may have. Multiplicity comes in lesson 7.3 |
+| Removing a whole is shown as one name that points to nothing | In larger programs a whole can also be reached through other objects. Then it stays, and its parts with it. Module 8 shows references in detail |
+| Is a, has a and uses a appear as plain words, not as terms with a source | They are common teaching words, and each sentence in the lesson works without them |
+
 ## Adding or changing a claim
 
 1. Open the page and read the passage.

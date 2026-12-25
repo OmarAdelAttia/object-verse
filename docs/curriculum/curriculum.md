@@ -275,16 +275,18 @@ Phase 2 · Intermediate · Builds on module 2
 - turn an inheritance relationship into delegation and say what improves and what it costs,
 - compare two designs by coupling and cohesion and point to the lines that decide it.
 
-| Lesson | Topics |
-| --- | --- |
-| 7.1 Kinds of relationship | Association, dependency, inheritance, realization, IS-A, HAS-A and USES-A relationships |
-| 7.2 Wholes and parts | Aggregation, composition, ownership |
-| 7.3 How many | Multiplicity, one-to-one, one-to-many, many-to-many and bidirectional relationships |
-| 7.4 Working together | Object collaboration, delegation, object graphs, coupling, cohesion |
+| Lesson | Topics | Status |
+| --- | --- | --- |
+| 7.1 Object relationships | Association, aggregation, composition, dependency, generalization and realization, with is a, has a and uses a as plain words, and what happens to the parts when the whole goes | Open, draft |
+| 7.2 Wholes and parts | Ownership in code, parts that move from one whole to another, shared parts, copies and references | Planned |
+| 7.3 How many | Multiplicity, one-to-one, one-to-many, many-to-many and bidirectional relationships | Planned |
+| 7.4 Working together | Object collaboration, delegation, object graphs, coupling, cohesion | Planned |
+
+Lesson 7.1 already introduces aggregation and composition, which this plan first gave to lesson 7.2, because removing a whole is the experience of the module and needs both. Lesson 7.2 goes deeper into ownership.
 
 - **Experience:** An assembly laboratory: car and engine, house and rooms, team and players, university and departments, doctor and patient. The learner removes the whole and sees what remains.
 - **Assessment:** A short text about a library, from which the learner draws five relationships.
-- **Starting points:** UML 2.5.1 (the site blocks automated access, so its passages are still unconfirmed), Larman, _Applying UML and Patterns_.
+- **Starting points:** The sources of lesson 7.1 are in the [claim table](claims-and-sources.md#lesson-71-object-relationships). UML 2.5.1 itself stays unread, because the site of the OMG answered automated requests with HTTP 403 again on December 25, 2026. Larman, _Applying UML and Patterns_.
 
 ## Module 8: Memory and object lifecycle
 

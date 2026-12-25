@@ -6,7 +6,7 @@
 
 ObjectVerse shows every event in four ways at once: as a picture, as a sentence, as a table and as code. Learners predict first, then try it, then go back in time to see why. It works in English and Arabic, with the keyboard alone, and without any movement.
 
-> **State: version 0.5, in progress.** Five lessons are complete: _Classes and objects_, _Encapsulation_, _Abstraction_, _Inheritance_ and _Polymorphism_. Their texts are drafts: no instructor and no translator has reviewed them yet, and the app says so. The project is not online.
+> **State: version 0.6, in progress.** Six lessons are complete: _Classes and objects_, _Encapsulation_, _Abstraction_, _Inheritance_, _Polymorphism_ and _Object relationships_. Their texts are drafts: no instructor and no translator has reviewed them yet, and the app says so. The project is not online.
 
 ## What works today
 
@@ -16,6 +16,7 @@ ObjectVerse shows every event in four ways at once: as a picture, as a sentence,
 - **_Abstraction_** with two coffee machines: a bean machine and a capsule machine with the same buttons, housings that can be made transparent, a program that breaks when the machine changes, and a light switch with three bulbs as a new example
 - **_Inheritance_** with a vehicle family: a car, a motorcycle and a truck that share what `Vehicle` writes once, calls that climb visibly through the classes, a truck built in two parts, and bus tickets as a new example
 - **_Polymorphism_** with a checkout: a card, cash, a phone wallet and a bank transfer that answer one call each in their own way, also when they say no, an instant transfer that joins without a change in the checkout, and a media player as a new example
+- **_Object relationships_** with an assembly laboratory: a house that makes its rooms and a team put together from players who were there before it. The rooms go with the house, and the players stay when the team goes. A book and a library are the new example
 - **A timeline** in every lesson that goes back to every moment
 - **Two kinds of explanation,** _Real life_ and _Developer_, and code in Python and TypeScript
 - **English and Arabic,** including the layout from right to left
@@ -106,15 +107,15 @@ One simulation decides, and every view only shows the recorded step. The views c
 
 ## Quality, measured
 
-On December 25, 2026, on one Mac, and the pictures also in the Linux container of CI. Details and limits are in the [report of the fifth lesson](docs/reviews/phase-2-polymorphism-report.md).
+On December 25, 2026, on one Mac, and the pictures also in the Linux container of CI. Details and limits are in the [report of the sixth lesson](docs/reviews/phase-2-object-relationships-report.md).
 
 |  | Result |
 | --- | --- |
-| Unit and component tests | 883, with 99.6% of all lines and 97.4% of all branches |
-| Browser tests | 395 in Chromium, Firefox and WebKit, among them every page with large text in both modes |
-| Pictures compared | 107 on macOS and 107 on Linux |
-| Lighthouse | 100 in all four categories, in the laboratory, for the start page and the first lesson. Not measured for the bank, the coffee machines, the vehicles and the checkout |
-| Size of the first page | 258.5 KiB in English, 346.3 KiB in Arabic |
+| Unit and component tests | 977, with 99.7% of all lines and 97.4% of all branches |
+| Browser tests | 449 in Chromium, Firefox and WebKit, among them every page with large text in both modes |
+| Pictures compared | 121 on macOS and 121 on Linux |
+| Lighthouse | 100 in all four categories, in the laboratory, for the start page and the first lesson. Not measured for the bank, the coffee machines, the vehicles, the checkout and the laboratory |
+| Size of the first page | 259.7 KiB in English, 347.6 KiB in Arabic |
 | Accessibility | Automatic checks for WCAG 2.2 AA find nothing. Tests by people are [still open](docs/accessibility/manual-checklists.md) |
 
 ## Find your way

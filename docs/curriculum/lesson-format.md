@@ -186,6 +186,21 @@ Each of these cost time while the checkout was built.
 | A mix-up said that the class of an object leads straight to its method, although lesson 5.1 shows the call climb through the classes. Another one said that Java and C# need the class itself to declare an interface | Read what the earlier lessons say about a topic before a new sentence touches it, and find a source for every language that a sentence names. The review of lesson 6.1 found both ([P13 and P14](../reviews/phase-2-polymorphism-review.md#computer-science-professor)) |
 | The column beside the text had to hold five rows in both languages and both programming languages | Measure it at 1440 × 900 in English and Arabic, in _Real life_ and in _Developer_ with Python and TypeScript, before the layout is final |
 
+### What the sixth lesson taught
+
+Each of these cost time while the assembly laboratory was built.
+
+| Trap | What to do |
+| --- | --- |
+| A whole that was just removed was drawn once more for its exit, with `position: absolute`, over a place that had already shrunk to its empty sign. It spilled over the team below | Let the leaving whole and the sign share one grid cell, so the place keeps its height until the next step |
+| The prediction said that the house and the team stood again, while the workbench showed the work of the learner until the button was pressed | The prediction completes the workbench when its button is pressed. Let its text say what the button will do |
+| A test found the rooms of the demolished house, which were still drawn for their exit and hidden from screen readers | Ask for roles, as a screen reader does, not for text |
+| Safari does not focus a clicked button, so a test that clicked and asked for the focus failed in WebKit | Prove that the focus stays with the keyboard, in `keyboard.spec.ts` |
+| A parity test passed with a broken `add`, because its runner asked `has` itself before it called `add` | Let the class decide: call the method whenever the page would, and compare the state before and after |
+| Arabic agrees with each player: «ما زال» for Sam, «ما زالت» for Mia, the dual for two players and the feminine for two women. The English messages have no such forms | Give the message the player or the gender of the group, and choose with ICU `select`. The English message wraps the same value in a `select` with only `other`, because the dictionaries must use the same values |
+| A table shows each object with the same fields, so a player shows the rooms and the players of the team as _does not apply_ | Accepted for now, because the fields are those of the code. It is long on a phone ([B-53](../product/backlog.md)) |
+| Every lesson adds about 0.5 KiB to the start page, which loads the outline of every open lesson. The start page has 164.3 of 170 KiB | Watch the room before each lesson ([B-52](../product/backlog.md)) |
+
 ## Translating a lesson
 
 1. Copy `en.json` to `<locale>.json`, change `locale` and set `review.translation` to `ai-translated`. It becomes `human-reviewed` only when a bilingual person has read the text.
