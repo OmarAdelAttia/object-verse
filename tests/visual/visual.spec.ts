@@ -391,6 +391,17 @@ test.describe('states', () => {
     await expect(page).toHaveScreenshot('library.png', { fullPage: true });
   });
 
+  // The refusal changes no state, only how the kitchen looks: its color and its mark are the change.
+  test('the house keeps its kitchen', async ({ page, assembly }) => {
+    await withPreferences(page, { theme: 'light', motion: 'off' });
+    await assembly.open('experiment');
+    await assembly.press('Build the house', 'Put the team together', 'Take the kitchen out');
+    await expect(assembly.part('The plot')).toContainText('Kept by the house');
+    await expect(assembly.part('The plot').locator('xpath=..')).toHaveScreenshot(
+      'kept-kitchen.png',
+    );
+  });
+
   test('a new fare in Ticket, and a call that climbs two levels', async ({ page, vehicles }) => {
     await withPreferences(page, { theme: 'light', motion: 'off' });
     await vehicles.open('transfer');
