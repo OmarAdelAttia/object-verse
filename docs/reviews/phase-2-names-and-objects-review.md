@@ -4,7 +4,7 @@
 
 **Date:** December 25, 2026. **Object:** Lesson 8.1 _Names and objects_ with the research laboratory and the shared document, the shared `ArrowLayer`, and every change outside the lesson that it needed, after the [review of lesson 7.1](phase-2-object-relationships-review.md). The severities are those of the [phase 1 review](phase-1-review.md#how-to-read-the-tables), and the numbers start with N, so that they do not mix with earlier findings.
 
-**Result:** No known critical or high defect is left. The review found two medium defects and repaired both: the stage would never have shown its boards and its shelf side by side, and some texts of every lesson but the first showed their marks for code and bold as characters, which in this lesson also cut off long code with large text. One medium risk stays open: the start page grows with every lesson, and the curriculum plans more lessons than fit at that pace (B-61). Of sixteen low findings, fourteen are repaired and two stay open, because they concern every lesson and get branches of their own (B-58, B-59). One of the repaired ones, N19, was found after the review, when the lesson had reached `develop`. Defects of earlier lessons that came up on the way are listed [at the end](#found-in-earlier-lessons).
+**Result:** No known critical or high defect is left. The review found two medium defects and repaired both: the stage would never have shown its boards and its shelf side by side, and some texts of every lesson but the first showed their marks for code and bold as characters, which in this lesson also cut off long code with large text. One medium risk stays open: the start page grows with every lesson, and the curriculum plans more lessons than fit at that pace (B-61). Of sixteen low findings, fifteen are repaired and one stays open, because it concerns every lesson and gets a branch of its own (B-59). Two of the repaired ones came after the lesson had reached `develop`: N19 was found then, and N15 was repaired afterwards on a branch of its own as B-58. Defects of earlier lessons that came up on the way are listed [at the end](#found-in-earlier-lessons).
 
 ## Principal software architect
 
@@ -89,7 +89,7 @@ The Arabic texts were translated by AI and wait for a bilingual reader. Nine row
 | --- | --- | --- | --- | --- | --- |
 | N13 | Low | Inside a plural, ICU reads `#` as the count, so the English captions of developer mode for `returned`, `kept` and `unreachable` would have said _object 12_ for object 2 when one name keeps it. The Arabic texts write «رقم» and have no sign | `locales/en/names-and-objects.json` | The sign is quoted, `'#'`, and a test refuses an unquoted `#` right before an argument in every dictionary | `i18n.test.ts` |
 | N14 | Low | In the Arabic picture on a phone, «القارورة» stands at the end of one line and its number at the start of the next. Every message that puts a number after a word can do this | All lessons | **Open** as B-59, on a branch of its own, because it changes the texts of every lesson | `memory-ar-dark-phone.png` |
-| N15 | Low | In developer mode the doc comment of `measure` in TypeScript is colored as code, because the tokenizer knows only `//`. All programs since lesson 3.1 have such comments | `packages/language-adapters` | **Open** as B-58, on a branch of its own, because it changes the pictures of six lessons | `memory-developer.png` |
+| N15 | Low | In developer mode the doc comment of `measure` in TypeScript is colored as code, because the tokenizer knows only `//`. All programs since lesson 3.1 have such comments | `packages/language-adapters` | **Repaired afterwards** as B-58 on `fix/block-comments`: the grammar of TypeScript knows block comments, and a test of the content keeps each on one line. It was expected to change the pictures of six lessons and changed two on each platform, this one and `payments-developer.png`, because the other pictures of code show Python or a part without a doc comment | `memory-developer.png` |
 
 ## Found in earlier lessons
 
@@ -98,7 +98,7 @@ Building this lesson showed five defects that were there before it. None of them
 | Item | Found | Plan |
 | --- | --- | --- |
 | B-57 | Lesson 7.1 has the container query of N1, and the library of its transfer step the instances of N5. Storyboard 24 names a button and two captions that the library does not have | **Repaired afterwards** on `fix/relationships-stage-columns`, with its pictures on both platforms: R20 to R22 of the [review of lesson 7.1](phase-2-object-relationships-review.md#found-after-the-review) |
-| B-58 | The coloring of doc comments in TypeScript, N15 | One branch |
+| B-58 | The coloring of doc comments in TypeScript, N15 | **Repaired afterwards** on `fix/block-comments`, with two pictures on each platform |
 | – | Five lessons showed the marks of some of their texts, N16 | Repaired before this lesson, on `fix/marks-in-lesson-texts` |
 | B-60 | The documentation of Python and cppreference moved two addresses that the sources of lessons 3.1 and 6.1, the claims and the curriculum cite. Both still redirect | At the next check of the sources |
 | – | The table of downloads still showed the texts of the interface as after lesson 6.1, and the design system named no mark of lesson 7.1 | Repaired with this lesson |

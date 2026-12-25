@@ -85,6 +85,7 @@ Each of these has cost time once.
 | change ids of steps, tasks or answers, or a rule of a simulation (cars, bank) | raise `VERSION` in `apps/web/src/services/progressRepository.ts`. Otherwise saved actions are replayed under other rules. A new lesson needs no new version, because each lesson stores its own entry |
 | record a human review | change the status in both lesson files, the test in `content.test.ts` that forbids it, and the footer (`shell.footer`), which says that texts are drafts |
 | add a lesson | follow [adding a lesson](docs/curriculum/lesson-format.md#adding-a-lesson). Three shared places need it: the types of the dictionaries in `i18n.ts`, the reset of its session and of its other stores in `apps/web/test/setup.ts`, and its module in `content/curriculum/modules.json` |
+| write a block comment `/* … */` in a program | open and close it on the same line. The code view colors one line at a time, so the later lines of a longer comment would look like code. `examples.test.ts` refuses it |
 | switch on Chinese | `negotiateLocale` needs a rule, because `zh-HK` has to lead to `zh-TW` |
 | change the small script in `index.html` | its hash in the security policy changes by itself, but not in a host configuration that was copied by hand |
 | use a library that writes inline styles | the security policy refuses them. Only one empty style element of Motion is allowed, by its hash in `responseHeaders.ts` |

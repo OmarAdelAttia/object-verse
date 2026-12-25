@@ -1,6 +1,6 @@
 # Performance: budgets and results
 
-Downloads measured on December 25, 2026, with the fifth lesson, _Polymorphism_, then with B-50 and B-35, then with the sixth lesson, _Object relationships_, then with B-52, then with the seventh lesson, _Names and objects_, and then with the repair of the arrows and B-57. Lighthouse was measured after the stabilization milestone, movement and memory with version 0.1.0, and each table says so. The bank, the coffee machines, the vehicles, the checkout, the assembly laboratory and the research laboratory move with CSS only and start no frame loop, so the measurements of movement still describe the only loop of the app. The research laboratory measures its arrows once for each step and when its size changes.
+Downloads measured on December 25, 2026, with the fifth lesson, _Polymorphism_, then with B-50 and B-35, then with the sixth lesson, _Object relationships_, then with B-52, then with the seventh lesson, _Names and objects_, then with the repair of the arrows and B-57, and then with B-58. Lighthouse was measured after the stabilization milestone, movement and memory with version 0.1.0, and each table says so. The bank, the coffee machines, the vehicles, the checkout, the assembly laboratory and the research laboratory move with CSS only and start no frame loop, so the measurements of movement still describe the only loop of the app. The research laboratory measures its arrows once for each step and when its size changes.
 
 **These are laboratory results.** They come from one computer (a Mac with an Apple processor) and a local copy of the production build. Nobody has used a public version yet, so there are no results from real visitors.
 
@@ -10,7 +10,7 @@ Compressed KiB, first visit with an empty cache, counted in Chromium. `pnpm budg
 
 | Budget | Limit | English | Arabic | Stabilization, English | 0.1.0, English |
 | --- | --- | --- | --- | --- | --- |
-| Start page: scripts | 170 (the brief allows 200) | 162.1 | 163.4 | 158.8 | 194.1 |
+| Start page: scripts | 170 (the brief allows 200) | 162.1 | 163.5 | 158.8 | 194.1 |
 | Start page: everything | 1,024 | 257.5 | 345.3 | 253.5 | 288.8 |
 | Lesson _Classes and objects_ after the start page: scripts | 150 | 57.8 | 59.0 | 56.9 | 22.5 |
 | Lesson _Encapsulation_ after the start page: scripts | 150 | 30.4 | 32.3 | – | – |
@@ -28,6 +28,7 @@ Compressed KiB, first visit with an empty cache, counted in Chromium. `pnpm budg
 - **The assembly laboratory grew by 0.2 KiB,** 0.3 KiB in Arabic. The icon of a link, which it shares with the documents of lesson 8.1, now comes in a file of its own with 243 bytes, which arrives with whichever of the two lessons comes first. Its own file got 84 bytes smaller.
 - **The texts of the interface grew by 1.4 KiB with the seventh lesson,** 1.7 KiB in Arabic. Until now the table showed the sizes after the fifth lesson: the sixth had added 0.9 KiB, 1.1 KiB in Arabic, without being written down here.
 - **The repair of the arrows added 0.1 KiB, and B-57 0.2 KiB.** Measuring the layout with `laidOut` took the research laboratory from 34.7 to 34.8 KiB in Arabic, which rounding hides in English. The store of the library and the layout of the stage took the assembly laboratory from 27.6 to 27.8 KiB, and from 29.2 to 29.4 KiB in Arabic. Nothing else changed, the start page included.
+- **B-58 made the grammar of TypeScript 18 characters longer.** It comes in a file that the start page shares with the lessons, because the start page shows colored code too. So the Arabic start page rounds from 163.4 to 163.5 KiB of scripts, while the English one stays at 162.1 KiB. Every lesson stayed as it was.
 - **B-52 took 2.5 KiB of scripts off the start page,** in English and in Arabic. Each lesson imported its outline, so the bundler made every outline a file of its own, and the start page loaded them all with the catalog: seven files with 3.7 KiB. The sessions now take their outline from the catalog (`outlineOf`), which brings the modules and all outlines in one file of 1.2 KiB, and a second file of 48 bytes hands it to the router, which loads it when a page needs it. Another outline adds 63 to 83 bytes to that file, where a file of its own cost about 0.5 KiB. Each lesson that is opened by a link got about 2.5 KiB smaller as well, and the lessons after the start page changed by at most 0.1 KiB.
 - **The start page grew by 1.0 KiB of scripts with the sixth lesson,** 1.0 KiB in Arabic too. It loaded the outline of one more lesson, the router and the loader know one more, and the interface names six lessons. At that pace about five more lessons would have fit below our own limit, which is why B-52 came next.
 - **The assembly laboratory is still the smallest lesson,** with 27.8 KiB of script after the start page. Its pictures are lists and icons with CSS.

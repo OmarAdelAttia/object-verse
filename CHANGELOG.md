@@ -17,6 +17,7 @@ Built on December 25, 2026, with the lesson _Names and objects_, the first part 
 - An arrow runs from each label to its jar, also from right to left in Arabic and on a phone, and every label says the same in words
 - Nine terms, where the comparison with labels and jars stops being true, when two names should share one object, seven quiz questions with an explanation for every answer and three interview questions, in English and Arabic
 - In lesson _Object relationships_ the plot and the team stand side by side when the picture is wide enough. Both parts of its new example show the same library: a novel recycled in one part is gone in the other, a library closed in one part is closed in the other, and each button keeps the focus after a press and says so when its whole is gone already
+- In _Developer_ mode the doc comments `/** … */` of the TypeScript programs are shown in the gray italics of every other comment, instead of colored as code
 
 ### For instructors
 
@@ -39,6 +40,7 @@ Built on December 25, 2026, with the lesson _Names and objects_, the first part 
 - [Storyboards 25 to 29](docs/animations/storyboards.md#storyboards-of-version-07), and the backlog items B-57 to B-62 for what the lesson found in earlier lessons and left for later
 - A test of the styles compiles every Sass module and refuses a rule inside a container query that styles the container itself, which never applies. It found the stage of lesson 7.1, whose columns are now a layout of their own inside the container
 - The library of lesson 7.1 is one store for both parts, as the documents of lesson 8.1 are, and [storyboard 24](docs/animations/storyboards.md#24-the-same-question-with-a-book-and-a-library) describes it as built. The drivers of the browser tests find the whole stage of lessons 7.1 and 8.1 in one place, so that a change of its layout is repaired once. Fourteen reference pictures of lesson 7.1 changed on each platform
+- The tokenizer of TypeScript colors block comments. The code view colors one line at a time, so a test of the content refuses a block comment over several lines in any program. Two reference pictures changed on each platform, the checkout and the research laboratory in developer mode, because the other pictures of code show Python or a part without a doc comment
 
 ## 0.6.0 – not published yet
 
