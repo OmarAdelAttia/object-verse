@@ -509,7 +509,15 @@
     stroke: CanvasText;
   }
 
-  .note {
+  .note,
+  .sound {
     border-color: CanvasText;
+  }
+
+  // Forced colors would paint the transparent sides of the tail too, which makes it a square.
+  .sound::after {
+    forced-color-adjust: none;
+    border-color: transparent;
+    border-block-start-color: CanvasText;
   }
 }
