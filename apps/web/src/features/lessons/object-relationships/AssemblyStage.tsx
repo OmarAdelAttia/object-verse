@@ -34,56 +34,58 @@ export function AssemblyStage() {
 
   return (
     <div key={step.index} className={styles.stage} data-developer={isDeveloper || undefined}>
-      <div role="group" aria-labelledby={plot} className={styles.plot}>
-        <Name id={plot} name="house" label={t('stage.plot')} points={house !== null} />
-        <div className={styles.ground}>
-          {house && (
-            <House rooms={house.rooms} isNew={change.type === 'build'} kept={change.kept} />
-          )}
-          {change.demolished && (
-            <div className={styles.leaving} aria-hidden="true">
-              <House rooms={change.demolished} isNew={false} kept={null} />
-              <span className={styles.unreachable}>{t('stage.unreachable')}</span>
-            </div>
-          )}
-          {!house && <p className={styles.empty}>{t('stage.noHouse')}</p>}
+      <div className={styles.layout}>
+        <div role="group" aria-labelledby={plot} className={styles.plot}>
+          <Name id={plot} name="house" label={t('stage.plot')} points={house !== null} />
+          <div className={styles.ground}>
+            {house && (
+              <House rooms={house.rooms} isNew={change.type === 'build'} kept={change.kept} />
+            )}
+            {change.demolished && (
+              <div className={styles.leaving} aria-hidden="true">
+                <House rooms={change.demolished} isNew={false} kept={null} />
+                <span className={styles.unreachable}>{t('stage.unreachable')}</span>
+              </div>
+            )}
+            {!house && <p className={styles.empty}>{t('stage.noHouse')}</p>}
+          </div>
         </div>
-      </div>
 
-      <div role="group" aria-labelledby={club} className={styles.club}>
-        <Name id={club} name="team" label={t('stage.team')} points={team !== null} />
-        <div className={styles.frame}>
-          {team ? (
-            <ul className={styles.badges} data-new={change.type === 'form' || undefined}>
-              {team.players.map((player, index) => (
-                <li
-                  key={player}
-                  className={styles.badge}
-                  data-joined={change.joined === player || undefined}
-                  style={atBeats({ badge: 1 + index * 0.5 })}
-                >
-                  <Link size="0.875rem" aria-hidden="true" />
-                  <PlayerName player={player} />
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <p className={styles.empty}>{t('stage.noTeam')}</p>
-          )}
-          {change.dissolved && (
-            <div className={styles.leaving} aria-hidden="true">
-              <ul className={styles.badges}>
-                {change.dissolved.map((player) => (
-                  <li key={player} className={styles.badge}>
+        <div role="group" aria-labelledby={club} className={styles.club}>
+          <Name id={club} name="team" label={t('stage.team')} points={team !== null} />
+          <div className={styles.frame}>
+            {team ? (
+              <ul className={styles.badges} data-new={change.type === 'form' || undefined}>
+                {team.players.map((player, index) => (
+                  <li
+                    key={player}
+                    className={styles.badge}
+                    data-joined={change.joined === player || undefined}
+                    style={atBeats({ badge: 1 + index * 0.5 })}
+                  >
                     <Link size="0.875rem" aria-hidden="true" />
                     <PlayerName player={player} />
                   </li>
                 ))}
               </ul>
-            </div>
-          )}
+            ) : (
+              <p className={styles.empty}>{t('stage.noTeam')}</p>
+            )}
+            {change.dissolved && (
+              <div className={styles.leaving} aria-hidden="true">
+                <ul className={styles.badges}>
+                  {change.dissolved.map((player) => (
+                    <li key={player} className={styles.badge}>
+                      <Link size="0.875rem" aria-hidden="true" />
+                      <PlayerName player={player} />
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </div>
+          <Bench inTeam={team?.players ?? []} stayed={change.stayed} />
         </div>
-        <Bench inTeam={team?.players ?? []} stayed={change.stayed} />
       </div>
     </div>
   );

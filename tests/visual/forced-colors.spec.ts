@@ -56,9 +56,7 @@ test('the assembly laboratory is readable in the colors of the system', async ({
     'Take the kitchen out',
   );
   await expect(assembly.caption).toContainText('It offers no way to take the kitchen out');
-  await expect(assembly.part('The plot').locator('xpath=..')).toHaveScreenshot(
-    'forced-colors-assembly.png',
-  );
+  await expect(assembly.stage).toHaveScreenshot('forced-colors-assembly.png');
 });
 
 // The laboratory draws its states with lines too: an empty label is dashed, the arrows and the
@@ -72,7 +70,5 @@ test('the research laboratory is readable in the colors of the system', async ({
   await memory.through('Today', 'New sample', 'Add a reading', 'Measure it');
   await memory.through('Backup', 'Unhook');
   await expect(memory.caption).toContainText('The lab waits until the measurement is finished');
-  await expect(memory.part('The boards').locator('xpath=../..')).toHaveScreenshot(
-    'forced-colors-memory.png',
-  );
+  await expect(memory.stage).toHaveScreenshot('forced-colors-memory.png');
 });

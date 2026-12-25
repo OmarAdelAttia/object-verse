@@ -4,11 +4,15 @@ import { resolve } from 'node:path';
 import arabicCoffee from '../../apps/web/src/locales/ar/abstraction.json' with { type: 'json' };
 import arabicBank from '../../apps/web/src/locales/ar/encapsulation.json' with { type: 'json' };
 import arabicVehicles from '../../apps/web/src/locales/ar/inheritance.json' with { type: 'json' };
+import arabicMemory from '../../apps/web/src/locales/ar/names-and-objects.json' with { type: 'json' };
+import arabicAssembly from '../../apps/web/src/locales/ar/object-relationships.json' with { type: 'json' };
 import arabicPayments from '../../apps/web/src/locales/ar/polymorphism.json' with { type: 'json' };
 import arabic from '../../apps/web/src/locales/ar/ui.json' with { type: 'json' };
 import englishCoffee from '../../apps/web/src/locales/en/abstraction.json' with { type: 'json' };
 import englishBank from '../../apps/web/src/locales/en/encapsulation.json' with { type: 'json' };
 import englishVehicles from '../../apps/web/src/locales/en/inheritance.json' with { type: 'json' };
+import englishMemory from '../../apps/web/src/locales/en/names-and-objects.json' with { type: 'json' };
+import englishAssembly from '../../apps/web/src/locales/en/object-relationships.json' with { type: 'json' };
 import englishPayments from '../../apps/web/src/locales/en/polymorphism.json' with { type: 'json' };
 import english from '../../apps/web/src/locales/en/ui.json' with { type: 'json' };
 import arabicCoffeeLesson from '../../content/lessons/abstraction/ar.json' with { type: 'json' };
@@ -353,14 +357,21 @@ export class PaymentDriver extends LessonDriver {
 }
 
 const ASSEMBLY_TEXTS = {
-  en: { workbench: englishAssemblyLesson.workbench.title },
-  ar: { workbench: arabicAssemblyLesson.workbench.title },
+  en: { workbench: englishAssemblyLesson.workbench.title, plot: englishAssembly.stage.plot },
+  ar: { workbench: arabicAssemblyLesson.workbench.title, plot: arabicAssembly.stage.plot },
 };
 
 /** Speaks the language of the assembly laboratory: a plot with the house, a team and its bench. */
 export class AssemblyDriver extends LessonDriver {
+  /**
+   * The whole picture with its frame. A container query cannot style its own container, so the
+   * columns are a layout of their own inside the frame, and the frame is two levels above a part.
+   */
+  readonly stage: Locator;
+
   constructor(page: Page, locale: keyof typeof ASSEMBLY_TEXTS = 'en') {
     super(page, ASSEMBLY_LESSON, ASSEMBLY_TEXTS[locale].workbench);
+    this.stage = this.part(ASSEMBLY_TEXTS[locale].plot).locator('xpath=../..');
   }
 
   /**
@@ -373,14 +384,18 @@ export class AssemblyDriver extends LessonDriver {
 }
 
 const MEMORY_TEXTS = {
-  en: { workbench: englishMemoryLesson.workbench.title },
-  ar: { workbench: arabicMemoryLesson.workbench.title },
+  en: { workbench: englishMemoryLesson.workbench.title, boards: englishMemory.stage.boards },
+  ar: { workbench: arabicMemoryLesson.workbench.title, boards: arabicMemory.stage.boards },
 };
 
 /** Speaks the language of the research laboratory: labels on boards that point to jars on a shelf. */
 export class MemoryDriver extends LessonDriver {
+  /** The whole picture with its frame, two levels above the boards, as in the assembly laboratory. */
+  readonly stage: Locator;
+
   constructor(page: Page, locale: keyof typeof MEMORY_TEXTS = 'en') {
     super(page, MEMORY_LESSON, MEMORY_TEXTS[locale].workbench);
+    this.stage = this.part(MEMORY_TEXTS[locale].boards).locator('xpath=../..');
   }
 
   /** A board, the shelf or a jar, by the name that the picture gives it. */

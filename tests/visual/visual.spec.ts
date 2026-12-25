@@ -435,9 +435,7 @@ test.describe('states', () => {
     await memory.open('experiment');
     await memory.through('Backup', 'Add a reading');
     await expect(memory.caption).toContainText('there is no sample to work with');
-    await expect(memory.part('The boards').locator('xpath=../..')).toHaveScreenshot(
-      'refused-reading.png',
-    );
+    await expect(memory.stage).toHaveScreenshot('refused-reading.png');
   });
 
   test('a corrected document and a changed copy', async ({ page, memory }) => {
@@ -461,9 +459,7 @@ test.describe('states', () => {
     await assembly.open('experiment');
     await assembly.press('Build the house', 'Put the team together', 'Take the kitchen out');
     await expect(assembly.part('The plot')).toContainText('Kept by the house');
-    await expect(assembly.part('The plot').locator('xpath=..')).toHaveScreenshot(
-      'kept-kitchen.png',
-    );
+    await expect(assembly.stage).toHaveScreenshot('kept-kitchen.png');
   });
 
   test('a new fare in Ticket, and a call that climbs two levels', async ({ page, vehicles }) => {
@@ -619,7 +615,7 @@ test.describe('storyboard', () => {
   test('the house is demolished, and its rooms go with it', async ({ page, assembly }) => {
     await assembly.open('remove');
     await assembly.press('Build the house', 'Put the team together', 'Demolish the house');
-    const stage = assembly.part('The plot').locator('xpath=..');
+    const { stage } = assembly;
     await expect(stage.getByText('Nothing reaches it')).toBeAttached();
     for (const time of [150, 450, 750, 1200]) {
       await freezeAt(page, time);
@@ -630,7 +626,7 @@ test.describe('storyboard', () => {
   test('the team is dissolved, and the players stay', async ({ page, assembly }) => {
     await assembly.open('remove');
     await assembly.press('Put the team together', 'Dissolve the team');
-    const stage = assembly.part('The plot').locator('xpath=..');
+    const { stage } = assembly;
     await expect(stage.getByText('Still here').first()).toBeAttached();
     for (const time of [150, 450, 1200]) {
       await freezeAt(page, time);
@@ -642,8 +638,6 @@ test.describe('storyboard', () => {
 // Storyboards 25 to 27 of the research laboratory. Each picture shows the stage with its arrows.
 test.describe('storyboard of the research laboratory', () => {
   test.beforeEach(({ page }) => withPreferences(page, { theme: 'light', motion: 'full' }));
-  const stageOf = (memory: MemoryDriver) => memory.part('The boards').locator('xpath=../..');
-
   // Storyboard 26: the new jar arrives, then the arrow of Today is drawn, and the old jar, which no
   // label reaches any more, turns dashed and fades.
   test('a label moves to a new jar, and the jar that nobody can find goes', async ({
@@ -654,7 +648,7 @@ test.describe('storyboard of the research laboratory', () => {
     await memory.through('Today', 'New sample');
     await expect(memory.part('Jar 1')).toBeVisible();
     await memory.through('Today', 'New sample');
-    const stage = stageOf(memory);
+    const { stage } = memory;
     await expect(stage.getByText('No label points here')).toBeAttached();
     for (const time of [150, 450, 750, 1200]) {
       await freezeAt(page, time);
@@ -669,7 +663,7 @@ test.describe('storyboard of the research laboratory', () => {
     await memory.through('Backup', 'Same jar as Today');
     await expect(memory.part('Jar 1')).toBeVisible();
     await memory.through('Today', 'Add a reading');
-    const stage = stageOf(memory);
+    const { stage } = memory;
     await expect(memory.part('Jar 1').getByRole('listitem')).toHaveText(['12']);
     for (const time of [300, 600]) {
       await freezeAt(page, time);
@@ -689,7 +683,7 @@ test.describe('storyboard of the research laboratory', () => {
     await memory.through('Today', 'New sample');
     await expect(memory.part('Jar 1')).toBeVisible();
     await memory.through('Today', 'Measure it');
-    const stage = stageOf(memory);
+    const { stage } = memory;
     await expect(memory.part('Board of the measurement')).toBeAttached();
     for (const time of [150, 450, 750]) {
       await freezeAt(page, time);
@@ -772,7 +766,7 @@ test.describe('storyboard with reduced movement', () => {
   test('the house is demolished in the same order', async ({ page, assembly }) => {
     await assembly.open('remove');
     await assembly.press('Build the house', 'Demolish the house');
-    const stage = assembly.part('The plot').locator('xpath=..');
+    const { stage } = assembly;
     await expect(stage.getByText('Nothing reaches it')).toBeAttached();
     for (const time of [450, 1200]) {
       await freezeAt(page, time);
@@ -787,7 +781,7 @@ test.describe('storyboard with reduced movement', () => {
     await memory.through('Today', 'New sample');
     await expect(memory.part('Jar 1')).toBeVisible();
     await memory.through('Today', 'Measure it');
-    const stage = memory.part('The boards').locator('xpath=../..');
+    const { stage } = memory;
     await expect(memory.part('Board of the measurement')).toBeAttached();
     for (const time of [450, 750]) {
       await freezeAt(page, time);

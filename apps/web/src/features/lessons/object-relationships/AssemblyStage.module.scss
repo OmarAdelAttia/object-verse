@@ -3,20 +3,24 @@
 /// A change plays in beats: at 0 the request starts, at 1 the parts react, at 2 a removed whole
 /// fades, and at 3 the empty place says so. Everything ends after about a second.
 
+// A container query cannot style its own container, so the columns are a grid of their own inside it.
 .stage {
   container: assembly / inline-size;
-  display: grid;
-  gap: var(--space-3);
   padding: var(--space-3);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
   background: var(--color-stage-wall);
 }
 
+.layout {
+  display: grid;
+  gap: var(--space-3);
+}
+
 // Side by side when both fit, one above the other otherwise. In `rem`, so that the columns stack
 // when the text grows.
 @container assembly (inline-size >= 34rem) {
-  .stage {
+  .layout {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     align-items: start;
   }
