@@ -1,10 +1,5 @@
 /// A request moves through the family in beats: two for each class that a call looks at, one more
 /// for a method that calls the one above it with `super`, and one for the object to show the effect.
 /// The longest request, a call that finds no method, ends after five beats, so nothing needs a pause
-/// button. A part waits for its beat, which the page sets as a custom property such as `--look`.
-$beat: 0.3s;
-
-/// The delay of a part that waits for the beat in a custom property.
-@function at($name, $offset: 0) {
-  @return calc((var(--#{$name}) + #{$offset}) * #{$beat});
-}
+/// button.
+@forward '../../../styles/beats';

@@ -9,7 +9,7 @@ import {
   type VehicleStep,
 } from '@objectverse/simulation-engine';
 import { describe, expect, it } from 'vitest';
-import { atBeats } from '@/features/lessons/inheritance/beats.ts';
+import { atBeats } from '@/features/visualizer/beats.ts';
 import {
   classHeader,
   constructorCode,

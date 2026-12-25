@@ -1,0 +1,9 @@
+/// Lessons that count in beats place each part of a picture on the timeline of a request. The page
+/// sets the beat of a part as a custom property such as `--ran`, with `atBeats` from
+/// `features/visualizer/beats.ts`, and the part waits for it with `at`.
+$beat: 0.3s;
+
+/// The delay of a part that waits for the beat in a custom property.
+@function at($name, $offset: 0) {
+  @return calc((var(--#{$name}) + #{$offset}) * #{$beat});
+}

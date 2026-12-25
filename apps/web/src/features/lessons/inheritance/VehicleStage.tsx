@@ -16,7 +16,7 @@ import { useLanguageAdapter } from '@/hooks/useLanguageAdapter.ts';
 import { useNumberFormat } from '@/i18n/numbers.ts';
 import { useLocale } from '@/i18n/useLocale.ts';
 import { usePreferences } from '@/stores/preferences.ts';
-import { atBeats } from './beats.ts';
+import { atBeats } from '@/features/visualizer/beats.ts';
 import {
   classHeader,
   constructorCode,

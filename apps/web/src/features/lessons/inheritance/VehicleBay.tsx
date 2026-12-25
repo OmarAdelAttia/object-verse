@@ -12,7 +12,7 @@ import { useLanguageAdapter } from '@/hooks/useLanguageAdapter.ts';
 import { useNumberFormat } from '@/i18n/numbers.ts';
 import { useLocale } from '@/i18n/useLocale.ts';
 import { usePreferences } from '@/stores/preferences.ts';
-import { atBeats } from './beats.ts';
+import { atBeats } from '@/features/visualizer/beats.ts';
 import { methodCode, type Trace } from './familyPicture.ts';
 import styles from './VehicleBay.module.scss';
 import { VehiclePicture } from './VehiclePicture.tsx';
