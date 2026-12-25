@@ -18,6 +18,7 @@ Built on December 25, 2026, with the lesson _Names and objects_, the first part 
 - Nine terms, where the comparison with labels and jars stops being true, when two names should share one object, seven quiz questions with an explanation for every answer and three interview questions, in English and Arabic
 - In lesson _Object relationships_ the plot and the team stand side by side when the picture is wide enough. Both parts of its new example show the same library: a novel recycled in one part is gone in the other, a library closed in one part is closed in the other, and each button keeps the focus after a press and says so when its whole is gone already
 - In _Developer_ mode the doc comments `/** … */` of the TypeScript programs are shown in the gray italics of every other comment, instead of colored as code
+- _Start the lesson over_ also starts the new example of every lesson over: the fare of the tickets, the playlist of the player, the library and the documents return to their first state, and so do the meter and the lamp when the learner starts over on that step
 
 ### For instructors
 
@@ -41,6 +42,7 @@ Built on December 25, 2026, with the lesson _Names and objects_, the first part 
 - A test of the styles compiles every Sass module and refuses a rule inside a container query that styles the container itself, which never applies. It found the stage of lesson 7.1, whose columns are now a layout of their own inside the container
 - The library of lesson 7.1 is one store for both parts, as the documents of lesson 8.1 are, and [storyboard 24](docs/animations/storyboards.md#24-the-same-question-with-a-book-and-a-library) describes it as built. The drivers of the browser tests find the whole stage of lessons 7.1 and 8.1 in one place, so that a change of its layout is repaired once. Fourteen reference pictures of lesson 7.1 changed on each platform
 - The tokenizer of TypeScript colors block comments. The code view colors one line at a time, so a test of the content refuses a block comment over several lines in any program. Two reference pictures changed on each platform, the checkout and the research laboratory in developer mode, because the other pictures of code show Python or a part without a doc comment
+- `createTransferStore` makes the store that both parts of a new example share, and returns it to its first state when the round of the session grows, also in another tab. `TransferStep` mounts its pictures again with each round. A test of each lesson starts it over on the step _Try a new example_, and a test of two tabs starts it over from the other one
 
 ## 0.6.0 – not published yet
 

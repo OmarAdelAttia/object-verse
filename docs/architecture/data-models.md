@@ -223,7 +223,7 @@ One entry for the preferences and one for each lesson, in the local storage of t
 | Field | Content |
 | --- | --- |
 | `version` | `2` |
-| `round` | Grows when the learner starts over. A later round replaces everything from an earlier one |
+| `round` | Grows when the learner starts over. A later round replaces everything from an earlier one, and the new example of the lesson starts over with it, in every tab |
 | `completed`, `tasks` | Steps that were finished, small goals reached such as `repaint` in the workshop or `box-overdraw` in the bank. Sorted, and never taken back |
 | `lastStep` | Step that was open last |
 | `commands`, `cursor` | Everything the learner did in the simulation, in order, and the position in this recording |

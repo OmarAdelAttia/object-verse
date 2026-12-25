@@ -517,7 +517,7 @@ The lesson _Object relationships_ asks one question of two wholes: what happens 
 | Initial state | The library holds the novel with three pages and the atlas with two. Both parts of the step show this one library |
 | Final state | After _Recycle the novel_: the novel is gone, and its pages with it. After _Close the library_: the library is dashed, holds nothing and has the mark _Closed_, and its books stand on their own below it, each with the mark _Still here_. After both, only the atlas stands there, in both parts |
 | Learner action | Presses _Recycle the novel_ in the first part and _Close the library_ in the second, in either order |
-| State transitions | Recycling removes the novel with its pages. Closing removes the library and leaves its books, and the novel can still be recycled afterwards. A second press finds its whole gone already, changes nothing and says so. The library stays as it is when the learner leaves the step and comes back, until the page is loaded again. _Start the lesson over_ keeps it as well, which B-63 repairs |
+| State transitions | Recycling removes the novel with its pages. Closing removes the library and leaves its books, and the novel can still be recycled afterwards. A second press finds its whole gone already, changes nothing and says so. The library stays as it is when the learner leaves the step and comes back, until the page is loaded again or the learner starts the lesson over |
 | Timeline | None. The change shows at once, and the marks _Closed_ and _Still here_ carry it. The movement of a whole that goes is shown in storyboards 21 and 22 |
 | Camera direction | Fixed |
 | Easing | None |
@@ -525,7 +525,7 @@ The lesson _Object relationships_ asks one question of two wholes: what happens 
 | Narration or captions | Each part speaks only of its own button, so a press in one part is not announced in the other. That is why the second part speaks of the atlas alone, which the first part cannot change. The first part: _The novel has three pages, the atlas two._ After the press: _The novel was recycled. Its pages went with it, because nothing else had them._ After a second press, or when the learner comes back: _The novel was recycled already, and its pages went with it. Nothing is left to recycle._ The second part: _The atlas stands in the library, with its two pages._ After the press: _The library closed. The atlas is still there and can go to another library._ After a second press, or when the learner comes back: _The library closed already. The atlas is still there and can go to another library._ |
 | Text equivalent | The sentence below the picture, which screen readers announce, the marks _Closed_ and _Still here_, and the names of the books in the list of each part |
 | Reduced-motion alternative | Nothing moves in any setting |
-| Performance budget | No movement. One store keeps the library for both parts and records nothing |
+| Performance budget | No movement. One store keeps the library for both parts, records nothing and starts over with the lesson |
 | Frames to record | `library.png`: both parts after both presses, on a desktop, so that both show the same library |
 
 ## Storyboards of version 0.7
@@ -616,7 +616,7 @@ The lesson _Names and objects_ is the first part of the memory visualizer. The b
 | Initial state | Your link leads to the shared document, whose text has a spelling mistake: _Helo_ |
 | Final state | After _Correct the spelling through the link_: the shared document says _Hello_, with a green background as the change. After _Make a copy and change it_: your copy stands below it with a dashed border and says _Hi_, and the shared document keeps its text |
 | Learner action | Presses _Correct the spelling through the link_ in the first part of the step and _Make a copy and change it_ in the second, and answers the question of each part |
-| State transitions | None in the engine. One store keeps whether the document was corrected and whether a copy exists, so both parts of the step show the same documents. Each part speaks only of what its own button changed |
+| State transitions | None in the engine. One store keeps whether the document was corrected and whether a copy exists, so both parts of the step show the same documents. It starts over with the lesson. Each part speaks only of what its own button changed |
 | Timeline | None. A change shows at once, and the changed text keeps its green background |
 | Camera direction | Fixed. The link stands above the shared document, and the copy appears below it |
 | Easing | None |

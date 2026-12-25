@@ -104,6 +104,7 @@ Each of these has cost time once.
 | Columns set inside a container query never appear | A container query cannot style its own container. Query the container and set the columns on an element inside it, as `.layout` in `MemoryStage.module.scss`. `styles.test.ts` refuses such a rule in every module |
 | A measured position is off after a movement | `getBoundingClientRect` includes transforms, and the parts of a stage arrive with `translate`. Measure the layout with `offsetLeft`, `offsetTop`, `offsetWidth` and `offsetHeight`, as `laidOut` in `ArrowLayer.tsx` does |
 | A text of a lesson shows its backticks or stars | Show every sentence of a lesson with `RichText`. Titles, names of steps and buttons stay without marks. `lesson.spec.ts` finds a mark on every page of every lesson |
+| A new example keeps its state after _Start the lesson over_ | Make the store that both parts of the transfer step share with `createTransferStore`, which starts over with the round of the session, also in another tab. `TransferStep` mounts its pictures again with each round, so what a picture holds for itself starts over by itself |
 | An optional property does not accept `undefined` (`exactOptionalPropertyTypes`) | Leave the property out |
 | TypeScript 6, Sass 1 and intl-messageformat 12 look outdated | Their peers forbid the newer ones, see [ADR 0018](docs/decisions/0018-versions-and-supply-chain.md) |
 | A package is younger than a day | pnpm refuses it (`minimumReleaseAge`). Wait, or let one version through with `minimumReleaseAgeExclude` and remove it afterwards |
