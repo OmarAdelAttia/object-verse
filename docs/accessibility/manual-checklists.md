@@ -7,7 +7,7 @@ Ten checks that need a person. Each takes 10 to 30 minutes.
 ## Before you start
 
 1. Run the production version: `pnpm build`, then `pnpm preview`. Open `http://localhost:4173/en`.
-2. Delete the saved progress: _Start the lesson over_ in each of the five lessons.
+2. Delete the saved progress: _Start the lesson over_ in each of the six lessons.
 3. Note the version, device, browser and assistive technology in the [record](#record).
 4. For each step, write **pass**, **problem** or **could not check**, and one sentence about what happened.
 
@@ -72,6 +72,18 @@ The lesson _Polymorphism_ has a path of its own:
 6. In _Try a new example_, add a radio station, then press _Play_ on each item.
 7. Answer the quiz.
 
+### The path through the house and the team
+
+The lesson _Object relationships_ has a path of its own:
+
+1. Open _Object relationships_ from the roadmap.
+2. In _Wholes and parts_, build the house and put the team together, and find out who made the rooms and where the players came from.
+3. In _Remove the whole_, demolish the house and dissolve the team, and find out what is left of each.
+4. In _Predict_, choose an answer, then press _Dissolve the team without Sam_.
+5. In _Experiment_, try to take the kitchen out. Then put the team together again, let Sam leave it and join it again.
+6. In _Try a new example_, recycle the novel, then close the library.
+7. Answer the quiz.
+
 ## 1. NVDA
 
 Windows, Firefox and Chrome. Best done by somebody who uses NVDA every day.
@@ -105,6 +117,12 @@ Windows, Firefox and Chrome. Best done by somebody who uses NVDA every day.
 | 25 | In _Predict_, choose an answer and press _Pay with the instant transfer_ | "The checkout asked the instant transfer to pay, without asking what it is. It is a kind of bank transfer with its own way to pay, so the way of the ordinary bank transfer did not run. The transfer of 18 arrived at once. The account has 42 left." is read, and "Did not run" can be found in the row of the instant transfer by reading on |
 | 26 | In _Try a new example_, press _Add a radio station_, then press the radio station | "A radio station joined the playlist. The player did not change." is read, and the focus moves to the radio station. Pressing it reads "The radio station ran its own play: it joins the live broadcast. The player did not ask what it is." |
 | 27 | Follow the path through the checkout without looking | Possible without help |
+| 28 | In the lesson about the house and the team, press _Build the house_ | "The house was built, and it made its three rooms itself: the kitchen, the living room, and the bedroom. Nothing else has them." is read once. The focus stays on the button, which is now called _Demolish the house_ |
+| 29 | Press _Demolish the house_ | "The house was demolished. Its rooms went with it, because nothing else had them." is read once. The house that fades out is not read |
+| 30 | In _Experiment_, press _Take the kitchen out_ | "The house keeps its rooms. It offers no way to take the kitchen out." is read once, and "Kept by the house" can be found at the kitchen by reading on |
+| 31 | Put the team together, then press _Sam leaves_ | "Sam left the team and is still on the bench. The team plays on with Mia and Lea." is read once. The focus stays on the button, which is now called _Sam joins_ |
+| 32 | In _Try a new example_, press _Recycle the novel_, then _Close the library_ | "The novel was recycled. Its pages went with it, because nothing else had them." is read, then "The novel went with its pages. The atlas is still there, with its two pages." |
+| 33 | Follow the path through the house and the team without looking | Possible without help |
 
 ## 2. VoiceOver on macOS
 
@@ -139,7 +157,7 @@ Any browser. Put the mouse away. In Safari, use `Option+Tab`, or allow Tab for a
 | 2 | Zoom 400% | One column. Only code scrolls sideways. A state table whose columns do not fit gives each object a table of its own |
 | 3 | Follow steps 2 to 4 of the main path at 400% | The result of an action is easy to find |
 | 4 | Browser set to a larger standard font, or Firefox with _Zoom text only_ | Text grows and is not cut off |
-| 5 | A phone with text twice the usual size, in _Developer_: the bank, the vehicles and their tickets, the checkout and the media player | Code stays inside its buttons and wraps at a dot or after an opening bracket. A class name breaks inside only when it alone is longer than its line, and stays readable |
+| 5 | A phone with text twice the usual size, in _Developer_: the bank, the vehicles and their tickets, the checkout and the media player, the house and the team | Code stays inside its buttons and wraps at a dot or after an opening bracket. A class name breaks inside only when it alone is longer than its line, and stays readable |
 
 ## 5. Reduced motion
 
@@ -157,6 +175,9 @@ Any browser. Put the mouse away. In Safari, use `Option+Tab`, or allow Tab for a
 | 10 | The same with _Off_ | The parts, the marks and the sound appear at once, and nothing is missing |
 | 11 | Pay with the instant transfer with _Reduced_ | The request of the checkout, the row, the `pay` that ran, the money and the receipt appear one after another without moving, and none shows before its turn |
 | 12 | The same with _Off_ | Everything appears at once, and nothing is missing |
+| 13 | Demolish the house with _Reduced_ | The house and its rooms turn dashed and get the mark _Nothing reaches it_, then fade without moving. The sign _No house yet_ appears only after them |
+| 14 | Press _Take the kitchen out_ with _Reduced_ | The kitchen does not shake. It takes the color of a warning and the mark _Kept by the house_ |
+| 15 | Demolish the house and dissolve the team with _Off_ | Each whole is gone at once, the signs _No house yet_ and _No team yet_ are there, every player says _Still here_, and nothing is missing |
 
 ## 6. High contrast
 
@@ -172,7 +193,8 @@ Windows, with _Settings, Accessibility, Contrast themes_. Edge and Firefox.
 | 6 | Lamps and keys of the coffee machines, the crossed key and the bulbs of the light switch | Done, failed and not reached can be told apart without color. A lit bulb can be told from a dark one |
 | 7 | Blueprints of the vehicles with the marks _Not here_, _Ran first_ and _Did not run_, and the ticket lab | Each mark can be read without color, and the class whose method ran can be recognized |
 | 8 | Rows of the checkout with the marks _Asked to pay_ and _Did not run_, a way to pay that says no, the receipt, the tail of the speech bubble, and the media player | Each mark and each answer can be read without color, the `pay` that did not run is recognizably crossed out, and the tail is a triangle |
-| 9 | Focus | Always visible |
+| 9 | The house with its rooms, the team with its badges, the marks _In the team_ and _Still here_ on the bench, a house that is demolished with _Nothing reaches it_, the kitchen with _Kept by the house_, and the library with _Closed_ | Each mark can be read without color, a whole that nothing reaches turns dashed before it fades, the kitchen that the house keeps carries its mark, and the circles of the players are complete |
+| 10 | Focus | Always visible |
 
 ## 7. Screen readers on phones
 
@@ -202,7 +224,8 @@ By somebody who reads Arabic.
 | 7 | Read the water gauges of both coffee machines and the code calls in the caption | Each number stays with its word, and code reads from left to right |
 | 8 | Read the wheels, speeds and crates of the vehicles, and a caption with class names | Each number stays with its unit, such as 20 كم/س, and class names read from left to right |
 | 9 | Read the money of the ways to pay, the receipt of cash after it got change back, and the code beside the caption | Each number stays with its words, and code reads from left to right |
-| 10 | Read all texts of one step | Natural Arabic. Please use the [translation review](../curriculum/review-translation-ar.md) for texts |
+| 10 | Read the rooms of the house, the names of the players in a caption, and the code beside the caption | Each name stays whole, three players read «ميا وسام وليا» in the order of the team, and code reads from left to right |
+| 11 | Read all texts of one step | Natural Arabic. Please use the [translation review](../curriculum/review-translation-ar.md) for texts |
 
 ## 9. Touch devices
 
@@ -230,6 +253,7 @@ A window of 1280 pixels at 400% zoom, or 320 pixels in the developer tools.
 | 6 | Both coffee machines with open housings, and their buttons | Both machines are complete. The buttons wrap and stay readable |
 | 7 | The vehicle family in _Real life_ and _Developer_, and the ticket lab | Every blueprint and every vehicle is complete. Names and units do not break in the middle |
 | 8 | The checkout with five ways to pay in _Real life_ and _Developer_, and the media player | Every row is complete, its parts stack, and names do not break in the middle |
+| 9 | The house and the team in _Real life_ and _Developer_, and the library | Both wholes, the bench and the library are complete, the buttons wrap, and names do not break in the middle |
 
 ## Record
 
@@ -237,4 +261,4 @@ Copy one row for each run. A problem also becomes an issue, with the checklist a
 
 | Date | Version | Checklist | Person | Device, browser, assistive technology | Result | Problems |
 | --- | --- | --- | --- | --- | --- | --- |
-| – | 0.1.0, 0.2.0, 0.3.0, 0.4.0, 0.5.0 | 1 to 10 | – | – | **Pending** | – |
+| – | 0.1.0, 0.2.0, 0.3.0, 0.4.0, 0.5.0, 0.6.0 | 1 to 10 | – | – | **Pending** | – |
