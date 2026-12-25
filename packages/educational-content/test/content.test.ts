@@ -1,15 +1,20 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { basename, resolve } from 'node:path';
+import {
+  PROGRAMMING_LANGUAGE_IDS,
+  type ProgrammingLanguageId,
+} from '@objectverse/language-adapters';
 import { describe, expect, it } from 'vitest';
 import { z } from 'zod';
 import {
   codeManifestSchema,
   curriculumSchema,
   curriculumTextSchema,
+  inLanguage,
   lessonSchema,
   outlineSchema,
   referenceSchema,
-  type Lesson,
+  type LessonFile,
   type StepOutline,
 } from '../src/index.ts';
 
@@ -27,7 +32,7 @@ const LOCALES = readdirSync(resolve(content, 'curriculum'))
   .sort((a, b) => Number(b === 'en') - Number(a === 'en'));
 
 /** Replaces every human text with its type, leaving structure, ids and answers. */
-function skeleton(lesson: Lesson): unknown {
+function skeleton(lesson: LessonFile): unknown {
   const keep = new Set(['id', 'correct', 'concept', 'program', 'sources', 'englishTerm']);
   const reduce = (value: unknown, key = ''): unknown => {
     if (Array.isArray(value)) return value.map((item) => reduce(item, key));
@@ -43,6 +48,44 @@ function skeleton(lesson: Lesson): unknown {
 }
 
 const idsOf = (items: readonly { readonly id: string }[]) => items.map(({ id }) => id);
+
+/**
+ * The names of the programming languages, and the names that a text for one of them may use
+ * besides its own: CPython is the Python that runs the examples, and TypeScript runs as JavaScript.
+ */
+const LANGUAGE_NAMES = ['C++', 'C#', 'CPython', 'Python', 'TypeScript', 'JavaScript', 'Java'];
+const MAY_NAME: Readonly<Record<ProgrammingLanguageId, readonly string[]>> = {
+  python: ['Python', 'CPython'],
+  typescript: ['TypeScript', 'JavaScript'],
+};
+const NAME = new RegExp(
+  `(?<![\\w.])(?:${LANGUAGE_NAMES.map((name) => name.replaceAll('+', '\\+')).join('|')})(?![\\w+#])`,
+  'g',
+);
+
+const LANGUAGE_KEYS = [...PROGRAMMING_LANGUAGE_IDS].sort().join();
+const isByLanguage = (value: object): boolean => Object.keys(value).sort().join() === LANGUAGE_KEYS;
+
+/** Every text of a file, with the language it is written for, or `null` if it is true in all. */
+function textsOf(
+  value: unknown,
+  language: ProgrammingLanguageId | null = null,
+): [string, ProgrammingLanguageId | null][] {
+  if (typeof value === 'string') return [[value, language]];
+  if (Array.isArray(value)) return value.flatMap((item) => textsOf(item, language));
+  if (typeof value !== 'object' || value === null) return [];
+  const isVariant = isByLanguage(value);
+  return Object.entries(value).flatMap(([key, item]) =>
+    key === 'sources' ? [] : textsOf(item, isVariant ? (key as ProgrammingLanguageId) : language),
+  );
+}
+
+/** Every object of a file that gives one value for each programming language. */
+function variantsOf(value: unknown): object[] {
+  if (Array.isArray(value)) return value.flatMap(variantsOf);
+  if (typeof value !== 'object' || value === null) return [];
+  return [...(isByLanguage(value) ? [value] : []), ...Object.values(value).flatMap(variantsOf)];
+}
 
 describe.each(readdirSync(resolve(content, 'lessons')))('the lesson %s', (id) => {
   const outline = outlineSchema.parse(readJson(`lessons/${id}/${OUTLINE_FILE}`));
@@ -100,8 +143,25 @@ describe.each(readdirSync(resolve(content, 'lessons')))('the lesson %s', (id) =>
 
     it('cites only sources whose passage was opened and confirmed', () => {
       const confirmed = references.filter(({ check }) => check === 'confirmed');
-      const cited = lesson.concepts.flatMap(({ sources }) => sources);
+      const cited = PROGRAMMING_LANGUAGE_IDS.flatMap((language) =>
+        inLanguage(lesson, language).concepts.flatMap(({ sources }) => sources),
+      );
       expect(idsOf(confirmed)).toEqual(expect.arrayContaining(cited));
+    });
+
+    // ADR 0022: a learner reads the language that they chose, and nothing that holds for another.
+    it('names a programming language only in a text written for that language', () => {
+      for (const [text, language] of textsOf(lesson)) {
+        const allowed = language ? MAY_NAME[language] : [];
+        for (const [name] of text.matchAll(NAME)) expect(allowed, text).toContain(name);
+      }
+    });
+
+    it('gives a text for each programming language only where the languages differ', () => {
+      for (const variants of variantsOf(lesson)) {
+        const distinct = new Set(Object.values(variants).map((variant) => JSON.stringify(variant)));
+        expect(distinct.size, JSON.stringify(variants)).toBeGreaterThan(1);
+      }
     });
 
     it('asks about concepts it teaches', () => {

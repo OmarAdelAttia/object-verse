@@ -30,6 +30,9 @@ import englishPaymentLesson from '../../content/lessons/polymorphism/en.json' wi
 
 export { expect };
 
+/** Keeps the texts of one programming language, as the page of a lesson does (ADR 0022). */
+export { inLanguage } from '../../packages/educational-content/src/languages.ts';
+
 export const LESSON = 'learn/classes-and-objects';
 export const BANK_LESSON = 'learn/encapsulation';
 export const COFFEE_LESSON = 'learn/abstraction';

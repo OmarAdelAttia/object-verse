@@ -10,6 +10,8 @@ For an instructor who teaches object-oriented programming. Each lesson has its o
 
 Please answer one question: _May students learn from this lesson?_ Wrong, misleading or missing statements matter most. Remarks on wording or design are welcome, but second.
 
+Where a text depends on the programming language, it exists once for each language, and the switch shows one of them. Please read _Developer_ mode, the code, the quiz and the interview questions of each lesson once with Python and once with TypeScript. The [compatibility matrix](language-compatibility.md) says what each language offers and where they differ.
+
 How to start the app is described in the [README](../../README.md#run-it).
 
 ## Lesson 2.1: Classes and objects

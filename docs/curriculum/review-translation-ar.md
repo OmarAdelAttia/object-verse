@@ -152,6 +152,7 @@ The lesson shows the English term beside the Arabic one. Please confirm the term
 31. In _Developer_, the board of the measurement is «إطار measure» and the program waits with «ينتظر حتى تعود measure», with the name of the function in English. Do these read naturally?
 32. Is الكومة understood for the heap of a program, next to مكدّس الاستدعاءات for the call stack?
 33. When the learner presses a button of the library of lesson 7.1 a second time, the sentence says that its whole is gone already with «من قبل», as in «أُعيد تدوير الرواية من قبل» and «أُغلقت المكتبة من قبل». Is that natural, or would «سبق أن» read better?
+34. Since December 25, 2026, every text that depends on the programming language exists once for each language, and the switch shows one of them. These texts replaced sentences that compared Python and TypeScript, and AI wrote them in both languages. Please read _Developer_ mode, the code, the quiz and the interview questions of each lesson once with Python and once with TypeScript. Does each text read naturally on its own?
 
 ## Checks
 

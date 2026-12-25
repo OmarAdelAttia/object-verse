@@ -1,5 +1,6 @@
 import modules from '@content/curriculum/modules.json';
 import { TYPE, parse, type MessageFormatElement } from '@formatjs/icu-messageformat-parser';
+import { PROGRAMMING_LANGUAGE_IDS } from '@objectverse/language-adapters';
 import { describe, expect, it } from 'vitest';
 import { activateLocale, createI18n } from '@/i18n/i18n.ts';
 import {
@@ -74,6 +75,19 @@ function countsBeforeValues(elements: readonly MessageFormatElement[]): number {
   }, 0);
 }
 
+/** The branches of each select on the programming language, also inside plurals and selects. */
+function languageBranches(elements: readonly MessageFormatElement[]): string[][] {
+  return elements.flatMap((element) => {
+    if (element.type !== TYPE.select && element.type !== TYPE.plural) return [];
+    const inside = Object.values(element.options).flatMap((option) =>
+      languageBranches(option.value),
+    );
+    return element.type === TYPE.select && element.value === 'language'
+      ? [Object.keys(element.options), ...inside]
+      : inside;
+  });
+}
+
 describe('dictionaries', () => {
   const english = messagesIn(DEFAULT_LOCALE);
 
@@ -103,6 +117,17 @@ describe('dictionaries', () => {
       for (const [key, message] of own) {
         expect(values(parse(message)), key).toEqual(values(parse(english.get(key) ?? '')));
       }
+    });
+
+    it('gives every offered programming language a branch of its own (ADR 0022)', () => {
+      const missing = [...own].flatMap(([key, message]) =>
+        languageBranches(parse(message)).flatMap((branches) =>
+          PROGRAMMING_LANGUAGE_IDS.filter((id) => !branches.includes(id)).map(
+            (id) => `${key}: ${id}`,
+          ),
+        ),
+      );
+      expect(missing).toEqual([]);
     });
 
     it('never puts the count of a plural right before a value', () => {

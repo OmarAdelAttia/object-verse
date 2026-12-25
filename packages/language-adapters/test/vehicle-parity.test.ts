@@ -272,7 +272,8 @@ describe('what the pitfall says about a constructor without super', () => {
         `${locale}.json`,
       );
       const { code } = JSON.parse(readFileSync(file, 'utf8')) as LessonCode;
-      expect(code.pitfall.explanation, locale).toContain(`TS${error?.code}`);
+      expect(code.pitfall.explanation.typescript, locale).toContain(`TS${error?.code}`);
+      expect(code.pitfall.explanation.python, locale).not.toContain('TS');
     }
   });
 });
@@ -384,7 +385,11 @@ interface TicketClass {
 }
 
 interface LessonCode {
-  readonly code: { readonly pitfall: { readonly explanation: string } };
+  readonly code: {
+    readonly pitfall: {
+      readonly explanation: { readonly python: string; readonly typescript: string };
+    };
+  };
 }
 
 function replay(commands: readonly VehicleCommand[]) {

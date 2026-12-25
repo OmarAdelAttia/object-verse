@@ -1,6 +1,7 @@
 import type {
   CurriculumText,
   Lesson,
+  LessonFile,
   Reference,
   StepOutline,
 } from '@objectverse/educational-content';
@@ -44,9 +45,9 @@ export async function loadCurriculum(locale: string): Promise<CurriculumData> {
   return { ...catalog, texts };
 }
 
-export interface LessonStep {
+export interface LessonStep<Texts = NonNullable<Lesson['steps'][string]>> {
   readonly outline: StepOutline;
-  readonly texts: NonNullable<Lesson['steps'][string]>;
+  readonly texts: Texts;
 }
 
 /** Another lesson that a page links to, with its title in the language of the page. */
@@ -55,7 +56,7 @@ export interface LessonLink {
   readonly title: string;
 }
 
-/** Everything that a page of a lesson shows, except for its simulation. */
+/** Everything that a page of a lesson shows in one programming language, except its simulation. */
 export interface LessonData {
   readonly lesson: Lesson;
   readonly references: readonly Reference[];
@@ -68,15 +69,31 @@ export interface LessonData {
   readonly nextLesson: LessonLink | null;
 }
 
-export async function loadLesson(id: string, stepId: string, locale: string): Promise<LessonData> {
+type StepFile = NonNullable<LessonFile['steps'][string]>;
+
+/**
+ * What the page of a lesson reads: its data with the texts for every programming language. The page
+ * keeps those of the chosen language with `inProgrammingLanguage`.
+ */
+export interface LessonSource extends Omit<LessonData, 'lesson' | 'steps' | 'step'> {
+  readonly lesson: LessonFile;
+  readonly steps: readonly LessonStep<StepFile>[];
+  readonly step: LessonStep<StepFile>;
+}
+
+export async function loadLesson(
+  id: string,
+  stepId: string,
+  locale: string,
+): Promise<LessonSource> {
   const [lesson, sources, curriculum] = await Promise.all([
-    load<Lesson>(lessons, `${id}/${locale}`),
+    load<LessonFile>(lessons, `${id}/${locale}`),
     load<Reference[]>(references, id),
     loadCurriculum(locale),
   ]);
   const position = curriculum.lessons.findIndex(({ outline }) => outline.id === id);
   const entry = curriculum.lessons[position];
-  const steps = (entry?.outline.steps ?? []).flatMap((outline): LessonStep[] => {
+  const steps = (entry?.outline.steps ?? []).flatMap((outline): LessonStep<StepFile>[] => {
     const texts = lesson.steps[outline.id];
     return texts ? [{ outline, texts }] : [];
   });

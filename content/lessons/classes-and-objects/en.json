@@ -14,7 +14,7 @@
     "Explain the difference between a class and an object.",
     "Predict which object a method call changes.",
     "Tell identity, state and behavior apart.",
-    "Read a small class in Python or TypeScript.",
+    "Read a small class in the programming language that you choose.",
     "Recognize when two names refer to the same object."
   ],
   "prerequisites": [
@@ -115,8 +115,11 @@
         "This is the blueprint again, written for a computer. You do not have to memorize it. Press an action on a car and see which lines light up."
       ],
       "developer": [
-        "The class is written once. Every call runs the same lines. `self` in Python and `this` in TypeScript stand for the one object that was called.",
-        "Switch between Python and TypeScript whenever you like. Your cars stay as they are."
+        {
+          "python": "The class is written once. Every call runs the same lines. `self` stands for the one object that was called.",
+          "typescript": "The class is written once. Every call runs the same lines. `this` stands for the one object that was called."
+        },
+        "Switch the programming language whenever you like. Your cars stay as they are."
       ]
     },
     "replay": {
@@ -225,10 +228,16 @@
       "term": "Attribute",
       "englishTerm": "Attribute",
       "simple": "Something a car has, such as a color or an amount of fuel.",
-      "formal": "A named value stored in an object. TypeScript calls it a field or a property.",
+      "formal": {
+        "python": "A named value stored in an object. The Python tutorial calls it a data attribute.",
+        "typescript": "A named value stored in an object. TypeScript calls it a field or a property."
+      },
       "here": "The rows of the State tab.",
       "mixUp": "The class says that every car has a color. Which color is up to each car.",
-      "sources": ["python-classes", "typescript-classes"]
+      "sources": {
+        "python": ["python-classes"],
+        "typescript": ["typescript-classes"]
+      }
     },
     {
       "id": "method",
@@ -277,15 +286,27 @@
       "simple": "The steps the factory follows to get a new car ready.",
       "formal": "Code that runs when an object is created and gives it its starting state.",
       "here": "It ran each time you pressed Build a car.",
-      "mixUp": "In Python the method is called `__init__`. Strictly speaking, it sets up an object that has just been created.",
-      "sources": ["python-classes", "typescript-classes"]
+      "mixUp": {
+        "python": "In Python the method is called `__init__`. Strictly speaking, it sets up an object that has just been created.",
+        "typescript": "In TypeScript the method is called `constructor`. It declares no return type, because `new` always gives back an object of the class."
+      },
+      "sources": {
+        "python": ["python-classes"],
+        "typescript": ["typescript-classes"]
+      }
     }
   ],
   "analogyLimits": {
     "intro": "A car factory is a helpful picture, but it is not the whole truth.",
     "points": [
-      "A real blueprint is only paper. In Python and JavaScript, a class is itself an object in the running program and can hold data of its own.",
-      "A factory uses up metal. Creating an object uses memory, which Python and JavaScript can free automatically once nothing refers to the object any more.",
+      {
+        "python": "A real blueprint is only paper. In Python a class is itself an object in the running program and can hold data of its own.",
+        "typescript": "A real blueprint is only paper. In TypeScript, which runs as JavaScript, a class is itself an object in the running program and can hold data of its own."
+      },
+      {
+        "python": "A factory uses up metal. Creating an object uses memory, which Python can free automatically once nothing refers to the object any more.",
+        "typescript": "A factory uses up metal. Creating an object uses memory, which the JavaScript engine that runs the program can free automatically once nothing refers to the object any more."
+      },
       "Our car follows simplified rules. A real car also uses fuel while it keeps a steady speed."
     ]
   },
@@ -294,7 +315,10 @@
       {
         "id": "class",
         "label": "Class",
-        "text": "Names the class. The indented lines (Python) or the lines inside the braces (TypeScript) belong to it."
+        "text": {
+          "python": "Names the class. The indented lines below belong to it.",
+          "typescript": "Names the class. The lines inside the braces belong to it."
+        }
       },
       {
         "id": "shared",
@@ -592,7 +616,10 @@
     },
     {
       "question": "Can two objects be equal without being the same object?",
-      "answer": "Yes. Identity asks whether two names refer to one object. Equality asks whether two values count as the same, by rules a class may define. In Python, `is` compares identity and `==` can be customized with `__eq__`. In TypeScript, `===` compares the identity of objects, so comparing by value takes code of your own."
+      "answer": {
+        "python": "Yes. Identity asks whether two names refer to one object. Equality asks whether two values count as the same, by rules a class may define. In Python, `is` compares identity and `==` can be customized with `__eq__`.",
+        "typescript": "Yes. Identity asks whether two names refer to one object. Equality asks whether two values count as the same, by rules a class may define. In TypeScript, `===` compares the identity of objects, so comparing by value takes code of your own."
+      }
     },
     {
       "question": "You change one variable and another one seems to change too. What happened?",

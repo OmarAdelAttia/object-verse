@@ -1,6 +1,17 @@
 import type { Page } from '@playwright/test';
 import english from '../../content/lessons/classes-and-objects/en.json' with { type: 'json' };
-import { expect, LESSON_GROUPS, openPage, plain, test, withPreferences } from '../support/app.ts';
+import {
+  expect,
+  inLanguage,
+  LESSON_GROUPS,
+  openPage,
+  plain,
+  test,
+  withPreferences,
+} from '../support/app.ts';
+
+/** The journey chooses TypeScript before the quiz, so the quiz explains TypeScript. */
+const quiz = inLanguage(english.quiz, 'typescript');
 
 const TWO_CARS = ['Build a car', 'Build a car'] as const;
 
@@ -74,7 +85,7 @@ for (const motion of ['full', 'off'] as const) {
 
     await test.step('answer the quiz and read every explanation', async () => {
       await lesson.next('Check yourself');
-      for (const [index, { options, correct }] of english.quiz.entries()) {
+      for (const [index, { options, correct }] of quiz.entries()) {
         const { label } = options.find(({ id }) => id === correct)!;
         await page
           .getByRole('group', { name: `Question ${index + 1} of 6` })
@@ -83,7 +94,7 @@ for (const motion of ['full', 'off'] as const) {
       }
       await lesson.press('Check my answers');
       await expect(page.getByRole('heading', { name: '6 of 6 correct' })).toBeFocused();
-      for (const { feedback } of english.quiz.flatMap(({ options }) => options)) {
+      for (const { feedback } of quiz.flatMap(({ options }) => options)) {
         await expect(page.getByText(plain(feedback)).first()).toBeVisible();
       }
       await expect(page.getByText('9 of 9 steps done')).toBeVisible();

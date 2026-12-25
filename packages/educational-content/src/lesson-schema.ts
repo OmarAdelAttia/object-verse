@@ -1,11 +1,15 @@
 import { z } from 'zod';
-import { id, paragraphs, text } from './fields.ts';
+import { id, languageParagraphs, languageText, paragraphs, text } from './fields.ts';
+import { byLanguage, type InLanguage } from './languages.ts';
 
 /**
  * The shape of a lesson file in `content/lessons/<lesson>/<locale>.json`.
  *
  * Texts may use two kinds of inline markup, `**important**` and `` `code` ``. Nothing else is
  * interpreted, so content can never inject markup into the page.
+ *
+ * Where a text depends on the programming language, the file may give one text for each
+ * (`languageText`). _Real life_ never does: it tells the story without code.
  */
 export const REVIEW_STATUSES = [
   'draft',
@@ -19,13 +23,13 @@ const stepSchema = z.strictObject({
   title: text,
   /** The same step told twice. Switching modes swaps the text and never the progress. */
   realLife: paragraphs,
-  developer: paragraphs,
+  developer: languageParagraphs,
   tasks: z.array(z.strictObject({ id, label: text })).optional(),
 });
 
 const answerable = {
-  question: text,
-  options: z.array(z.strictObject({ id, label: text, feedback: text })).min(2),
+  question: languageText,
+  options: z.array(z.strictObject({ id, label: languageText, feedback: languageText })).min(2),
   correct: id,
 };
 const isAnswerable = [
@@ -43,7 +47,7 @@ const predictionSchema = z
   .refine(...isAnswerable);
 
 const transferPartSchema = z
-  .strictObject({ id, title: text, intro: text.optional(), ...answerable })
+  .strictObject({ id, title: text, intro: languageText.optional(), ...answerable })
   .refine(...isAnswerable);
 
 /** Id of a verified program in the code-example manifest. */
@@ -59,10 +63,10 @@ const conceptSchema = z.strictObject({
   /** The English technical term, shown beside a native one. Equal to `term` in English. */
   englishTerm: text,
   simple: text,
-  formal: text,
-  here: text,
-  mixUp: text,
-  sources: z.array(id).min(1),
+  formal: languageText,
+  here: languageText,
+  mixUp: languageText,
+  sources: z.union([z.array(id).min(1), byLanguage(z.array(id).min(1))]),
 });
 
 export const lessonSchema = z.strictObject({
@@ -77,7 +81,7 @@ export const lessonSchema = z.strictObject({
   question: text,
   summary: text,
   minutes: z.number().int().positive(),
-  objectives: paragraphs,
+  objectives: languageParagraphs,
   prerequisites: paragraphs,
   /** The texts of every step in `outline.json`, by id. */
   steps: z.record(id, stepSchema),
@@ -91,43 +95,46 @@ export const lessonSchema = z.strictObject({
   prediction: predictionSchema,
   concepts: z.array(conceptSchema).min(1),
   /** Where the everyday comparison stops being true. */
-  analogyLimits: z.strictObject({ intro: text, points: paragraphs }),
+  analogyLimits: z.strictObject({ intro: text, points: languageParagraphs }),
   code: z.strictObject({
     /** One explanation for each marked part of the class, in the order of the source. */
-    parts: z.array(z.strictObject({ id, label: text, text })).min(1),
-    example: z.strictObject({ program, intro: text }),
+    parts: z.array(z.strictObject({ id, label: languageText, text: languageText })).min(1),
+    example: z.strictObject({ program, intro: languageText }),
     pitfall: z.strictObject({
       title: text,
-      intro: text,
-      wrong: z.strictObject({ program, label: text }),
-      right: z.strictObject({ program, label: text }),
-      explanation: text,
+      intro: languageText,
+      wrong: z.strictObject({ program, label: languageText }),
+      right: z.strictObject({ program, label: languageText }),
+      explanation: languageText,
     }),
   }),
   /** When the idea pays off and when something simpler does. */
   whenToUse: z.strictObject({
     title: text,
-    gains: paragraphs,
-    costs: paragraphs,
-    use: paragraphs,
-    avoid: paragraphs,
+    gains: languageParagraphs,
+    costs: languageParagraphs,
+    use: languageParagraphs,
+    avoid: languageParagraphs,
   }),
   transfer: z.strictObject({
     parts: z.array(transferPartSchema).min(1),
     /** What all parts have in common, shown after the last answer. */
-    rule: text,
+    rule: languageText,
     program,
   }),
   quiz: z.array(quizQuestionSchema).min(1),
   /** Shown after a quiz without a mistake. */
   praise: text,
-  interview: z.array(z.strictObject({ question: text, answer: text })).min(1),
-  recap: paragraphs,
+  interview: z.array(z.strictObject({ question: languageText, answer: languageText })).min(1),
+  recap: languageParagraphs,
 });
 
-export type Lesson = z.infer<typeof lessonSchema>;
-export type LessonConcept = z.infer<typeof conceptSchema>;
-export type QuizQuestion = z.infer<typeof quizQuestionSchema>;
+/** A lesson file as it is stored, with the variants of every programming language. */
+export type LessonFile = z.infer<typeof lessonSchema>;
+/** A lesson as the page shows it, in one programming language. */
+export type Lesson = InLanguage<LessonFile>;
+export type LessonConcept = Lesson['concepts'][number];
+export type QuizQuestion = Lesson['quiz'][number];
 /** A question with a right answer and an explanation for each option. */
 export type AnswerableQuestion = Pick<QuizQuestion, 'question' | 'options' | 'correct'>;
 

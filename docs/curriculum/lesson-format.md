@@ -35,6 +35,8 @@ The schemas run in the tests and not in the browser. A lesson that does not fit 
 
 Texts may contain `**important**` and `` `code` ``. Nothing else is interpreted, so a content file can never inject markup into the page. Every sentence of a lesson is shown through [`RichText`](../../apps/web/src/components/RichText.tsx). Titles, names of steps and labels of buttons are shown as they are, so they stay without marks. A journey in [`lesson.spec.ts`](../../tests/e2e/lesson.spec.ts) fails when a page shows a mark as a character.
 
+**Texts for the chosen programming language** ([ADR 0022](../decisions/0022-programming-languages.md)). Where a text depends on the programming language, the file holds one text for each offered language, `{ "python": "…", "typescript": "…" }`, and the page shows the one that the learner chose ([`inLanguage`](../../packages/educational-content/src/languages.ts)). Every other text is a string that is true in every language. Each variant stands alone and explains its own language, never a comparison, and a shared string names no programming language. The [schema](../../packages/educational-content/src/lesson-schema.ts) says which texts may have variants: the explanations of _Developer_ mode, questions and their feedback, the formal parts of a concept and its sources, and most texts about the code. _Real life_, titles, terms with their plain explanation, the labels of tasks and the summary never do. [`content.test.ts`](../../packages/educational-content/test/content.test.ts) checks these rules, and the tests of the dictionaries check that every `{language, select, …}` in the words of the pictures has a branch for each offered language.
+
 **Version 2 fits every lesson.** The ids of steps, tasks and marked parts come from the outline and the programs of each lesson. A test checks that every language has the same ids, and that each lesson has exactly one step of each kind except the workbench.
 
 ## The lesson template
@@ -58,7 +60,7 @@ The brief lists 31 elements that every lesson should support. This is where each
 | 13 | Line-by-line explanation | Nine marked parts. Each is explained and highlighted |
 | 14 | Execution visualization | The executed part lights up, and the program so far is written out |
 | 15 | Expected output | Under every program, confirmed by running it |
-| 16 | Language comparison | Switch between Python and TypeScript. **Side by side follows in phase 3** |
+| 16 | Language comparison | A switch of the programming language. The code and every text that depends on it follow the choice. **Side by side follows in phase 3** |
 | 17 | Common mistakes | "Easy to mix up" for each term, and the shared list |
 | 18 | Incorrect implementation | One list for all cars |
 | 19 | Correct implementation | One list for each car |
@@ -92,7 +94,7 @@ The brief lists 31 elements that every lesson should support. This is where each
 
    The markers are removed before the code is shown. Every language has to mark the same parts.
 
-6. **Write both explanations.** Real life mode uses no word that the lesson has not introduced. Developer mode may use the vocabulary listed under its prerequisites.
+6. **Write both explanations.** Real life mode uses no word that the lesson has not introduced. Developer mode may use the vocabulary listed under its prerequisites. Where a sentence is true only in one programming language, write it once for each, and keep it neutral where the languages agree.
 7. **Explain every answer**, also the wrong ones. Good feedback names the idea behind the mistake and never only says "wrong".
 8. **Open every source** and add it to the references. A source counts only after its passage was read (`check: "confirmed"`). Unconfirmed sources never appear in the app.
 9. **Set the review status** to `draft`. Only a person who reviewed the lesson can change it. A test rejects `human-reviewed` until that has happened.
@@ -245,8 +247,9 @@ Found in the lessons before while this one was built:
 
 1. Copy `en.json` to `<locale>.json`, change `locale` and set `review.translation` to `ai-translated`. It becomes `human-reviewed` only when a bilingual person has read the text.
 2. Translate the texts only. Ids, the order of options and the correct answers have to stay the same. A test compares the structure of all languages.
-3. Give every concept the term used in textbooks of that language and keep `englishTerm`.
-4. Do not translate code, names of variables or program output.
-5. Read it aloud once without looking at the English. Sentences that only make sense beside the original need to be rewritten.
+3. Translate every variant of a text for the programming languages. A text that has variants in English has the same variants in every language.
+4. Give every concept the term used in textbooks of that language and keep `englishTerm`.
+5. Do not translate code, names of variables or program output.
+6. Read it aloud once without looking at the English. Sentences that only make sense beside the original need to be rewritten.
 
 How a new language is switched on is described in [internationalization](../architecture/internationalization.md).

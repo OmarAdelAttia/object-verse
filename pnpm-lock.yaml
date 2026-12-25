@@ -338,6 +338,9 @@ importers:
 
   packages/educational-content:
     dependencies:
+      '@objectverse/language-adapters':
+        specifier: workspace:*
+        version: link:../language-adapters
       zod:
         specifier: ^4.6.7
         version: 4.6.7

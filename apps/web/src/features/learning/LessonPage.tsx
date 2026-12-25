@@ -1,5 +1,5 @@
 import type { StepKind } from '@objectverse/educational-content';
-import { useEffect, type ComponentType } from 'react';
+import { useEffect, useMemo, type ComponentType } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useLoaderData } from 'react-router';
 import { ButtonLink } from '@/components/Button.tsx';
@@ -10,11 +10,12 @@ import { LanguageSwitch } from '@/features/code/LanguageSwitch.tsx';
 import { useIsWide } from '@/hooks/useMediaQuery.ts';
 import { usePageMeta } from '@/hooks/usePageMeta.ts';
 import { useLocale } from '@/i18n/useLocale.ts';
-import type { LessonData } from '@/services/content.ts';
+import type { LessonData, LessonSource } from '@/services/content.ts';
 import { EXPLANATION_MODES, usePreferences } from '@/stores/preferences.ts';
 import styles from './LessonPage.module.scss';
 import { LessonRail } from './LessonRail.tsx';
 import { TaskList } from './TaskList.tsx';
+import { inProgrammingLanguage } from './inProgrammingLanguage.ts';
 import { useLesson, useSession } from './lessonContext.ts';
 import { AboutLesson } from './steps/AboutLesson.tsx';
 import { CodeStep } from './steps/CodeStep.tsx';
@@ -48,7 +49,12 @@ const LAYOUTS: Readonly<Record<StepKind, StepLayout>> = {
 
 export function LessonPage() {
   const { t } = useTranslation();
-  const data = useLoaderData<LessonData>();
+  const source = useLoaderData<LessonSource>();
+  const programmingLanguage = usePreferences((state) => state.programmingLanguage);
+  const data = useMemo(
+    () => inProgrammingLanguage(source, programmingLanguage),
+    [source, programmingLanguage],
+  );
   const { lesson, steps, step } = data;
   const { id, kind } = step.outline;
   const { title, realLife, developer, tasks } = step.texts;

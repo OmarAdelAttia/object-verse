@@ -248,7 +248,7 @@ One entry for the preferences and one for each lesson, in the local storage of t
 | --- | --- | --- |
 | `content/curriculum/modules.json` | 19 modules: status, phase, level, what they require | `curriculumSchema` |
 | `content/curriculum/<language>.json` | Title and summary of each module | `curriculumTextSchema` |
-| `content/lessons/<lesson>/<language>.json` | One complete lesson in one language | `lessonSchema`, described in [lesson format](../curriculum/lesson-format.md) |
+| `content/lessons/<lesson>/<language>.json` | One complete lesson in one language, with a text for each programming language where they differ | `lessonSchema`, described in [lesson format](../curriculum/lesson-format.md) |
 | `content/references/<lesson>.json` | Claims and where they are written | `referenceSchema` |
 | `content/code-examples/<lesson>/` | Real programs and a list of what they print | The tests run them, and the TypeScript compiler checks them |
 

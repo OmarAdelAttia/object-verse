@@ -14,7 +14,10 @@
     "Tell what the users of a class have to know from what may stay hidden.",
     "Name the contract of a class: its operations and what each one promises, also when it cannot work.",
     "Explain why code that uses only a contract works with every class that keeps it, and code that calls the inside does not.",
-    "Read a protocol in Python or an interface in TypeScript, and two classes that keep it.",
+    {
+      "python": "Read a protocol in Python, and two classes that keep it.",
+      "typescript": "Read an interface in TypeScript, and two classes that keep it."
+    },
     "Tell abstraction and encapsulation apart."
   ],
   "prerequisites": [
@@ -30,8 +33,11 @@
         "Make a coffee with each of them. You do not need to know what happens inside, and nobody asks you to."
       ],
       "developer": [
-        "Two classes, `BeanMachine` and `CapsuleMachine`, keep the same contract: a read-only `water`, `brew()` and `fill()`. In Python the contract is the protocol `CoffeeMachine`. In TypeScript it is the interface `CoffeeMachine`, and both classes say `implements CoffeeMachine`.",
-        "Call `brew()` on each object. It returns `True` when a cup came out, `true` in TypeScript. That is all a user of either class needs to know."
+        {
+          "python": "Two classes, `BeanMachine` and `CapsuleMachine`, keep the same contract: a read-only `water`, `brew()` and `fill()`. In Python the contract is the protocol `CoffeeMachine`.",
+          "typescript": "Two classes, `BeanMachine` and `CapsuleMachine`, keep the same contract: a read-only `water`, `brew()` and `fill()`. In TypeScript the contract is the interface `CoffeeMachine`, and both classes say `implements CoffeeMachine`."
+        },
+        "Call `brew()` on each object. It tells whether a cup came out. That is all a user of either class needs to know."
       ],
       "tasks": [
         {
@@ -117,8 +123,11 @@
         "Here are both machines, written for a computer. You do not have to memorize anything. Press a button and see which lines light up."
       ],
       "developer": [
-        "The contract comes first: `CoffeeMachine` lists what every coffee machine offers. Each class then keeps it in its own way. `BeanMachine` shows its steps. `CapsuleMachine` keeps them private: `_pierce` in Python, `#pierce` in TypeScript.",
-        "Switch between Python and TypeScript whenever you like. Both machines stay as they are."
+        {
+          "python": "The contract comes first: `CoffeeMachine` lists what every coffee machine offers. Each class then keeps it in its own way. `BeanMachine` shows its steps. `CapsuleMachine` keeps them private: by convention, their names start with an underscore, such as `_pierce`.",
+          "typescript": "The contract comes first: `CoffeeMachine` lists what every coffee machine offers. Each class then keeps it in its own way. `BeanMachine` shows its steps. `CapsuleMachine` keeps them private: their names start with `#`, such as `#pierce`."
+        },
+        "Switch the programming language whenever you like. Both machines stay as they are."
       ]
     },
     "replay": {
@@ -151,7 +160,7 @@
         "Press the switch, then change the bulb and press it again."
       ],
       "developer": [
-        "The switch is a client of the protocol `Bulb`, which has one method: `light(power)`. It returns whether the bulb gives light.",
+        "The switch is a client of the interface `Bulb`, which has one method: `light(power)`. It returns whether the bulb gives light.",
         "`FilamentBulb` and `LedBulb` work differently inside and keep the same promise. Press the switch, then change the bulb."
       ]
     },
@@ -214,16 +223,19 @@
       "term": "Interface",
       "englishTerm": "Interface",
       "simple": "The part of a thing that its users touch: the buttons, not the pump.",
-      "formal": "The operations through which other code uses an object. A class can promise to offer a named set of them: a protocol in Python, an interface in TypeScript.",
+      "formal": {
+        "python": "The operations through which other code uses an object. A class can promise to offer a named set of them, which Python calls a protocol.",
+        "typescript": "The operations through which other code uses an object. A class can promise to offer a named set of them, which TypeScript calls an interface."
+      },
       "here": "`CoffeeMachine`: `water`, `brew()` and `fill()`.",
-      "mixUp": "Neither language needs a class to name its protocol or interface. Type checkers compare the members, which is called structural typing. Python does not check type hints while the program runs, and `implements` only asks the TypeScript compiler to check the class.",
-      "sources": [
-        "java-interface",
-        "python-protocols",
-        "python-typing",
-        "typescript-implements",
-        "typescript-compatibility"
-      ]
+      "mixUp": {
+        "python": "A class does not need to name its protocol. A type checker compares the members, which is called structural typing. Python does not check type hints while the program runs.",
+        "typescript": "A class does not need to name its interface. The compiler compares the members, which is called structural typing. `implements` only asks the compiler to check the class."
+      },
+      "sources": {
+        "python": ["java-interface", "python-protocols", "python-typing"],
+        "typescript": ["java-interface", "typescript-implements", "typescript-compatibility"]
+      }
     },
     {
       "id": "contract",
@@ -253,7 +265,10 @@
       "formal": "Keeping the internal operations of a class from other code, so that they can change without affecting it. Parnas describes the general idea as information hiding: each module hides a design decision that is likely to change.",
       "here": "The capsule machine keeps its steps private, so your program could not depend on them.",
       "mixUp": "Hiding the steps is what lets the capsule machine change them later. The bean machine cannot rename `grind` any more without breaking the program that calls it.",
-      "sources": ["parnas-1972", "python-private", "mdn-private"]
+      "sources": {
+        "python": ["parnas-1972", "python-private"],
+        "typescript": ["parnas-1972", "mdn-private"]
+      }
     },
     {
       "id": "client",
@@ -280,7 +295,10 @@
     "intro": "A coffee machine is a helpful picture, but it is not the whole truth.",
     "points": [
       "One real machine has one inside. In code, one interface can have many implementations at the same time, written by people who never met.",
-      "The housing of a real machine is hard to open. In Python nothing stops a program from calling `_pierce()` anyway, because the underscore is only a convention. The `#pierce` of TypeScript cannot be reached from outside.",
+      {
+        "python": "The housing of a real machine is hard to open. In Python nothing stops a program from calling `_pierce()` anyway, because the underscore is only a convention.",
+        "typescript": "The housing of a real machine is hard to open, and the `#pierce` of TypeScript cannot be reached from outside either. But the housing hides the steps from everyone, while anyone can read them in the code of the class."
+      },
       "The steps here only stand for real work. The classes grind, heat and pump nothing. They only count the water."
     ]
   },
@@ -289,12 +307,18 @@
       {
         "id": "contract",
         "label": "Contract",
-        "text": "What every coffee machine offers, and nothing else: the water, read-only, and the two buttons. It contains no code that runs. Python calls it a protocol, TypeScript an interface."
+        "text": {
+          "python": "What every coffee machine offers, and nothing else: the water, read-only, and the two buttons. It contains no code that runs. Python calls it a protocol.",
+          "typescript": "What every coffee machine offers, and nothing else: the water, read-only, and the two buttons. It contains no code that runs. TypeScript calls it an interface."
+        }
       },
       {
         "id": "bean-machine",
         "label": "Bean machine",
-        "text": "Keeps its water private and shows it read-only, and `fill` fills the tank. In TypeScript, `implements CoffeeMachine` asks the compiler to check that the class keeps the contract."
+        "text": {
+          "python": "Keeps its water private and shows it read-only, and `fill` fills the tank. The class does not name the protocol: having the same members is enough.",
+          "typescript": "Keeps its water private and shows it read-only, and `fill` fills the tank. `implements CoffeeMachine` asks the compiler to check that the class keeps the contract."
+        }
       },
       {
         "id": "bean-brew",
@@ -319,7 +343,10 @@
       {
         "id": "capsule-steps",
         "label": "Private steps",
-        "text": "The same kind of steps, out of reach. In Python `_pierce` is private by convention. In TypeScript `#pierce` cannot be called from outside the class. The class can change its steps without breaking any program."
+        "text": {
+          "python": "The same kind of steps, out of reach. In Python `_pierce` is private by convention. The class can change its steps without breaking any program.",
+          "typescript": "The same kind of steps, out of reach. In TypeScript `#pierce` cannot be called from outside the class. The class can change its steps without breaking any program."
+        }
       }
     ],
     "example": {
@@ -513,7 +540,10 @@
         {
           "id": "refused",
           "label": "The call fails, the program prints the name of the error, and then 3",
-          "feedback": "Correct. The capsule machine has no method `grind`. Python raises an `AttributeError` when the line runs. TypeScript reports an error before the program runs, and JavaScript throws a `TypeError`. The program catches it, and the tank is still full."
+          "feedback": {
+            "python": "Correct. The capsule machine has no method `grind`. Python raises an `AttributeError` when the line runs. The program catches it, and the tank is still full.",
+            "typescript": "Correct. The capsule machine has no method `grind`. TypeScript reports an error before the program runs. Run anyway, as JavaScript, the line throws a `TypeError`. The program catches it, and the tank is still full."
+          }
         },
         {
           "id": "pierces",
@@ -591,8 +621,8 @@
         },
         {
           "id": "languages",
-          "label": "Abstraction is for Python, encapsulation for TypeScript",
-          "feedback": "Both ideas exist in both languages, and in most others."
+          "label": "Abstraction belongs to some programming languages, encapsulation to others",
+          "feedback": "Both ideas exist in every language with objects, also where the language does not enforce them."
         },
         {
           "id": "less-code",
@@ -607,7 +637,10 @@
   "interview": [
     {
       "question": "What is abstraction in object-oriented programming?",
-      "answer": "Abstraction means that the users of a class depend on what it does, not on how it does it. The class offers a contract, its public operations and what they promise, and keeps the details behind it. In Python a protocol can name such a contract, in TypeScript an interface. Code written against the contract works with every class that keeps it."
+      "answer": {
+        "python": "Abstraction means that the users of a class depend on what it does, not on how it does it. The class offers a contract, its public operations and what they promise, and keeps the details behind it. In Python a protocol can name such a contract. Code written against the contract works with every class that keeps it.",
+        "typescript": "Abstraction means that the users of a class depend on what it does, not on how it does it. The class offers a contract, its public operations and what they promise, and keeps the details behind it. In TypeScript an interface can name such a contract. Code written against the contract works with every class that keeps it."
+      }
     },
     {
       "question": "What is the difference between abstraction and encapsulation?",

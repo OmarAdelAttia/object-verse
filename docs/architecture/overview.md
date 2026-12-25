@@ -188,7 +188,7 @@ The brief suggests ten abstractions and asks to create them only where they solv
 | give the coffee machines a new button or step | `coffee.ts`, then `coffee-code.ts` and `coffee-narration.ts`. The parity test of the coffee machines leads to the example programs |
 | give the vehicle family a new method | `vehicles.ts` (`OWN_METHODS`, `EXTENDS_BASE`), then `vehicle-code.ts` and `vehicle-narration.ts`. The parity test of the vehicles leads to the example programs, and `familyPicture.ts` places the new parts on the beats |
 | give the checkout a new way to pay | `payments.ts` (`PAYMENT_OBJECTS`, `PAYMENT_CLASS_OF`, `PAYMENT_BASE_OF`, `PAYMENT_ANSWERS`, `STARTING_MONEY`), then `payment-code.ts` and `payment-narration.ts`. The parity test of the payments leads to the example programs, and the texts of the new kind go into `locales/<language>/polymorphism.json` |
-| add a programming language | One adapter in `packages/language-adapters`, the same programs in `content/code-examples` |
+| add a programming language | One adapter in `packages/language-adapters`, the same programs in `content/code-examples`, and its variant of every text that has variants ([ADR 0022](../decisions/0022-programming-languages.md), [what each language offers](../curriculum/language-compatibility.md)) |
 | add a theme | [Design system](../design/design-system.md#adding-a-theme) |
 | switch on a planned language | [Internationalization](internationalization.md#switching-on-a-language) |
 | add a page | `router.tsx`, a folder in `features`, and the list of pages in `accessibility.spec.ts` |

@@ -1,4 +1,4 @@
-import type { Lesson } from '@objectverse/educational-content';
+import { inLanguage, type LessonFile } from '@objectverse/educational-content';
 import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { I18nextProvider } from 'react-i18next';
 import { describe, expect, it, vi } from 'vitest';
@@ -338,7 +338,12 @@ describe('the note about reviews', () => {
     await activateLocale(i18n, 'en');
     render(
       <I18nextProvider i18n={i18n}>
-        <AboutLesson lesson={{ ...(lesson as Lesson), review: { content, translation } }} />
+        <AboutLesson
+          lesson={{
+            ...inLanguage(lesson as LessonFile, 'python'),
+            review: { content, translation },
+          }}
+        />
       </I18nextProvider>,
     );
     expect(screen.getByText(/^Review status/)).toHaveTextContent(note);

@@ -9,6 +9,9 @@ const ADAPTERS: Readonly<Record<ProgrammingLanguageId, LanguageAdapter>> = {
 
 export const PROGRAMMING_LANGUAGES: readonly LanguageAdapter[] = Object.values(ADAPTERS);
 
+/** The offered languages, in the order of the switch. Content has a text for each (ADR 0022). */
+export const PROGRAMMING_LANGUAGE_IDS = Object.keys(ADAPTERS) as readonly ProgrammingLanguageId[];
+
 export const getLanguageAdapter = (id: ProgrammingLanguageId): LanguageAdapter => ADAPTERS[id];
 
 export const isProgrammingLanguageId = (value: unknown): value is ProgrammingLanguageId =>

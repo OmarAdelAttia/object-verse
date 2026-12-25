@@ -29,8 +29,14 @@
         "Under **Today**, press **New sample**. Then, under **Backup**, press **Same jar as Today**. Count the jars on the shelf."
       ],
       "developer": [
-        "A variable is a name that refers to an object. `today = Sample()` makes a new `Sample` and binds the name `today` to it. `backup = today` binds a second name to the same object, and makes no second sample.",
-        "Run `today = Sample()`, `today = new Sample();` in TypeScript, and then `backup = today`. Count the `Sample` objects."
+        {
+          "python": "A variable is a name that refers to an object. `today = Sample()` makes a new `Sample` and binds the name `today` to it. `backup = today` binds a second name to the same object, and makes no second sample.",
+          "typescript": "A variable is a name that refers to an object. `today = new Sample()` makes a new `Sample` and binds the name `today` to it. `backup = today` binds a second name to the same object, and makes no second sample."
+        },
+        {
+          "python": "Run `today = Sample()` and then `backup = today`. Count the `Sample` objects.",
+          "typescript": "Run `today = new Sample()` and then `backup = today`. Count the `Sample` objects."
+        }
       ],
       "tasks": [
         {
@@ -51,7 +57,10 @@
         "Decide before you press it: what does Backup show afterwards?"
       ],
       "developer": [
-        "The button below runs whatever is missing of `today = Sample()` and `backup = today`, and then `today.add(12)`.",
+        {
+          "python": "The button below runs whatever is missing of `today = Sample()` and `backup = today`, and then `today.add(12)`.",
+          "typescript": "The button below runs whatever is missing of `today = new Sample()` and `backup = today`, and then `today.add(12)`."
+        },
         "Decide before you press it: what is in `backup.readings` afterwards?"
       ]
     },
@@ -64,7 +73,10 @@
       ],
       "developer": [
         "`backup.add(9)` changes the object that `backup` refers to. Through `today`, the same object shows the new reading.",
-        "`today = Sample()` binds `today` to a new object. An assignment rebinds a name and leaves the object that the name referred to before as it was: `backup` still refers to it."
+        {
+          "python": "`today = Sample()` binds `today` to a new object. An assignment rebinds a name and leaves the object that the name referred to before as it was: `backup` still refers to it.",
+          "typescript": "`today = new Sample()` binds `today` to a new object. An assignment rebinds a name and leaves the object that the name referred to before as it was: `backup` still refers to it."
+        }
       ],
       "tasks": [
         {
@@ -85,7 +97,10 @@
         "Then press **Measure it** under a label. The measurement brings a small board of its own, with the label Sample on the same jar. Press **Finish the measurement**, and its board is gone again."
       ],
       "developer": [
-        "`backup = None`, `backup = null;` in TypeScript, lets `backup` refer to no sample. A `Sample` that no name reaches any more is unreachable, and the language may free it. CPython frees most such objects at once, and the picture does the same.",
+        {
+          "python": "`backup = None` lets `backup` refer to no sample. A `Sample` that no name reaches any more is unreachable, and the language may free it. CPython frees most such objects at once, and the picture does the same.",
+          "typescript": "`backup = null` lets `backup` refer to no sample. A `Sample` that no name reaches any more is unreachable, and the language may free it. A JavaScript engine does so when its collector runs. The picture lets it leave at once, so that you see it go."
+        },
         "`measure(today)` calls a function. The call gets a frame of its own, in which the parameter `sample` refers to the same object as `today`. When `measure` returns, its frame and the name `sample` are gone, and the reading that it added stays in the object."
       ],
       "tasks": [
@@ -129,7 +144,10 @@
       ],
       "developer": [
         "The timeline keeps the complete state after every step. Moving through it does not undo or repeat anything. It only chooses which recorded state to show.",
-        "Compare the state before and after `today = Sample()`. Which object does `backup` refer to in both?"
+        {
+          "python": "Compare the state before and after `today = Sample()`. Which object does `backup` refer to in both?",
+          "typescript": "Compare the state before and after `today = new Sample()`. Which object does `backup` refer to in both?"
+        }
       ],
       "tasks": [
         {
@@ -150,7 +168,10 @@
         "Correct a word through the link, and then change your copy. Who sees which change?"
       ],
       "developer": [
-        "`link = shared` is a second name for one `Document`. `own = Document(shared.text)` makes a new object that starts with the same text.",
+        {
+          "python": "`link = shared` is a second name for one `Document`. `own = Document(shared.text)` makes a new object that starts with the same text.",
+          "typescript": "`link = shared` is a second name for one `Document`. `own = new Document(shared.text)` makes a new object that starts with the same text."
+        },
         "Change the text through `link` and through `own`, and ask which name shows which text."
       ]
     },
@@ -198,10 +219,19 @@
       "term": "Reference",
       "englishTerm": "Reference",
       "simple": "What connects a name to an object, like the arrow from a label to its jar. A variable holds a reference to an object, not the object itself.",
-      "formal": "Names refer to objects. A variable is simply a name that refers to an object, and assigning one name to another copies no object. In JavaScript, objects are a reference type.",
+      "formal": {
+        "python": "Names refer to objects. A variable is simply a name that refers to an object, and assigning one name to another copies no object.",
+        "typescript": "Names refer to objects. A variable is simply a name that refers to an object, and assigning one name to another copies no object. In JavaScript, which runs the program, objects are a reference type."
+      },
       "here": "`today` and `backup` hold references. The picture draws each one as an arrow from a name to a `Sample`.",
-      "mixUp": "A name that cannot be rebound does not make its object unchangeable. `const` in TypeScript fixes the reference, not the object: the sample of a `const` name can still get readings.",
-      "sources": ["python-frames", "python-faq-list", "mdn-compare-objects", "mdn-const"]
+      "mixUp": {
+        "python": "Assigning one name to another copies no object, so a change through either name shows through both. A backup needs an object of its own.",
+        "typescript": "A name that cannot be rebound does not make its object unchangeable. `const` fixes the reference, not the object: the sample of a `const` name can still get readings."
+      },
+      "sources": {
+        "python": ["python-frames", "python-faq-list"],
+        "typescript": ["mdn-compare-objects", "mdn-const"]
+      }
     },
     {
       "id": "alias",
@@ -218,10 +248,22 @@
       "term": "Identity",
       "englishTerm": "Identity",
       "simple": "What makes an object this object and not another, even when both hold the same readings. It never changes while the object exists.",
-      "formal": "Every object has an identity that never changes once it has been created. `x is y` in Python, and `x === y` for objects in TypeScript, is true only if both are the same object.",
-      "here": "`backup is today` is `True` after `backup = today`, and `False` after `backup = Sample(today.readings)`, although both samples hold the same readings.",
-      "mixUp": "Equal readings do not make two samples one. Asking whether two names refer to one object, with `is` or `===`, is a different question from asking whether two values are equal.",
-      "sources": ["python-identity", "python-is", "mdn-strict-equality"]
+      "formal": {
+        "python": "Every object has an identity that never changes once it has been created. `x is y` is true only if both are the same object.",
+        "typescript": "Every object has an identity that never changes once it has been created. For objects, `x === y` is true only if both are the same object."
+      },
+      "here": {
+        "python": "`backup is today` is `True` after `backup = today`, and `False` after `backup = Sample(today.readings)`, although both samples hold the same readings.",
+        "typescript": "`backup === today` is `true` after `backup = today`, and `false` after `backup = new Sample(today.readings)`, although both samples hold the same readings."
+      },
+      "mixUp": {
+        "python": "Equal readings do not make two samples one. Asking whether two names refer to one object, with `is`, is a different question from asking whether two values are equal.",
+        "typescript": "Equal readings do not make two samples one. Asking whether two names refer to one object, with `===`, is a different question from asking whether two values are equal."
+      },
+      "sources": {
+        "python": ["python-identity", "python-is"],
+        "typescript": ["python-identity", "mdn-strict-equality"]
+      }
     },
     {
       "id": "reference-semantics",
@@ -238,40 +280,70 @@
       "term": "Value semantics",
       "englishTerm": "Value semantics",
       "simple": "Every variable seems to have a value of its own, so changing one never changes another. Numbers behave this way.",
-      "formal": "With value semantics, each name has a value of its own, as if assignment copied it. A value that cannot change behaves this way even when names share it: Python numbers, strings and tuples are immutable objects, and an operation that transforms one returns a new object. In JavaScript, numbers and strings are primitives, immutable values that are not objects.",
+      "formal": {
+        "python": "With value semantics, each name has a value of its own, as if assignment copied it. A value that cannot change behaves this way even when names share it: Python numbers, strings and tuples are immutable objects, and an operation that transforms one returns a new object.",
+        "typescript": "With value semantics, each name has a value of its own, as if assignment copied it. In JavaScript, which runs the program, numbers and strings are primitives, immutable values that are not objects."
+      },
       "here": "The readings 12, 9 and 7 are numbers. Nothing can change the number 12: adding a reading puts one more number into the list, and only the list changes.",
-      "mixUp": "In Python, numbers are objects too, and names share them as they share any object. They only seem to be copied, because no operation can change them: `x = x + 1` binds `x` to a new number.",
-      "sources": ["python-faq-list", "python-faq-numbers", "python-mutable", "mdn-primitive"]
+      "mixUp": {
+        "python": "In Python, numbers are objects too, and names share them as they share any object. They only seem to be copied, because no operation can change them: `x = x + 1` binds `x` to a new number.",
+        "typescript": "A primitive itself cannot change, but a name that holds one can get another: `x = x + 1` gives `x` a new number and leaves the old one as it was."
+      },
+      "sources": {
+        "python": ["python-faq-list", "python-faq-numbers", "python-mutable"],
+        "typescript": ["mdn-primitive"]
+      }
     },
     {
       "id": "pointer",
       "term": "Pointer",
       "englishTerm": "Pointer",
-      "simple": "A value that holds the address of an object in memory. In C++, a program can declare pointers and work with them.",
-      "formal": "In C++, a pointer that points to an object represents the address of the first byte in memory occupied by the object. The Python tutorial says that aliases behave like pointers in some respects: passing an object only passes a pointer in the implementation.",
+      "simple": "A value that holds the address of an object in memory. Some languages let a program declare pointers and work with them.",
+      "formal": {
+        "python": "A pointer that points to an object represents the address of the first byte in memory occupied by the object. The Python tutorial says that aliases behave like pointers in some respects: passing an object only passes a pointer in the implementation.",
+        "typescript": "A pointer that points to an object represents the address of the first byte in memory occupied by the object."
+      },
       "here": "No `Sample` in this lesson shows an address. The picture numbers the objects instead, object #1 and object #2, and those numbers belong to the picture, not to the language.",
-      "mixUp": "An identity is not a promise of an address. `id()` is guaranteed to be unique and constant while the object exists. That it is the address in memory is a detail of CPython, and two objects that do not exist at the same time may have the same `id()`.",
-      "sources": ["cpp-pointer", "python-names-objects", "python-id"]
+      "mixUp": {
+        "python": "An identity is not a promise of an address. `id()` is guaranteed to be unique and constant while the object exists. That it is the address in memory is a detail of CPython, and two objects that do not exist at the same time may have the same `id()`.",
+        "typescript": "An identity is not an address. `===` tells whether two references lead to one object, and says nothing about where the object is in memory."
+      },
+      "sources": {
+        "python": ["cpp-pointer", "python-names-objects", "python-id"],
+        "typescript": ["cpp-pointer", "mdn-strict-equality"]
+      }
     },
     {
       "id": "frame",
       "term": "Frame",
       "englishTerm": "Frame",
       "simple": "The workspace of one call. It holds the names of the call, such as its parameters, and it is taken off the stack when the call ends.",
-      "formal": "A code block is executed in an execution frame, and a name bound in a block is a local variable of that block. In JavaScript, an execution context, also known as a stack frame, holds the bindings of the parameters and local variables of a call, and it is popped when the function returns.",
+      "formal": {
+        "python": "A code block is executed in an execution frame, and a name bound in a block is a local variable of that block.",
+        "typescript": "In JavaScript, which runs the program, an execution context, also known as a stack frame, holds the bindings of the parameters and local variables of a call, and it is popped when the function returns."
+      },
       "here": "`measure(today)` gets a frame of its own, drawn as a second board on top of the first. In it, `sample` refers to the object that `today` refers to. When `measure` returns, its frame is taken off, and `sample` with it.",
       "mixUp": "A frame holds names, not objects. When the frame goes, only its names go. An object that a name outside the frame still refers to stays.",
-      "sources": ["python-frames", "mdn-execution-model"]
+      "sources": {
+        "python": ["python-frames"],
+        "typescript": ["mdn-execution-model"]
+      }
     },
     {
       "id": "stack-and-heap",
       "term": "Call stack and heap",
       "englishTerm": "Call stack and heap",
       "simple": "A common model of the memory of a program: the call stack holds a frame for every call that is running, the newest on top, and the heap holds the objects.",
-      "formal": "In the model that the JavaScript documentation uses, the heap is a large, mostly unstructured region of memory that fills as objects are created, and the call stack holds the execution contexts, last in, first out. Python keeps all its objects in a private heap, managed by the Python memory manager.",
+      "formal": {
+        "python": "Python keeps all its objects in a private heap, managed by the Python memory manager. The names that a call binds are local variables of its frame.",
+        "typescript": "In the model that the JavaScript documentation uses, the heap is a large, mostly unstructured region of memory that fills as objects are created, and the call stack holds the execution contexts, last in, first out."
+      },
       "here": "In the picture, the call stack holds the frame of the program at the bottom, with the frame of `measure` on top of it while it runs. The heap holds every `Sample` that a name can still reach.",
       "mixUp": "The model does not say where a particular machine keeps each byte. It says what a program can rely on: a frame is taken off the stack when its call returns, and an object stays at least as long as something reaches it.",
-      "sources": ["mdn-execution-model", "python-heap", "python-unreachable"]
+      "sources": {
+        "python": ["python-heap", "python-frames", "python-unreachable"],
+        "typescript": ["mdn-execution-model", "mdn-reachability"]
+      }
     },
     {
       "id": "unreachable-object",
@@ -279,17 +351,35 @@
       "englishTerm": "Unreachable object",
       "simple": "An object that no name and no other object reaches any more. The program can never use it again, so the language may free its memory.",
       "formal": "Objects are never explicitly destroyed. When they become unreachable, they may be garbage-collected: starting from the roots of the program, the garbage collector finds every object that can still be reached and collects the others.",
-      "here": "After `today = Sample()` and `backup = None`, no name refers to the first sample any more. The picture lets it leave at once, as CPython does with most such objects.",
-      "mixUp": "Unreachable does not mean freed at once. CPython frees most such objects at once, a JavaScript engine when its collector runs, and a program should not depend on the moment.",
-      "sources": ["python-unreachable", "mdn-reachability"]
+      "here": {
+        "python": "After `today = Sample()` and `backup = None`, no name refers to the first sample any more. The picture lets it leave at once, as CPython does with most such objects.",
+        "typescript": "After `today = new Sample()` and `backup = null`, no name refers to the first sample any more. The picture lets it leave at once, while a JavaScript engine frees it when its collector runs."
+      },
+      "mixUp": {
+        "python": "Unreachable does not mean freed at once. CPython frees most such objects at once, but a program should not depend on the moment.",
+        "typescript": "Unreachable does not mean freed at once. A JavaScript engine frees such objects when its collector runs, and a program should not depend on the moment."
+      },
+      "sources": {
+        "python": ["python-unreachable"],
+        "typescript": ["mdn-reachability"]
+      }
     }
   ],
   "analogyLimits": {
     "intro": "Labels and jars are a helpful picture, but they are not the whole truth.",
     "points": [
-      "You can see which jar a real label points to, and where that jar stands on the shelf. Python and TypeScript promise no place: a program follows a reference to its object, asks whether two references lead to the same object, or moves a name to another object.",
-      "A cleaner in a real laboratory asks whether a sample is still needed. The language only asks whether something still reaches it, and it frees an unreachable object when it chooses: CPython at once for most objects, a JavaScript engine when its collector runs.",
-      "The picture draws the readings inside the jar. In Python, the list of readings is an object of its own that the sample refers to, and each number in it is an object that cannot change. In TypeScript, the numbers are primitive values."
+      {
+        "python": "You can see which jar a real label points to, and where that jar stands on the shelf. Python promises no place: a program follows a reference to its object, asks whether two references lead to the same object, or moves a name to another object.",
+        "typescript": "You can see which jar a real label points to, and where that jar stands on the shelf. TypeScript promises no place: a program follows a reference to its object, asks whether two references lead to the same object, or moves a name to another object."
+      },
+      {
+        "python": "A cleaner in a real laboratory asks whether a sample is still needed. The language only asks whether something still reaches it, and it frees an unreachable object when it chooses: CPython at once for most objects.",
+        "typescript": "A cleaner in a real laboratory asks whether a sample is still needed. The language only asks whether something still reaches it, and it frees an unreachable object when it chooses: a JavaScript engine when its collector runs."
+      },
+      {
+        "python": "The picture draws the readings inside the jar. In Python, the list of readings is an object of its own that the sample refers to, and each number in it is an object that cannot change.",
+        "typescript": "The picture draws the readings inside the jar. In TypeScript, the array of readings is an object of its own that the sample refers to, and the numbers in it are primitive values."
+      }
     ]
   },
   "code": {
@@ -325,7 +415,10 @@
         "program": "backup-right",
         "label": "The backup is a new sample"
       },
-      "explanation": "`backup = today` makes no second sample, so the reading 15 shows up in the backup too, and `is`, `===` in TypeScript, confirms that both names refer to one object. `Sample(today.readings)` makes a new sample with a list of its own, so later readings of `today` stay out of it."
+      "explanation": {
+        "python": "`backup = today` makes no second sample, so the reading 15 shows up in the backup too, and `is` confirms that both names refer to one object. `Sample(today.readings)` makes a new sample with a list of its own, so later readings of `today` stay out of it.",
+        "typescript": "`backup = today` makes no second sample, so the reading 15 shows up in the backup too, and `===` confirms that both names refer to one object. `new Sample(today.readings)` makes a new sample with an array of its own, so later readings of `today` stay out of it."
+      }
     }
   },
   "whenToUse": {
@@ -429,12 +522,18 @@
     {
       "id": "move",
       "concept": "reference",
-      "question": "After `backup = today`, the program runs `today = Sample()`. Which sample does `backup` refer to?",
+      "question": {
+        "python": "After `backup = today`, the program runs `today = Sample()`. Which sample does `backup` refer to?",
+        "typescript": "After `backup = today`, the program runs `today = new Sample()`. Which sample does `backup` refer to?"
+      },
       "options": [
         {
           "id": "first",
           "label": "The first sample, as before",
-          "feedback": "Correct. `today = Sample()` binds only `today` to a new object. It changes neither `backup` nor the first sample."
+          "feedback": {
+            "python": "Correct. `today = Sample()` binds only `today` to a new object. It changes neither `backup` nor the first sample.",
+            "typescript": "Correct. `today = new Sample()` binds only `today` to a new object. It changes neither `backup` nor the first sample."
+          }
         },
         {
           "id": "new",
@@ -467,7 +566,10 @@
         {
           "id": "error",
           "label": "An error, because two names share one number",
-          "feedback": "Any number of names may refer to one number. Sharing it is safe, because nothing can change it."
+          "feedback": {
+            "python": "Any number of names may refer to one number. Sharing it is safe, because nothing can change it.",
+            "typescript": "Each name holds the number itself, and no operation can change a number, so the two names cannot get in each other's way."
+          }
         }
       ],
       "correct": "twelve"
@@ -475,22 +577,40 @@
     {
       "id": "identity",
       "concept": "identity",
-      "question": "`backup = Sample(today.readings)` makes a sample with the same readings. What is `backup is today`?",
+      "question": {
+        "python": "`backup = Sample(today.readings)` makes a sample with the same readings. What is `backup is today`?",
+        "typescript": "`backup = new Sample(today.readings)` makes a sample with the same readings. What is `backup === today`?"
+      },
       "options": [
         {
           "id": "false",
-          "label": "`False`, because they are two objects",
-          "feedback": "Correct. Equal readings do not make one object. `Sample(...)` always makes a new one."
+          "label": {
+            "python": "`False`, because they are two objects",
+            "typescript": "`false`, because they are two objects"
+          },
+          "feedback": {
+            "python": "Correct. Equal readings do not make one object. `Sample(...)` always makes a new one.",
+            "typescript": "Correct. Equal readings do not make one object. `new Sample(...)` always makes a new one."
+          }
         },
         {
           "id": "true",
-          "label": "`True`, because the readings are the same",
-          "feedback": "`is` asks whether both names refer to one object, not whether the readings are equal. `backup` refers to a new sample."
+          "label": {
+            "python": "`True`, because the readings are the same",
+            "typescript": "`true`, because the readings are the same"
+          },
+          "feedback": {
+            "python": "`is` asks whether both names refer to one object, not whether the readings are equal. `backup` refers to a new sample.",
+            "typescript": "`===` asks whether both names refer to one object, not whether the readings are equal. `backup` refers to a new sample."
+          }
         },
         {
           "id": "error",
           "label": "An error, because samples cannot be compared",
-          "feedback": "Any two objects can be compared with `is`, and `===` in TypeScript. Here the answer is `False`."
+          "feedback": {
+            "python": "Any two objects can be compared with `is`. Here the answer is `False`.",
+            "typescript": "Any two objects can be compared with `===`. Here the answer is `false`."
+          }
         }
       ],
       "correct": "false"
@@ -498,7 +618,10 @@
     {
       "id": "reachable",
       "concept": "unreachable-object",
-      "question": "`today` and `backup` refer to one sample. Then the program runs `today = None`. What happens to the sample?",
+      "question": {
+        "python": "`today` and `backup` refer to one sample. Then the program runs `today = None`. What happens to the sample?",
+        "typescript": "`today` and `backup` refer to one sample. Then the program runs `today = null`. What happens to the sample?"
+      },
       "options": [
         {
           "id": "stays",
@@ -544,22 +667,43 @@
     {
       "id": "pointer",
       "concept": "pointer",
-      "question": "In CPython, `id(today)` is the address of the sample in memory. What does the language itself promise about `id()`?",
+      "question": {
+        "python": "In CPython, `id(today)` is the address of the sample in memory. What does the language itself promise about `id()`?",
+        "typescript": "`today === backup` is `true`. What does that tell you?"
+      },
       "options": [
         {
           "id": "unique",
-          "label": "A number that is unique and constant while the object exists",
-          "feedback": "Correct. That the number is the address is a detail of CPython, and once the object is gone, another object may get the same number."
+          "label": {
+            "python": "A number that is unique and constant while the object exists",
+            "typescript": "That both names refer to one object"
+          },
+          "feedback": {
+            "python": "Correct. That the number is the address is a detail of CPython, and once the object is gone, another object may get the same number.",
+            "typescript": "Correct. For objects, `===` compares references: it is `true` only when both lead to the same object."
+          }
         },
         {
           "id": "address",
-          "label": "The address of the object, in every Python",
-          "feedback": "That is a detail of CPython, not a promise of the language. The language promises a number that is unique and constant while the object exists."
+          "label": {
+            "python": "The address of the object, in every Python",
+            "typescript": "Where the sample is in memory"
+          },
+          "feedback": {
+            "python": "That is a detail of CPython, not a promise of the language. The language promises a number that is unique and constant while the object exists.",
+            "typescript": "`===` gives only `true` or `false`, and shows no address. The picture numbers the objects only to tell them apart."
+          }
         },
         {
           "id": "forever",
-          "label": "A number that no other object will ever have",
-          "feedback": "Two objects that do not exist at the same time may have the same `id()`. The number is unique only among the objects that exist."
+          "label": {
+            "python": "A number that no other object will ever have",
+            "typescript": "That the two names will always refer to one object"
+          },
+          "feedback": {
+            "python": "Two objects that do not exist at the same time may have the same `id()`. The number is unique only among the objects that exist.",
+            "typescript": "It is true only at that moment. Once either name refers to another object, the answer changes."
+          }
         }
       ],
       "correct": "unique"
@@ -568,12 +712,21 @@
   "praise": "Every answer is correct. You can tell a second name from a copy, and you know what is left of a call when it returns.",
   "interview": [
     {
-      "question": "What happens when you assign one variable to another in Python or JavaScript?",
+      "question": {
+        "python": "What happens when you assign one variable to another in Python?",
+        "typescript": "What happens when you assign one variable to another in TypeScript?"
+      },
       "answer": "For an object, nothing is copied. The second variable is bound to the same object, so a change through either name shows through both. If I need an independent object, I make one, for example with a constructor or a copy method."
     },
     {
-      "question": "Does Python pass arguments by value or by reference?",
-      "answer": "Neither, strictly. Python passes by assignment: the parameter is bound to the object that the caller passed. If the function changes that object, the caller sees it. If it binds the parameter to another object, the caller's name does not change, so it is not call by reference."
+      "question": {
+        "python": "Does Python pass arguments by value or by reference?",
+        "typescript": "Does TypeScript pass arguments by value or by reference?"
+      },
+      "answer": {
+        "python": "Neither, strictly. Python passes by assignment: the parameter is bound to the object that the caller passed. If the function changes that object, the caller sees it. If it binds the parameter to another object, the caller's name does not change, so it is not call by reference.",
+        "typescript": "By value, but for an object the value is a reference: the parameter refers to the object that the caller passed. If the function changes that object, the caller sees it. If it assigns the parameter another object, the caller's name does not change, so it is not call by reference."
+      }
     },
     {
       "question": "What is the difference between the stack and the heap?",

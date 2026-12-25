@@ -344,4 +344,15 @@ describe('the quiz of the vehicle family', () => {
     expect(code).toHaveAttribute('dir', 'ltr');
     expect(screen.queryByText(/`/)).toBeNull();
   });
+
+  it('writes the code in its answers as code', async () => {
+    await renderApp(`${LESSON}/quiz`);
+    // The answer is read without the marks, and its names in the code look like code.
+    const answer = screen.getByRole('radio', {
+      name: 'A truck is a vehicle, so Truck extends Vehicle',
+    });
+    const code = [...(answer.closest('label')?.querySelectorAll('code') ?? [])];
+    expect(code.map(({ textContent }) => textContent)).toEqual(['Truck', 'Vehicle']);
+    expect(code[0]).toHaveAttribute('dir', 'ltr');
+  });
 });

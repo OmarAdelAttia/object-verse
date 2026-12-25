@@ -183,6 +183,15 @@ describe('the coffee machines', () => {
     expect(screen.getByText(/error TS2339: property does not exist/)).toBeInTheDocument();
   });
 
+  it('explains the contract in the programming language that the learner chooses', async () => {
+    usePreferences.setState({ mode: 'developer', programmingLanguage: 'python' });
+    const { user } = await openStep('machines');
+    expect(screen.getByText(/In Python the contract is the protocol/)).toBeInTheDocument();
+    await user.click(screen.getByRole('radio', { name: 'TypeScript' }));
+    expect(screen.getByText(/In TypeScript the contract is the interface/)).toBeInTheDocument();
+    expect(screen.queryByText(/In Python/)).not.toBeInTheDocument();
+  });
+
   it('starts again with full tanks', async () => {
     const { user, press } = await openStep('experiment');
     await press('Capsule machine', 'Brew', 2);

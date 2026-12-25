@@ -97,7 +97,7 @@ resources: {
 
 1. Copy every file in `apps/web/src/locales/en/` to the folder of the new language and translate every value. Use the plural forms that the language has.
 2. Translate `content/curriculum/en.json`.
-3. Translate `content/lessons/<lesson>/en.json` of every lesson. Keep every `id`, `correct`, `concept`, `program`, `sources` and `englishTerm`. Set `translation` to `ai-translated` or leave the file out until a person has written it.
+3. Translate `content/lessons/<lesson>/en.json` of every lesson. Keep every `id`, `correct`, `concept`, `program`, `sources` and `englishTerm`, and translate every variant of a text for the programming languages. Set `translation` to `ai-translated` or leave the file out until a person has written it.
 4. Set the status to `available` in `locales.ts` and adjust the test that lists the available languages.
 5. Add the language to the lists in `accessibility.spec.ts`, `budget.spec.ts` and `tests/support/app.ts`.
 6. Run `pnpm verify`. It says what is missing.
