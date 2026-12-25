@@ -25,6 +25,7 @@
 }
 
 .tree {
+  container: ticket-tree / inline-size;
   justify-self: start;
   inline-size: min(100%, 30rem);
 }
@@ -186,6 +187,42 @@
     border-color: var(--color-primary-hover);
     background: var(--color-primary-hover);
     color: var(--color-on-primary);
+  }
+}
+
+// A tree narrower than its longest name beside its price, as with text one and a half times the
+// usual size on a phone: the steps of the tree get smaller and the price goes below the name, so
+// that a name such as StudentTicket keeps its line as long as it can.
+@container ticket-tree (inline-size < 14rem) {
+  .subclasses {
+    padding-inline-start: 1rem;
+  }
+
+  .item {
+    .subclasses > &::before,
+    .subclasses > &::after {
+      inset-inline-start: -0.6rem;
+    }
+
+    .subclasses > &::after {
+      inline-size: 0.6rem;
+    }
+  }
+
+  .ticket {
+    grid-template-columns: minmax(0, 1fr);
+    padding-inline: var(--space-2);
+  }
+
+  .price {
+    grid-row: auto;
+    grid-column: 1;
+  }
+
+  // A name that still wraps continues on the left, where code is read from, also in Arabic. A short
+  // one stays at the start of the card.
+  .ticketName {
+    display: flex;
   }
 }
 
