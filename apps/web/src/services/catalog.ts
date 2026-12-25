@@ -29,7 +29,11 @@ export const catalog: Catalog = {
   ),
 };
 
-function outlineOf(lesson: string): LessonOutline {
+/**
+ * The outline of a lesson. Sessions take it from here and do not import their outline file, so that
+ * all outlines arrive in this one file instead of one small file each.
+ */
+export function outlineOf(lesson: string): LessonOutline {
   const outline = Object.values(outlines).find(({ id }) => id === lesson);
   if (!outline)
     throw new Error(`The curriculum names the lesson "${lesson}", but it has no outline`);

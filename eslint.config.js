@@ -8,10 +8,13 @@ import tseslint from 'typescript-eslint';
 /** The folders of the web app, lowest first. A folder may only import from the ones before it. */
 const LAYERS = ['domain', 'i18n', 'services', 'components', 'stores', 'hooks', 'features', 'app'];
 
-/** Keeps files independent of something. Of all blocks that match a file, only the last one counts. */
-const forbidImports = (files, group, message) => ({
+/**
+ * Keeps files independent of something: each pattern is a `{ group, message }`. Of all blocks that
+ * match a file, only the last one counts.
+ */
+const forbidImports = (files, ...patterns) => ({
   files,
-  rules: { 'no-restricted-imports': ['error', { patterns: [{ group, message }] }] },
+  rules: { 'no-restricted-imports': ['error', { patterns }] },
 });
 
 export default defineConfig(
@@ -59,26 +62,33 @@ export default defineConfig(
     },
   },
   ...LAYERS.slice(0, -1).map((layer, index) =>
-    forbidImports(
-      [`apps/web/src/${layer}/**/*.{ts,tsx}`],
-      [
+    forbidImports([`apps/web/src/${layer}/**/*.{ts,tsx}`], {
+      group: [
         ...LAYERS.slice(index + 1).map((higher) => `@/${higher}/**`),
         ...(layer === 'features' ? ['@/features/lessons/**', '**/lessons/*/**'] : []),
       ],
-      `"${layer}" must not depend on a higher layer or on one lesson. See LAYERS in eslint.config.js.`,
-    ),
+      message: `"${layer}" must not depend on a higher layer or on one lesson. See LAYERS in eslint.config.js.`,
+    }),
   ),
   forbidImports(
     ['apps/web/src/features/lessons/**/*.{ts,tsx}'],
-    ['@/app/**', '@/features/lessons/**', '../**'],
-    'A lesson must not depend on another lesson or on the app frame. Move what both need to a folder beside "lessons".',
+    {
+      group: ['@/app/**', '@/features/lessons/**', '../**'],
+      message:
+        'A lesson must not depend on another lesson or on the app frame. Move what both need to a folder beside "lessons".',
+    },
+    {
+      // An outline imported here would become a file of its own, which the start page loads too.
+      group: ['@content/lessons/*/outline.json'],
+      message:
+        'Take the outline from outlineOf in @/services/catalog.ts, so that all outlines arrive in one file.',
+    },
   ),
   // Teaching logic stays independent of the interface, so that it can be tested and reused.
-  forbidImports(
-    ['packages/**/*.ts'],
-    ['react', 'react-*', 'zustand', 'i18next*', '@/*'],
-    'Packages must not depend on the app or its framework.',
-  ),
+  forbidImports(['packages/**/*.ts'], {
+    group: ['react', 'react-*', 'zustand', 'i18next*', '@/*'],
+    message: 'Packages must not depend on the app or its framework.',
+  }),
   {
     files: ['packages/simulation-engine/src/**/*.ts'],
     rules: {

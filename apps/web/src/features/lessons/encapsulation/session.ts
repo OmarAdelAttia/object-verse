@@ -1,4 +1,3 @@
-import type { LessonOutline } from '@objectverse/educational-content';
 import {
   BANK_RULES,
   BankEngine,
@@ -8,11 +7,11 @@ import {
   type BankState,
   type BankStep,
 } from '@objectverse/simulation-engine';
-import outline from '@content/lessons/encapsulation/outline.json';
 import { createLessonSession, type LessonSimulation } from '@/stores/createLessonSession.ts';
+import { outlineOf } from '@/services/catalog.ts';
 
 export const bankSimulation: LessonSimulation<BankState, BankCommand, BankOutcome> = {
-  outline: outline as LessonOutline,
+  outline: outlineOf('encapsulation'),
   engine: new BankEngine(),
   isCommand: isBankCommand,
   tasksAchievedBy,

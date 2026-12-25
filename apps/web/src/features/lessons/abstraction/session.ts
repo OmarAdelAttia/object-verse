@@ -1,4 +1,3 @@
-import type { LessonOutline } from '@objectverse/educational-content';
 import {
   CoffeeEngine,
   isCoffeeCommand,
@@ -7,11 +6,11 @@ import {
   type CoffeeState,
   type CoffeeStep,
 } from '@objectverse/simulation-engine';
-import outline from '@content/lessons/abstraction/outline.json';
 import { createLessonSession, type LessonSimulation } from '@/stores/createLessonSession.ts';
+import { outlineOf } from '@/services/catalog.ts';
 
 export const coffeeSimulation: LessonSimulation<CoffeeState, CoffeeCommand, CoffeeOutcome> = {
-  outline: outline as LessonOutline,
+  outline: outlineOf('abstraction'),
   engine: new CoffeeEngine(),
   isCommand: isCoffeeCommand,
   tasksAchievedBy,

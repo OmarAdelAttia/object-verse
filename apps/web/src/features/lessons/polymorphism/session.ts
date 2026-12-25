@@ -1,4 +1,3 @@
-import type { LessonOutline } from '@objectverse/educational-content';
 import {
   PAYMENT_OBJECTS,
   PAYMENT_RULES,
@@ -10,15 +9,15 @@ import {
   type PaymentsState,
   type PaymentStep,
 } from '@objectverse/simulation-engine';
-import outline from '@content/lessons/polymorphism/outline.json';
 import {
   createLessonSession,
   type LessonSession,
   type LessonSimulation,
 } from '@/stores/createLessonSession.ts';
+import { outlineOf } from '@/services/catalog.ts';
 
 export const paymentSimulation: LessonSimulation<PaymentsState, PaymentCommand, PaymentOutcome> = {
-  outline: outline as LessonOutline,
+  outline: outlineOf('polymorphism'),
   engine: new PaymentEngine(),
   isCommand: isPaymentCommand,
   tasksAchievedBy,

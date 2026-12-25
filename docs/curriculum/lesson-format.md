@@ -106,7 +106,7 @@ The name of the folder is the id of the lesson, written like `encapsulation`, an
 3. **The content:** `outline.json`, `en.json` and the other languages in `content/lessons/<lesson>/`, the sources in `content/references/<lesson>.json`, and the id in the `lessons` of its module in `content/curriculum/modules.json`.
 4. **The words of the pictures:** `apps/web/src/locales/<locale>/<lesson>.json` for every available language. Add the file to `CustomTypeOptions` in [`i18n.ts`](../../apps/web/src/i18n/i18n.ts), so that keys are checked.
 5. **The page:** a folder `apps/web/src/features/lessons/<lesson>/` with
-   - `session.ts`: a `LessonSimulation` (engine, tasks, example run, prediction) and `createLessonSession(simulation)`,
+   - `session.ts`: a `LessonSimulation` (engine, tasks, example run, prediction) and `createLessonSession(simulation)`. Its outline comes from `outlineOf('<lesson>')` in the [catalog](../../apps/web/src/services/catalog.ts). The linter refuses an import of `outline.json` in a lesson, because the bundler would make it a file of its own, which the start page would load too,
    - `examples.ts` with `createCodeExamples`, and a hook that phrases the messages of the engine, like [`useBankNarration.ts`](../../apps/web/src/features/lessons/encapsulation/useBankNarration.ts),
    - the components that the shared page asks for: `Stage`, `Controls`, `ObjectState` and `TransferPicture`,
    - `<Name>Lesson.tsx`, whose default export passes them to `<Lesson>`, as the [car lesson](../../apps/web/src/features/lessons/classes-and-objects/ClassesAndObjectsLesson.tsx) does.

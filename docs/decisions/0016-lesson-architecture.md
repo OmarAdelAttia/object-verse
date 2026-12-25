@@ -17,7 +17,7 @@ What is the same in every lesson is written once. What differs is in the folder 
 | The addresses `/learn`, `/learn/<id>` and `/learn/<id>/<step>`, made for every folder | The texts, sources and programs in `content/…/<id>`, the words of its pictures in `locales/<language>/<id>.json` |
 
 - The name of the folder is the id of the lesson in every place, so nothing has to be registered.
-- Each lesson is a chunk of its own, with its simulation, its programs and its words.
+- Each lesson is a chunk of its own, with its simulation, its programs and its words. Its outline is not part of it: since December 25, 2026 (B-52) the session takes it from the catalog, which brings the outlines of all lessons in one file that the start page and every lesson need anyway. ESLint refuses an import of `outline.json` in a lesson.
 - ESLint forbids imports from one lesson into another, and from the shared parts into a lesson.
 
 ## Alternatives

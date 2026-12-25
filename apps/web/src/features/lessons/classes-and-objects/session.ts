@@ -1,4 +1,3 @@
-import type { LessonOutline } from '@objectverse/educational-content';
 import {
   CarFactoryEngine,
   isFactoryCommand,
@@ -8,18 +7,18 @@ import {
   type FactoryState,
   type FactoryStep,
 } from '@objectverse/simulation-engine';
-import outline from '@content/lessons/classes-and-objects/outline.json';
 import { TWO_CARS } from '@/features/cars/twoParkedCars.ts';
 import {
   createLessonSession,
   type LessonSession,
   type LessonSimulation,
 } from '@/stores/createLessonSession.ts';
+import { outlineOf } from '@/services/catalog.ts';
 
 const FIRST_CAR = 'car-1';
 
 export const carSimulation: LessonSimulation<FactoryState, FactoryCommand, FactoryOutcome> = {
-  outline: outline as LessonOutline,
+  outline: outlineOf('classes-and-objects'),
   engine: new CarFactoryEngine(),
   isCommand: isFactoryCommand,
   tasksAchievedBy,

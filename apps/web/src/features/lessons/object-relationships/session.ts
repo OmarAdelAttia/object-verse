@@ -1,4 +1,3 @@
-import type { LessonOutline } from '@objectverse/educational-content';
 import {
   AssemblyEngine,
   isAssemblyCommand,
@@ -7,12 +6,12 @@ import {
   type AssemblyState,
   type AssemblyStep,
 } from '@objectverse/simulation-engine';
-import outline from '@content/lessons/object-relationships/outline.json';
 import {
   createLessonSession,
   type LessonSession,
   type LessonSimulation,
 } from '@/stores/createLessonSession.ts';
+import { outlineOf } from '@/services/catalog.ts';
 
 const BUILD: AssemblyCommand = { type: 'build' };
 const FORM: AssemblyCommand = { type: 'form' };
@@ -20,7 +19,7 @@ const SAM_LEAVES: AssemblyCommand = { type: 'leave', player: 'sam' };
 
 export const assemblySimulation: LessonSimulation<AssemblyState, AssemblyCommand, AssemblyOutcome> =
   {
-    outline: outline as LessonOutline,
+    outline: outlineOf('object-relationships'),
     engine: new AssemblyEngine(),
     isCommand: isAssemblyCommand,
     tasksAchievedBy,

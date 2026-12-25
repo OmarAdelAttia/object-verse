@@ -1,4 +1,3 @@
-import type { LessonOutline } from '@objectverse/educational-content';
 import {
   VEHICLE_RULES,
   VehicleEngine,
@@ -8,13 +7,13 @@ import {
   type VehiclesState,
   type VehicleStep,
 } from '@objectverse/simulation-engine';
-import outline from '@content/lessons/inheritance/outline.json';
 import { createLessonSession, type LessonSimulation } from '@/stores/createLessonSession.ts';
+import { outlineOf } from '@/services/catalog.ts';
 
 const { topSpeed, step, motorcycleStep } = VEHICLE_RULES;
 
 export const vehicleSimulation: LessonSimulation<VehiclesState, VehicleCommand, VehicleOutcome> = {
-  outline: outline as LessonOutline,
+  outline: outlineOf('inheritance'),
   engine: new VehicleEngine(),
   isCommand: isVehicleCommand,
   tasksAchievedBy,
