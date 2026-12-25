@@ -44,8 +44,10 @@ export const typescriptAdapter: LanguageAdapter = {
         // The type of the object has no such method, so the compiler stops the program.
         return statement.isMissing ? `${line} // error TS2339: property does not exist` : line;
       }
-      case 'alias':
-        return `const ${name} = ${camelCase(statement.sameAs)};`;
+      case 'alias': {
+        const other = camelCase(statement.sameAs);
+        return statement.isAssignment ? `${name} = ${other};` : `const ${name} = ${other};`;
+      }
       case 'assign': {
         const line = `${name}.${camelCase(statement.field)} = ${literal(statement.value)};`;
         // A getter without a setter makes the property read-only, so the compiler stops the program.

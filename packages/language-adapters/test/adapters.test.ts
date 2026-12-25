@@ -150,6 +150,16 @@ describe('names that point to nothing, and objects handed over', () => {
     ).toEqual(['house = House()', 'house = new House();']);
   });
 
+  it('point a name that exists to the object of another name, without a second declaration', () => {
+    expect(
+      both({ kind: 'alias', name: 'backup', sameAs: 'work-phone', isAssignment: true }),
+    ).toEqual(['backup = work_phone', 'backup = workPhone;']);
+    expect(both({ kind: 'alias', name: 'backup', sameAs: 'work-phone' })).toEqual([
+      'backup = work_phone',
+      'const backup = workPhone;',
+    ]);
+  });
+
   it('hand objects to a method by name, before the values', () => {
     expect(
       both({ kind: 'call', name: 'team', method: 'remove', values: [], objects: ['sam'] }),

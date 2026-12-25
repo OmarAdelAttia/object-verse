@@ -30,8 +30,16 @@ export type Statement =
       readonly objects?: readonly string[];
       readonly isMissing?: true;
     }
-  /** Gives an object that exists already a second name. */
-  | { readonly kind: 'alias'; readonly name: string; readonly sameAs: string }
+  /**
+   * Gives an object that exists already a second name. With `isAssignment` the name exists already,
+   * as after `empty`, so the program only points it to the object that `sameAs` points to.
+   */
+  | {
+      readonly kind: 'alias';
+      readonly name: string;
+      readonly sameAs: string;
+      readonly isAssignment?: true;
+    }
   /**
    * Assigns a field of an object from outside. `isReadOnly` marks a field without a setter, which
    * each language refuses in its own way. An adapter says which way in a comment.
