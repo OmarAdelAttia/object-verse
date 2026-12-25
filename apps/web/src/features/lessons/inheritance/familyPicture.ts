@@ -115,35 +115,27 @@ export const objectOf = (owner: VehicleClass): VehicleObject | null =>
   VEHICLE_OBJECTS.find((object) => CLASS_OF[object] === owner) ?? null;
 
 /** The first line of a class, such as `class Truck(Vehicle):` or `class Truck extends Vehicle {`. */
-export function classHeader({ id }: LanguageAdapter, owner: VehicleClass): string {
-  const base = BASE_OF[owner];
-  if (id === 'python') return base ? `class ${owner}(${base}):` : `class ${owner}:`;
-  return base ? `class ${owner} extends ${base} {` : `class ${owner} {`;
-}
+export const classHeader = ({ syntax }: LanguageAdapter, owner: VehicleClass): string =>
+  syntax.classHeader(owner, BASE_OF[owner]);
 
 /**
  * The constructor of a class as its code starts it. A subclass shows the call that hands its
  * wheels to `Vehicle`, because that is all it does before it sets its own fields.
  */
-export function constructorCode({ id }: LanguageAdapter, owner: VehicleClass): string {
+export function constructorCode({ syntax }: LanguageAdapter, owner: VehicleClass): string {
   const object = objectOf(owner);
-  if (!object) return id === 'python' ? '__init__(self, wheels)' : 'constructor(wheels)';
-  const wheels = WHEELS[object];
-  return id === 'python' ? `super().__init__(${wheels})` : `super(${wheels})`;
+  return object ? syntax.superCall(String(WHEELS[object])) : syntax.constructorHeader('wheels');
 }
 
-/** A private field as the code writes it: `_cargo` in Python, `#cargo` in TypeScript. */
+/** A private field as the code writes it, such as `_cargo` or `#cargo`. */
 export const fieldCode = (adapter: LanguageAdapter, field: VehicleField): string =>
-  `${{ python: '_', typescript: '#' }[adapter.id]}${adapter.identifier(field)}`;
+  adapter.syntax.privateMember(adapter.identifier(field));
 
 export const methodCode = (adapter: LanguageAdapter, method: VehicleMethod): string =>
   `${adapter.identifier(method)}()`;
 
 /** A button as code writes it: `Truck()` or `new Truck()` to build, `truck.honk()` to call. */
 export function requestCode(adapter: LanguageAdapter, { type, target }: VehicleCommand): string {
-  if (type === 'build') {
-    const owner = CLASS_OF[target];
-    return adapter.id === 'python' ? `${owner}()` : `new ${owner}()`;
-  }
+  if (type === 'build') return adapter.syntax.construct(CLASS_OF[target], '');
   return `${adapter.identifier(target)}.${adapter.identifier(type)}()`;
 }

@@ -240,7 +240,7 @@ An adapter gives an existing thing the interface that we need.
       }
 ```
 
-A new language needs one new adapter and its example programs. The engines and the lessons do not change. Each adapter also says how its language refuses what the lesson shows: Python while the line runs, TypeScript before the program runs.
+The pictures also show pieces of code that are no whole statement, such as the first line of a class or a private field. The adapter spells those as well, in its `syntax`: `classHeader('Truck', 'Vehicle')` gives `class Truck(Vehicle):` in Python and `class Truck extends Vehicle {` in TypeScript. No picture asks which language it shows, so a new language needs one new adapter and its example programs, and the engines and the lessons do not change. Each adapter also says how its language refuses what the lesson shows: Python while the line runs, TypeScript before the program runs.
 
 **Difference from the textbook:** The classic pattern wraps an object. `LanguageAdapter` wraps a set of rules for writing. And because the learner chooses between the adapters while the app runs, it is also a Strategy. Patterns describe intentions, and one piece of code can have two.
 

@@ -1,4 +1,4 @@
-import type { LanguageAdapter } from '@objectverse/language-adapters';
+import { withoutStatementEnd, type LanguageAdapter } from '@objectverse/language-adapters';
 import {
   memoryStatement,
   type MemoryCommand,
@@ -85,15 +85,11 @@ export function changeOf({ state, outcome }: MemoryStep): MemoryChange {
   }
 }
 
-/** What a name points to when it points to no sample: `None` in Python, `null` in TypeScript. */
-export const nothingLiteral = ({ id }: LanguageAdapter): string =>
-  id === 'python' ? 'None' : 'null';
-
 /**
- * A request as its button shows it in _Developer_: the statement of the code panel without the
- * semicolon of TypeScript. The return of `measure` is no statement of the program, so it has none.
+ * A request as its button shows it in _Developer_: the statement of the code panel without the mark
+ * that ends it. The return of `measure` is no statement of the program, so it has none.
  */
 export function requestCode(adapter: LanguageAdapter, command: MemoryCommand): string | null {
   const statement = memoryStatement(command);
-  return statement ? adapter.write(statement).replace(/;$/, '') : null;
+  return statement ? withoutStatementEnd(adapter, adapter.write(statement)) : null;
 }

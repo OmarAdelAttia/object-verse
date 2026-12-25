@@ -6,7 +6,7 @@ import { atBeats } from '@/features/visualizer/beats.ts';
 import { useLanguageAdapter } from '@/hooks/useLanguageAdapter.ts';
 import { useLocale } from '@/i18n/useLocale.ts';
 import { usePreferences } from '@/stores/preferences.ts';
-import { changeOf, nothingLiteral } from './assemblyPicture.ts';
+import { changeOf } from './assemblyPicture.ts';
 import styles from './AssemblyStage.module.scss';
 import { useAssemblySession } from './session.ts';
 
@@ -110,7 +110,7 @@ function Name({ id, name, label, points }: NameProps) {
       {isDeveloper ? (
         <code dir="ltr">
           {name}
-          {points ? `: ${type}` : ` = ${nothingLiteral(adapter)}`}
+          {points ? `: ${type}` : ` = ${adapter.syntax.nothing}`}
         </code>
       ) : (
         label
@@ -148,7 +148,7 @@ function House({ rooms, isNew, kept }: HouseProps) {
               <span className={styles.roomName}>
                 {isDeveloper ? (
                   <code dir="ltr">
-                    {adapter.id === 'python' ? '' : 'new '}Room({adapter.literal(ROOM_NAMES[room])})
+                    {adapter.syntax.construct('Room', adapter.literal(ROOM_NAMES[room]))}
                   </code>
                 ) : (
                   t(`objects.${room}`)

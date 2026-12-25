@@ -1,3 +1,4 @@
+import { withoutStatementEnd } from '@objectverse/language-adapters';
 import {
   FARES,
   PRICE_RULE,
@@ -87,7 +88,9 @@ export function TicketLab({ part }: TransferPictureProps) {
                 onClick={() => setLast({ type: 'ask', kind })}
               >
                 {isDeveloper ? (
-                  <InlineCode code={adapter.write(priceStatement(kind)).replace(/;$/, '')} />
+                  <InlineCode
+                    code={withoutStatementEnd(adapter, adapter.write(priceStatement(kind)))}
+                  />
                 ) : (
                   t(`tickets.kind.${kind}`)
                 )}
@@ -98,7 +101,7 @@ export function TicketLab({ part }: TransferPictureProps) {
         {last && (
           <Statement adapter={adapter}>
             {last.type === 'fare'
-              ? `Ticket.fare = ${fare}${adapter.id === 'typescript' ? ';' : ''}`
+              ? `Ticket.fare = ${fare}${adapter.syntax.statementEnd}`
               : adapter.write(priceStatement(last.kind))}
           </Statement>
         )}

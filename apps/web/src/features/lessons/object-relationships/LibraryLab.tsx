@@ -1,4 +1,4 @@
-import type { LanguageAdapter } from '@objectverse/language-adapters';
+import { withoutStatementEnd, type LanguageAdapter } from '@objectverse/language-adapters';
 import { BookOpen, Library } from 'lucide-react';
 import { useId, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -9,7 +9,6 @@ import type { TransferPictureProps } from '@/features/learning/lessonContext.ts'
 import { useLanguageAdapter } from '@/hooks/useLanguageAdapter.ts';
 import { useLocale } from '@/i18n/useLocale.ts';
 import { usePreferences } from '@/stores/preferences.ts';
-import { nothingLiteral } from './assemblyPicture.ts';
 import styles from './LibraryLab.module.scss';
 import { useLibrary } from './library.ts';
 
@@ -20,7 +19,7 @@ const BOOKS = [
 
 /** The line of the program that removes a whole: the novel or the library. */
 const releaseCode = (adapter: LanguageAdapter, name: 'novel' | 'library'): string =>
-  `${name} = ${nothingLiteral(adapter)}${adapter.id === 'python' ? '' : ';'}`;
+  adapter.write({ kind: 'release', name });
 
 /** What each part removes, and the sentences that tell of it. */
 const WHOLES = {
@@ -85,7 +84,7 @@ export function LibraryLab({ part }: TransferPictureProps) {
             <Library size="1rem" aria-hidden="true" />
             {isDeveloper ? (
               <code dir="ltr">
-                {isClosed ? `library = ${nothingLiteral(adapter)}` : 'library: Library'}
+                {isClosed ? `library = ${adapter.syntax.nothing}` : 'library: Library'}
               </code>
             ) : (
               t('library.library')
@@ -103,7 +102,7 @@ export function LibraryLab({ part }: TransferPictureProps) {
       <div className={styles.caption}>
         <Button size="small" onClick={remove}>
           {isDeveloper ? (
-            <InlineCode code={releaseCode(adapter, whole).replace(/;$/, '')} />
+            <InlineCode code={withoutStatementEnd(adapter, releaseCode(adapter, whole))} />
           ) : (
             t(whole === 'novel' ? 'library.recycle' : 'library.close')
           )}

@@ -10,7 +10,6 @@ import { useLanguageAdapter } from '@/hooks/useLanguageAdapter.ts';
 import { numberFormat } from '@/i18n/numbers.ts';
 import { formatList, useLocale } from '@/i18n/useLocale.ts';
 import { usePreferences } from '@/stores/preferences.ts';
-import { nothingLiteral } from './memoryPicture.ts';
 
 /**
  * Phrases a recorded step of the laboratory in the language of the page, one sentence each. _Real
@@ -30,7 +29,7 @@ export function useMemoryNarration(): (step: MemoryStep) => readonly string[] {
       const name = (each: MemoryName) =>
         isDeveloper ? adapter.identifier(each) : t(`names.${each}`);
       const names = (list: readonly MemoryName[]) => formatList(locale, list.map(name));
-      const common = { nothing: nothingLiteral(adapter), language: adapter.id };
+      const common = { nothing: adapter.syntax.nothing, language: adapter.id };
 
       const phrase = (message: MemoryNarration): string => {
         switch (message.id) {

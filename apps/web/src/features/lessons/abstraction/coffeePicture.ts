@@ -63,13 +63,10 @@ export function screenOf({ command, outcome }: CoffeeStep, object: CoffeeObject)
   return { kind: command.type === 'fill' ? 'filled' : 'coffee' };
 }
 
-/**
- * A step as code names it: `grind()`, or for a private step `_pierce()` in Python and `#pierce()`
- * in TypeScript.
- */
+/** A step as code names it: `grind()`, or a private step as its language writes it, such as `#pierce()`. */
 export function stepCode(adapter: LanguageAdapter, step: MachineStep, isPrivate: boolean): string {
-  const prefix = isPrivate ? { python: '_', typescript: '#' }[adapter.id] : '';
-  return `${prefix}${adapter.identifier(step)}()`;
+  const name = adapter.identifier(step);
+  return `${isPrivate ? adapter.syntax.privateMember(name) : name}()`;
 }
 
 /** A button of the contract as code calls it, such as `beans.brew()`. */

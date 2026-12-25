@@ -1,4 +1,4 @@
-import type { LanguageAdapter } from '@objectverse/language-adapters';
+import { withoutStatementEnd, type LanguageAdapter } from '@objectverse/language-adapters';
 import {
   FIRST_ITEMS,
   MEDIA_CLASSES,
@@ -36,8 +36,8 @@ const ICONS: Readonly<Record<MediaKind, LucideIcon>> = {
 };
 
 /** The line that adds the radio station to the playlist of the program. */
-const addCode = ({ id }: LanguageAdapter): string =>
-  id === 'python' ? 'playlist.append(Radio())' : 'playlist.push(new Radio());';
+const addCode = ({ syntax }: LanguageAdapter): string =>
+  `${syntax.append('playlist', syntax.construct('Radio', ''))}${syntax.statementEnd}`;
 
 /**
  * A media player whose playlist holds media. The learner presses Play on an item and sees whose
@@ -112,7 +112,9 @@ export function PlayerLab({ part }: TransferPictureProps) {
               onClick={() => setLast({ type: 'play', item })}
             >
               {isDeveloper ? (
-                <InlineCode code={adapter.write(playStatement(item)).replace(/;$/, '')} />
+                <InlineCode
+                  code={withoutStatementEnd(adapter, adapter.write(playStatement(item)))}
+                />
               ) : (
                 t(`player.items.${item}`)
               )}
@@ -122,7 +124,7 @@ export function PlayerLab({ part }: TransferPictureProps) {
         {part === 'new-kind' && !hasRadio && (
           <Button size="small" variant="primary" onClick={add}>
             {isDeveloper ? (
-              <InlineCode code={addCode(adapter).replace(/;$/, '')} />
+              <InlineCode code={withoutStatementEnd(adapter, addCode(adapter))} />
             ) : (
               t('player.add')
             )}
@@ -161,7 +163,7 @@ function MediaCard({ kind, call, isPlayed, isNew }: MediaCardProps) {
 
   const rule = () => {
     if (isDeveloper) {
-      const code = !isBase && way && adapter.id === 'typescript' ? 'override play()' : 'play()';
+      const code = !isBase && way ? adapter.syntax.overriding('play()') : 'play()';
       return <code dir="ltr">{code}</code>;
     }
     return way ? t(`player.ways.${way}`) : t('player.inherits');

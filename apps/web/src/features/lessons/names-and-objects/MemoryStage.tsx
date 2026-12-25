@@ -8,7 +8,7 @@ import { useLanguageAdapter } from '@/hooks/useLanguageAdapter.ts';
 import { numberFormat } from '@/i18n/numbers.ts';
 import { useLocale } from '@/i18n/useLocale.ts';
 import { usePreferences } from '@/stores/preferences.ts';
-import { changeOf, nothingLiteral, type LabelName, type MemoryChange } from './memoryPicture.ts';
+import { changeOf, type LabelName, type MemoryChange } from './memoryPicture.ts';
 import styles from './MemoryStage.module.scss';
 import { useMemorySession } from './session.ts';
 
@@ -210,7 +210,7 @@ function Board({ kind, rows, change, isNew, isWaiting = false, isGone = false }:
               <ArrowRight className={styles.pointer} size="0.875rem" aria-hidden="true" />
               {sample === null ? (
                 isDeveloper ? (
-                  <code dir="ltr">{nothingLiteral(adapter)}</code>
+                  <code dir="ltr">{adapter.syntax.nothing}</code>
                 ) : (
                   t('stage.noJar')
                 )

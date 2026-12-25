@@ -35,8 +35,7 @@ export function AssemblyState() {
       : items.length
         ? formatList(locale, items)
         : t('state.none');
-  const room = (name: string) =>
-    `${adapter.id === 'python' ? '' : 'new '}Room(${adapter.literal(name)})`;
+  const room = (name: string) => adapter.syntax.construct('Room', adapter.literal(name));
 
   const objects: InspectedObject[] = [];
   // The number of an object is its place in the table, counted when it is added.
@@ -100,9 +99,12 @@ export function AssemblyState() {
       asCode={isDeveloper}
       fields={
         isDeveloper
-          ? [`_rooms`, `_players`, 'name'].map((field) =>
-              adapter.id === 'python' ? field : field.replace(/^_/, '#'),
-            )
+          ? [
+              ...['rooms', 'players'].map((field) =>
+                adapter.syntax.privateMember(adapter.identifier(field)),
+              ),
+              'name',
+            ]
           : [t('state.rooms'), t('state.players'), t('state.name')]
       }
       objects={objects}

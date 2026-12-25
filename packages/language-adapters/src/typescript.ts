@@ -1,5 +1,5 @@
 import type { Literal } from '@objectverse/simulation-engine';
-import type { LanguageAdapter } from './language-adapter.ts';
+import type { LanguageAdapter, LanguageSyntax } from './language-adapter.ts';
 import { tokenizeLine, type Grammar } from './tokenizer.ts';
 
 const grammar: Grammar = {
@@ -29,11 +29,28 @@ const args = (values: readonly Literal[], objects?: readonly string[], asList = 
   return [...given, list(values)].filter(Boolean).join(', ');
 };
 
+/** A `#` makes a member private, and JavaScript enforces it when the program runs. */
+const syntax: LanguageSyntax = {
+  statementEnd: ';',
+  nothing: 'null',
+  privateMember: (identifier) => `#${identifier}`,
+  construct: (type, args) => `new ${type}(${args})`,
+  declare: (name, value) => `const ${name} = ${value}`,
+  classHeader: (type, base) => (base ? `class ${type} extends ${base} {` : `class ${type} {`),
+  extendsClause: (_type, base) => `extends ${base}`,
+  constructorHeader: (parameters) => `constructor(${parameters})`,
+  superCall: (args) => `super(${args})`,
+  // With noImplicitOverride, which the examples use, the compiler requires the word.
+  overriding: (signature) => `override ${signature}`,
+  append: (list, item) => `${list}.push(${item})`,
+};
+
 export const typescriptAdapter: LanguageAdapter = {
   id: 'typescript',
   displayName: 'TypeScript',
   identifier: camelCase,
   literal,
+  syntax,
   write(statement) {
     const name = camelCase(statement.name);
     switch (statement.kind) {

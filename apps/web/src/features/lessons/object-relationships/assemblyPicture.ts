@@ -1,4 +1,4 @@
-import type { LanguageAdapter } from '@objectverse/language-adapters';
+import { withoutStatementEnd, type LanguageAdapter } from '@objectverse/language-adapters';
 import {
   assemblyStatement,
   type AssemblyCommand,
@@ -51,19 +51,15 @@ export function changeOf({ outcome }: AssemblyStep): AssemblyChange {
   }
 }
 
-/** What a name points to when it points to nothing: `None` in Python, `null` in TypeScript. */
-export const nothingLiteral = ({ id }: LanguageAdapter): string =>
-  id === 'python' ? 'None' : 'null';
-
 /**
  * A request as its button shows it in _Developer_: the statement of the code panel, without the
- * comment that says how a language refuses it, and without the semicolon of TypeScript.
+ * comment that says how a language refuses it, and without the mark that ends it.
  */
 export function requestCode(adapter: LanguageAdapter, command: AssemblyCommand): string {
   const statement = assemblyStatement(command);
   if (statement.kind === 'call' && statement.isMissing) {
     const { isMissing: _isMissing, ...offered } = statement;
-    return adapter.write(offered).replace(/;$/, '');
+    return withoutStatementEnd(adapter, adapter.write(offered));
   }
-  return adapter.write(statement).replace(/;$/, '');
+  return withoutStatementEnd(adapter, adapter.write(statement));
 }

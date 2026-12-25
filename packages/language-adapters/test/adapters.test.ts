@@ -13,6 +13,7 @@ import {
   getLanguageAdapter,
   isProgrammingLanguageId,
   parseAnnotatedSource,
+  withoutStatementEnd,
   type ProgrammingLanguageId,
 } from '../src/index.ts';
 
@@ -186,6 +187,69 @@ describe('calls of a method that the object does not offer', () => {
     expect(getLanguageAdapter('typescript').write(missing)).toBe(
       'capsules.grind(); // error TS2339: property does not exist',
     );
+  });
+});
+
+describe('pieces of code that the pictures show', () => {
+  const pieces = (language: ProgrammingLanguageId) => {
+    const { syntax } = getLanguageAdapter(language);
+    return [
+      syntax.nothing,
+      syntax.privateMember('cargo'),
+      syntax.construct('Room', '"Hall"'),
+      syntax.declare('own', 'shared'),
+      syntax.classHeader('Vehicle', null),
+      syntax.classHeader('Truck', 'Vehicle'),
+      syntax.extendsClause('Truck', 'Vehicle'),
+      syntax.constructorHeader('wheels'),
+      syntax.constructorHeader(''),
+      syntax.superCall('6'),
+      syntax.overriding('pay(amount)'),
+      syntax.append('playlist', 'radio'),
+    ];
+  };
+
+  it('are spelled as Python spells them', () => {
+    expect(pieces('python')).toEqual([
+      'None',
+      '_cargo',
+      'Room("Hall")',
+      'own = shared',
+      'class Vehicle:',
+      'class Truck(Vehicle):',
+      'Truck(Vehicle)',
+      '__init__(self, wheels)',
+      '__init__(self)',
+      'super().__init__(6)',
+      'pay(amount)',
+      'playlist.append(radio)',
+    ]);
+  });
+
+  it('are spelled as TypeScript spells them', () => {
+    expect(pieces('typescript')).toEqual([
+      'null',
+      '#cargo',
+      'new Room("Hall")',
+      'const own = shared',
+      'class Vehicle {',
+      'class Truck extends Vehicle {',
+      'extends Vehicle',
+      'constructor(wheels)',
+      'constructor()',
+      'super(6)',
+      'override pay(amount)',
+      'playlist.push(radio)',
+    ]);
+  });
+
+  it('end the statements that the adapter writes, which a button shows without the end', () => {
+    for (const adapter of PROGRAMMING_LANGUAGES) {
+      const line = adapter.write({ kind: 'release', name: 'novel' });
+      expect(line.endsWith(adapter.syntax.statementEnd)).toBe(true);
+      expect(withoutStatementEnd(adapter, line)).toBe(`novel = ${adapter.syntax.nothing}`);
+      expect(withoutStatementEnd(adapter, 'novel')).toBe('novel');
+    }
   });
 });
 

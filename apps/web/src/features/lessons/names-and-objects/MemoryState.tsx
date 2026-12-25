@@ -5,7 +5,7 @@ import { useLanguageAdapter } from '@/hooks/useLanguageAdapter.ts';
 import { numberFormat } from '@/i18n/numbers.ts';
 import { formatList, useLocale } from '@/i18n/useLocale.ts';
 import { usePreferences } from '@/stores/preferences.ts';
-import { changeOf, nothingLiteral, type LabelName } from './memoryPicture.ts';
+import { changeOf, type LabelName } from './memoryPicture.ts';
 import styles from './MemoryState.module.scss';
 import { useMemorySession } from './session.ts';
 
@@ -38,7 +38,7 @@ export function MemoryState() {
       ? t(isDeveloper ? 'state.programFrameCode' : 'state.programFrame')
       : t(isDeveloper ? 'state.measureFrameCode' : 'state.measureFrame');
   const target = (sample: number | null) => {
-    if (sample === null) return isDeveloper ? nothingLiteral(adapter) : t('stage.noJar');
+    if (sample === null) return isDeveloper ? adapter.syntax.nothing : t('stage.noJar');
     return isDeveloper
       ? tUi('workbench.identityValue', { serial: sample })
       : t('stage.jar', { number: number(sample) });

@@ -1,4 +1,4 @@
-import type { LanguageAdapter } from '@objectverse/language-adapters';
+import { withoutStatementEnd, type LanguageAdapter } from '@objectverse/language-adapters';
 import { FileText, Link } from 'lucide-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -22,13 +22,15 @@ function linesOf(
   adapter: LanguageAdapter,
   action: 'correct' | 'copy',
 ): readonly [string, ...string[]] {
-  const end = adapter.id === 'python' ? '' : ';';
+  const { syntax } = adapter;
+  const end = syntax.statementEnd;
   const text = (value: string) => adapter.literal(value);
   return action === 'correct'
     ? [`link.text = ${text(CORRECTED)}${end}`]
-    : adapter.id === 'python'
-      ? ['own = Document(shared.text)', `own.text = ${text(CHANGED)}`]
-      : ['const own = new Document(shared.text);', `own.text = ${text(CHANGED)};`];
+    : [
+        `${syntax.declare('own', syntax.construct('Document', 'shared.text'))}${end}`,
+        `own.text = ${text(CHANGED)}${end}`,
+      ];
 }
 
 /**
@@ -92,7 +94,7 @@ export function DocumentLab({ part }: TransferPictureProps) {
       <div className={styles.caption}>
         <Button size="small" onClick={run}>
           {isDeveloper ? (
-            <InlineCode code={linesOf(adapter, action)[0].replace(/;$/, '')} />
+            <InlineCode code={withoutStatementEnd(adapter, linesOf(adapter, action)[0])} />
           ) : (
             t(action === 'correct' ? 'documents.correct' : 'documents.makeCopy')
           )}

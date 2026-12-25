@@ -1,5 +1,5 @@
 import type { Literal } from '@objectverse/simulation-engine';
-import type { LanguageAdapter } from './language-adapter.ts';
+import type { LanguageAdapter, LanguageSyntax } from './language-adapter.ts';
 import { tokenizeLine, type Grammar } from './tokenizer.ts';
 
 const grammar: Grammar = {
@@ -32,11 +32,28 @@ const args = (values: readonly Literal[], objects?: readonly string[], asList = 
   return [...given, list(values)].filter(Boolean).join(', ');
 };
 
+/** A leading underscore asks other code to keep out, and Python does not enforce it. */
+const syntax: LanguageSyntax = {
+  statementEnd: '',
+  nothing: 'None',
+  privateMember: (identifier) => `_${identifier}`,
+  construct: (type, args) => `${type}(${args})`,
+  declare: (name, value) => `${name} = ${value}`,
+  classHeader: (type, base) => (base ? `class ${type}(${base}):` : `class ${type}:`),
+  extendsClause: (type, base) => `${type}(${base})`,
+  constructorHeader: (parameters) => `__init__(${['self', parameters].filter(Boolean).join(', ')})`,
+  superCall: (args) => `super().__init__(${args})`,
+  // Python has no word for it: a method of the same name replaces the one of the base class.
+  overriding: (signature) => signature,
+  append: (list, item) => `${list}.append(${item})`,
+};
+
 export const pythonAdapter: LanguageAdapter = {
   id: 'python',
   displayName: 'Python',
   identifier: snakeCase,
   literal,
+  syntax,
   write(statement) {
     const name = snakeCase(statement.name);
     switch (statement.kind) {
