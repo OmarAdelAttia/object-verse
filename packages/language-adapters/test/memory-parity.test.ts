@@ -1,0 +1,340 @@
+import { spawnSync } from 'node:child_process';
+import { resolve } from 'node:path';
+import { runInNewContext } from 'node:vm';
+import {
+  MEMORY_OPENING,
+  MemoryEngine,
+  NAMES,
+  READINGS,
+  Timeline,
+  memoryCode,
+  memoryStatement,
+  type MemoryCommand,
+  type MemoryName,
+  type MemoryStep,
+} from '@objectverse/simulation-engine';
+import ts from 'typescript';
+import { describe, expect, it } from 'vitest';
+import {
+  Sample,
+  measure,
+} from '../../../content/code-examples/names-and-objects/typescript/sample.ts';
+import { getLanguageAdapter } from '../src/index.ts';
+import { typeCheck } from './type-check.ts';
+
+/**
+ * The lesson Names and objects shows the same names and samples three times: in the engine of the
+ * memory visualizer, in Python and in TypeScript. These tests give all three the same requests and
+ * compare after every step which sample each name leads to and the readings of each sample.
+ *
+ * In Python they also compare the moment at which a sample goes: the runner holds only weak
+ * references, so a sample is gone in the step in which CPython freed it. And they compare which
+ * sample the name of `measure` leads to, read from the frame of the running function. TypeScript
+ * offers neither, so there the tests compare names and readings only.
+ */
+interface Observation {
+  readonly changed: boolean;
+  readonly names: Readonly<Record<MemoryName, number | null>>;
+  readonly measuring: number | null;
+  readonly samples: readonly { readonly id: number; readonly readings: readonly number[] }[];
+}
+
+const examples = resolve(import.meta.dirname, '../../../content/code-examples/names-and-objects');
+const engine = new MemoryEngine();
+const replay = (commands: readonly MemoryCommand[]) => Timeline.replay(engine, commands);
+
+const create = (name: MemoryName) => ({ type: 'create', name }) as const;
+const alias = (name: MemoryName, sameAs: MemoryName) => ({ type: 'alias', name, sameAs }) as const;
+const release = (name: MemoryName) => ({ type: 'release', name }) as const;
+const add = (name: MemoryName) => ({ type: 'add', name }) as const;
+const call = (name: MemoryName) => ({ type: 'call', name }) as const;
+const back = { type: 'return' } as const;
+
+/** The example run of the lesson, and every request that the page never offers. */
+const EXAMPLE: readonly MemoryCommand[] = [
+  create('today'),
+  alias('backup', 'today'),
+  add('today'),
+  add('backup'),
+  create('today'),
+  release('backup'),
+  call('today'),
+  back,
+];
+const scenarios: readonly (readonly MemoryCommand[])[] = [
+  EXAMPLE,
+  [
+    back,
+    add('today'),
+    call('backup'),
+    release('today'),
+    alias('today', 'backup'),
+    create('backup'),
+    alias('backup', 'backup'),
+    alias('today', 'backup'),
+    call('backup'),
+    create('today'),
+    add('today'),
+    alias('backup', 'today'),
+    back,
+    back,
+    create('backup'),
+    create('backup'),
+    alias('today', 'backup'),
+    release('backup'),
+    release('today'),
+  ],
+  ...pseudoRandomScenarios(40, 25),
+];
+
+const observe = ({ state, outcome }: MemoryStep): Observation => ({
+  changed: outcome?.status === 'accepted',
+  names: state.names,
+  measuring: state.measuring?.sample ?? null,
+  samples: state.samples,
+});
+const expected = scenarios.map((scenario) => replay(scenario).steps.slice(1).map(observe));
+
+describe('the class of the lesson Names and objects behaves like the simulation', () => {
+  it('in Python, with the same names, readings and the same step in which a sample goes', () => {
+    const result = spawnSync(
+      'python3',
+      [resolve(import.meta.dirname, 'memory_parity_runner.py'), resolve(examples, 'python')],
+      {
+        input: JSON.stringify({
+          readings: READINGS,
+          scenarios: scenarios.map((scenario) =>
+            scenario.map((command) => [
+              command.type,
+              'name' in command ? command.name : null,
+              'sameAs' in command ? command.sameAs : null,
+            ]),
+          ),
+        }),
+        encoding: 'utf8',
+        env: { ...process.env, PYTHONDONTWRITEBYTECODE: '1' },
+      },
+    );
+    expect(result.error, 'python3 is required to verify the Python examples').toBeUndefined();
+    expect(result.stderr).toBe('');
+    // Freeing at once is a property of CPython, which the runner relies on.
+    expect(JSON.parse(result.stdout)).toEqual({
+      implementation: 'cpython',
+      observations: expected,
+    });
+  });
+
+  it('in TypeScript, with the same names and readings after every step', () => {
+    const withoutFrames = expected.map((steps) =>
+      steps.map(({ measuring: _measuring, ...rest }) => rest),
+    );
+    expect(scenarios.map(runTypeScript)).toEqual(withoutFrames);
+  });
+
+  it('with scenarios that reach every outcome, also those that the page never offers', () => {
+    const events = new Set(
+      scenarios.flatMap((scenario) =>
+        replay(scenario)
+          .steps.slice(1)
+          .map(({ outcome }) =>
+            outcome?.status === 'refused'
+              ? `${outcome.type} ${outcome.reason}`
+              : `${outcome?.type ?? ''}${outcome && 'released' in outcome && outcome.released.length > 0 ? ' released' : ''}`,
+          ),
+      ),
+    );
+    expect([...events].sort()).toEqual([
+      'add',
+      'add measuring',
+      'add no-object',
+      'alias',
+      'alias measuring',
+      'alias released',
+      'call',
+      'call measuring',
+      'call no-object',
+      'create',
+      'create measuring',
+      'create released',
+      'release',
+      'release measuring',
+      'release released',
+      'return',
+      'return not-measuring',
+    ]);
+  });
+});
+
+/**
+ * The code panel writes a line for each step of the page. These tests run the lines of the example
+ * run in both languages with the class of the lesson.
+ */
+describe('the program that the code panel shows', () => {
+  const steps = replay(EXAMPLE).steps;
+  const statements = steps.flatMap((step) => memoryCode(step).statements);
+  const last = steps.at(-1)?.state;
+
+  it('runs in Python and ends with the readings of the engine', () => {
+    const python = getLanguageAdapter('python');
+    const source = [
+      'from sample import Sample, measure',
+      ...statements.map((statement) => python.write(statement)),
+      'print(today.readings, backup is None)',
+    ].join('\n');
+    const result = spawnSync('python3', ['-c', source], {
+      cwd: resolve(examples, 'python'),
+      encoding: 'utf8',
+      env: { ...process.env, PYTHONDONTWRITEBYTECODE: '1' },
+    });
+    expect(result.stderr).toBe('');
+    expect(result.stdout.trimEnd()).toBe('[7] True');
+    expect(last?.samples).toEqual([{ id: 2, readings: [7] }]);
+    expect(last?.names).toEqual({ today: 2, backup: null });
+  });
+
+  it('passes the TypeScript compiler and ends with the same readings', () => {
+    const typescript = getLanguageAdapter('typescript');
+    const lines = statements.map((statement) => typescript.write(statement));
+    const imports = 'import { Sample, measure } from "./sample.ts";';
+    expect(typeCheck([imports, ...lines].join('\n'), resolve(examples, 'typescript'))).toEqual([]);
+
+    const { outputText } = ts.transpileModule(
+      [...lines, 'console.log(today.readings, backup === null);'].join('\n'),
+      { compilerOptions: { target: ts.ScriptTarget.ES2023 } },
+    );
+    const printed: unknown[][] = [];
+    runInNewContext(outputText, {
+      Sample,
+      measure,
+      console: { log: (...values: unknown[]) => printed.push(values) },
+    });
+    expect(printed).toEqual([[[7], true]]);
+  });
+});
+
+/**
+ * In _Developer_, the caption of a request through a name that leads to no sample says what each
+ * language does with that line. These tests write the line as its button does, after the opening of
+ * the code panel, and ask Python and the compiler of TypeScript.
+ */
+describe('a request through a name that leads to no sample', () => {
+  const refused = [add('today'), call('backup')] as const;
+  const lineOf = (adapter: ReturnType<typeof getLanguageAdapter>, command: MemoryCommand) => {
+    const statement = memoryStatement(command);
+    if (!statement) throw new Error(`no statement for ${command.type}`);
+    return adapter.write(statement);
+  };
+
+  it.each(refused)('is refused by the engine: $type', (command) => {
+    expect(replay([command]).steps[1]?.outcome).toMatchObject({
+      status: 'refused',
+      reason: 'no-object',
+    });
+  });
+
+  it.each(refused)('stops Python with an AttributeError: $type', (command) => {
+    const python = getLanguageAdapter('python');
+    const source = [
+      'from sample import Sample, measure',
+      ...MEMORY_OPENING.map((statement) => python.write(statement)),
+      lineOf(python, command),
+    ].join('\n');
+    const result = spawnSync('python3', ['-c', source], {
+      cwd: resolve(examples, 'python'),
+      encoding: 'utf8',
+      env: { ...process.env, PYTHONDONTWRITEBYTECODE: '1' },
+    });
+    expect(result.status).toBe(1);
+    expect(result.stderr.trimEnd().split('\n').at(-1)).toBe(
+      "AttributeError: 'NoneType' object has no attribute 'add'",
+    );
+  });
+
+  // TS18047: the name is possibly `null`. TS2345: `null` is no `Sample` for the parameter.
+  it.each([
+    [refused[0], 18047],
+    [refused[1], 2345],
+  ] as const)('does not pass the TypeScript compiler: %o', (command, code) => {
+    const typescript = getLanguageAdapter('typescript');
+    const lines = [
+      'import { Sample, measure } from "./sample.ts";',
+      ...MEMORY_OPENING.map((statement) => typescript.write(statement)),
+      lineOf(typescript, command),
+    ];
+    expect(typeCheck(lines.join('\n'), resolve(examples, 'typescript'))).toEqual([
+      { line: lines.length - 1, code },
+    ]);
+  });
+});
+
+/**
+ * Runs a scenario with the TypeScript class, following the same rules as the Python runner. A
+ * sample counts as there while a name leads to it, because JavaScript does not say when it frees
+ * an object.
+ */
+function runTypeScript(scenario: readonly MemoryCommand[]): Omit<Observation, 'measuring'>[] {
+  const names: Record<MemoryName, Sample | null> = { today: null, backup: null };
+  const made: Sample[] = [];
+  let inside: Sample | null = null;
+  const numberOf = (sample: Sample | null) => (sample ? made.indexOf(sample) + 1 : null);
+  return scenario.map((command) => {
+    let changed = true;
+    if (command.type === 'return') {
+      changed = inside !== null;
+      inside = null;
+    } else if (inside) changed = false;
+    else if (command.type === 'create') {
+      const sample = new Sample();
+      names[command.name] = sample;
+      made.push(sample);
+    } else if (command.type === 'alias') names[command.name] = names[command.sameAs];
+    else if (command.type === 'release') names[command.name] = null;
+    else {
+      const sample = names[command.name];
+      if (!sample) changed = false;
+      else if (command.type === 'add') sample.add(READINGS[command.name]);
+      else {
+        measure(sample);
+        inside = sample;
+      }
+    }
+    const reached = new Set([...NAMES.map((name) => names[name]), inside]);
+    return {
+      changed,
+      names: { today: numberOf(names.today), backup: numberOf(names.backup) },
+      samples: made
+        .filter((sample) => reached.has(sample))
+        .map((sample) => ({ id: numberOf(sample) ?? 0, readings: [...sample.readings] })),
+    };
+  });
+}
+
+function pseudoRandomScenarios(count: number, length: number): MemoryCommand[][] {
+  let seed = 47;
+  const random = (limit: number): number => {
+    seed = (seed * 1103515245 + 12345) % 2147483648;
+    return Math.floor((seed / 2147483648) * limit);
+  };
+  const pick = <Item>(items: readonly [Item, ...Item[]]): Item =>
+    items[random(items.length)] ?? items[0];
+  const command = (): MemoryCommand => {
+    const name = pick(NAMES);
+    switch (
+      pick(['create', 'alias', 'release', 'add', 'add', 'call', 'return', 'return'] as const)
+    ) {
+      case 'create':
+        return create(name);
+      case 'alias':
+        return alias(name, pick(NAMES));
+      case 'release':
+        return release(name);
+      case 'add':
+        return add(name);
+      case 'call':
+        return call(name);
+      case 'return':
+        return back;
+    }
+  };
+  return Array.from({ length: count }, () => Array.from({ length }, command));
+}
