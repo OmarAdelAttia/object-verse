@@ -1,0 +1,69 @@
+{
+  "class": { "python": "python/payments.py", "typescript": "typescript/payments.ts" },
+  "programs": [
+    {
+      "id": "shop",
+      "python": {
+        "file": "python/shop.py",
+        "output": ["approved", "handed 20, change 2", "paid by phone", "pending", "arrived"]
+      },
+      "typescript": {
+        "file": "typescript/shop.ts",
+        "output": ["approved", "handed 20, change 2", "paid by phone", "pending", "arrived"]
+      }
+    },
+    {
+      "id": "ask-type-wrong",
+      "python": {
+        "file": "python/ask_type_wrong.py",
+        "output": ["approved 18", "pending 18", "TypeError: unknown way to pay"]
+      },
+      "typescript": {
+        "file": "typescript/ask-type-wrong.ts",
+        "output": ["approved 18", "pending 18", "TypeError: unknown way to pay"]
+      }
+    },
+    {
+      "id": "ask-type-right",
+      "python": {
+        "file": "python/ask_type_right.py",
+        "output": ["approved 18", "arrived 18", "paid 18"]
+      },
+      "typescript": {
+        "file": "typescript/ask-type-right.ts",
+        "output": ["approved 18", "arrived 18", "paid 18"]
+      }
+    },
+    {
+      "id": "quiz-declared",
+      "python": { "file": "python/quiz_declared.py", "output": ["arrived 18"] },
+      "typescript": { "file": "typescript/quiz-declared.ts", "output": ["arrived 18"] }
+    },
+    {
+      "id": "quiz-loop",
+      "python": { "file": "python/quiz_loop.py", "output": ["cash 5", "card 5", "card 5"] },
+      "typescript": { "file": "typescript/quiz-loop.ts", "output": ["cash 5", "card 5", "card 5"] }
+    },
+    {
+      "id": "player",
+      "python": {
+        "file": "python/player.py",
+        "output": [
+          "plays from the start",
+          "plays with subtitles",
+          "continues where you stopped",
+          "joins the live broadcast"
+        ]
+      },
+      "typescript": {
+        "file": "typescript/player.ts",
+        "output": [
+          "plays from the start",
+          "plays with subtitles",
+          "continues where you stopped",
+          "joins the live broadcast"
+        ]
+      }
+    }
+  ]
+}

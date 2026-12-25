@@ -4,17 +4,21 @@ import { resolve } from 'node:path';
 import arabicCoffee from '../../apps/web/src/locales/ar/abstraction.json' with { type: 'json' };
 import arabicBank from '../../apps/web/src/locales/ar/encapsulation.json' with { type: 'json' };
 import arabicVehicles from '../../apps/web/src/locales/ar/inheritance.json' with { type: 'json' };
+import arabicPayments from '../../apps/web/src/locales/ar/polymorphism.json' with { type: 'json' };
 import arabic from '../../apps/web/src/locales/ar/ui.json' with { type: 'json' };
 import englishCoffee from '../../apps/web/src/locales/en/abstraction.json' with { type: 'json' };
 import englishBank from '../../apps/web/src/locales/en/encapsulation.json' with { type: 'json' };
 import englishVehicles from '../../apps/web/src/locales/en/inheritance.json' with { type: 'json' };
+import englishPayments from '../../apps/web/src/locales/en/polymorphism.json' with { type: 'json' };
 import english from '../../apps/web/src/locales/en/ui.json' with { type: 'json' };
 import arabicCoffeeLesson from '../../content/lessons/abstraction/ar.json' with { type: 'json' };
 import arabicBankLesson from '../../content/lessons/encapsulation/ar.json' with { type: 'json' };
 import arabicVehicleLesson from '../../content/lessons/inheritance/ar.json' with { type: 'json' };
+import arabicPaymentLesson from '../../content/lessons/polymorphism/ar.json' with { type: 'json' };
 import englishCoffeeLesson from '../../content/lessons/abstraction/en.json' with { type: 'json' };
 import englishBankLesson from '../../content/lessons/encapsulation/en.json' with { type: 'json' };
 import englishVehicleLesson from '../../content/lessons/inheritance/en.json' with { type: 'json' };
+import englishPaymentLesson from '../../content/lessons/polymorphism/en.json' with { type: 'json' };
 
 export { expect };
 
@@ -22,6 +26,7 @@ export const LESSON = 'learn/classes-and-objects';
 export const BANK_LESSON = 'learn/encapsulation';
 export const COFFEE_LESSON = 'learn/abstraction';
 export const VEHICLE_LESSON = 'learn/inheritance';
+export const PAYMENT_LESSON = 'learn/polymorphism';
 
 const lessons = resolve(import.meta.dirname, '../../content/lessons');
 
@@ -72,6 +77,19 @@ const VEHICLE_TEXTS = {
   ar: { workbench: arabicVehicleLesson.workbench.title, blueprint: arabicVehicles.card.label },
 };
 
+/** The words of the checkout, with the bill in the button that pays. */
+const paymentTexts = (lesson: typeof englishPaymentLesson, words: typeof englishPayments) => ({
+  workbench: lesson.workbench.title,
+  till: words.checkout.label,
+  handOver: words.controls.handOver,
+  pay: words.controls.pay.replace('{bill}', '18'),
+});
+
+const PAYMENT_TEXTS = {
+  en: paymentTexts(englishPaymentLesson, englishPayments),
+  ar: paymentTexts(arabicPaymentLesson, arabicPayments),
+};
+
 /** The preferences a test starts with, as a returning visitor would have them. */
 interface SavedPreferences {
   readonly theme?: 'system' | 'light' | 'dark';
@@ -90,6 +108,7 @@ interface Fixtures {
   readonly bank: BankDriver;
   readonly coffee: CoffeeDriver;
   readonly vehicles: VehicleDriver;
+  readonly payments: PaymentDriver;
 }
 
 export const test = base.extend<Fixtures>({
@@ -123,6 +142,9 @@ export const test = base.extend<Fixtures>({
   },
   vehicles: async ({ page }, use) => {
     await use(new VehicleDriver(page));
+  },
+  payments: async ({ page }, use) => {
+    await use(new PaymentDriver(page));
   },
 });
 
@@ -283,6 +305,35 @@ export class VehicleDriver extends LessonDriver {
   async use(object: string, button: string, times = 1): Promise<void> {
     for (let time = 0; time < times; time++) {
       await this.controlsOf(object).getByRole('button', { name: button, exact: true }).click();
+    }
+  }
+}
+
+/** The checkout of the polymorphism lesson: one button pays with whatever the learner hands over. */
+export class PaymentDriver extends LessonDriver {
+  readonly #texts: ReturnType<typeof paymentTexts>;
+  /** The checkout above the ways to pay, with its receipt. */
+  readonly till: Locator;
+
+  constructor(page: Page, locale: keyof typeof PAYMENT_TEXTS = 'en') {
+    super(page, PAYMENT_LESSON, PAYMENT_TEXTS[locale].workbench);
+    this.#texts = PAYMENT_TEXTS[locale];
+    this.till = this.workshop.getByRole('group', { name: this.#texts.till, exact: true });
+  }
+
+  /** A way to pay below the checkout, named by its kind in Real life mode. */
+  wayTo(kind: string): Locator {
+    return this.workshop.getByRole('group', { name: kind, exact: true });
+  }
+
+  /** Hands a way to pay to the checkout and pays, as often as asked. */
+  async pay(kind: string, times = 1): Promise<void> {
+    await this.page
+      .getByRole('group', { name: this.#texts.handOver, exact: true })
+      .getByRole('radio', { name: kind, exact: true })
+      .check();
+    for (let time = 0; time < times; time++) {
+      await this.page.getByRole('button', { name: this.#texts.pay, exact: true }).click();
     }
   }
 }

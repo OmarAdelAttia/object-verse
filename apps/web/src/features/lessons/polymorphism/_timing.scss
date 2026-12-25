@@ -1,0 +1,5 @@
+/// A payment plays in five beats, which `BEATS` in `checkoutPicture.ts` names: the checkout asks,
+/// the object that was handed over is asked, its own `pay` runs, its money changes or it says no,
+/// and the receipt prints the answer. It ends after about a second and a half, so nothing needs a
+/// pause button.
+@forward '../../../styles/beats';

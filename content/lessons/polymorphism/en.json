@@ -1,0 +1,680 @@
+{
+  "schemaVersion": 2,
+  "id": "polymorphism",
+  "locale": "en",
+  "review": {
+    "content": "draft",
+    "translation": "original"
+  },
+  "title": "Polymorphism",
+  "question": "How can one line of code pay in four different ways?",
+  "summary": "Pay the same bill by card, cash, phone wallet and bank transfer through one call, follow the call to the code that runs, and add a fifth way to pay without changing the checkout.",
+  "minutes": 20,
+  "objectives": [
+    "Explain how one call can work with objects of different classes, each with behavior of its own.",
+    "Predict which method runs when a variable or a list declares a more general type than the object really has.",
+    "Add a new kind of object without changing the code that uses it.",
+    "Tell overriding from overloading, and replace a chain of type checks with one call."
+  ],
+  "prerequisites": [
+    "Real life view: none. The lessons Abstraction and Inheritance help.",
+    "Developer view: interfaces, subclasses and overriding, as in the lessons Abstraction and Inheritance."
+  ],
+  "steps": {
+    "checkout": {
+      "navLabel": "Four ways to pay",
+      "title": "One checkout, four ways to pay",
+      "realLife": [
+        "The checkout of this shop asks every customer for the same thing: **pay 18, please**. It does not say how. A card, cash, a phone wallet and a bank transfer all understand that request.",
+        "Hand over each of the four in turn and press **Pay 18**. Watch what each one does when it is asked to pay."
+      ],
+      "developer": [
+        "`checkout(payment, bill)` calls `payment.pay(bill)` and nothing else. `Card`, `Cash`, `Wallet` and `BankTransfer` each write a `pay` of their own, and all four fit the interface `PaymentMethod`, which names only `pay`.",
+        "Hand each object to the checkout, from `checkout(card, 18)` to `checkout(transfer, 18)`, and watch which `pay` runs."
+      ],
+      "tasks": [
+        {
+          "id": "pay-card",
+          "label": "Pay with the card"
+        },
+        {
+          "id": "pay-cash",
+          "label": "Pay with cash"
+        },
+        {
+          "id": "pay-wallet",
+          "label": "Pay with the phone wallet"
+        },
+        {
+          "id": "pay-transfer",
+          "label": "Pay by bank transfer"
+        }
+      ]
+    },
+    "refusal": {
+      "navLabel": "When it says no",
+      "title": "Each says no in its own way",
+      "realLife": [
+        "Money runs out. Keep paying with cash and with the phone wallet until each of them cannot pay the bill any more.",
+        "Both say no, but not in the same words: the cash is not enough, and the wallet asks you to top it up. The checkout asked the same question both times."
+      ],
+      "developer": [
+        "Each `pay` decides by itself what happens when the money does not cover the bill. `Cash` returns `not enough cash`, and `Wallet` returns `top up first`. The checkout passes on whatever comes back.",
+        "Pay with `cash` and with `wallet` until each one says no."
+      ],
+      "tasks": [
+        {
+          "id": "refuse-cash",
+          "label": "Pay with cash until it says no"
+        },
+        {
+          "id": "refuse-wallet",
+          "label": "Pay with the phone wallet until it says no"
+        }
+      ]
+    },
+    "predict": {
+      "navLabel": "Predict",
+      "title": "Make a prediction",
+      "realLife": [
+        "Banks also offer **instant transfers**. An instant transfer is a kind of bank transfer, with one difference: the money arrives at once instead of the next day.",
+        "The shop adds it as a fifth way to pay and changes nothing at the checkout. Decide before you try: what happens?"
+      ],
+      "developer": [
+        "`InstantTransfer` extends `BankTransfer` and overrides `pay`. The checkout stays exactly as it is.",
+        "Decide before you run `checkout(instant, 18)`: what does it return?"
+      ]
+    },
+    "experiment": {
+      "navLabel": "Experiment",
+      "title": "Two transfers side by side",
+      "realLife": [
+        "Now there are two kinds of bank transfer. Pay with the ordinary one as well and compare the receipts: an ordinary transfer is pending until the next day, and an instant one arrives at once.",
+        "Then keep paying with the instant transfer until its money runs out. How does it say no?"
+      ],
+      "developer": [
+        "`InstantTransfer` overrides `pay`, but it inherits the helper that sends the money, `_send` in Python and `send` in TypeScript. The rule about the money is written there, once, for both transfers.",
+        "Pay with `transfer` while `instant` exists, then pay with `instant` until it says no. It returns `refused`, because the rule of `BankTransfer` decides."
+      ],
+      "tasks": [
+        {
+          "id": "compare-transfer",
+          "label": "Pay with the ordinary bank transfer as well"
+        },
+        {
+          "id": "refuse-instant",
+          "label": "Pay with the instant transfer until it says no"
+        }
+      ]
+    },
+    "concepts": {
+      "navLabel": "Name the ideas",
+      "title": "Give the ideas their names",
+      "realLife": [
+        "You have already used every idea on this page. Here are the words programmers have for them."
+      ],
+      "developer": [
+        "Each term has a plain explanation, a formal definition and the place where it appears in this lesson."
+      ]
+    },
+    "code": {
+      "navLabel": "Read the code",
+      "title": "The same idea in code",
+      "realLife": [
+        "Here are the ways to pay, written for a computer. You do not have to memorize anything. Pay with one of them and see which lines light up."
+      ],
+      "developer": [
+        "The interface `PaymentMethod` comes first, then the checkout, which knows nothing but the interface. Each class writes its own `pay`. `InstantTransfer` names `BankTransfer` in its first line and writes only `pay`.",
+        "Watch the marked part when you pay: it is always the `pay` of the class of the object, never the one of a class above it."
+      ]
+    },
+    "replay": {
+      "navLabel": "Replay it",
+      "title": "Go back in time",
+      "realLife": [
+        "Everything you did was recorded. Press **Play** to watch it again, or move one step at a time.",
+        "Stop at the moment the instant transfer paid. Whose instructions ran, and whose did not?"
+      ],
+      "developer": [
+        "The timeline keeps the complete state after every call. Moving through it does not undo or repeat anything. It only chooses which recorded state to show.",
+        "Compare `checkout(transfer, 18)` with `checkout(instant, 18)`. Which part of the code is marked each time?"
+      ],
+      "tasks": [
+        {
+          "id": "step-back",
+          "label": "Go back at least one step"
+        },
+        {
+          "id": "step-forward",
+          "label": "Move forward again"
+        }
+      ]
+    },
+    "transfer": {
+      "navLabel": "Try a new example",
+      "title": "The same idea with a media player",
+      "realLife": [
+        "A media player has a playlist with a song, a film and a podcast. It presses **Play** on each item without asking what it is. A song plays from the start, a film plays with subtitles, and a podcast continues where you stopped.",
+        "Press **Play** on each item. Then add a radio station to the playlist."
+      ],
+      "developer": [
+        "`Media.play()` plays from the start. `Song` writes no `play` and inherits it, while `Film` and `Podcast` override it. The player calls `play()` on every item of a list of `Media`.",
+        "Call `play()` on each item, then add a `Radio`, which overrides `play` as well."
+      ]
+    },
+    "quiz": {
+      "navLabel": "Check yourself",
+      "title": "Check yourself",
+      "realLife": [
+        "Seven short questions. Afterwards you get an explanation for every answer, including the ones you did not choose. Repeat it as often as you like."
+      ],
+      "developer": [
+        "Seven short questions, two of them about running code. Afterwards you get an explanation for every answer, including the ones you did not choose."
+      ]
+    }
+  },
+  "workbench": {
+    "title": "Checkout",
+    "clear": "Start again with the four ways to pay",
+    "emptyProgram": "Nothing has been paid yet."
+  },
+  "prediction": {
+    "question": "The instant transfer is handed to the checkout, which has not changed. The checkout…",
+    "options": [
+      {
+        "id": "rule",
+        "label": "Needs a new rule for instant transfers first",
+        "feedback": "The checkout needs no new rule. It asks every object to pay and never asks what kind of object it got, so it also works with kinds that were added later."
+      },
+      {
+        "id": "arrived",
+        "label": "Works unchanged, and the money arrives at once",
+        "feedback": "You were right. The checkout called pay as always, and the object ran the pay of its own class, InstantTransfer. Its money arrived at once."
+      },
+      {
+        "id": "pending",
+        "label": "Works unchanged, but the money is pending like that of any bank transfer",
+        "feedback": "An instant transfer is a bank transfer, but it writes a pay of its own. The call runs the pay of InstantTransfer, so the money arrives at once, and the pay of BankTransfer does not run."
+      }
+    ],
+    "correct": "arrived",
+    "reveal": "Pay with the instant transfer"
+  },
+  "concepts": [
+    {
+      "id": "polymorphism",
+      "term": "Polymorphism",
+      "englishTerm": "Polymorphism",
+      "simple": "One request, many ways to carry it out: code asks different objects the same thing, and each one answers in the way of its own class.",
+      "formal": "The ability of code that is written for one type to work with objects of many types, each of which supplies its own behavior for the same operation. The word is Greek and means many-shaped. It is often called the third pillar of object-oriented programming, after encapsulation and inheritance.",
+      "here": "The checkout writes one line, `payment.pay(bill)`, and it works for a card, cash, a phone wallet and two kinds of bank transfer.",
+      "mixUp": "This lesson shows one kind of polymorphism: the same call, answered by different classes. Several methods with one name and different parameters in one class are another kind, called overloading. Lesson 6.3 shows it together with the other kinds.",
+      "sources": ["csharp-polymorphism", "python-duck-typing"]
+    },
+    {
+      "id": "subtype-polymorphism",
+      "term": "Subtype polymorphism",
+      "englishTerm": "Subtype polymorphism",
+      "simple": "Wherever an object of a class is expected, an object of a subclass fits as well, because it is a kind of that class.",
+      "formal": "Code that is written for a base type also accepts objects of its subtypes. At run time, objects of a derived class can be treated as objects of the base class, in places such as method parameters, collections and arrays.",
+      "here": "A variable or a list declared for BankTransfer also holds an InstantTransfer, and the checkout uses it like any other bank transfer.",
+      "mixUp": "Fitting the names is not enough. A subclass has to keep the promises of its base class: an instant transfer that took twice the bill would still pass the compiler, but it would cheat every customer. Lesson 9.3 is about that rule, the Liskov substitution principle.",
+      "sources": ["csharp-polymorphism", "typescript-overriding", "liskov-1987"]
+    },
+    {
+      "id": "interface-polymorphism",
+      "term": "Interface-based polymorphism",
+      "englishTerm": "Interface-based polymorphism",
+      "simple": "Classes that share no code can still stand in for one another, as long as they keep the same promise. Here the promise is: I can pay.",
+      "formal": "Objects of unrelated classes are used through an interface that names the operations they all provide. Each class implements the interface in its own way, and code that depends only on the interface works with all of them.",
+      "here": "Card, Cash, Wallet and BankTransfer extend no common class. They all fit PaymentMethod, which names only pay.",
+      "mixUp": "In Python and TypeScript, a class fits an interface by its methods, even without naming it. `implements PaymentMethod` only asks the TypeScript compiler to check the class, and a Python class need not name the protocol at all: the classes here do not. Java and C# accept an object as an interface type only if its class, or a class that it inherits from, declares that interface.",
+      "sources": [
+        "python-protocols",
+        "typescript-implements",
+        "typescript-compatibility",
+        "jls-superinterfaces",
+        "csharp-interface-inheritance",
+        "python-duck-typing"
+      ]
+    },
+    {
+      "id": "overriding",
+      "term": "Overriding",
+      "englishTerm": "Method overriding",
+      "simple": "A subclass writes its own version of a method that it inherits. Its objects then use their own version, also where the code only knows the base class.",
+      "formal": "A derived class overrides a method of its base class by defining a method of the same name. A call on an object of the derived class runs the overriding method, even when the calling code refers to the object through the base class.",
+      "here": "InstantTransfer overrides the pay of BankTransfer. The checkout calls pay, and the pay of InstantTransfer runs.",
+      "mixUp": "Overriding changes the method only for objects of the subclass. An ordinary bank transfer still runs the pay of BankTransfer. Languages differ in what they allow: in Python every method can be overridden, TypeScript asks for the word `override` under the rule noImplicitOverride, and C# overrides a method only if the base class marks it as virtual or abstract.",
+      "sources": [
+        "python-overriding",
+        "typescript-overriding",
+        "typescript-override-keyword",
+        "csharp-virtual-members"
+      ]
+    },
+    {
+      "id": "runtime-polymorphism",
+      "term": "Run-time polymorphism",
+      "englishTerm": "Runtime polymorphism",
+      "simple": "Which version of a method runs is decided only while the program runs, by the object that receives the call.",
+      "formal": "The method that a call runs is selected while the program runs, from the class of the object that receives the call, not from the type that the calling code declares. In Python every method is selected in this way, and JavaScript looks a method up along the prototype chain of the object.",
+      "here": "The checkout is written once. Which pay runs is decided again for every payment, by the object that the customer hands over.",
+      "mixUp": "The program does not run one version after another until one works. It looks for the method by its name, from the class of the object upward, and runs the first one that it finds, as in lesson 5.1. Lesson 6.2 shows how languages find it, and how a choice made by the compiler differs.",
+      "sources": ["csharp-polymorphism", "python-overriding", "mdn-prototype-chain"]
+    },
+    {
+      "id": "declared-and-runtime-type",
+      "term": "Declared type and run-time type",
+      "englishTerm": "Declared type and run-time type",
+      "simple": "What the code says an object is can be more general than what the object really is. A variable for bank transfers may hold an instant transfer.",
+      "formal": "The declared type of a variable or parameter is the type that the code names. The run-time type is the class of the object that it refers to while the program runs. When an object of a derived class is used as its base class, the two differ.",
+      "here": "In `transfer: BankTransfer = InstantTransfer()`, the declared type is BankTransfer and the run-time type is InstantTransfer. `transfer.pay(18)` runs the pay of InstantTransfer.",
+      "mixUp": "The declared type decides which methods the code may call, and TypeScript checks that before the program runs. It does not decide which version runs. Python does not check annotations while the program runs at all, but tools can check them beforehand.",
+      "sources": ["csharp-polymorphism", "typescript-overriding", "python-typing"]
+    },
+    {
+      "id": "type-checks",
+      "term": "Asking for the type",
+      "englishTerm": "Type checks",
+      "simple": "Code that asks every object what it is before it decides what to do has to change for every new kind of object.",
+      "formal": "`isinstance` in Python and `instanceof` in JavaScript and TypeScript test whether an object belongs to a class or to one of its subclasses. A chain of such tests chooses behavior by type in the calling code, instead of letting each class supply its own.",
+      "here": "A checkout that asks for the type treats an instant transfer like an ordinary bank transfer, because an instant transfer passes the test for BankTransfer. And it fails for the phone wallet, which it does not know.",
+      "mixUp": "`isinstance` and `instanceof` are not wrong in themselves, and they help where values of unknown kind come in. The Python documentation points out that duck typing avoids such tests: it simply calls the method.",
+      "sources": ["python-isinstance", "mdn-instanceof", "python-duck-typing"]
+    }
+  ],
+  "analogyLimits": {
+    "intro": "Paying at a checkout is a helpful picture, but it is not the whole truth.",
+    "points": [
+      "A cashier sees what you hand over and may treat it differently. The checkout in the code does not know which object it received, and it should not ask.",
+      "Real payments involve banks, fees, networks and laws. Here each way to pay only counts its own money. The bill of 18, the notes of 10 and the starting amounts are invented numbers.",
+      "Whether a bank offers instant transfers, and how long an ordinary transfer takes, depends on the bank and the country. In the code, the whole difference is one overridden method."
+    ]
+  },
+  "code": {
+    "parts": [
+      {
+        "id": "contract",
+        "label": "The interface",
+        "text": "`PaymentMethod` names the one thing that the checkout needs: a method `pay` that takes the amount and returns what happened. It contains no code that runs. Python calls it a protocol, TypeScript an interface."
+      },
+      {
+        "id": "checkout",
+        "label": "Checkout",
+        "text": "The whole checkout is one call. It accepts any `PaymentMethod` and never asks which class it got."
+      },
+      {
+        "id": "card",
+        "label": "Card",
+        "text": "A card pays from an account. Its money is private, as in lesson 3.1: other code can read it, but only the class changes it."
+      },
+      {
+        "id": "card-pay",
+        "label": "Card pays",
+        "text": "In this simplified version, the bank approves the payment if the money covers the amount, and the money goes down. Otherwise the bank declines it."
+      },
+      {
+        "id": "cash",
+        "label": "Cash",
+        "text": "Notes and coins in a purse, with the same private money."
+      },
+      {
+        "id": "cash-pay",
+        "label": "Cash pays",
+        "text": "Hands over notes of 10 for the amount, or everything in the purse if that is less, and takes the change back. `math.ceil` in Python and `Math.ceil` in TypeScript round up to the next note."
+      },
+      {
+        "id": "wallet",
+        "label": "Phone wallet",
+        "text": "Money on a phone. The checkout scans its code."
+      },
+      {
+        "id": "wallet-pay",
+        "label": "Wallet pays",
+        "text": "Pays by phone, or asks you to top it up when its money is too low."
+      },
+      {
+        "id": "transfer",
+        "label": "Bank transfer",
+        "text": "Sends money from an account. The helper `_send` in Python and `send` in TypeScript holds the rule about the money. In TypeScript it is `protected`: subclasses may call it, other code may not."
+      },
+      {
+        "id": "transfer-pay",
+        "label": "Transfer pays",
+        "text": "An ordinary transfer is pending: the shop receives the money the next day."
+      },
+      {
+        "id": "instant",
+        "label": "Instant transfer",
+        "text": "An instant transfer is a kind of bank transfer: `class InstantTransfer(BankTransfer)` in Python and `extends BankTransfer` in TypeScript. It inherits the money and the helper."
+      },
+      {
+        "id": "instant-pay",
+        "label": "Instant transfer pays",
+        "text": "Overrides `pay` of `BankTransfer`, with the word `override` in TypeScript. It sends the money with the inherited helper, and the money arrives at once."
+      }
+    ],
+    "example": {
+      "program": "shop",
+      "intro": "One call for five ways to pay. Each object runs the pay of its own class. The output below was produced by running this program."
+    },
+    "pitfall": {
+      "title": "A common mistake: asking for the type",
+      "intro": "This checkout asks every object what it is before it decides how to pay. It looks careful, but it has two faults.",
+      "wrong": {
+        "program": "ask-type-wrong",
+        "label": "Asks for the type"
+      },
+      "right": {
+        "program": "ask-type-right",
+        "label": "Asks the object to pay"
+      },
+      "explanation": "An instant transfer is a bank transfer, so it passes the test for `BankTransfer`, and the checkout sends it the old way: pending instead of arrived. The phone wallet passes no test at all, and the checkout raises a `TypeError`. Every new way to pay would need a new branch, in the right order. When each class writes `pay` itself, the checkout stays one line and works with kinds that are added later."
+    }
+  },
+  "whenToUse": {
+    "title": "When is polymorphism worth it?",
+    "gains": [
+      "The calling code is written once. A new kind of object joins without a change in it, as the instant transfer joined the checkout.",
+      "Each class keeps its own rules in one place. The rules of cash live in `Cash`, not in a branch of the checkout."
+    ],
+    "costs": [
+      "To know what a call does, you have to know which object receives it. Reading only the checkout does not tell you.",
+      "Every class has to keep the promise of the interface. A class that fits the names but does something else breaks the calling code without a warning."
+    ],
+    "use": [
+      "Several kinds of objects answer the same request in their own way, and more kinds will come.",
+      "Code would otherwise test the type of an object to decide what to do."
+    ],
+    "avoid": [
+      "Do not build an interface and classes for one kind of object that will stay alone. A plain function is simpler.",
+      "Do not force things under one interface that do not share a request. A refund is not a payment with a negative bill."
+    ]
+  },
+  "transfer": {
+    "parts": [
+      {
+        "id": "new-kind",
+        "title": "A new kind",
+        "intro": "Add the radio to the playlist.",
+        "question": "A radio station joins a live broadcast when it plays. What has to change in the player?",
+        "options": [
+          {
+            "id": "nothing",
+            "label": "Nothing, because the radio writes its own play",
+            "feedback": "Right. The player calls play on every item and never asks what it is. The radio brings its own play, so the player works with it at once."
+          },
+          {
+            "id": "rule",
+            "label": "A new rule: if the item is a radio, join the broadcast",
+            "feedback": "That rule would put the behavior of the radio into the player, and every new kind would need another one. The radio writes play itself instead."
+          },
+          {
+            "id": "media",
+            "label": "The play of Media has to learn about radio stations",
+            "feedback": "Media stays as it is. The radio overrides play, so the play of Media never runs for it."
+          },
+          {
+            "id": "all",
+            "label": "Every item needs a new method for the radio",
+            "feedback": "The song, the film and the podcast do not change. A new kind only adds a class of its own."
+          }
+        ],
+        "correct": "nothing"
+      },
+      {
+        "id": "own-play",
+        "title": "Whose play?",
+        "intro": "Press Play on each item and follow the call.",
+        "question": "The playlist is declared as a list of Media, and it holds a podcast. Which play runs when the player calls play on the podcast?",
+        "options": [
+          {
+            "id": "own",
+            "label": "The play of Podcast, which continues where you stopped",
+            "feedback": "Right. The list only says that its items are media. The call runs the play of the class of the object, which is Podcast."
+          },
+          {
+            "id": "media",
+            "label": "The play of Media, because the list holds Media",
+            "feedback": "The declared type of the list says what the player may ask. Which play answers is decided by the object, a podcast."
+          },
+          {
+            "id": "both",
+            "label": "The play of Media first, then the one of Podcast",
+            "feedback": "Only one of them runs. The play of Podcast replaces the one of Media and does not call it."
+          },
+          {
+            "id": "error",
+            "label": "None, because the list only knows Media",
+            "feedback": "A list of Media may hold any kind of media. Every kind can play, so the call works."
+          }
+        ],
+        "correct": "own"
+      }
+    ],
+    "rule": "The player is written once, for `Media`. Each item answers play in the way of its own class, so a new kind joins **without a change in the player**. The declared type of the list limits what the player may ask, **not which method answers**.",
+    "program": "player"
+  },
+  "quiz": [
+    {
+      "id": "name",
+      "concept": "polymorphism",
+      "question": "Which sentence describes the polymorphism of the checkout?",
+      "options": [
+        {
+          "id": "one-call",
+          "label": "One call works with objects of different classes, and each runs its own version",
+          "feedback": "Correct. The checkout calls pay, and a card, cash or a bank transfer each pay in their own way."
+        },
+        {
+          "id": "same-name",
+          "label": "One class writes several methods with the same name and different parameters",
+          "feedback": "That is overloading, another kind of polymorphism, which lesson 6.3 shows. The checkout uses one method, pay, which each class writes in its own way."
+        },
+        {
+          "id": "many-bases",
+          "label": "One class inherits from several base classes at once",
+          "feedback": "That is multiple inheritance, the topic of lesson 5.3."
+        },
+        {
+          "id": "converts",
+          "label": "The program turns every object into the same class before the call",
+          "feedback": "Nothing is converted. Each object keeps its class, and that is exactly why each one can answer in its own way."
+        }
+      ],
+      "correct": "one-call"
+    },
+    {
+      "id": "declared-type",
+      "concept": "declared-and-runtime-type",
+      "question": "What does this program print?",
+      "program": "quiz-declared",
+      "options": [
+        {
+          "id": "arrived",
+          "label": "`arrived 18`",
+          "feedback": "Correct. The variable is declared for BankTransfer, but it refers to an InstantTransfer, so the pay of InstantTransfer runs."
+        },
+        {
+          "id": "pending",
+          "label": "`pending 18`",
+          "feedback": "The declared type does not choose the method. The object is an InstantTransfer, and its own pay runs."
+        },
+        {
+          "id": "error",
+          "label": "An error, because the variable is declared for BankTransfer",
+          "feedback": "An instant transfer is a bank transfer, so the variable may refer to it. TypeScript accepts it, and Python does not check the annotation while it runs."
+        },
+        {
+          "id": "both",
+          "label": "`pending 18`, then `arrived 18`",
+          "feedback": "Only one pay runs. The one of InstantTransfer replaces the one of BankTransfer and does not call it."
+        }
+      ],
+      "correct": "arrived"
+    },
+    {
+      "id": "loop",
+      "concept": "runtime-polymorphism",
+      "question": "What does this program print?",
+      "program": "quiz-loop",
+      "options": [
+        {
+          "id": "own",
+          "label": "`cash 5`, `card 5`, `card 5`",
+          "feedback": "Correct. Each call is decided by its object. GiftCard writes no pay and inherits the one of Card."
+        },
+        {
+          "id": "first",
+          "label": "`cash 5`, three times",
+          "feedback": "The loop does not keep the method of the first object. Every call asks its own object again."
+        },
+        {
+          "id": "error",
+          "label": "An error, because `GiftCard` writes no pay",
+          "feedback": "GiftCard extends Card, so it inherits pay. The call finds it in Card."
+        },
+        {
+          "id": "gift",
+          "label": "`cash 5`, `gift 5`, `card 5`",
+          "feedback": "GiftCard writes no pay of its own, so it says what Card says."
+        }
+      ],
+      "correct": "own"
+    },
+    {
+      "id": "overloading",
+      "concept": "overriding",
+      "question": "Which of these is overriding?",
+      "options": [
+        {
+          "id": "instant",
+          "label": "InstantTransfer writes a pay with the same parameter as the pay of BankTransfer, which it extends",
+          "feedback": "Correct. A subclass writes its own version of an inherited method, and its objects run that version."
+        },
+        {
+          "id": "two-pays",
+          "label": "One class writes pay with one parameter and pay with two",
+          "feedback": "Two methods with the same name and different parameters in one class are overloading, not overriding. Overriding needs a subclass."
+        },
+        {
+          "id": "rename",
+          "label": "Cash renames its method from pay to hand_over",
+          "feedback": "A method with another name is a new method. It overrides nothing, and the checkout could not call it any more."
+        },
+        {
+          "id": "call",
+          "label": "The checkout calls the pay of Cash",
+          "feedback": "Calling a method overrides nothing. Overriding is something that a subclass writes."
+        }
+      ],
+      "correct": "instant"
+    },
+    {
+      "id": "ask-type",
+      "concept": "type-checks",
+      "question": "A checkout tests whether the payment is a `BankTransfer`, with `isinstance` or `instanceof`, and then sends the money the old way. What happens with an instant transfer?",
+      "options": [
+        {
+          "id": "pending",
+          "label": "It is treated like an ordinary transfer, because it is a BankTransfer",
+          "feedback": "Correct. The test is true for subclasses too, so the instant transfer takes the branch of ordinary transfers, and its own way never runs."
+        },
+        {
+          "id": "arrived",
+          "label": "It arrives at once, because the object is an InstantTransfer",
+          "feedback": "It would if the checkout called its pay. But the branch of the checkout decides here, and that branch knows only the old way."
+        },
+        {
+          "id": "error",
+          "label": "The checkout raises an error, because InstantTransfer is another class",
+          "feedback": "The test is true for an InstantTransfer, because it is a subclass of BankTransfer. The checkout does not notice anything."
+        },
+        {
+          "id": "skipped",
+          "label": "The test is false, so the checkout skips the branch",
+          "feedback": "`isinstance` and `instanceof` are true for objects of subclasses as well."
+        }
+      ],
+      "correct": "pending"
+    },
+    {
+      "id": "new-kind",
+      "concept": "interface-polymorphism",
+      "question": "The shop wants to accept gift vouchers. A new class `Voucher` writes `pay(amount)`. What has to change in `checkout`?",
+      "options": [
+        {
+          "id": "nothing",
+          "label": "Nothing",
+          "feedback": "Correct. The checkout only needs an object that can pay. A voucher brings its own pay."
+        },
+        {
+          "id": "branch",
+          "label": "A new branch for vouchers",
+          "feedback": "A branch would be needed only if the checkout asked for the type. It does not ask, so it stays as it is."
+        },
+        {
+          "id": "extend",
+          "label": "Voucher has to extend Card first, so that the checkout accepts it",
+          "feedback": "It does not have to extend anything. In Python and TypeScript, a pay that fits PaymentMethod is enough."
+        },
+        {
+          "id": "rewrite",
+          "label": "Every way to pay has to learn about vouchers",
+          "feedback": "The other classes stay as they are. A new kind only adds a class of its own."
+        }
+      ],
+      "correct": "nothing"
+    },
+    {
+      "id": "when",
+      "concept": "runtime-polymorphism",
+      "question": "When is it decided which pay runs for `checkout(payment, 18)`?",
+      "options": [
+        {
+          "id": "run",
+          "label": "While the program runs, by the class of the object that is handed over",
+          "feedback": "Correct. The same line runs a different pay for each object."
+        },
+        {
+          "id": "write",
+          "label": "When the checkout is written, once for all objects",
+          "feedback": "The checkout is written once, but it names no class whose pay would run. The object decides at the moment of the call."
+        },
+        {
+          "id": "declared",
+          "label": "By the declared type of the parameter, PaymentMethod",
+          "feedback": "PaymentMethod contains no pay that could run. The declared type only says what the checkout may ask."
+        },
+        {
+          "id": "try",
+          "label": "The program tries each pay in turn until one works",
+          "feedback": "Nothing is tried out. The call looks for pay from the class of the object upward and runs the first one that it finds."
+        }
+      ],
+      "correct": "run"
+    }
+  ],
+  "praise": "Every answer is correct. You can predict which method runs, and you know why the checkout never has to ask.",
+  "interview": [
+    {
+      "question": "What is polymorphism?",
+      "answer": "Polymorphism means that one piece of code works with objects of different types, and each object supplies its own behavior. A checkout calls pay on whatever payment it gets, and a card, cash or a bank transfer each pay in their own way. It lets me add a new kind of object without changing the code that uses it."
+    },
+    {
+      "question": "What is the difference between overriding and overloading?",
+      "answer": "Overriding happens between classes: a subclass writes its own version of an inherited method, and calls on its objects run that version, chosen while the program runs. Overloading happens in one class: several methods share a name but take different parameters, and in languages such as Java and C# the compiler picks one from the arguments of the call."
+    },
+    {
+      "question": "Why should code avoid long chains of isinstance or instanceof checks?",
+      "answer": "Such a chain puts the behavior of every class into the calling code. Each new class needs another branch, and the order matters, because an object of a subclass passes the test of its base class. A forgotten branch only shows up while the program runs. If each class writes the method itself, the calling code makes one call and does not change when a new class arrives."
+    }
+  ],
+  "recap": [
+    "The checkout makes one call, pay, and every way to pay answers it in the way of its own class.",
+    "A subclass can stand in for its base class. The method that runs belongs to the class of the object, not to the type that the code declares.",
+    "Classes that share no code can stand in for one another too, if they keep the same interface.",
+    "Asking an object for its type before deciding what to do breaks with every new kind. Let the object decide."
+  ]
+}

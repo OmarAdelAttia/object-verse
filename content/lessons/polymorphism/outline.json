@@ -1,0 +1,22 @@
+{
+  "id": "polymorphism",
+  "steps": [
+    {
+      "id": "checkout",
+      "kind": "workbench",
+      "tasks": ["pay-card", "pay-cash", "pay-wallet", "pay-transfer"]
+    },
+    { "id": "refusal", "kind": "workbench", "tasks": ["refuse-cash", "refuse-wallet"] },
+    { "id": "predict", "kind": "predict" },
+    {
+      "id": "experiment",
+      "kind": "workbench",
+      "tasks": ["compare-transfer", "refuse-instant"]
+    },
+    { "id": "concepts", "kind": "concepts" },
+    { "id": "code", "kind": "code" },
+    { "id": "replay", "kind": "replay", "tasks": ["step-back", "step-forward"] },
+    { "id": "transfer", "kind": "transfer", "questions": ["new-kind", "own-play"] },
+    { "id": "quiz", "kind": "quiz" }
+  ]
+}

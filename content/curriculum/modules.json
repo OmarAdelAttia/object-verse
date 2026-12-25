@@ -39,7 +39,7 @@
     "phase": 2,
     "level": "intermediate",
     "requires": ["abstraction", "inheritance"],
-    "lessons": []
+    "lessons": ["polymorphism"]
   },
   {
     "id": "object-relationships",

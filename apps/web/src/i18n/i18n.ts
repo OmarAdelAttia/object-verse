@@ -5,6 +5,7 @@ import type abstraction from '@/locales/en/abstraction.json';
 import type classesAndObjects from '@/locales/en/classes-and-objects.json';
 import type encapsulation from '@/locales/en/encapsulation.json';
 import type inheritance from '@/locales/en/inheritance.json';
+import type polymorphism from '@/locales/en/polymorphism.json';
 import type ui from '@/locales/en/ui.json';
 import { DEFAULT_LOCALE, type AvailableLocale } from './locales.ts';
 
@@ -17,6 +18,7 @@ declare module 'i18next' {
       encapsulation: typeof encapsulation;
       abstraction: typeof abstraction;
       inheritance: typeof inheritance;
+      polymorphism: typeof polymorphism;
     };
   }
 }

@@ -33,7 +33,10 @@
   },
   "polymorphism": {
     "title": "Polymorphism",
-    "summary": "Pay by card, cash or wallet through one and the same call."
+    "summary": "Pay by card, cash or wallet through one and the same call.",
+    "lessons": {
+      "polymorphism": "Polymorphism"
+    }
   },
   "object-relationships": {
     "title": "Object relationships",

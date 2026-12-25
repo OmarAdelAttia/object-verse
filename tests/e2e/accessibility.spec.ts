@@ -6,6 +6,7 @@ import {
   LESSON_CHUNK,
   openPage,
   PAGE_GROUPS,
+  PaymentDriver,
   test,
   VehicleDriver,
   withPreferences,
@@ -260,6 +261,47 @@ test.describe('axe finds no problem', () => {
       expect.soft(await violations(page), 'quiz result').toEqual([]);
     });
 
+    test(`in states of the checkout that only appear after an action, ${theme}`, async ({
+      page,
+      payments,
+    }) => {
+      await withPreferences(page, { theme, motion: 'off' });
+      await payments.open('experiment');
+      await payments.pay('Card', 3);
+      await expect(payments.till).toContainText('Declined by the bank');
+      expect.soft(await violations(page), 'a refusal').toEqual([]);
+      await payments.press('Add the instant transfer');
+      await expect(payments.wayTo('Instant transfer')).toContainText('New');
+      expect.soft(await violations(page), 'a new way to pay').toEqual([]);
+      await payments.pay('Instant transfer');
+      await expect(payments.wayTo('Instant transfer')).toContainText('Did not run');
+      expect.soft(await violations(page), 'an override').toEqual([]);
+      await payments.choose('Developer');
+      expect.soft(await violations(page), 'developer mode, code').toEqual([]);
+      await page.getByRole('tab', { name: 'State' }).click();
+      expect.soft(await violations(page), 'developer mode, state').toEqual([]);
+      await payments.choose('Real life');
+
+      await payments.open('predict');
+      await payments.choose(
+        'Works unchanged, but the money is pending like that of any bank transfer',
+      );
+      await payments.press('Pay with the instant transfer');
+      await expect(page.getByRole('region', { name: 'What happened' })).toBeVisible();
+      expect.soft(await violations(page), 'prediction').toEqual([]);
+
+      await payments.open('transfer');
+      await payments.press('Add a radio station');
+      await page.getByRole('button', { name: 'Podcast', exact: true }).last().click();
+      await expect(page.getByText('Did not run').first()).toBeVisible();
+      expect.soft(await violations(page), 'media player').toEqual([]);
+
+      await payments.open('quiz');
+      await page.getByRole('group', { name: 'Question 1 of 7' }).getByRole('radio').first().check();
+      await payments.press('Check my answers', 'Check now');
+      expect.soft(await violations(page), 'quiz result').toEqual([]);
+    });
+
     test(`in the state of three vehicles on a phone, with a table each, ${theme}`, async ({
       page,
       vehicles,
@@ -384,6 +426,43 @@ test.describe('the page adapts', () => {
         const vehicles = new VehicleDriver(page, locale);
         await vehicles.open('experiment', locale);
         for (const name of names) await vehicles.use(name, build);
+        const area = page.getByRole('region', { name: state, exact: true });
+        for (const name of names) {
+          await expect(area.getByRole('table', { name, exact: true })).toBeVisible();
+        }
+        expect(await hiddenWidthOf(area)).toBeLessThanOrEqual(1);
+        expect.soft(await cutOffContent(page)).toEqual([]);
+      });
+    }
+  }
+
+  const FIVE_WAYS = {
+    en: {
+      names: ['The card', 'Cash', 'The phone wallet', 'The bank transfer', 'The instant transfer'],
+      add: 'Add the instant transfer',
+      state: 'The ways to pay at this step',
+    },
+    ar: {
+      names: ['البطاقة', 'النقود', 'محفظة الهاتف', 'التحويل البنكي', 'التحويل الفوري'],
+      add: 'أضف التحويل الفوري',
+      state: 'وسائل الدفع في هذه الخطوة',
+    },
+  } as const;
+
+  for (const locale of ['en', 'ar'] as const) {
+    const { names, add, state } = FIVE_WAYS[locale];
+    for (const { width, textSize, label } of [
+      { width: 320, textSize: 'normal', label: '320 pixels' },
+      { width: 390, textSize: 'extra-large', label: 'extra large text on a phone' },
+    ] as const) {
+      test(`to ${label} with five ways to pay, without scrolling their state, ${locale}`, async ({
+        page,
+      }) => {
+        await page.setViewportSize({ width, height: 640 });
+        await withPreferences(page, { motion: 'off', textSize });
+        const payments = new PaymentDriver(page, locale);
+        await payments.open('experiment', locale);
+        await payments.press(add);
         const area = page.getByRole('region', { name: state, exact: true });
         for (const name of names) {
           await expect(area.getByRole('table', { name, exact: true })).toBeVisible();

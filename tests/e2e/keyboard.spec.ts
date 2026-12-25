@@ -238,6 +238,51 @@ test('the vehicle family and the tickets can be used with the keyboard alone', a
   ).toBeVisible();
 });
 
+test('the checkout and the media player can be used with the keyboard alone', async ({
+  page,
+  payments,
+  browserName,
+}) => {
+  const tab = keyFor(browserName);
+  await withPreferences(page, { motion: 'off' });
+  await payments.open('experiment');
+
+  // The ways to pay are one group of radio buttons: Tab reaches the chosen one, arrows choose.
+  const card = page.getByRole('radio', { name: 'Card', exact: true });
+  await tabTo(page, card, tab);
+  await page.keyboard.press('ArrowDown');
+  await expect(page.getByRole('radio', { name: 'Cash', exact: true })).toBeChecked();
+  const pay = page.getByRole('button', { name: 'Pay 18', exact: true });
+  await tabTo(page, pay, tab);
+  expect(await hasVisibleFocus(pay), 'focus on "Pay 18"').toBe(true);
+  await page.keyboard.press('Enter');
+  await expect(payments.caption).toContainText('Cash handed over 20 and got 2 back.');
+  await expect(pay).toBeFocused();
+
+  const add = page.getByRole('button', { name: 'Add the instant transfer', exact: true });
+  await tabTo(page, add, tab);
+  await page.keyboard.press('Enter');
+  await expect(payments.caption).toContainText('The shop added the instant transfer');
+  // The button is gone, and the focus waits on paying with what was added.
+  await expect(pay).toBeFocused();
+  expect(await hasVisibleFocus(pay), 'focus on "Pay 18" after adding').toBe(true);
+  await page.keyboard.press('Space');
+  await expect(payments.caption).toContainText('The transfer of 18 arrived at once.');
+
+  await payments.open('transfer');
+  const addRadio = page.getByRole('button', { name: 'Add a radio station', exact: true });
+  await tabTo(page, addRadio, tab);
+  await page.keyboard.press('Enter');
+  const [radio] = await page.getByRole('button', { name: 'Radio station', exact: true }).all();
+  await expect(radio!).toBeFocused();
+  expect(await hasVisibleFocus(radio!), 'focus on "Radio station"').toBe(true);
+  await page.keyboard.press('Space');
+  await expect(radio!).toHaveAttribute('aria-pressed', 'true');
+  await expect(
+    page.getByRole('status').filter({ hasText: 'The radio station ran its own play' }),
+  ).toBeVisible();
+});
+
 test('the display settings keep the focus inside and return it afterwards', async ({
   page,
   browserName,

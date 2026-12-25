@@ -94,6 +94,11 @@ const LESSONS = [
     link: 'main a[href="/{locale}/learn/inheritance"]',
     firstStep: 'family',
   },
+  {
+    name: 'Polymorphism',
+    link: 'main a[href="/{locale}/learn/polymorphism"]',
+    firstStep: 'checkout',
+  },
 ];
 
 for (const locale of ['en', 'ar']) {

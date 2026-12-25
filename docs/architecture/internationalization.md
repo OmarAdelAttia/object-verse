@@ -61,6 +61,7 @@ resources: {
   encapsulation: typeof encapsulation;
   abstraction: typeof abstraction;
   inheritance: typeof inheritance;
+  polymorphism: typeof polymorphism;
 };
 ```
 

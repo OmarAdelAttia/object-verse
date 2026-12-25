@@ -1,0 +1,124 @@
+{
+  "objects": {
+    "card": "The card",
+    "cash": "Cash",
+    "wallet": "The phone wallet",
+    "transfer": "The bank transfer",
+    "instant": "The instant transfer"
+  },
+  "kinds": {
+    "card": "Card",
+    "cash": "Cash",
+    "wallet": "Phone wallet",
+    "transfer": "Bank transfer",
+    "instant": "Instant transfer"
+  },
+  "checkout": {
+    "label": "The checkout",
+    "codeLabel": "The function checkout",
+    "bill": "Bill",
+    "asks": "Pay {bill}, please.",
+    "nobody": "Nobody has paid yet.",
+    "added": "A new way to pay was added. The checkout did not change.",
+    "receipt": "Receipt",
+    "returned": "Returned"
+  },
+  "tile": {
+    "classLabel": "Class {name}",
+    "kicker": "Way to pay",
+    "kindOf": "a kind of bank transfer",
+    "money": "Money",
+    "pays": "Pays",
+    "inherited": "From the bank transfer",
+    "rule": {
+      "Card": "Asks the bank to agree",
+      "Cash": "Hands over notes of 10 and takes the change",
+      "Wallet": "Shows a code to scan",
+      "BankTransfer": "Sends the money, which arrives tomorrow",
+      "InstantTransfer": "Sends the money, which arrives at once"
+    },
+    "tag": "Instead of the bank transfer",
+    "codeTag": "overrides",
+    "mark": {
+      "asked": "Asked to pay",
+      "ran": "ran",
+      "replaced": "Did not run",
+      "short": "Not enough"
+    },
+    "notAdded": "Not added yet",
+    "new": "New"
+  },
+  "answers": {
+    "approved": "Approved by the bank",
+    "declined": "Declined by the bank",
+    "change": "Handed over {handed}, {change} back",
+    "short": "Not enough cash",
+    "paid": "Paid by phone",
+    "low": "Top up the wallet first",
+    "pending": "Pending until tomorrow",
+    "arrived": "Arrived at once",
+    "refused": "Refused by the bank"
+  },
+  "controls": {
+    "handOver": "Hand over",
+    "pay": "Pay {bill}",
+    "add": "Add the instant transfer"
+  },
+  "state": {
+    "caption": "The ways to pay at this step",
+    "empty": "There is no way to pay.",
+    "money": "Money left"
+  },
+  "narration": {
+    "opened": "The checkout asks for {bill}. Four ways to pay are ready: the card, cash, the phone wallet and the bank transfer.",
+    "own": "The checkout asked {target, select, card {the card} cash {the cash} wallet {the phone wallet} transfer {the bank transfer} other {the instant transfer}} to pay, without asking what it is. It answered in its own way.",
+    "overrides": "The checkout asked the instant transfer to pay, without asking what it is. It is a kind of bank transfer with its own way to pay, so the way of the ordinary bank transfer did not run.",
+    "approved": "The bank approved the payment of {bill}. The card has {left} left.",
+    "change": "Cash handed over {handed} and got {change} back. The purse has {left} left.",
+    "paid": "The checkout scanned the code, and the wallet paid {bill}. It has {left} left.",
+    "pending": "The transfer of {bill} is on its way and arrives tomorrow. The account has {left} left.",
+    "arrived": "The transfer of {bill} arrived at once. The account has {left} left.",
+    "declined": "The bank declined: the card has only {money}, less than the bill. Nothing changed.",
+    "short": "The purse holds only {money}, less than the bill. Nothing changed.",
+    "low": "The wallet has only {money} and asks to be topped up first. Nothing changed.",
+    "refused": "The bank refused the {target, select, transfer {bank transfer} other {instant transfer}}: the account has only {money}, less than the bill. Nothing changed.",
+    "added": "The shop added the instant transfer, a kind of bank transfer, with {money} in its account. The checkout did not change.",
+    "not-added": "The instant transfer has not been added yet. Nothing changed.",
+    "added-already": "The instant transfer is there already. Nothing changed."
+  },
+  "player": {
+    "label": "A media player",
+    "playlist": "Playlist",
+    "media": "Media",
+    "classLabel": "Class {name}",
+    "kindOf": "a kind of media",
+    "items": {
+      "song": "Song",
+      "film": "Film",
+      "podcast": "Podcast",
+      "radio": "Radio station"
+    },
+    "ways": {
+      "start": "Plays from the start",
+      "subtitles": "Plays with subtitles",
+      "resume": "Continues where you stopped",
+      "live": "Joins the live broadcast"
+    },
+    "inherits": "Uses the play of Media",
+    "own": "Its own play",
+    "codeTag": {
+      "inherits": "inherited",
+      "own": "overrides"
+    },
+    "play": "Play",
+    "add": "Add a radio station",
+    "new": "New",
+    "start": {
+      "new-kind": "The player has three items. Add a radio station and play it.",
+      "own-play": "Press Play on an item and see whose play runs.",
+      "added": "The radio station is in the playlist already. Press Play on it and see whose play runs."
+    },
+    "played": "{item, select, song {The song writes no play, so the play of Media ran: it plays from the start.} film {The film ran its own play: it plays with subtitles.} podcast {The podcast ran its own play: it continues where you stopped.} other {The radio station ran its own play: it joins the live broadcast.}} The player did not ask what it is.",
+    "added": "A radio station joined the playlist. The player did not change."
+  }
+}
