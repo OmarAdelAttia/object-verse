@@ -9,6 +9,7 @@ import {
   openPage,
   PaymentDriver,
   AssemblyDriver,
+  MemoryDriver,
   test,
   VehicleDriver,
   withPreferences,
@@ -199,6 +200,33 @@ test.describe('pages', () => {
     await expect(page).toHaveScreenshot('assembly-ar-dark-phone.png', { fullPage: true });
   });
 
+  // Two labels on one jar with two readings, Today on a new jar, and a measurement on top of the lab.
+  for (const size of ['phone', 'desktop'] as const) {
+    test(`the research laboratory in a ${size} window`, async ({ page, memory }) => {
+      await setSize(page, size);
+      await withPreferences(page, { theme: 'light', motion: 'off' });
+      await memory.open('experiment');
+      await memory.through('Today', 'New sample');
+      await memory.through('Backup', 'Same jar as Today', 'Add a reading');
+      await memory.through('Today', 'New sample', 'Measure it');
+      await expect(memory.part('Board of the measurement')).toBeVisible();
+      await expect(page).toHaveScreenshot(`memory-${size}.png`, { fullPage: true });
+    });
+  }
+
+  // From right to left, the arrows run along the left side of the stacked boards and jars.
+  test('the research laboratory in dark Arabic on a phone', async ({ page }) => {
+    const memory = new MemoryDriver(page, 'ar');
+    await setSize(page, 'phone');
+    await withPreferences(page, { theme: 'dark', motion: 'off' });
+    await memory.open('move', 'ar');
+    await memory.through('اليوم', 'عيّنة جديدة');
+    await memory.through('احتياط', 'إلى قارورة اليوم', 'أضف قراءة');
+    await memory.through('اليوم', 'عيّنة جديدة');
+    await expect(memory.part('القارورة 2')).toBeVisible();
+    await expect(page).toHaveScreenshot('memory-ar-dark-phone.png', { fullPage: true });
+  });
+
   test('the state of five ways to pay in dark Arabic on a small phone', async ({ page }) => {
     const payments = new PaymentDriver(page, 'ar');
     await page.setViewportSize({ width: 320, height: 640 });
@@ -382,6 +410,42 @@ test.describe('states', () => {
     );
     await page.mouse.move(0, 0);
     await expect(assembly.workshop).toHaveScreenshot('assembly-developer.png');
+  });
+
+  test('the research laboratory in developer mode', async ({ page, memory }) => {
+    await page.setViewportSize({ width: 1360, height: 2200 });
+    await withPreferences(page, {
+      theme: 'dark',
+      motion: 'off',
+      mode: 'developer',
+      programmingLanguage: 'typescript',
+    });
+    await memory.open('experiment');
+    await memory.through('today', 'today = new Sample()', 'today.add(12)');
+    await memory.through('backup', 'backup = today');
+    await memory.through('today', 'today = new Sample()', 'measure(today)');
+    await expect(memory.part('Frame of measure')).toBeVisible();
+    await page.mouse.move(0, 0);
+    await expect(memory.workshop).toHaveScreenshot('memory-developer.png');
+  });
+
+  // The refusal changes no state, only how the label looks: its color and its border are the change.
+  test('a label that points to no jar is asked for a reading', async ({ page, memory }) => {
+    await withPreferences(page, { theme: 'light', motion: 'off' });
+    await memory.open('experiment');
+    await memory.through('Backup', 'Add a reading');
+    await expect(memory.caption).toContainText('there is no sample to work with');
+    await expect(memory.part('The boards').locator('xpath=../..')).toHaveScreenshot(
+      'refused-reading.png',
+    );
+  });
+
+  test('a corrected document and a changed copy', async ({ page, memory }) => {
+    await withPreferences(page, { theme: 'light', motion: 'off' });
+    await memory.open('transfer');
+    await memory.press('Correct the spelling through the link', 'Make a copy and change it');
+    await page.mouse.move(0, 0);
+    await expect(page).toHaveScreenshot('documents.png', { fullPage: true });
   });
 
   test('a recycled book and a closed library', async ({ page, assembly }) => {
@@ -575,6 +639,73 @@ test.describe('storyboard', () => {
   });
 });
 
+// Storyboards 25 to 27 of the research laboratory. Each picture shows the stage with its arrows.
+test.describe('storyboard of the research laboratory', () => {
+  test.beforeEach(({ page }) => withPreferences(page, { theme: 'light', motion: 'full' }));
+  const stageOf = (memory: MemoryDriver) => memory.part('The boards').locator('xpath=../..');
+
+  // Storyboard 26: the new jar arrives, then the arrow of Today is drawn, and the old jar, which no
+  // label reaches any more, turns dashed and fades.
+  test('a label moves to a new jar, and the jar that nobody can find goes', async ({
+    page,
+    memory,
+  }) => {
+    await memory.open('move');
+    await memory.through('Today', 'New sample');
+    await expect(memory.part('Jar 1')).toBeVisible();
+    await memory.through('Today', 'New sample');
+    const stage = stageOf(memory);
+    await expect(stage.getByText('No label points here')).toBeAttached();
+    for (const time of [150, 450, 750, 1200]) {
+      await freezeAt(page, time);
+      await expect(stage).toHaveScreenshot(`memory-move-${time}ms.png`, { animations: 'allow' });
+    }
+  });
+
+  // Storyboard 25: the reading arrives in the jar, then both labels that point to it light up.
+  test('a reading added through one label shows through both', async ({ page, memory }) => {
+    await memory.open('labels');
+    await memory.through('Today', 'New sample');
+    await memory.through('Backup', 'Same jar as Today');
+    await expect(memory.part('Jar 1')).toBeVisible();
+    await memory.through('Today', 'Add a reading');
+    const stage = stageOf(memory);
+    await expect(memory.part('Jar 1').getByRole('listitem')).toHaveText(['12']);
+    for (const time of [300, 600]) {
+      await freezeAt(page, time);
+      await expect(stage).toHaveScreenshot(`memory-reading-${time}ms.png`, {
+        animations: 'allow',
+      });
+    }
+  });
+
+  // Storyboard 27: the board of the measurement is laid on top, the arrow of its label is drawn,
+  // and then the reading arrives. On return, the board turns dashed and fades.
+  test('a measurement lays a board on top, and the board goes when it returns', async ({
+    page,
+    memory,
+  }) => {
+    await memory.open('experiment');
+    await memory.through('Today', 'New sample');
+    await expect(memory.part('Jar 1')).toBeVisible();
+    await memory.through('Today', 'Measure it');
+    const stage = stageOf(memory);
+    await expect(memory.part('Board of the measurement')).toBeAttached();
+    for (const time of [150, 450, 750]) {
+      await freezeAt(page, time);
+      await expect(stage).toHaveScreenshot(`measure-${time}ms.png`, { animations: 'allow' });
+    }
+    await memory.through('Today', 'Finish the measurement');
+    await expect(memory.part('Board of the measurement')).toHaveCount(0);
+    for (const time of [300, 750]) {
+      await freezeAt(page, time);
+      await expect(stage).toHaveScreenshot(`measure-return-${time}ms.png`, {
+        animations: 'allow',
+      });
+    }
+  });
+});
+
 // With reduced movement, every lamp stays empty until its turn, as it does with full movement. The
 // first frame comes before the first turn, the second while the second lamp lights up.
 test.describe('storyboard with reduced movement', () => {
@@ -646,6 +777,21 @@ test.describe('storyboard with reduced movement', () => {
     for (const time of [450, 1200]) {
       await freezeAt(page, time);
       await expect(stage).toHaveScreenshot(`demolish-reduced-${time}ms.png`, {
+        animations: 'allow',
+      });
+    }
+  });
+
+  test('a measurement runs in the same order', async ({ page, memory }) => {
+    await memory.open('experiment');
+    await memory.through('Today', 'New sample');
+    await expect(memory.part('Jar 1')).toBeVisible();
+    await memory.through('Today', 'Measure it');
+    const stage = memory.part('The boards').locator('xpath=../..');
+    await expect(memory.part('Board of the measurement')).toBeAttached();
+    for (const time of [450, 750]) {
+      await freezeAt(page, time);
+      await expect(stage).toHaveScreenshot(`measure-reduced-${time}ms.png`, {
         animations: 'allow',
       });
     }

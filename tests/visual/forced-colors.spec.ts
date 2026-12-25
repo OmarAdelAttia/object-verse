@@ -60,3 +60,19 @@ test('the assembly laboratory is readable in the colors of the system', async ({
     'forced-colors-assembly.png',
   );
 });
+
+// The laboratory draws its states with lines too: an empty label is dashed, the arrows and the
+// borders of a board and a jar take the color of the text, and a waiting lab keeps its mark.
+test('the research laboratory is readable in the colors of the system', async ({
+  page,
+  memory,
+}) => {
+  await withPreferences(page, { motion: 'off' });
+  await memory.open('experiment');
+  await memory.through('Today', 'New sample', 'Add a reading', 'Measure it');
+  await memory.through('Backup', 'Unhook');
+  await expect(memory.caption).toContainText('The lab waits until the measurement is finished');
+  await expect(memory.part('The boards').locator('xpath=../..')).toHaveScreenshot(
+    'forced-colors-memory.png',
+  );
+});
