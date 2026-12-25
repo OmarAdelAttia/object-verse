@@ -4,7 +4,7 @@
 
 **Date:** December 25, 2026. **Object:** Lesson 7.1 _Object relationships_ with the assembly laboratory and the library, and every change outside the lesson that it needed, after the [review of lesson 6.1](phase-2-polymorphism-review.md). The severities are those of the [phase 1 review](phase-1-review.md#how-to-read-the-tables), and the numbers start with R, so that they do not mix with earlier findings.
 
-**Result:** No known critical or high defect is left. The review found five medium defects and repaired all of them: a house that was drawn once more for its exit spilled over the team, the prediction described a state that the workbench did not show yet, the Arabic caption of a dissolved team did not agree with its players, the parity test could not see the rules of the team, and a sentence of the lesson said more about TypeScript than is true. One medium risk stayed open: the start page had less and less room for the lessons to come. It was repaired afterwards with B-52. Of nine low findings, seven are repaired and two stay open. One statement waits for a reviewer.
+**Result:** No known critical or high defect is left. The review found five medium defects and repaired all of them: a house that was drawn once more for its exit spilled over the team, the prediction described a state that the workbench did not show yet, the Arabic caption of a dissolved team did not agree with its players, the parity test could not see the rules of the team, and a sentence of the lesson said more about TypeScript than is true. One medium risk stayed open: the start page had less and less room for the lessons to come. It was repaired afterwards with B-52. Of nine low findings, seven are repaired and two stay open. One statement waits for a reviewer. Five more low findings came up afterwards and are repaired ([found after the review](#found-after-the-review)).
 
 ## Principal software architect
 
@@ -85,6 +85,18 @@ The lesson has 349 texts in each language, and its pictures 73, counted as every
 | --- | --- | --- | --- | --- | --- |
 | R13 | Medium | The Arabic caption of a dissolved team put a masculine singular verb before a list that starts with Mia, and two players, Mia and Lea, need the feminine dual | `locales/ar/object-relationships.json`, `useAssemblyNarration.ts` | The message gets the gender of the group and uses the dual: «ميا وليا ما زالتا هنا»; marks and buttons choose by the player | All six forms formatted and read |
 | R14 | Low | Generated lists of names write a comma before the last item in English, _Mia, Sam, and Lea_, while the lesson texts write _Mia, Sam and Lea_ | `formatList`, lesson texts | **Open** as B-54, because `formatList` is shared by every lesson | – |
+
+## Found after the review
+
+On December 25, 2026, while B-52 compared the documents with the lesson, five more findings came up that this review had missed. All are low, and all are repaired with B-56.
+
+| # | Severity | Finding and evidence | File | Solution | Retest |
+| --- | --- | --- | --- | --- | --- |
+| R15 | Low | No reference picture showed the kitchen that the house keeps, although its color and its mark are the whole change, and storyboard 23 asked for frames of it | `visual.spec.ts` | **Repaired afterwards:** a picture of the kept kitchen on both platforms | `pnpm test:visual`, the Linux container |
+| R16 | Low | No picture showed the laboratory in the colors of the system, as the vehicles and the checkout have. The new picture showed that the plate that the browser paints behind text cut the circles around the letters of the players | `forced-colors.spec.ts`, `AssemblyStage.module.scss` | **Repaired afterwards:** the picture exists on both platforms, and in these colors the letter of a player gets a line that fits inside its circle. The colors of the page do not change | The new picture, zoomed in before and after |
+| R17 | Low | Storyboards 20 to 23 described lines between the team and its players, leaving the team as `take` with a player, a dissolution that ends after 0.9 s and a refusal that ends after 0.6 s, none of which the laboratory has | `storyboards.md` | **Repaired afterwards:** the storyboards describe the badges, `leave` and `join` with their refusals, and the timings of the styles | Compared with `AssemblyStage.module.scss`, the engine and the frames |
+| R18 | Low | The manual checklists had no path and no rows for the lesson, and the demo script had no part for it | `manual-checklists.md`, `demo-script.md` | **Repaired afterwards:** a path and rows for NVDA, zoom, reduced movement, high contrast, Arabic and reflow, and a part of three minutes in the demo script. The expected sentences are those that the tests read | Compared with `relationships.spec.ts` and `keyboard.spec.ts` |
+| R19 | Low | Nine documents that list the lessons one by one still ended with lesson 6.1, such as the parity tests in the README and in the testing strategy, and the overview counted six engines instead of seven | README, architecture, testing, performance, progress | **Repaired afterwards.** Adding a lesson now names these places | `pnpm docs:check`, a search for _the checkout_ |
 
 ## Topic by topic
 

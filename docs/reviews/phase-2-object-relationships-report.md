@@ -100,7 +100,7 @@ The column _Before the lesson_ is `develop` with B-35. The laboratory is the sma
 
 ## Review of the code
 
-The [review](phase-2-object-relationships-review.md) went through the lesson from the points of view of the last one. It found no critical and no high defect. The medium ones are a whole that spilled over its neighbor while it faded, a prediction that described a state before its button made it, Arabic captions that did not agree with their players, a parity test that could not see the rules of the team, and a sentence that said more about TypeScript than is true. All five are repaired. The room on the start page stayed open as a risk and was repaired afterwards with B-52. This was a **self-review**. A review by another developer is pending.
+The [review](phase-2-object-relationships-review.md) went through the lesson from the points of view of the last one. It found no critical and no high defect. The medium ones are a whole that spilled over its neighbor while it faded, a prediction that described a state before its button made it, Arabic captions that did not agree with their players, a parity test that could not see the rules of the team, and a sentence that said more about TypeScript than is true. All five are repaired. The room on the start page stayed open as a risk and was repaired afterwards with B-52. This was a **self-review**. A review by another developer is pending. Five low findings that it missed came up afterwards, on December 25, and were repaired with B-56: two missing reference pictures, circles cut in the colors of the system, storyboards that did not match the laboratory, and the lesson missing in the manual checklists, the demo script and nine lists of lessons.
 
 ## Reviews by people
 

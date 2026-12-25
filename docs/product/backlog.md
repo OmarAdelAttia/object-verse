@@ -66,6 +66,7 @@ The stabilization milestone of December 20 and 21, 2026 worked on this list. Fin
 | B-53 | Shorter state tables for objects of different classes | On a phone, the table of the assembly laboratory lists every field for every object, so the players show _does not apply_ twice. A table that only lists the fields an object has stays as correct and is shorter | 3, S | Open, found in the [review of lesson 7.1](../reviews/phase-2-object-relationships-review.md) |
 | B-54 | One way to write lists in English | Generated lists use a comma before the last item (_Mia, Sam, and Lea_), the lesson texts do not (_Mia, Sam and Lea_). The texts and `formatList` agree on one form | 3, S | Open, found in the review of lesson 7.1 |
 | B-55 | Lessons 7.2 to 7.4, the rest of module 7 | Each meets the [Definition of Done](definition-of-done.md). Lesson 7.2 can start from the assembly laboratory: parts that move from one whole to another, and shared parts | 2, L | Open |
+| B-56 | Follow-up of lesson 7.1 | Reference pictures of the kitchen that the house keeps and of the laboratory in the colors of the system, circles around the letters of the players that stay whole in those colors, storyboards 20 to 23 as built, and the lesson in the manual checklists, the demo script and every list of lessons in the documents | 2, S | **Done** on December 25, 2026: R15 to R19 of the [review of lesson 7.1](../reviews/phase-2-object-relationships-review.md#found-after-the-review) |
 
 ## Phase 3: programming laboratory
 
