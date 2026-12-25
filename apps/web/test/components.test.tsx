@@ -5,6 +5,7 @@ import { useState } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 import { BreakableCode } from '@/components/BreakableCode.tsx';
 import { IconButton } from '@/components/IconButton.tsx';
+import { InlineCode } from '@/components/InlineCode.tsx';
 import { RichText } from '@/components/RichText.tsx';
 import { Tabs } from '@/components/Tabs.tsx';
 import { resolveMotionLevel } from '@/hooks/useMotionLevel.ts';
@@ -46,9 +47,30 @@ describe('BreakableCode', () => {
     ['motorcycle.accelerate()', ['motorcycle', '.accelerate()']],
     ['playlist.push(new Radio());', ['playlist', '.push(', 'new Radio());']],
     ['items[0].play()', ['items[0]', '.play()']],
+    ['super().__init__(4)', ['super()', '.__init__(4)']],
+    ['payment.pay(bill)', ['payment', '.pay(bill)']],
+    ['pay(amount)', ['pay(', 'amount)']],
     ['speed = 0.5', ['speed = 0.5']],
-  ])('breaks %s only after a parenthesis and before a member', (code, expected) => {
-    expect(parts(code)).toEqual(expected);
+  ])(
+    'breaks %s only after a parenthesis with more than a short argument, and before a member',
+    (code, expected) => {
+      expect(parts(code)).toEqual(expected);
+    },
+  );
+});
+
+describe('InlineCode', () => {
+  it('is code from left to right that wraps only where code may, with its name unchanged', () => {
+    render(
+      <button type="button">
+        <InlineCode code="account.withdraw(50)" />
+      </button>,
+    );
+    const code = screen.getByText('account.withdraw(50)');
+    expect(code.tagName).toBe('CODE');
+    expect(code).toHaveAttribute('dir', 'ltr');
+    expect(code.innerHTML.split('<wbr>')).toEqual(['account', '.withdraw(50)']);
+    expect(screen.getByRole('button', { name: 'account.withdraw(50)' })).toBe(code.parentElement);
   });
 });
 

@@ -3,6 +3,7 @@ import { useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/Button.tsx';
 import { SegmentedControl } from '@/components/SegmentedControl.tsx';
+import { InlineCode } from '@/components/InlineCode.tsx';
 import { useLanguageAdapter } from '@/hooks/useLanguageAdapter.ts';
 import { useNumberFormat } from '@/i18n/numbers.ts';
 import { useLocale } from '@/i18n/useLocale.ts';
@@ -55,7 +56,7 @@ export function CheckoutControls() {
           onClick={() => usePaymentSession.getState().run({ type: 'pay', target })}
         >
           {isDeveloper ? (
-            <code dir="ltr">{requestCode(adapter, { type: 'pay', target })}</code>
+            <InlineCode code={requestCode(adapter, { type: 'pay', target })} />
           ) : (
             t('controls.pay', { bill: number(PAYMENT_RULES.bill) })
           )}
@@ -63,7 +64,7 @@ export function CheckoutControls() {
         {isInstantOffered && state.instant === null && (
           <Button onClick={add}>
             {isDeveloper ? (
-              <code dir="ltr">{requestCode(adapter, { type: 'add', target: 'instant' })}</code>
+              <InlineCode code={requestCode(adapter, { type: 'add', target: 'instant' })} />
             ) : (
               t('controls.add')
             )}

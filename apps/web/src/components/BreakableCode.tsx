@@ -1,10 +1,11 @@
 import { Fragment } from 'react';
 
 /**
- * After an opening parenthesis that something follows, and before the dot of a member. A dot
- * between digits, as in `0.5`, is no member.
+ * After an opening parenthesis, and before the dot of a member. A short argument of up to four
+ * characters stays with its call, as in `__init__(4)` and `withdraw(50)`, so that it never stands
+ * alone on a line. A dot between digits, as in `0.5`, is no member.
  */
-const BREAKS = /(?<=\()(?!\))|(?<=[\w)\]])(?=\.[A-Za-z_$])/;
+const BREAKS = /(?<=\()(?![^()]{0,4}\))|(?<=[\w)\]])(?=\.[A-Za-z_$])/;
 
 /**
  * Code that may wrap where a reader expects it, such as `class InstantTransfer(` and

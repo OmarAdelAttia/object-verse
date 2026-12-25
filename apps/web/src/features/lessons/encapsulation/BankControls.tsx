@@ -8,6 +8,7 @@ import {
 import { useId, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/Button.tsx';
+import { InlineCode } from '@/components/InlineCode.tsx';
 import { useLanguageAdapter } from '@/hooks/useLanguageAdapter.ts';
 import { useLocale } from '@/i18n/useLocale.ts';
 import { usePreferences } from '@/stores/preferences.ts';
@@ -114,7 +115,7 @@ function Requests({ target, amount, onRequest }: RequestsProps) {
       {BANK_OPERATIONS.map((type) => (
         <Button key={type} size="small" onClick={() => onRequest(type, target)}>
           {isDeveloper ? (
-            <code dir="ltr">{requestCode(adapter, { type, target, amount })}</code>
+            <InlineCode code={requestCode(adapter, { type, target, amount })} />
           ) : (
             t(`controls.${type}`)
           )}

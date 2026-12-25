@@ -7,6 +7,7 @@ import {
 import { useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/Button.tsx';
+import { InlineCode } from '@/components/InlineCode.tsx';
 import { PAINT_HEX } from '@/features/cars/paint.ts';
 import { useLanguageAdapter } from '@/hooks/useLanguageAdapter.ts';
 import { usePreferences } from '@/stores/preferences.ts';
@@ -74,7 +75,7 @@ function Actions({ car, onRemoved }: ActionsProps) {
           onClick={() => run({ type: operation, carId: car.id })}
         >
           {isDeveloper ? (
-            <code dir="ltr">{adapter.identifier(operation)}()</code>
+            <InlineCode code={`${adapter.identifier(operation)}()`} />
           ) : (
             t(`actions.${operation}`)
           )}

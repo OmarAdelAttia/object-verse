@@ -7,6 +7,7 @@ import {
 import { useId, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/Button.tsx';
+import { InlineCode } from '@/components/InlineCode.tsx';
 import { useLanguageAdapter } from '@/hooks/useLanguageAdapter.ts';
 import { useLocale } from '@/i18n/useLocale.ts';
 import { usePreferences } from '@/stores/preferences.ts';
@@ -47,7 +48,7 @@ function Requests({ target }: { readonly target: VehicleObject }) {
   };
   const label = (command: VehicleCommand) =>
     isDeveloper ? (
-      <code dir="ltr">{requestCode(adapter, command)}</code>
+      <InlineCode code={requestCode(adapter, command)} />
     ) : (
       t(`controls.${command.type}`)
     );

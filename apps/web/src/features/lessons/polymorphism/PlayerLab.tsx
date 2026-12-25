@@ -15,6 +15,7 @@ import { AudioLines, Film, Headphones, Mic, Play, Radio, type LucideIcon } from 
 import { useLayoutEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/Button.tsx';
+import { InlineCode } from '@/components/InlineCode.tsx';
 import { Statement } from '@/features/code/CodeLine.tsx';
 import type { TransferPictureProps } from '@/features/learning/lessonContext.ts';
 import { useLanguageAdapter } from '@/hooks/useLanguageAdapter.ts';
@@ -111,7 +112,7 @@ export function PlayerLab({ part }: TransferPictureProps) {
               onClick={() => setLast({ type: 'play', item })}
             >
               {isDeveloper ? (
-                <code dir="ltr">{adapter.write(playStatement(item)).replace(/;$/, '')}</code>
+                <InlineCode code={adapter.write(playStatement(item)).replace(/;$/, '')} />
               ) : (
                 t(`player.items.${item}`)
               )}
@@ -121,7 +122,7 @@ export function PlayerLab({ part }: TransferPictureProps) {
         {part === 'new-kind' && !hasRadio && (
           <Button size="small" variant="primary" onClick={add}>
             {isDeveloper ? (
-              <code dir="ltr">{addCode(adapter).replace(/;$/, '')}</code>
+              <InlineCode code={addCode(adapter).replace(/;$/, '')} />
             ) : (
               t('player.add')
             )}

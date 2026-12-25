@@ -12,6 +12,7 @@ import { X } from 'lucide-react';
 import { Fragment, useId, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { cx } from '@/components/cx.ts';
+import { InlineCode } from '@/components/InlineCode.tsx';
 import { useLanguageAdapter } from '@/hooks/useLanguageAdapter.ts';
 import { useNumberFormat } from '@/i18n/numbers.ts';
 import { useLocale } from '@/i18n/useLocale.ts';
@@ -153,9 +154,7 @@ function ClassCard({ owner, trace, className }: ClassCardProps) {
           <Row mark={isBuild ? ran : null}>
             {isDeveloper ? (
               <>
-                <code dir="ltr">
-                  <Breakable code={constructorCode(adapter, owner)} />
-                </code>
+                <InlineCode code={constructorCode(adapter, owner)} />
                 {fields.length > 0 && (
                   <span className={styles.sets}>
                     {t('card.sets')}
@@ -208,19 +207,6 @@ function ClassCard({ owner, trace, className }: ClassCardProps) {
       </div>
     </div>
   );
-}
-
-/**
- * Code that may break after each dot, such as `super().` and `__init__(4)` on two lines, rather
- * than anywhere when a narrow card has no room for it.
- */
-function Breakable({ code }: { readonly code: string }) {
-  return code.split(/(?<=\.)/).map((part, index) => (
-    <Fragment key={index}>
-      {index > 0 && <wbr />}
-      {part}
-    </Fragment>
-  ));
 }
 
 interface RowProps {

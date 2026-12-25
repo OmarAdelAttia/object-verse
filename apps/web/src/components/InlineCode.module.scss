@@ -1,0 +1,10 @@
+// A name that is longer than the whole line breaks anywhere, which is better than running out of
+// the page or the button. Only "anywhere" does this on a button too: there the code is a flex
+// item, which "break-word" would leave as wide as its longest part.
+.code {
+  overflow-wrap: anywhere;
+
+  // On a button the code has lines of its own, and they get similar lengths: `account` above
+  // `.deposit(50)`, rather than `50)` alone below. In a sentence this changes nothing.
+  text-wrap: balance;
+}

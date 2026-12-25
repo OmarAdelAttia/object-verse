@@ -13,6 +13,7 @@ import { X } from 'lucide-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/Button.tsx';
+import { InlineCode } from '@/components/InlineCode.tsx';
 import { Statement } from '@/features/code/CodeLine.tsx';
 import type { TransferPictureProps } from '@/features/learning/lessonContext.ts';
 import { useLanguageAdapter } from '@/hooks/useLanguageAdapter.ts';
@@ -86,7 +87,7 @@ export function TicketLab({ part }: TransferPictureProps) {
                 onClick={() => setLast({ type: 'ask', kind })}
               >
                 {isDeveloper ? (
-                  <code dir="ltr">{adapter.write(priceStatement(kind)).replace(/;$/, '')}</code>
+                  <InlineCode code={adapter.write(priceStatement(kind)).replace(/;$/, '')} />
                 ) : (
                   t(`tickets.kind.${kind}`)
                 )}
@@ -149,7 +150,7 @@ function TicketCard({ kind, fare, call }: TicketCardProps) {
       data-miss={isMiss || undefined}
     >
       <span className={styles.ticketName}>
-        {isDeveloper ? <code dir="ltr">{TICKET_CLASSES[kind]}</code> : t(`tickets.kind.${kind}`)}
+        {isDeveloper ? <InlineCode code={TICKET_CLASSES[kind]} /> : t(`tickets.kind.${kind}`)}
       </span>{' '}
       <span className={styles.rule}>{t(`tickets.rule.${rule}`)}</span>{' '}
       <span className={styles.price}>
