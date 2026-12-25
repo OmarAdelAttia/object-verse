@@ -8,6 +8,7 @@ import {
   tasksAchievedBy,
   useAssemblySession,
 } from '@/features/lessons/object-relationships/session.ts';
+import { useLibrary } from '@/features/lessons/object-relationships/library.ts';
 import { useAssemblyNarration } from '@/features/lessons/object-relationships/useAssemblyNarration.ts';
 import { createI18n, loadDictionary } from '@/i18n/i18n.ts';
 import { usePreferences } from '@/stores/preferences.ts';
@@ -161,36 +162,97 @@ describe('the prediction of the laboratory', () => {
 });
 
 describe('the library of the transfer step', () => {
+  const lab = (title: string) =>
+    screen.getByRole('heading', { level: 2, name: title }).parentElement!;
+  const sentence = (section: HTMLElement, text: string) =>
+    expect(within(section).getByText(text)).toHaveAttribute('role', 'status');
+  const RECYCLED = 'The novel was recycled. Its pages went with it, because nothing else had them.';
+  const RECYCLED_ALREADY =
+    'The novel was recycled already, and its pages went with it. Nothing is left to recycle.';
+  const CLOSED = 'The library closed. The atlas is still there and can go to another library.';
+
   it('takes the pages along with the novel, and leaves the books when the library closes', async () => {
-    const { press } = await openStep('transfer');
-    const lab = (title: string) =>
-      screen.getByRole('heading', { level: 2, name: title }).parentElement!;
+    const { user } = await openStep('transfer');
     const pages = lab('Pages of a book');
-    expect(
-      within(pages).getByText(
-        'The library holds the novel and the atlas. The novel has three pages, the atlas two.',
-      ),
-    ).toHaveAttribute('role', 'status');
-    await press('Recycle the novel');
-    expect(button('Recycle the novel')).toBeDisabled();
-    expect(within(pages).queryByText('The novel')).toBeNull();
-    expect(
-      within(pages).getByText(
-        'The novel was recycled. Its pages went with it, because nothing else had them.',
-      ),
-    ).toHaveAttribute('role', 'status');
     const books = lab('Books of a library');
-    await press('Close the library');
-    expect(within(books).getAllByText('Still here')).toHaveLength(2);
-    expect(within(books).getByText('Closed')).toBeInTheDocument();
+    sentence(pages, 'The novel has three pages, the atlas two.');
+    sentence(books, 'The atlas stands in the library, with its two pages.');
+
+    const recycle = within(pages).getByRole('button', { name: 'Recycle the novel' });
+    await user.click(recycle);
+    // The button stays, so the focus stays with it while the sentence tells what changed.
+    expect(recycle).toBeEnabled();
+    expect(recycle).toHaveFocus();
+    sentence(pages, RECYCLED);
+    // The second part shows the same library, and its sentence stays as it was.
+    for (const section of [pages, books]) {
+      expect(within(section).queryByText('The novel')).toBeNull();
+      expect(within(section).getByText('The atlas')).toBeInTheDocument();
+    }
+    sentence(books, 'The atlas stands in the library, with its two pages.');
+
+    // A second press finds the novel gone, and says so.
+    await user.click(recycle);
+    sentence(pages, RECYCLED_ALREADY);
+
+    const close = within(books).getByRole('button', { name: 'Close the library' });
+    await user.click(close);
+    expect(close).toHaveFocus();
+    sentence(books, CLOSED);
+    for (const section of [pages, books]) {
+      expect(within(section).getAllByText('Still here')).toHaveLength(1);
+      expect(within(section).getByText('Closed')).toBeInTheDocument();
+    }
+    sentence(pages, RECYCLED_ALREADY);
+    await user.click(close);
+    sentence(
+      books,
+      'The library closed already. The atlas is still there and can go to another library.',
+    );
   });
 
-  it('shows the lines of the program in Developer', async () => {
-    const { press } = await openStep('transfer', 'developer');
-    await press('novel = None', 'library = None');
-    expect(screen.getAllByText('library = None').length).toBeGreaterThan(1);
-    expect(screen.getAllByText('atlas: Book', { selector: 'code' })).toHaveLength(2);
+  it('lets the novel go with its pages after the library closed', async () => {
+    const { press } = await openStep('transfer');
+    const pages = lab('Pages of a book');
+    await press('Close the library');
+    expect(within(pages).getAllByText('Still here')).toHaveLength(2);
+    sentence(pages, 'The novel has three pages, the atlas two.');
+    await press('Recycle the novel');
+    sentence(pages, RECYCLED);
+    expect(within(pages).getAllByText('Still here')).toHaveLength(1);
+    sentence(lab('Books of a library'), CLOSED);
   });
+
+  it('finds the recycled novel and the closed library when the learner comes back', async () => {
+    useLibrary.setState({ isRecycled: true, isClosed: true });
+    await openStep('transfer');
+    sentence(lab('Pages of a book'), RECYCLED_ALREADY);
+    sentence(
+      lab('Books of a library'),
+      'The library closed already. The atlas is still there and can go to another library.',
+    );
+  });
+
+  it.each([
+    ['python', 'None', ''],
+    ['typescript', 'null', ';'],
+  ] as const)(
+    'shows the lines of the program in %s in Developer',
+    async (programmingLanguage, nothing, end) => {
+      usePreferences.setState({ programmingLanguage });
+      const { press } = await openStep('transfer', 'developer');
+      await press(`novel = ${nothing}`, `library = ${nothing}`);
+      // A line of the program is a code element whose words are coloured one by one.
+      const lines = screen
+        .getAllByText((_, element) => element?.tagName === 'CODE')
+        .map((element) => element.textContent);
+      expect(lines).toEqual(
+        expect.arrayContaining([`novel = ${nothing}${end}`, `library = ${nothing}${end}`]),
+      );
+      expect(screen.getAllByText('atlas: Book', { selector: 'code' })).toHaveLength(2);
+      expect(screen.queryByText('novel: Book', { selector: 'code' })).toBeNull();
+    },
+  );
 });
 
 describe('the tasks of the laboratory', () => {

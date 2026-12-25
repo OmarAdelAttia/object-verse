@@ -307,7 +307,7 @@ test('the display settings keep the focus inside and return it afterwards', asyn
   await expect(opener).toBeFocused();
 });
 
-test('the house and the team can be built and removed with the keyboard alone', async ({
+test('the house, the team and the library can be used with the keyboard alone', async ({
   page,
   assembly,
   browserName,
@@ -335,6 +335,19 @@ test('the house and the team can be built and removed with the keyboard alone', 
   const joins = page.getByRole('button', { name: 'Sam joins', exact: true });
   await expect(joins).toBeFocused();
   expect(await hasVisibleFocus(joins), 'focus on "Sam joins"').toBe(true);
+
+  // The buttons of the library stay after a press, so the focus does not fall to the page.
+  await assembly.open('transfer');
+  const recycle = page.getByRole('button', { name: 'Recycle the novel', exact: true });
+  await tabTo(page, recycle, tab);
+  await page.keyboard.press('Enter');
+  await expect(page.getByText(/^The novel was recycled\. Its pages went with it/)).toBeVisible();
+  await expect(recycle).toBeFocused();
+  const close = page.getByRole('button', { name: 'Close the library', exact: true });
+  await tabTo(page, close, tab);
+  await page.keyboard.press('Space');
+  await expect(page.getByText(/^The library closed\. The atlas is still there/)).toBeVisible();
+  await expect(close).toBeFocused();
 });
 
 test('labels, a measurement and the documents work with the keyboard alone', async ({

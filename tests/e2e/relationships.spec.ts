@@ -120,24 +120,29 @@ for (const motion of ['full', 'off'] as const) {
       const part = (title: string) =>
         page.getByRole('heading', { level: 2, name: title, exact: true }).locator('xpath=..');
       const pages = part('Pages of a book');
-      await pages.getByRole('button', { name: 'Recycle the novel', exact: true }).click();
+      const recycle = pages.getByRole('button', { name: 'Recycle the novel', exact: true });
+      await recycle.click();
       await expect(
         pages.getByRole('status').filter({
           hasText: 'The novel was recycled. Its pages went with it, because nothing else had them.',
         }),
       ).toBeVisible();
+      await expect(recycle).toBeEnabled();
       await pages
         .getByRole('radio', { name: 'They go with it, because only the novel had them' })
         .check();
       await expect(pages.getByText(/^Right\. The novel made its pages/).first()).toBeVisible();
 
+      // The second part shows the same library, without the novel.
       const books = part('Books of a library');
+      await expect(books.getByText('The novel', { exact: true })).toHaveCount(0);
       await books.getByRole('button', { name: 'Close the library', exact: true }).click();
       await expect(
         books.getByRole('status').filter({
-          hasText: 'The library closed. The novel and the atlas are still there',
+          hasText: 'The library closed. The atlas is still there and can go to another library.',
         }),
       ).toBeVisible();
+      await expect(pages.getByText('Still here', { exact: true })).toHaveCount(1);
       await books
         .getByRole('radio', { name: 'It is still there and can go to another library' })
         .check();

@@ -74,13 +74,14 @@
     "atlas": "The atlas",
     "pages": "{count, plural, one {# page} other {# pages}}",
     "closed": "Closed",
-    "recycled": "Recycled",
     "recycle": "Recycle the novel",
     "close": "Close the library",
-    "start": "The library holds the novel and the atlas. The novel has three pages, the atlas two.",
+    "startPages": "The novel has three pages, the atlas two.",
     "afterRecycle": "The novel was recycled. Its pages went with it, because nothing else had them.",
-    "afterClose": "The library closed. The novel and the atlas are still there and can go to another library.",
-    "afterBoth": "The novel went with its pages. The atlas is still there, with its two pages.",
+    "recycledAlready": "The novel was recycled already, and its pages went with it. Nothing is left to recycle.",
+    "startBooks": "The atlas stands in the library, with its two pages.",
+    "afterClose": "The library closed. The atlas is still there and can go to another library.",
+    "closedAlready": "The library closed already. The atlas is still there and can go to another library.",
     "stillHere": "{book, select, other {Still here}}"
   },
   "rooms": {

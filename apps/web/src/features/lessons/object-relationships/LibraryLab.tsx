@@ -11,6 +11,7 @@ import { useLocale } from '@/i18n/useLocale.ts';
 import { usePreferences } from '@/stores/preferences.ts';
 import { nothingLiteral } from './assemblyPicture.ts';
 import styles from './LibraryLab.module.scss';
+import { useLibrary } from './library.ts';
 
 const BOOKS = [
   { id: 'novel', pages: 3 },
@@ -21,31 +22,59 @@ const BOOKS = [
 const releaseCode = (adapter: LanguageAdapter, name: 'novel' | 'library'): string =>
   `${name} = ${nothingLiteral(adapter)}${adapter.id === 'python' ? '' : ';'}`;
 
+/** What each part removes, and the sentences that tell of it. */
+const WHOLES = {
+  pages: {
+    whole: 'novel',
+    start: 'library.startPages',
+    after: 'library.afterRecycle',
+    already: 'library.recycledAlready',
+  },
+  books: {
+    whole: 'library',
+    start: 'library.startBooks',
+    after: 'library.afterClose',
+    already: 'library.closedAlready',
+  },
+} as const;
+
 /**
  * A library with two books, as in the programs of the transfer step. The book made its pages, so
- * they go with it. The library holds books from outside, so they stay when it closes. Each part of
- * the step asks about one of the two, and the picture keeps what the learner did in both.
+ * they go with it. The library holds books from outside, so they stay when it closes. The first
+ * part recycles the novel, the second closes the library, and both show the same library.
  */
 export function LibraryLab({ part }: TransferPictureProps) {
   const { t } = useTranslation('object-relationships', { lng: useLocale() });
   const adapter = useLanguageAdapter();
   const isDeveloper = usePreferences((state) => state.mode === 'developer');
-  const [isRecycled, setRecycled] = useState(false);
-  const [isClosed, setClosed] = useState(false);
-  const [last, setLast] = useState<'novel' | 'library' | null>(null);
+  const { isRecycled, isClosed } = useLibrary();
+  // Whether the button of this part removed its whole, or found it gone already.
+  const [outcome, setOutcome] = useState<'removed' | 'gone' | null>(null);
   const shelf = useId();
   const books = BOOKS.filter(({ id }) => id !== 'novel' || !isRecycled);
+  const { whole, start, after, already } = part === 'pages' ? WHOLES.pages : WHOLES.books;
+  const isGone = whole === 'novel' ? isRecycled : isClosed;
 
+  // Each part speaks only of what its own button changes, so that a press in the other part does not
+  // make a screen reader announce both. Its button stays, so the focus stays on it after a press.
   const sentence = () => {
-    if (isRecycled && isClosed) return t('library.afterBoth');
-    if (isRecycled) return t('library.afterRecycle');
-    if (isClosed) return t('library.afterClose');
-    return t('library.start');
+    if (outcome === 'removed') return t(after);
+    return t(isGone ? already : start);
+  };
+  const remove = () => {
+    const library = useLibrary.getState();
+    if (whole === 'novel' ? library.isRecycled : library.isClosed) {
+      setOutcome('gone');
+      return;
+    }
+    if (whole === 'novel') library.recycle();
+    else library.close();
+    setOutcome('removed');
   };
 
   return (
     <div className={styles.lab}>
-      <div className={styles.scene}>
+      <div className={styles.scene} role="group" aria-label={t('library.label')}>
         <div
           role="group"
           aria-labelledby={shelf}
@@ -72,38 +101,14 @@ export function LibraryLab({ part }: TransferPictureProps) {
         </p>
       </div>
       <div className={styles.caption}>
-        {part === 'pages' ? (
-          <Button
-            size="small"
-            disabled={isRecycled}
-            onClick={() => {
-              setRecycled(true);
-              setLast('novel');
-            }}
-          >
-            {isDeveloper ? (
-              <InlineCode code={releaseCode(adapter, 'novel').replace(/;$/, '')} />
-            ) : (
-              t('library.recycle')
-            )}
-          </Button>
-        ) : (
-          <Button
-            size="small"
-            disabled={isClosed}
-            onClick={() => {
-              setClosed(true);
-              setLast('library');
-            }}
-          >
-            {isDeveloper ? (
-              <InlineCode code={releaseCode(adapter, 'library').replace(/;$/, '')} />
-            ) : (
-              t('library.close')
-            )}
-          </Button>
-        )}
-        {last && <Statement adapter={adapter}>{releaseCode(adapter, last)}</Statement>}
+        <Button size="small" onClick={remove}>
+          {isDeveloper ? (
+            <InlineCode code={releaseCode(adapter, whole).replace(/;$/, '')} />
+          ) : (
+            t(whole === 'novel' ? 'library.recycle' : 'library.close')
+          )}
+        </Button>
+        {outcome && <Statement adapter={adapter}>{releaseCode(adapter, whole)}</Statement>}
       </div>
     </div>
   );
