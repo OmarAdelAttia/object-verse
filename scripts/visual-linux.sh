@@ -21,8 +21,14 @@ case "$mode" in
     ;;
 esac
 
-# The image of the visual job in CI, with its digest, so that both always draw the same way.
-image=$(sed -n 's/^ *image: *\(mcr\.microsoft\.com\/playwright:[^ ]*\).*$/\1/p' .github/workflows/ci.yml)
+# The image of the jobs in CI that run browsers, with its digest, so that both always draw the same
+# way. The jobs have to name one image.
+image=$(sed -n 's/^ *image: *\(mcr\.microsoft\.com\/playwright:[^ ]*\).*$/\1/p' .github/workflows/ci.yml | sort -u)
+if [ "$(printf '%s\n' "$image" | wc -l)" -gt 1 ]; then
+  echo "The jobs in .github/workflows/ci.yml name different Playwright images:" >&2
+  printf '%s\n' "$image" >&2
+  exit 1
+fi
 version=$(printf '%s' "$image" | sed -n 's/^[^:]*:v\([0-9.]*\)-.*$/\1/p')
 if [ -z "$image" ] || [ -z "$version" ]; then
   echo "No Playwright image with a version in .github/workflows/ci.yml" >&2

@@ -2,7 +2,7 @@
 
 The state at the end of the last session. Whoever continues reads this page first and replaces it at the end. History belongs in the [changelog](CHANGELOG.md).
 
-**Last session:** December 21, 22, 24 and 25, 2026
+**Last session:** December 21, 22, 24, 25 and 26, 2026
 
 ## Where we are
 
@@ -19,7 +19,7 @@ The app runs, and the lessons _Classes and objects_, _Encapsulation_, _Abstracti
 
 ## Last complete check
 
-December 25, 2026, with B-64 on top of B-63, all green on one Mac. CI passed all six jobs for B-58 and for B-63, each on its branch, on `develop` and on `main`.
+December 25, 2026, with B-64 on top of B-63, all green on one Mac. CI passed all six jobs for B-58 and for B-63, each on its branch, on `develop` and on `main`, and for B-64 on its branch and on `develop`. On `main`, GitHub cancelled the journeys of B-64 in WebKit at the limit of 15 minutes, because installing the browser from the mirrors of Ubuntu took 13 of them. Since December 26, 2026 these journeys run in the Playwright image of the visual job, which brings the browsers.
 
 | Check | Result |
 | --- | --- |

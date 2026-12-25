@@ -14,7 +14,7 @@ updates:
       tools:
         dependency-type: development
         update-types: [minor, patch]
-        # Comes alone, because the image of the visual job and the reference pictures change with it.
+        # Comes alone, because the image of the jobs with browsers and the reference pictures change with it.
         exclude-patterns: ['@playwright/test']
       app:
         dependency-type: production

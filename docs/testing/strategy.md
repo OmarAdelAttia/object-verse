@@ -112,7 +112,7 @@ They are in `tests/visual/baselines`, in one folder for each operating system an
 | `linux-arm64` | The Playwright image of CI, pinned by its digest | CI, and `pnpm test:visual:linux` on any computer |
 | `darwin-arm64` | A Mac with Apple silicon | `pnpm test:visual` on such a Mac |
 
-[`visual-linux.sh`](../../scripts/visual-linux.sh) takes the image from `ci.yml`, so the two cannot drift apart. It sends the project into the container as an archive and gets the results back the same way, so the container sees no folder of the computer. It needs no Node.js on the computer: `bash scripts/visual-linux.sh` works as well.
+[`visual-linux.sh`](../../scripts/visual-linux.sh) takes the image from `ci.yml` and refuses to run when its jobs name two different ones, so the container and CI cannot drift apart. It sends the project into the container as an archive and gets the results back the same way, so the container sees no folder of the computer. It needs no Node.js on the computer: `bash scripts/visual-linux.sh` works as well.
 
 **When a picture differs:**
 
@@ -130,9 +130,9 @@ A test stops at its first difference, so later pictures in the same test may hav
 
 [`ci.yml`](../../.github/workflows/ci.yml) runs the same commands for each pull request and each push to `main`, `develop`, `feature/**` and `fix/**`, plus `pnpm audit`. Once a week it runs without any change, because vulnerabilities become known later. A failed browser test is repeated once, and the report with pictures and recording is kept as a download.
 
-The comparison of pictures runs on an arm64 runner inside the Playwright image ([ADR 0019](../decisions/0019-reference-pictures.md)).
+The comparison of pictures runs on an arm64 runner inside the Playwright image ([ADR 0019](../decisions/0019-reference-pictures.md)). The journeys in the three browsers run inside the same image on the usual runners, because it brings the browsers and the system packages that they need, so no step installs them. On December 25, 2026, installing them for WebKit from the mirrors of Ubuntu took 13 of the 15 minutes of the job, and GitHub cancelled it.
 
-The workflow was checked with GitHub's own parser (`@actions/workflow-parser` 0.3.62), actionlint 1.7.12 and zizmor 1.33.1. None of them finds anything, also with the strictest rules of zizmor. actionlint does not know the prefix `$/` yet and is told to ignore it. The workflow has run on GitHub since December 21, 2026 ([first runs](../deployment/github.md#the-first-run)).
+The workflow was checked with GitHub's own parser (`@actions/workflow-parser` 0.3.62), actionlint 1.7.12 and zizmor 1.33.1, last on December 26, 2026. None of them finds anything, also with the strictest rules of zizmor. actionlint does not know the prefix `$/` yet and is told to ignore it. The workflow has run on GitHub since December 21, 2026 ([first runs](../deployment/github.md#the-first-run)).
 
 ## What tests cannot tell us
 

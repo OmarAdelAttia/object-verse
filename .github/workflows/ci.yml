@@ -63,6 +63,11 @@ jobs:
     name: Journeys and accessibility in ${{ matrix.browser }}
     runs-on: ubuntu-24.04
     timeout-minutes: 15
+    # The image of the visual job, which brings the browsers and the system packages that they need,
+    # so no step installs them. Installing them from the mirrors of Ubuntu once took 13 minutes.
+    container:
+      image: mcr.microsoft.com/playwright:v1.66.1-noble@sha256:6e51ecafc37cbc4a35e851b5610767561f89e7f0de7d2e91032b74a24f854199
+      options: --user 1001
     strategy:
       fail-fast: false
       matrix:
@@ -72,9 +77,6 @@ jobs:
         with:
           persist-credentials: false
       - uses: $/.github/actions/setup
-      - run: pnpm exec playwright install --with-deps "$BROWSER"
-        env:
-          BROWSER: ${{ matrix.browser }}
       - run: pnpm exec playwright test --project="$BROWSER"
         env:
           BROWSER: ${{ matrix.browser }}
@@ -94,7 +96,8 @@ jobs:
     runs-on: ubuntu-24.04-arm
     timeout-minutes: 20
     # Pins the browsers and system fonts. Keep the version equal to that of @playwright/test, and
-    # take the digest of the image index, which covers both processor kinds.
+    # take the digest of the image index, which covers both processor kinds. The job of the browsers
+    # names the same image, and scripts/visual-linux.sh refuses two different ones.
     container:
       image: mcr.microsoft.com/playwright:v1.66.1-noble@sha256:6e51ecafc37cbc4a35e851b5610767561f89e7f0de7d2e91032b74a24f854199
       options: --user 1001
