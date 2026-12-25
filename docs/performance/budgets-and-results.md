@@ -65,7 +65,7 @@ On December 24, after the vehicles reached `main`, the check was repeated in the
 - `chromium-bidi` itself has newer versions, the newest 162.0.8237-0 from the same day. Forcing one of them under `puppeteer-core`, which pins its version exactly, would make a combination that the makers of `puppeteer-core` have not released, so we did not do it.
 - Lighthouse 12.8.2, the last version 12, passes both rules. But `pnpm audit` finds 15 known vulnerabilities in it, four of them high, and one deprecated package. A different major version can also score differently, so its numbers would not be directly comparable with those of 13.9.0 below. It was not used either.
 
-On December 25, at the start of the lesson _Polymorphism_, pnpm refused Lighthouse 13.9.1 again for the same `chromium-bidi` 157.0.8090-0. When the lesson was recorded the same day, Lighthouse 13.9.1 and `puppeteer-core` 26.3.0 were still the newest versions, and `puppeteer-core` still pinned that `chromium-bidi`. Nothing was overridden.
+On December 25, at the start of the lesson _Polymorphism_, pnpm refused Lighthouse 13.9.1 again for the same `chromium-bidi` 157.0.8090-0. When the lesson was recorded the same day, Lighthouse 13.9.1 and `puppeteer-core` 26.3.0 were still the newest versions, and `puppeteer-core` still pinned that `chromium-bidi`. When the lesson reached `main` and B-50 started, still on December 25, nothing had changed, although `chromium-bidi` itself had reached 161.0.8219-17. Nothing was overridden.
 
 Measure again when a `puppeteer-core` with a newer `chromium-bidi`, or a Lighthouse that no longer needs version 157.0.8090-0, is available, and try at the start of each milestone.
 
