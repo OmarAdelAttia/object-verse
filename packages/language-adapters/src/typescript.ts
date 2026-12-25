@@ -20,6 +20,13 @@ const literal = (value: Literal): string =>
 
 const list = (values: readonly Literal[]): string => values.map(literal).join(', ');
 
+/** Objects by their names, one by one or as one array, followed by the values. */
+const args = (values: readonly Literal[], objects?: readonly string[], asList = false): string => {
+  const names = (objects ?? []).map(camelCase);
+  const given = asList && objects ? [`[${names.join(', ')}]`] : names;
+  return [...given, list(values)].filter(Boolean).join(', ');
+};
+
 export const typescriptAdapter: LanguageAdapter = {
   id: 'typescript',
   displayName: 'TypeScript',
@@ -28,10 +35,12 @@ export const typescriptAdapter: LanguageAdapter = {
   write(statement) {
     const name = camelCase(statement.name);
     switch (statement.kind) {
-      case 'create':
-        return `const ${name} = new ${statement.type}(${list(statement.values)});`;
+      case 'create': {
+        const object = `new ${statement.type}(${args(statement.values, statement.objects, true)})`;
+        return statement.isAssignment ? `${name} = ${object};` : `const ${name} = ${object};`;
+      }
       case 'call': {
-        const line = `${name}.${camelCase(statement.method)}(${list(statement.values)});`;
+        const line = `${name}.${camelCase(statement.method)}(${args(statement.values, statement.objects)});`;
         // The type of the object has no such method, so the compiler stops the program.
         return statement.isMissing ? `${line} // error TS2339: property does not exist` : line;
       }
@@ -45,6 +54,11 @@ export const typescriptAdapter: LanguageAdapter = {
       // JavaScript has no statement that destroys an object, so none is invented here.
       case 'forget':
         return `// ${name} is not used from here on`;
+      case 'release':
+        return `${name} = null;`;
+      // A name that points to nothing yet needs a type that allows it, and must not be constant.
+      case 'empty':
+        return `let ${name}: ${statement.type} | null = null;`;
       case 'function':
         return `${name}(${[...statement.objects.map(camelCase), list(statement.values)].filter(Boolean).join(', ')});`;
     }

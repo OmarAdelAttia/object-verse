@@ -25,6 +25,13 @@ const literal = (value: Literal): string => {
 
 const list = (values: readonly Literal[]): string => values.map(literal).join(', ');
 
+/** Objects by their names, one by one or as one list, followed by the values. */
+const args = (values: readonly Literal[], objects?: readonly string[], asList = false): string => {
+  const names = (objects ?? []).map(snakeCase);
+  const given = asList && objects ? [`[${names.join(', ')}]`] : names;
+  return [...given, list(values)].filter(Boolean).join(', ');
+};
+
 export const pythonAdapter: LanguageAdapter = {
   id: 'python',
   displayName: 'Python',
@@ -34,9 +41,9 @@ export const pythonAdapter: LanguageAdapter = {
     const name = snakeCase(statement.name);
     switch (statement.kind) {
       case 'create':
-        return `${name} = ${statement.type}(${list(statement.values)})`;
+        return `${name} = ${statement.type}(${args(statement.values, statement.objects, true)})`;
       case 'call': {
-        const line = `${name}.${snakeCase(statement.method)}(${list(statement.values)})`;
+        const line = `${name}.${snakeCase(statement.method)}(${args(statement.values, statement.objects)})`;
         // Python looks the method up when the line runs, and stops the program there.
         return statement.isMissing ? `${line}  # raises AttributeError` : line;
       }
@@ -49,6 +56,9 @@ export const pythonAdapter: LanguageAdapter = {
       }
       case 'forget':
         return `del ${name}`;
+      case 'release':
+      case 'empty':
+        return `${name} = None`;
       case 'function':
         return `${name}(${[...statement.objects.map(snakeCase), list(statement.values)].filter(Boolean).join(', ')})`;
     }

@@ -12,6 +12,10 @@ export type Statement =
       readonly name: string;
       readonly type: string;
       readonly values: readonly Literal[];
+      /** Objects of the program, by their names, handed over as one list, as in `Team([mia, sam])`. */
+      readonly objects?: readonly string[];
+      /** The name exists already, as after `empty`, so the program only points it to the new object. */
+      readonly isAssignment?: true;
     }
   /**
    * Calls a method of an object. `isMissing` marks a method that the object does not offer to other
@@ -22,6 +26,8 @@ export type Statement =
       readonly name: string;
       readonly method: string;
       readonly values: readonly Literal[];
+      /** Objects of the program, by their names, handed over before the values. */
+      readonly objects?: readonly string[];
       readonly isMissing?: true;
     }
   /** Gives an object that exists already a second name. */
@@ -39,6 +45,13 @@ export type Statement =
     }
   /** The program gives up its name for an object. */
   | { readonly kind: 'forget'; readonly name: string }
+  /**
+   * The name points to nothing from now on, as `house = None` does. The object loses this reference,
+   * and one that nothing else reaches can be removed by the language.
+   */
+  | { readonly kind: 'release'; readonly name: string }
+  /** A name that points to nothing yet and may later point to an object of `type`. */
+  | { readonly kind: 'empty'; readonly name: string; readonly type: string }
   /**
    * Calls a function of the program, such as `checkout(card, 18)`. Its arguments are objects of the
    * program, given by their names, followed by values.

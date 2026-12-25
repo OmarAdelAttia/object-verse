@@ -114,6 +114,52 @@ describe('calls of a function of the program', () => {
   });
 });
 
+describe('names that point to nothing, and objects handed over', () => {
+  const both = (statement: Parameters<ReturnType<typeof getLanguageAdapter>['write']>[0]) => [
+    getLanguageAdapter('python').write(statement),
+    getLanguageAdapter('typescript').write(statement),
+  ];
+
+  it('declare a name that points to nothing yet, which TypeScript must not make constant', () => {
+    expect(both({ kind: 'empty', name: 'house', type: 'House' })).toEqual([
+      'house = None',
+      'let house: House | null = null;',
+    ]);
+  });
+
+  it('let a name point to nothing again, so that the object loses this reference', () => {
+    expect(both({ kind: 'release', name: 'work-phone' })).toEqual([
+      'work_phone = None',
+      'workPhone = null;',
+    ]);
+  });
+
+  it('point a name that exists to a new object, with objects handed over as one list', () => {
+    expect(
+      both({
+        kind: 'create',
+        name: 'team',
+        type: 'Team',
+        values: [],
+        objects: ['mia', 'work-phone'],
+        isAssignment: true,
+      }),
+    ).toEqual(['team = Team([mia, work_phone])', 'team = new Team([mia, workPhone]);']);
+    expect(
+      both({ kind: 'create', name: 'house', type: 'House', values: [], isAssignment: true }),
+    ).toEqual(['house = House()', 'house = new House();']);
+  });
+
+  it('hand objects to a method by name, before the values', () => {
+    expect(
+      both({ kind: 'call', name: 'team', method: 'remove', values: [], objects: ['sam'] }),
+    ).toEqual(['team.remove(sam)', 'team.remove(sam);']);
+    expect(
+      both({ kind: 'call', name: 'shelf', method: 'put', values: [2], objects: ['atlas'] }),
+    ).toEqual(['shelf.put(atlas, 2)', 'shelf.put(atlas, 2);']);
+  });
+});
+
 describe('calls of a method that the object does not offer', () => {
   const call = { kind: 'call', name: 'capsules', method: 'grind', values: [] } as const;
 

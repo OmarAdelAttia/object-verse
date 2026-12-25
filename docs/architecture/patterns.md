@@ -192,8 +192,9 @@ The same timeline works with different rules. Which rules apply is decided by th
 | `CoffeeEngine` | brew with two machines that keep one contract | The lesson _Abstraction_ |
 | `VehicleEngine` | build three vehicles of one family and follow each call to the method that runs | The lesson _Inheritance_ |
 | `PaymentEngine` | pay one bill in five ways through one call | The lesson _Polymorphism_ |
+| `AssemblyEngine` | build and remove a house with its rooms and a team with its players | The lesson _Object relationships_ |
 
-`Timeline` contains no `if` that asks which of the six it has. That is the core of the Strategy pattern: one place that needs an answer, and interchangeable ways to find it. The [fifth lesson](../curriculum/curriculum.md#module-6-polymorphism) teaches the same idea with a checkout: it asks every way to pay with one call, `pay`, and each answers in the way of its own class.
+`Timeline` contains no `if` that asks which of the seven it has. That is the core of the Strategy pattern: one place that needs an answer, and interchangeable ways to find it. The [fifth lesson](../curriculum/curriculum.md#module-6-polymorphism) teaches the same idea with a checkout: it asks every way to pay with one call, `pay`, and each answers in the way of its own class.
 
 ## Observer
 
@@ -230,9 +231,9 @@ An adapter gives an existing thing the interface that we need.
 
 ```ts packages/language-adapters/src/python.ts
       case 'create':
-        return `${name} = ${statement.type}(${list(statement.values)})`;
+        return `${name} = ${statement.type}(${args(statement.values, statement.objects, true)})`;
       case 'call': {
-        const line = `${name}.${snakeCase(statement.method)}(${list(statement.values)})`;
+        const line = `${name}.${snakeCase(statement.method)}(${args(statement.values, statement.objects)})`;
         // Python looks the method up when the line runs, and stops the program there.
         return statement.isMissing ? `${line}  # raises AttributeError` : line;
       }
