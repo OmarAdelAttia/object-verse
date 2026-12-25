@@ -1,4 +1,6 @@
 import { Fragment } from 'react';
+import { BreakableCode } from './BreakableCode.tsx';
+import styles from './RichText.module.scss';
 
 const MARKUP = /(\*\*[^*]+\*\*|`[^`]+`)/;
 
@@ -11,8 +13,8 @@ export function RichText({ children }: { readonly children: string }) {
     if (part.startsWith('**')) return <strong key={index}>{part.slice(2, -2)}</strong>;
     if (part.startsWith('`')) {
       return (
-        <code key={index} dir="ltr">
-          {part.slice(1, -1)}
+        <code key={index} dir="ltr" className={styles.code}>
+          <BreakableCode code={part.slice(1, -1)} />
         </code>
       );
     }

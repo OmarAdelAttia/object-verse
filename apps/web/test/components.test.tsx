@@ -3,6 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { Play } from 'lucide-react';
 import { useState } from 'react';
 import { describe, expect, it, vi } from 'vitest';
+import { BreakableCode } from '@/components/BreakableCode.tsx';
 import { IconButton } from '@/components/IconButton.tsx';
 import { RichText } from '@/components/RichText.tsx';
 import { Tabs } from '@/components/Tabs.tsx';
@@ -15,10 +16,39 @@ describe('RichText', () => {
     expect(screen.getByText('start()')).toHaveAttribute('dir', 'ltr');
   });
 
+  it('lets long code in a sentence wrap after a parenthesis, without changing its text', () => {
+    render(<RichText>{'It writes `class InstantTransfer(BankTransfer)` first.'}</RichText>);
+    const code = screen.getByText('class InstantTransfer(BankTransfer)');
+    expect(code.tagName).toBe('CODE');
+    expect(code.querySelectorAll('wbr')).toHaveLength(1);
+  });
+
   it('never turns content into other elements', () => {
     const { container } = render(<RichText>{'<img src=x onerror=alert(1)> ** lonely'}</RichText>);
     expect(container.children).toHaveLength(0);
     expect(container).toHaveTextContent('<img src=x onerror=alert(1)> ** lonely');
+  });
+});
+
+describe('BreakableCode', () => {
+  const parts = (code: string) => {
+    const { container } = render(
+      <code>
+        <BreakableCode code={code} />
+      </code>,
+    );
+    return container.querySelector('code')?.innerHTML.split('<wbr>');
+  };
+
+  it.each([
+    ['class InstantTransfer(BankTransfer)', ['class InstantTransfer(', 'BankTransfer)']],
+    ['checkout(payment, 18)', ['checkout(', 'payment, 18)']],
+    ['motorcycle.accelerate()', ['motorcycle', '.accelerate()']],
+    ['playlist.push(new Radio());', ['playlist', '.push(', 'new Radio());']],
+    ['items[0].play()', ['items[0]', '.play()']],
+    ['speed = 0.5', ['speed = 0.5']],
+  ])('breaks %s only after a parenthesis and before a member', (code, expected) => {
+    expect(parts(code)).toEqual(expected);
   });
 });
 

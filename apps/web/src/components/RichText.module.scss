@@ -1,0 +1,5 @@
+// Code in a sentence breaks at its brackets and dots first. A name that is longer than the whole
+// line breaks anywhere, which is better than running out of the page when the text is large.
+.code {
+  overflow-wrap: anywhere;
+}

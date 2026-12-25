@@ -317,3 +317,17 @@ describe('the vehicle family in Arabic', () => {
     ).toBe('\u200f6');
   });
 });
+
+describe('the quiz of the vehicle family', () => {
+  it('writes the code in its questions as code', async () => {
+    await renderApp(`${LESSON}/quiz`);
+    // The question is named by the words alone, and its code looks like code.
+    const question = screen.getByRole('group', {
+      name: /^Question 4 of 7\s*The class Car writes no method brake\. What happens when the program calls car\.brake\(\)\?$/,
+    });
+    const code = question.querySelector('legend code');
+    expect(code).toHaveTextContent('car.brake()');
+    expect(code).toHaveAttribute('dir', 'ltr');
+    expect(screen.queryByText(/`/)).toBeNull();
+  });
+});

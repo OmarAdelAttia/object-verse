@@ -39,7 +39,7 @@ export function AnswerChoices({
     <fieldset ref={ref} tabIndex={ref ? -1 : undefined} className={styles.question}>
       <legend>
         {number && <small>{number}</small>}
-        {question}
+        <RichText>{question}</RichText>
       </legend>
       {reveal === 'all' && selected === null && (
         <p className={styles.unanswered}>{t('quiz.notAnswered')}</p>
