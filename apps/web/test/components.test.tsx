@@ -1,3 +1,4 @@
+import { getLanguageAdapter } from '@objectverse/language-adapters';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { Play } from 'lucide-react';
@@ -8,6 +9,7 @@ import { IconButton } from '@/components/IconButton.tsx';
 import { InlineCode } from '@/components/InlineCode.tsx';
 import { RichText } from '@/components/RichText.tsx';
 import { Tabs } from '@/components/Tabs.tsx';
+import { Statement } from '@/features/code/CodeLine.tsx';
 import { resolveMotionLevel } from '@/hooks/useMotionLevel.ts';
 
 describe('RichText', () => {
@@ -72,6 +74,40 @@ describe('InlineCode', () => {
     expect(code.innerHTML.split('<wbr>')).toEqual(['account', '.withdraw(50)']);
     expect(screen.getByRole('button', { name: 'account.withdraw(50)' })).toBe(code.parentElement);
   });
+});
+
+describe('Statement', () => {
+  /** The text between the places where the statement may wrap. */
+  const lines = (code: Element) => {
+    const parts: string[] = [];
+    let line = '';
+    const walk = (node: Node) => {
+      if (node.nodeName === 'WBR') {
+        parts.push(line);
+        line = '';
+      } else if (node.nodeType === Node.TEXT_NODE) line += node.textContent ?? '';
+      else node.childNodes.forEach(walk);
+    };
+    walk(code);
+    return [...parts, line];
+  };
+
+  it.each([
+    ['python', 'account.withdraw(600)', ['account', '.withdraw(600)']],
+    ['python', 'return payment.pay(bill)', ['return payment', '.pay(bill)']],
+    ['typescript', 'playlist.push(new Radio());', ['playlist', '.push(', 'new Radio());']],
+    ['python', 'box = CashBox(100)', ['box = CashBox(100)']],
+  ] as const)(
+    'in %s wraps %s only where code may, keeping its colors',
+    (language, code, expected) => {
+      render(<Statement adapter={getLanguageAdapter(language)}>{code}</Statement>);
+      const statement = screen.getByText((_, element) => element?.tagName === 'CODE');
+      expect(statement).toHaveTextContent(code);
+      expect(statement).toHaveAttribute('dir', 'ltr');
+      expect(lines(statement)).toEqual(expected);
+      expect(statement.querySelector('span')).not.toBeNull();
+    },
+  );
 });
 
 describe('Tabs', () => {

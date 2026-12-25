@@ -7,6 +7,10 @@ import { Fragment } from 'react';
  */
 const BREAKS = /(?<=\()(?![^()]{0,4}\))|(?<=[\w)\]])(?=\.[A-Za-z_$])/;
 
+/** Where code may wrap, as offsets into it, for code that is split into colored tokens. */
+export const breaksIn = (code: string): ReadonlySet<number> =>
+  new Set(Array.from(code.matchAll(new RegExp(BREAKS, 'g')), ({ index }) => index));
+
 /**
  * Code that may wrap where a reader expects it, such as `class InstantTransfer(` and
  * `BankTransfer)` on two lines, or `motorcycle` and `.accelerate()`, rather than inside a name.
