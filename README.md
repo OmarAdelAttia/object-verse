@@ -110,8 +110,8 @@ On December 25, 2026, on one Mac, and the pictures also in the Linux container o
 
 |  | Result |
 | --- | --- |
-| Unit and component tests | 875, with 99.6% of all lines and 97.3% of all branches |
-| Browser tests | 305 in Chromium, Firefox and WebKit |
+| Unit and component tests | 879, with 99.6% of all lines and 97.4% of all branches |
+| Browser tests | 395 in Chromium, Firefox and WebKit, among them every page with large text in both modes |
 | Pictures compared | 107 on macOS and 107 on Linux |
 | Lighthouse | 100 in all four categories, in the laboratory, for the start page and the first lesson. Not measured for the bank, the coffee machines, the vehicles and the checkout |
 | Size of the first page | 258 KiB in English, 346 KiB in Arabic |

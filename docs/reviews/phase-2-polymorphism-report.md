@@ -90,7 +90,7 @@ Compared with `develop` before this lesson, the unit and component tests grew fr
 ### Accessibility
 
 - **Automatic:** axe finds no violation on any page, in both languages and themes, nor in the states of the checkout that only appear after an action: a refusal, the new way to pay, the instant transfer after it paid, the developer mode with its code and its state, the revealed prediction and the media player.
-- **Large text:** Every step of the lesson passes with text twice the usual size on a phone and with wider spacing, in _Real life_. In _Developer_ mode, buttons with code still run out of their box on a phone (P11, B-50).
+- **Large text:** Every step of the lesson passes with text twice the usual size on a phone and with wider spacing, in _Real life_. In _Developer_ mode, buttons with code still ran out of their box on a phone (P11). That was repaired afterwards with B-50, and the tests with large text now run in both modes.
 - **Screen readers:** The parts of each row are separated by spaces as text. Each mark says _Asked to pay_, _ran_ or _Did not run_ in words, a cross beside money says _Not enough_, and every payment ends in one sentence of the caption.
 - **Keyboard:** The checkout and the media player can be used without a pointer, in three browsers. The ways to pay are one group of radio buttons. Adding the instant transfer moves the focus to _Pay 18_, and adding the radio station moves it to the button that plays it.
 - **Reduced movement:** The beats of a payment fade in the same order without sliding or shaking. Two reference frames check this.
@@ -132,7 +132,7 @@ The same AI reviewed the lesson and recorded [14 findings](phase-2-polymorphism-
 | Medium   | 7     | 6        | 1    |
 | Low      | 7     | 6        | 1    |
 
-The medium ones are a prediction that threw away the payments of the learner, rows that left no room for their names with large text, backticks in quiz questions since lesson 4.1, words that ran together for screen readers, two mix-ups that said more than the languages do, and buttons with code in _Developer_ mode with large text, which stay open as B-50. This was a **self-review**. A review by another developer is pending.
+The medium ones are a prediction that threw away the payments of the learner, rows that left no room for their names with large text, backticks in quiz questions since lesson 4.1, words that ran together for screen readers, two mix-ups that said more than the languages do, and buttons with code in _Developer_ mode with large text, which stayed open and were repaired afterwards with B-50. This was a **self-review**. A review by another developer is pending.
 
 ## Reviews by people
 
@@ -144,7 +144,7 @@ All pending, as after [phase 1](phase-1-report.md#reviews-by-people). Lesson 6.1
 - There is no license, and the rules for `main` on GitHub are not set yet ([settings](../deployment/github.md#settings-after-the-first-push)).
 - Lighthouse, movement and memory were not measured for the bank, the coffee machines, the vehicles and the checkout.
 - The Figma file has no screen of the bank, the coffee machines, the vehicles or the checkout. The [reference pictures](../../tests/visual/baselines/darwin-arm64/payments-desktop.png) and storyboards stand in.
-- In _Developer_ mode with large text, buttons with code run out of their box on a phone, in lessons 3.1, 5.1 and 6.1 (P11, B-50). Lesson 5.1 keeps an older helper for breaking code (P2). Two statements wait for the reviewer: overloading and the advice.
+- In _Developer_ mode with large text, buttons with code ran out of their box on a phone, in lessons 3.1, 5.1 and 6.1 (P11), and lesson 5.1 kept an older helper for breaking code (P2). Both were repaired afterwards with B-50. Two statements wait for the reviewer: overloading and the advice.
 - On a laptop with 1440 × 900 pixels, the vehicle family of lesson 5.1 is still taller than the column beside the text (B-46). The checkout fits there. Firefox breaks `km/h` after the slash in narrow cards (B-47). Three low findings of lesson 4.1 and six of lesson 3.1 are still open.
 - Phase 2 has four of its lessons. Object relationships (B-15), the memory visualizer (B-16), navigation by modules in the left panel (B-19) and the rest of modules 3 to 6 (B-36, B-37, B-48, B-51) are still to come.
 - The `package.json` files still say 0.1.0. Versions and the dates in the changelog are set when a version goes online.

@@ -43,10 +43,10 @@ WCAG 2.2 has 55 criteria at Levels A and AA.
 | 1.3.4 Orientation | Works upright and sideways | Script (axe) |
 | 1.4.1 Color | Changed values have a mark and a word, answers have a symbol and a word | Script (pictures with simulated color blindness) |
 | 1.4.3, 1.4.11 Contrast | 60 pairs of colors in each theme | Test (calculation and axe) |
-| 1.4.4 Text size | Text twice as large on a 390 pixel phone, nothing is cut off | Test, three browsers |
+| 1.4.4 Text size | Text twice as large on a 390 pixel phone, nothing is cut off, in _Real life_ and _Developer_. Code on buttons wraps at its brackets and dots | Test, three browsers |
 | 1.4.5 Images of text | There are none | Code |
-| 1.4.10 Reflow | 320 pixels without scrolling sideways. Only code scrolls in its own area. A state table whose columns do not fit gives each object a table of its own ([ADR 0020](../decisions/0020-state-table-layout.md)) | Test, three browsers |
-| 1.4.12 Text spacing | With the values of the criterion and extra-large text | Test, three browsers |
+| 1.4.10 Reflow | 320 pixels without scrolling sideways. Only code scrolls in its own area. A state table whose columns do not fit gives each object a table of its own ([ADR 0020](../decisions/0020-state-table-layout.md)). In both modes | Test, three browsers |
+| 1.4.12 Text spacing | With the values of the criterion and extra-large text, in both modes | Test, three browsers |
 | 1.4.13 Content on hover | Only tooltips of the browser. They repeat the name of an icon button | Code |
 | 2.1.1, 2.1.2 Keyboard, no trap | The whole lesson without a pointer | Test, three browsers |
 | 2.1.4 Shortcuts | There are no shortcuts with single keys | Code |

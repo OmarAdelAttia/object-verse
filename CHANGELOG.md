@@ -4,7 +4,7 @@ What changes for learners, instructors and developers. The format follows [Keep 
 
 ## 0.5.0 – not published yet
 
-Started on December 25, 2026, with a state table for many objects on phones, which the checkout of the lesson _Polymorphism_ needs, and continued the same day with that lesson. A date follows when the version goes online.
+Started on December 25, 2026, with a state table for many objects on phones, which the checkout of the lesson _Polymorphism_ needs, and continued the same day with that lesson and with code on buttons that fits with large text. A date follows when the version goes online.
 
 ### For learners
 
@@ -17,6 +17,8 @@ Started on December 25, 2026, with a state table for many objects on phones, whi
 - Seven terms, where the comparison with a checkout stops being true, when polymorphism is worth it, seven quiz questions with an explanation for every answer and three interview questions, in English and Arabic
 - Quiz questions that name code show it as code. Three questions each of the lessons _Abstraction_ and _Inheritance_ showed their backticks
 - Long code in a sentence breaks after an opening parenthesis or before the dot of a member, when the line is too narrow for it, in every lesson
+- In _Developer_ mode with text twice the usual size on a phone, code on buttons stays inside the button, in every lesson. It wraps at a dot or after an opening parenthesis, with lines of similar length, such as `account` above `.withdraw(50)`. A class name breaks inside only when it alone is longer than the button. Before, the buttons of the bank, the vehicles, the checkout and the media player ran out of their box
+- The ticket tree of lesson 5.1 makes its steps smaller and puts each price below its name when it is narrow, as with large text on a phone. Class names and descriptions keep their lines, where `StudentTicket` broke every three letters before
 
 ### For instructors
 
@@ -35,6 +37,9 @@ Started on December 25, 2026, with a state table for many objects on phones, whi
 - A prediction can complete the workbench with `prepare`, such as adding the one object that is still missing, instead of starting it again from `setup`. Revealing the answer keeps what the learner did before
 - Lessons that count their movement in beats share the code for it: `atBeats()` in `features/visualizer/beats.ts` and `at()` in `styles/_beats.scss`, used by the vehicles and the checkout
 - `BreakableCode` offers a line break in code after an opening parenthesis and before the dot of a member. `RichText` uses it for all inline code, and quiz questions are rich text, like their answers
+- `InlineCode` writes code in a sentence, on a button or in a card: from left to right, with the breaks of `BreakableCode`, and `overflow-wrap: anywhere` as the last resort, which also lets the label of a button shrink below a long name. `RichText`, every button whose label is code and the constructor in the vehicle cards use it. The older helper of `VehicleStage` is gone (B-50). A short argument of up to four characters stays with its call, as in `__init__(4)`, instead of standing alone on a line
+- Reference pictures: the vehicles in developer mode changed on macOS and Linux, because the constructor breaks before the dot and the button `motorcycle.accelerate()`, 7 pixels wider than its column at 1360 pixels, now wraps inside it. The bank in developer mode changed by six pixels of smoothing on macOS. Still 107 for each platform
+- The three browser tests _the page adapts_ also run in _Developer_ mode, on every page of every lesson: 90 more tests in three browsers
 - The tail of a speech bubble stays a triangle in forced colors, in the lessons _Inheritance_ and _Polymorphism_. It had become a square
 - A parity test of the payments in Python, in TypeScript and in the simulation: scenarios that reach every answer and every request that the page never offers, the edge of the money of every way to pay, the program of the code panel with its receipts, and the media classes of the transfer step
 - Reference pictures of the checkout at three sizes, in dark Arabic at two sizes, in developer mode, with five ways to pay on a phone 320 pixels wide, with replaced colors in Firefox, the media player, five frames of an instant transfer that pays and two of it with reduced movement: 107 for each platform

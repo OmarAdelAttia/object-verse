@@ -82,7 +82,8 @@ The smallest supported width is 320 pixels. Components adapt to the space they g
 | [`Tabs`](../../apps/web/src/components/Tabs.tsx) | Views of the same thing | Selected, hover, focus |
 | [`Dialog`](../../apps/web/src/components/Dialog.tsx) | Settings, questions before something is deleted | Open, closed |
 | [`RichText`](../../apps/web/src/components/RichText.tsx) | Emphasis and code inside lesson texts | – |
-| [`BreakableCode`](../../apps/web/src/components/BreakableCode.tsx) | Code that may wrap where a reader expects it: after an opening parenthesis and before the dot of a member, and only when it does not fit. `RichText` uses it for all inline code | – |
+| [`BreakableCode`](../../apps/web/src/components/BreakableCode.tsx) | Code that may wrap where a reader expects it: after an opening parenthesis and before the dot of a member, and only when it does not fit. A short argument of up to four characters stays with its call, as in `withdraw(50)`. `InlineCode` uses it | – |
+| [`InlineCode`](../../apps/web/src/components/InlineCode.tsx) | Code in a sentence, on a button or in a card, from left to right also in Arabic. It wraps at brackets and dots first, and a name that alone is longer than its line breaks anywhere. On a button its lines get similar lengths, `account` above `.withdraw(50)`. `RichText` and every button whose label is code use it | – |
 | [`Late`](../../apps/web/src/components/Late.tsx) | Content that appears only when somebody has waited | – |
 | [`AnswerChoices`](../../apps/web/src/features/learning/AnswerChoices.tsx) | Questions in prediction, transfer and quiz, in every lesson. Questions and answers are rich text, so code in them looks like code | Open, chosen, right, wrong, missing |
 | [`CodeView`](../../apps/web/src/features/code/CodeView.tsx) | Code with a highlighted part and a copy button | Normal, highlighted, copied |

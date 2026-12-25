@@ -1,6 +1,6 @@
 # Performance: budgets and results
 
-Downloads measured on December 25, 2026, with the fifth lesson, _Polymorphism_. Lighthouse was measured after the stabilization milestone, movement and memory with version 0.1.0, and each table says so. The bank, the coffee machines, the vehicles and the checkout move with CSS only and start no frame loop, so the measurements of movement still describe the only loop of the app.
+Downloads measured on December 25, 2026, with the fifth lesson, _Polymorphism_, and then with B-50. Lighthouse was measured after the stabilization milestone, movement and memory with version 0.1.0, and each table says so. The bank, the coffee machines, the vehicles and the checkout move with CSS only and start no frame loop, so the measurements of movement still describe the only loop of the app.
 
 **These are laboratory results.** They come from one computer (a Mac with an Apple processor) and a local copy of the production build. Nobody has used a public version yet, so there are no results from real visitors.
 
@@ -15,11 +15,12 @@ Compressed KiB, first visit with an empty cache, counted in Chromium. `pnpm budg
 | Lesson _Classes and objects_ after the start page: scripts | 150 | 57.7 | 58.9 | 56.9 | 22.5 |
 | Lesson _Encapsulation_ after the start page: scripts | 150 | 30.4 | 32.2 | – | – |
 | Lesson _Abstraction_ after the start page: scripts | 150 | 29.5 | 31.4 | – | – |
-| Lesson _Inheritance_ after the start page: scripts | 150 | 33.7 | 35.7 | – | – |
-| Lesson _Polymorphism_ after the start page: scripts | 150 | 34.4 | 36.5 | – | – |
+| Lesson _Inheritance_ after the start page: scripts | 150 | 33.7 | 35.6 | – | – |
+| Lesson _Polymorphism_ after the start page: scripts | 150 | 34.5 | 36.5 | – | – |
 | Any lesson after the start page: pictures | 500 | 0 | 0 | 0 | 0 |
 | Texts of the interface, all dictionaries of a language | 60 | 8.3 | 10.4 | 4.0 | 4.2 |
 
+- **B-50 changed the lessons by at most 0.1 KiB** and the start page not at all. Code on buttons now comes with the shared component `InlineCode`, and the ticket tree of _Inheritance_ has 0.1 KiB more styles for narrow trees.
 - **The start page grew by 0.9 KiB of scripts with the fifth lesson,** 0.8 KiB in Arabic, compared with `develop` measured the same day. It loads the outline of one more lesson (0.5 KiB), the router, the loader of lesson contents and the translations know one more lesson, and inline code in lesson texts offers line breaks now (`BreakableCode`, which the start page uses through `RichText`). A first version cost 0.6 KiB more: the media player imported `flushSync` from React DOM, so the bundler moved that module out of `index` into a file of its own that every page loaded. An effect does the same work now (P12 of the [review](../reviews/phase-2-polymorphism-review.md)).
 - **Before that, it grew by 0.4 KiB of scripts with the state table for phones,** 0.5 KiB in Arabic. The table now measures whether its columns fit and otherwise shows each object in a table of its own ([ADR 0020](../decisions/0020-state-table-layout.md)). It sits in a file that the start page shares with every lesson (`UnchangedTag`), so each lesson that is opened by a link grew by the same amount.
 - **With the fourth lesson it grew by 0.8 KiB,** and by 3.4 KiB in all since the stabilization milestone, because it lists four open lessons and the interface has new texts. It loads the outline of every open lesson, about 0.5 KiB each, and the router, the loader of lesson contents and the translations know one more lesson (0.2 KiB). Since the stabilization milestone it moves its car with a small spring of our own instead of the animation library ([ADR 0015](../decisions/0015-animation.md)), which saved 35 KiB.
@@ -29,7 +30,7 @@ Compressed KiB, first visit with an empty cache, counted in Chromium. `pnpm budg
 - **The coffee machines grew by 0.3 KiB.** The number format that they share with the vehicles now comes in a file of its own (0.3 KiB), which arrives with whichever of the two lessons comes first. Three icons that the bank shares with the coffee machines came in a file of their own in the same way with the third lesson.
 - **No pictures:** Cars, blueprint, cash machine, coffee machines, light switch, vehicles, tickets, checkout, media player and city are drawings and icons inside the scripts and styles. They cost almost nothing and stay sharp on every screen.
 - **Arabic is larger** because its font comes in two files in addition to the Latin one.
-- **A lesson that is opened by a link** loads everything it needs at once. _Classes and objects_: 277.3 KiB in English and 366.3 KiB in Arabic (stabilization: 270.1 and 358.8). _Encapsulation_: 281.1 KiB in English and 370.8 KiB in Arabic. _Abstraction_: 280.0 KiB in English and 369.7 KiB in Arabic. _Inheritance_: 245.8 KiB in English and 335.6 KiB in Arabic. _Polymorphism_: 285.3 KiB in English and 375.2 KiB in Arabic. Each of the first four grew by about 1 KiB with the fifth lesson, measured the same way on `develop` the same day. The bank shows its amounts in the code font from the first step, the coffee machines show the two statements that create them, and the checkout the four, so the 39.5 KiB of that font arrive at once. The workshop and the vehicles need it only later.
+- **A lesson that is opened by a link** loads everything it needs at once. _Classes and objects_: 277.3 KiB in English and 366.4 KiB in Arabic (stabilization: 270.1 and 358.8). _Encapsulation_: 281.1 KiB in English and 370.8 KiB in Arabic. _Abstraction_: 280.1 KiB in English and 369.7 KiB in Arabic. _Inheritance_: 245.9 KiB in English and 335.7 KiB in Arabic. _Polymorphism_: 285.3 KiB in English and 375.2 KiB in Arabic, all with B-50, which changed none by more than 0.1 KiB. Each of the first four grew by about 1 KiB with the fifth lesson, measured the same way on `develop` the same day. The bank shows its amounts in the code font from the first step, the coffee machines show the two statements that create them, and the checkout the four, so the 39.5 KiB of that font arrive at once. The workshop and the vehicles need it only later.
 - **The texts of the interface** are counted by `pnpm i18n:report`, which includes the dictionary of every lesson.
 
 ### What the scripts contain

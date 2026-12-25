@@ -62,7 +62,7 @@ Each lesson has a parity test that runs the same actions three times: in the sim
 | Pause everything that moves, reduced and no movement | `preferences.spec.ts` |
 | Slow connection, blocked storage, back and forward in the browser | `preferences.spec.ts` |
 | The whole lesson with the keyboard, the bank with typed and chosen amounts, the coffee machines and the light switch, the vehicles and the tickets, the checkout and the media player | [`keyboard.spec.ts`](../../tests/e2e/keyboard.spec.ts) |
-| Automatic accessibility rules on every page and in states that only appear after an action, narrow windows, large text | [`accessibility.spec.ts`](../../tests/e2e/accessibility.spec.ts) |
+| Automatic accessibility rules on every page and in states that only appear after an action, narrow windows and large text, in _Real life_ and, on the pages of the lessons, in _Developer_ | [`accessibility.spec.ts`](../../tests/e2e/accessibility.spec.ts) |
 | An injected script does not run, and the host gets the same security headers | [`security.spec.ts`](../../tests/e2e/security.spec.ts) |
 | The license of every library and font is part of the app | [`licenses.spec.ts`](../../tests/e2e/licenses.spec.ts) |
 

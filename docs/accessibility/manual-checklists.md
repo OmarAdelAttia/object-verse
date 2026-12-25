@@ -139,6 +139,7 @@ Any browser. Put the mouse away. In Safari, use `Option+Tab`, or allow Tab for a
 | 2 | Zoom 400% | One column. Only code scrolls sideways. A state table whose columns do not fit gives each object a table of its own |
 | 3 | Follow steps 2 to 4 of the main path at 400% | The result of an action is easy to find |
 | 4 | Browser set to a larger standard font, or Firefox with _Zoom text only_ | Text grows and is not cut off |
+| 5 | A phone with text twice the usual size, in _Developer_: the bank, the vehicles and their tickets, the checkout and the media player | Code stays inside its buttons and wraps at a dot or after an opening bracket. A class name breaks inside only when it alone is longer than its line, and stays readable |
 
 ## 5. Reduced motion
 
