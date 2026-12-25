@@ -8,6 +8,7 @@ import {
   LESSON_CHUNK,
   openPage,
   PaymentDriver,
+  AssemblyDriver,
   test,
   VehicleDriver,
   withPreferences,
@@ -173,6 +174,31 @@ test.describe('pages', () => {
   }
 
   // Five ways to pay get a table each on a small phone, as the vehicles do.
+  // The house kept its kitchen, and Sam left the team, who is still on the bench.
+  for (const size of ['phone', 'desktop'] as const) {
+    test(`the assembly laboratory in a ${size} window`, async ({ page, assembly }) => {
+      await setSize(page, size);
+      await withPreferences(page, { theme: 'light', motion: 'off' });
+      await assembly.open('experiment');
+      await assembly.press(
+        'Build the house',
+        'Put the team together',
+        'Take the kitchen out',
+        'Sam leaves',
+      );
+      await expect(page).toHaveScreenshot(`assembly-${size}.png`, { fullPage: true });
+    });
+  }
+
+  test('the assembly laboratory in dark Arabic on a phone', async ({ page }) => {
+    const assembly = new AssemblyDriver(page, 'ar');
+    await setSize(page, 'phone');
+    await withPreferences(page, { theme: 'dark', motion: 'off' });
+    await assembly.open('remove', 'ar');
+    await assembly.press('ابنِ البيت', 'كوّن الفريق', 'اهدم البيت', 'حُلَّ الفريق');
+    await expect(page).toHaveScreenshot('assembly-ar-dark-phone.png', { fullPage: true });
+  });
+
   test('the state of five ways to pay in dark Arabic on a small phone', async ({ page }) => {
     const payments = new PaymentDriver(page, 'ar');
     await page.setViewportSize({ width: 320, height: 640 });
@@ -340,6 +366,31 @@ test.describe('states', () => {
     await expect(page).toHaveScreenshot('player.png', { fullPage: true });
   });
 
+  test('the assembly laboratory in developer mode', async ({ page, assembly }) => {
+    await page.setViewportSize({ width: 1360, height: 2200 });
+    await withPreferences(page, {
+      theme: 'dark',
+      motion: 'off',
+      mode: 'developer',
+      programmingLanguage: 'typescript',
+    });
+    await assembly.open('experiment');
+    await assembly.press(
+      'house = new House()',
+      'team = new Team([mia, sam, lea])',
+      'team.remove(sam)',
+    );
+    await page.mouse.move(0, 0);
+    await expect(assembly.workshop).toHaveScreenshot('assembly-developer.png');
+  });
+
+  test('a recycled book and a closed library', async ({ page, assembly }) => {
+    await withPreferences(page, { theme: 'light', motion: 'off' });
+    await assembly.open('transfer');
+    await assembly.press('Recycle the novel', 'Close the library');
+    await expect(page).toHaveScreenshot('library.png', { fullPage: true });
+  });
+
   test('a new fare in Ticket, and a call that climbs two levels', async ({ page, vehicles }) => {
     await withPreferences(page, { theme: 'light', motion: 'off' });
     await vehicles.open('transfer');
@@ -490,6 +541,27 @@ test.describe('storyboard', () => {
       await expect(stage).toHaveScreenshot(`instant-pays-${time}ms.png`, { animations: 'allow' });
     }
   });
+  test('the house is demolished, and its rooms go with it', async ({ page, assembly }) => {
+    await assembly.open('remove');
+    await assembly.press('Build the house', 'Put the team together', 'Demolish the house');
+    const stage = assembly.part('The plot').locator('xpath=..');
+    await expect(stage.getByText('Nothing reaches it')).toBeAttached();
+    for (const time of [150, 450, 750, 1200]) {
+      await freezeAt(page, time);
+      await expect(stage).toHaveScreenshot(`demolish-${time}ms.png`, { animations: 'allow' });
+    }
+  });
+
+  test('the team is dissolved, and the players stay', async ({ page, assembly }) => {
+    await assembly.open('remove');
+    await assembly.press('Put the team together', 'Dissolve the team');
+    const stage = assembly.part('The plot').locator('xpath=..');
+    await expect(stage.getByText('Still here').first()).toBeAttached();
+    for (const time of [150, 450, 1200]) {
+      await freezeAt(page, time);
+      await expect(stage).toHaveScreenshot(`dissolve-${time}ms.png`, { animations: 'allow' });
+    }
+  });
 });
 
 // With reduced movement, every lamp stays empty until its turn, as it does with full movement. The
@@ -550,6 +622,19 @@ test.describe('storyboard with reduced movement', () => {
     for (const time of [450, 1050]) {
       await freezeAt(page, time);
       await expect(stage).toHaveScreenshot(`instant-pays-reduced-${time}ms.png`, {
+        animations: 'allow',
+      });
+    }
+  });
+
+  test('the house is demolished in the same order', async ({ page, assembly }) => {
+    await assembly.open('remove');
+    await assembly.press('Build the house', 'Demolish the house');
+    const stage = assembly.part('The plot').locator('xpath=..');
+    await expect(stage.getByText('Nothing reaches it')).toBeAttached();
+    for (const time of [450, 1200]) {
+      await freezeAt(page, time);
+      await expect(stage).toHaveScreenshot(`demolish-reduced-${time}ms.png`, {
         animations: 'allow',
       });
     }
