@@ -22,7 +22,11 @@ export function TransferStep({ lesson: { transfer } }: Pick<LessonData, 'lesson'
         return (
           <section key={part.id} className={styles.section}>
             <h2>{part.title}</h2>
-            {part.intro && <p>{part.intro}</p>}
+            {part.intro && (
+              <p>
+                <RichText>{part.intro}</RichText>
+              </p>
+            )}
             <TransferPicture part={part.id} answer={answer} />
             <AnswerChoices
               question={part}

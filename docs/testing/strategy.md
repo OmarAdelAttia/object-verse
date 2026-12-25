@@ -57,6 +57,7 @@ Each lesson has a parity test that runs the same actions three times: in the sim
 | Full screen, small phone | `lesson.spec.ts` |
 | Two tabs of one lesson: a change appears in the other tab, answers from both are kept, starting over clears both | [`tabs.spec.ts`](../../tests/e2e/tabs.spec.ts) |
 | A removed car fades out without breaking the security policy | `lesson.spec.ts` |
+| Every page of every lesson shows code and bold instead of their marks, in both languages and both modes | `lesson.spec.ts` |
 | Change language, theme and programming language without losing the cars | [`preferences.spec.ts`](../../tests/e2e/preferences.spec.ts) |
 | Arabic from right to left, a language that is only planned | `preferences.spec.ts` |
 | Pause everything that moves, reduced and no movement | `preferences.spec.ts` |

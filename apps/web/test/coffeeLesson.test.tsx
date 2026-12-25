@@ -207,6 +207,20 @@ describe('the prediction of the coffee machines', () => {
       /written for the inside of the bean machine/,
     );
   });
+
+  it('explains a guess with its marks as bold, and repeats the guess', async () => {
+    const { user } = await openStep('predict');
+    const guess = 'Pierce a capsule instead, because that means the same';
+    await user.click(screen.getByRole('radio', { name: guess }));
+    await user.click(screen.getByRole('button', { name: 'Try it on the capsule machine' }));
+    const result = screen.getByRole('region', { name: 'What happened' });
+    expect(result).toHaveAccessibleDescription(
+      /Only Brew means the right thing on both machines\.$/,
+    );
+    expect(within(result).getByText('Brew').tagName).toBe('STRONG');
+    expect(result).toHaveTextContent(`You predicted: ${guess}`);
+    expect(result).not.toHaveTextContent('**');
+  });
 });
 
 describe('the light switch', () => {

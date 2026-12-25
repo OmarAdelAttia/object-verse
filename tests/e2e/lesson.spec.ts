@@ -1,5 +1,6 @@
+import type { Page } from '@playwright/test';
 import english from '../../content/lessons/classes-and-objects/en.json' with { type: 'json' };
-import { expect, plain, test, withPreferences } from '../support/app.ts';
+import { expect, LESSON_GROUPS, openPage, plain, test, withPreferences } from '../support/app.ts';
 
 const TWO_CARS = ['Build a car', 'Build a car'] as const;
 
@@ -181,4 +182,48 @@ test('full screen shows the whole workshop', async ({ page, lesson }) => {
   await expect(lesson.caption).toBeInViewport();
   await lesson.press('Leave full screen');
   await expect(page.getByRole('button', { name: 'Full screen' })).toBeVisible();
+});
+
+/**
+ * Lesson texts mark code with backticks and important words with two stars. A mark on the page
+ * means that it showed a lesson text without `RichText`. Programs may contain both signs.
+ */
+const shownMarks = (page: Page) =>
+  page.evaluate(() => {
+    const MARKS = /`|\*\*/;
+    const found: string[] = [];
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+      const text = node.textContent ?? '';
+      if (MARKS.test(text) && !node.parentElement?.closest('pre, code, script, style')) {
+        found.push(`${node.parentElement?.tagName} "${text.trim().slice(0, 60)}"`);
+      }
+    }
+    // Texts that are not on the page itself, such as the title of the tab.
+    const meta = document.querySelector('meta[name="description"]')?.getAttribute('content');
+    const labels = [...document.querySelectorAll('[aria-label]')].map(
+      (element) => `aria-label "${element.getAttribute('aria-label') ?? ''}"`,
+    );
+    for (const text of [`title "${document.title}"`, `description "${meta ?? ''}"`, ...labels]) {
+      if (MARKS.test(text)) found.push(text.slice(0, 80));
+    }
+    return found;
+  });
+
+test.describe('every lesson shows the marks of its texts as code and bold', () => {
+  test.skip(({ browserName }) => browserName !== 'chromium', 'The texts do not depend on it.');
+
+  for (const locale of ['en', 'ar'] as const) {
+    for (const mode of ['realLife', 'developer'] as const) {
+      for (const { name, pages } of LESSON_GROUPS) {
+        test(`${name}, ${locale}, ${mode}`, async ({ page }) => {
+          await withPreferences(page, { motion: 'off', mode });
+          for (const path of pages) {
+            await openPage(page, `/${locale}/${path}`);
+            expect.soft(await shownMarks(page), path).toEqual([]);
+          }
+        });
+      }
+    }
+  }
 });

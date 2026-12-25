@@ -19,20 +19,26 @@ export function CodeStep({ lesson: { code, whenToUse } }: Pick<LessonData, 'less
 
       <section className={styles.section}>
         <h2>{t('code.real')}</h2>
-        <p>{example.intro}</p>
+        <p>
+          <RichText>{example.intro}</RichText>
+        </p>
         <ProgramView id={example.program} label={t('code.real')} />
       </section>
 
       <section className={styles.section}>
         <h2>{pitfall.title}</h2>
-        <p>{pitfall.intro}</p>
+        <p>
+          <RichText>{pitfall.intro}</RichText>
+        </p>
         {[pitfall.wrong, pitfall.right].map(({ program, label }) => (
           <Fragment key={program}>
             <h3>{label}</h3>
             <ProgramView id={program} label={label} />
           </Fragment>
         ))}
-        <p>{pitfall.explanation}</p>
+        <p>
+          <RichText>{pitfall.explanation}</RichText>
+        </p>
       </section>
 
       <section className={styles.section}>
@@ -43,7 +49,9 @@ export function CodeStep({ lesson: { code, whenToUse } }: Pick<LessonData, 'less
               <h3>{t(`code.${side}`)}</h3>
               <ul className={styles.bullets}>
                 {whenToUse[side].map((point) => (
-                  <li key={point}>{point}</li>
+                  <li key={point}>
+                    <RichText>{point}</RichText>
+                  </li>
                 ))}
               </ul>
             </div>

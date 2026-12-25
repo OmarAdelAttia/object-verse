@@ -19,10 +19,14 @@ export function ConceptsStep({
       </div>
       <section className={styles.section}>
         <h2>{t('concepts.limits')}</h2>
-        <p>{analogyLimits.intro}</p>
+        <p>
+          <RichText>{analogyLimits.intro}</RichText>
+        </p>
         <ul className={styles.bullets}>
           {analogyLimits.points.map((limit) => (
-            <li key={limit}>{limit}</li>
+            <li key={limit}>
+              <RichText>{limit}</RichText>
+            </li>
           ))}
         </ul>
       </section>
@@ -61,7 +65,9 @@ function Concept({ concept }: { readonly concept: LessonConcept }) {
           </>
         )}
       </h2>
-      <p>{simple}</p>
+      <p>
+        <RichText>{simple}</RichText>
+      </p>
       <dl>
         {isDeveloper && (
           <div>
@@ -73,7 +79,9 @@ function Concept({ concept }: { readonly concept: LessonConcept }) {
         )}
         <div>
           <dt>{t('concepts.here')}</dt>
-          <dd>{here}</dd>
+          <dd>
+            <RichText>{here}</RichText>
+          </dd>
         </div>
         <div>
           <dt>{t('concepts.mixUp')}</dt>

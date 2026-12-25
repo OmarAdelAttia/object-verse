@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next';
+import { RichText } from '@/components/RichText.tsx';
 import type { LessonData } from '@/services/content.ts';
 import styles from './Steps.module.scss';
 
@@ -13,13 +14,17 @@ export function AboutLesson({ lesson }: Pick<LessonData, 'lesson'>) {
       <h2>{t('lesson.objectives')}</h2>
       <ul>
         {lesson.objectives.map((objective) => (
-          <li key={objective}>{objective}</li>
+          <li key={objective}>
+            <RichText>{objective}</RichText>
+          </li>
         ))}
       </ul>
       <h2>{t('lesson.prerequisites')}</h2>
       <ul>
         {lesson.prerequisites.map((prerequisite) => (
-          <li key={prerequisite}>{prerequisite}</li>
+          <li key={prerequisite}>
+            <RichText>{prerequisite}</RichText>
+          </li>
         ))}
       </ul>
       <p>

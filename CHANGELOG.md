@@ -4,7 +4,7 @@ What changes for learners, instructors and developers. The format follows [Keep 
 
 ## 0.6.0 – not published yet
 
-Built on December 25, 2026, with the lesson _Object relationships_, and then with room on the start page and a follow-up of the lesson. A date follows when the version goes online.
+Built on December 25, 2026, with the lesson _Object relationships_, and then with room on the start page, a follow-up of the lesson, and code and bold in every text of a lesson. A date follows when the version goes online.
 
 ### For learners
 
@@ -13,6 +13,7 @@ Built on December 25, 2026, with the lesson _Object relationships_, and then wit
 - The house keeps its kitchen: it offers no way to take a room out. A player can leave the team and join it again, and stays a player either way
 - In _Developer_ mode the same moment is reachability: after `house = None` nothing reaches the house, and only the house reached its rooms, while `mia`, `sam` and `lea` still reach the players
 - In the colors of the system, the letters of the players sit inside whole circles
+- Code and important words look as they should in every text of a lesson: in the explanation of a mistake, in how a term appears in the lesson, where the comparison stops being true, when an idea pays off, and in the result of a prediction. Five of the six lessons showed backticks or stars there, such as `**Brew**` after a prediction of the coffee machines
 - Seven terms, where the comparison with a house and a team stops being true, when a whole should own its parts, seven quiz questions with an explanation for every answer and three interview questions, in English and Arabic. The Arabic chooses the gender of each player, and the dual for two players
 
 ### For instructors
@@ -32,6 +33,7 @@ Built on December 25, 2026, with the lesson _Object relationships_, and then wit
 - The start page loads the outlines of all lessons in one file instead of one file each, with 2.5 KiB less script, and so does every lesson that is opened by a link. A session takes its outline from `outlineOf` in the catalog, and the linter refuses an import of `outline.json` in a lesson (B-52)
 - Two more reference pictures, the kitchen that the house keeps and the laboratory in the colors of the system: 123 for each platform. Storyboards 20 to 23 describe the laboratory as it is built, and adding a lesson names every document that lists the lessons (B-56)
 - Reference pictures of the laboratory on a phone and a desktop, in dark Arabic, in developer mode, the library, four frames of a house that is demolished, three of a team that is dissolved and two with reduced movement: 121 for each platform. The start page and the roadmap changed, because they name six open lessons
+- Every text of a lesson that the page shows as a sentence goes through `RichText`: in the steps of the code and the terms, the transfer, the goals, the recap, the praise, the interview and the result of a prediction, which keeps the code and bold of the chosen answer inside its sentence. Titles, names of steps and buttons show their text as it is. A journey opens every page of every lesson in both languages and both modes, and fails when a text, a label, the title or the description shows a mark as a character
 
 ## 0.5.0 – not published yet
 

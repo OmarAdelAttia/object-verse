@@ -100,6 +100,7 @@ Each of these has cost time once.
 | The React Compiler lint calls `timeline.current` a ref inside `useMemo` | Compute it in a function outside the component |
 | Safari does not focus a button that is clicked | Never ask which element has the focus. Use `useContinueAt` |
 | High contrast removes background colors | Draw with borders or system colors, and check the picture `forced-colors`. The plate that the browser paints behind text covers a border close to it, so a letter in a small circle needs a line that fits inside, as `.avatar` in `AssemblyStage.module.scss` has |
+| A text of a lesson shows its backticks or stars | Show every sentence of a lesson with `RichText`. Titles, names of steps and buttons stay without marks. `lesson.spec.ts` finds a mark on every page of every lesson |
 | An optional property does not accept `undefined` (`exactOptionalPropertyTypes`) | Leave the property out |
 | TypeScript 6, Sass 1 and intl-messageformat 12 look outdated | Their peers forbid the newer ones, see [ADR 0018](docs/decisions/0018-versions-and-supply-chain.md) |
 | A package is younger than a day | pnpm refuses it (`minimumReleaseAge`). Wait, or let one version through with `minimumReleaseAgeExclude` and remove it afterwards |

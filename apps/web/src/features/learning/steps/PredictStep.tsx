@@ -1,11 +1,15 @@
 import { useId } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/Button.tsx';
+import { RichText } from '@/components/RichText.tsx';
 import { useContinueOnChange } from '@/hooks/useContinueAt.ts';
 import type { LessonData } from '@/services/content.ts';
 import { AnswerChoices } from '../AnswerChoices.tsx';
 import { useLesson, useSession } from '../lessonContext.ts';
 import styles from './Steps.module.scss';
+
+/** Holds the place of the answer in its sentence, so that the answer keeps its code and bold. */
+const ANSWER = '\uE000';
 
 /** The learner commits to an answer first. Only then does the engine start. */
 export function PredictStep({ lesson: { prediction } }: Pick<LessonData, 'lesson'>) {
@@ -18,6 +22,7 @@ export function PredictStep({ lesson: { prediction } }: Pick<LessonData, 'lesson
   const reader = useContinueOnChange(isRevealed);
 
   if (isRevealed && chosen) {
+    const [before, after] = t('predict.yourPrediction', { answer: ANSWER }).split(ANSWER);
     return (
       <section
         ref={reader}
@@ -27,8 +32,14 @@ export function PredictStep({ lesson: { prediction } }: Pick<LessonData, 'lesson
         className={styles.result}
       >
         <h2 id={`${id}-result`}>{t('predict.result')}</h2>
-        <p id={`${id}-reason`}>{chosen.feedback}</p>
-        <p className={styles.muted}>{t('predict.yourPrediction', { answer: chosen.label })}</p>
+        <p id={`${id}-reason`}>
+          <RichText>{chosen.feedback}</RichText>
+        </p>
+        <p className={styles.muted}>
+          {before}
+          <RichText>{chosen.label}</RichText>
+          {after}
+        </p>
         <Button onClick={retryPrediction}>{t('predict.retry')}</Button>
       </section>
     );

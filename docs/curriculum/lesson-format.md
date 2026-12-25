@@ -33,7 +33,7 @@ The schemas run in the tests and not in the browser. A lesson that does not fit 
 | `quiz` | Questions with feedback for every option. A question can show a program |
 | `praise`, `interview`, `recap` | The words after a quiz without a mistake, questions with model answers, and sentences to remember |
 
-Texts may contain `**important**` and `` `code` ``. Nothing else is interpreted, so a content file can never inject markup into the page.
+Texts may contain `**important**` and `` `code` ``. Nothing else is interpreted, so a content file can never inject markup into the page. Every sentence of a lesson is shown through [`RichText`](../../apps/web/src/components/RichText.tsx). Titles, names of steps and labels of buttons are shown as they are, so they stay without marks. A journey in [`lesson.spec.ts`](../../tests/e2e/lesson.spec.ts) fails when a page shows a mark as a character.
 
 **Version 2 fits every lesson.** The ids of steps, tasks and marked parts come from the outline and the programs of each lesson. A test checks that every language has the same ids, and that each lesson has exactly one step of each kind except the workbench.
 

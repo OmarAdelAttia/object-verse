@@ -100,7 +100,9 @@ function QuizResults({ lesson, steps, headingRef }: QuizResultsProps) {
         {t('quiz.result', { correct, total })}
       </h2>
       {conceptsToReview.length === 0 ? (
-        <p>{lesson.praise}</p>
+        <p>
+          <RichText>{lesson.praise}</RichText>
+        </p>
       ) : (
         <p>
           {t('quiz.review')}{' '}
@@ -129,7 +131,9 @@ function AfterQuiz({ lesson }: Pick<LessonData, 'lesson'>) {
         <h2>{t('quiz.recap')}</h2>
         <ul className={shared.bullets}>
           {lesson.recap.map((point) => (
-            <li key={point}>{point}</li>
+            <li key={point}>
+              <RichText>{point}</RichText>
+            </li>
           ))}
         </ul>
       </section>
@@ -139,7 +143,9 @@ function AfterQuiz({ lesson }: Pick<LessonData, 'lesson'>) {
         <div>
           {lesson.interview.map(({ question, answer }) => (
             <details key={question} className={shared.about}>
-              <summary>{question}</summary>
+              <summary>
+                <RichText>{question}</RichText>
+              </summary>
               <p>
                 <RichText>{answer}</RichText>
               </p>
