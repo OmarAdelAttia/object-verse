@@ -234,7 +234,7 @@
         "javascript": "الاسم الذي لا يمكن إعادة ربطه لا يجعل كائنه غير قابل للتغيير. فـ`const` تثبّت المرجع لا الكائن: عيّنة الاسم المعلَن بـ`const` يمكن أن تتلقّى قراءات."
       },
       "sources": {
-        "python": ["python-frames", "python-faq-list"],
+        "python": ["python-frames", "python-assignment", "python-faq-list"],
         "typescript": ["mdn-compare-objects", "mdn-const"],
         "javascript": ["mdn-compare-objects", "mdn-const"]
       }

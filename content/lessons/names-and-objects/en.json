@@ -238,7 +238,7 @@
         "javascript": "A name that cannot be rebound does not make its object unchangeable. `const` fixes the reference, not the object: the sample of a `const` name can still get readings."
       },
       "sources": {
-        "python": ["python-frames", "python-faq-list"],
+        "python": ["python-frames", "python-assignment", "python-faq-list"],
         "typescript": ["mdn-compare-objects", "mdn-const"],
         "javascript": ["mdn-compare-objects", "mdn-const"]
       }

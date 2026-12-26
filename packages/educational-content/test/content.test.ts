@@ -25,6 +25,13 @@ const readJson = (path: string): unknown =>
 const modules = curriculumSchema.parse(readJson('curriculum/modules.json'));
 const OUTLINE_FILE = 'outline.json';
 
+/** The claim-to-source table, cut into one part for each lesson, which starts with its title. */
+const CLAIMS = readFileSync(resolve(content, '../docs/curriculum/claims-and-sources.md'), 'utf8')
+  .split(/^## Lesson [\d.]+: /m)
+  .slice(1);
+const claimsOf = (title: string): string =>
+  CLAIMS.find((part) => part.startsWith(`${title}\n`)) ?? '';
+
 /** Every language of the curriculum. English comes first, because it is the original. */
 const LOCALES = readdirSync(resolve(content, 'curriculum'))
   .map((file) => basename(file, '.json'))
@@ -120,6 +127,12 @@ describe.each(readdirSync(resolve(content, 'lessons')))('the lesson %s', (id) =>
   it('has the same structure, ids and correct answers in every language', () => {
     const [english, ...translations] = lessons.map(([, lesson]) => skeleton(lesson));
     for (const translation of translations) expect(translation).toEqual(english);
+  });
+
+  it('names every source in its part of the claim-to-source table', () => {
+    const part = claimsOf(lessons.find(([locale]) => locale === 'en')?.[1].title ?? '');
+    expect(part).not.toBe('');
+    for (const { id: source, url } of references) expect(part, source).toContain(url);
   });
 
   describe.each(lessons)('in %s', (locale, lesson) => {
