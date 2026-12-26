@@ -26,5 +26,6 @@ Each record explains one decision that would be expensive to reverse, or that lo
 | [0020](0020-state-table-layout.md) | The state table measures whether its columns fit, and otherwise gives each object a table | Accepted |
 | [0021](0021-arrows-measured-from-the-page.md) | Arrows between the parts of a picture are measured from the page | Accepted |
 | [0022](0022-programming-languages.md) | Texts for the chosen programming language, and every language checked by its own tools | Accepted |
+| [0023](0023-javascript-stand-ins.md) | JavaScript writes what it lacks as comments and conventions, and the tests compare them with the code | Accepted |
 
 **Adding one:** Copy the newest record, take the next number and keep it under one page. A decision is never rewritten. If it changes, a new record replaces it and the old one gets the status "Replaced by …".
