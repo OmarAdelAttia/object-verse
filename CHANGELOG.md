@@ -2,6 +2,36 @@
 
 What changes for learners, instructors and developers. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org).
 
+## 0.8.0 – not published yet
+
+Built on December 26, 2026, with JavaScript as the third programming language. A date follows when the version goes online.
+
+### For learners
+
+- Every lesson offers its code in JavaScript too: the switch shows Python, TypeScript and JavaScript, and the classes, the programs, the explanations of _Developer_ mode, the parts of the code, the questions, their answers and the interview questions follow the choice
+- Where JavaScript lacks a word that a lesson teaches, the text says what stands in for it and that nothing in the language checks it: a comment for the contracts of lessons 4.1 and 6.1, an underscore for the helpers of the subclasses in lessons 5.1 and 6.1, and a JSDoc comment for the declared type in lesson 6.1. Where TypeScript shows an error of its compiler, JavaScript shows `// throws TypeError`, and its program proves it
+- Two texts of lesson 5.1 were wrong in every language and are corrected: `brake` sets the speed itself and does not use the helper, and both private fields of `Vehicle` are named, not only the speed
+- The code view colors the TypeScript words `extends`, `function`, `instanceof`, `of`, `override`, `protected`, `type` and `void`, and shows `super` like `this`
+- With the largest text on a phone, every row of a segmented control fills it: the switch of the language, the display settings and the ways to pay in lesson 6.1
+
+### For instructors
+
+- [Claims and sources](docs/curriculum/claims-and-sources.md) for the JavaScript texts of all seven lessons: six new statements, eight more that now also say what JavaScript does, and 26 whose sources or checks now include it. The lists of sources have ten new entries: nine pages of MDN, JSDoc and the TypeScript handbook read on December 26, 2026, and the page of MDN on the prototype chain, which lesson 6.1 already used. Where the lessons say what Node.js does, Node.js 24 confirmed it
+- [ADR 0023](docs/decisions/0023-javascript-stand-ins.md) says what the lessons write where JavaScript has no interface, no `protected`, no `override` and no declared type, and why
+- The [compatibility matrix](docs/curriculum/language-compatibility.md) has a row and a column for JavaScript
+- The [review package](docs/curriculum/review-academic.md) asks to read each lesson with JavaScript too, and has a question about the stand-ins of JavaScript in lessons 4.1, 5.1 and 6.1. The [translation review](docs/curriculum/review-translation-ar.md) asks about the Arabic words for them
+- In English and Arabic, 130 texts have a text for each language. JavaScript shares 71 of them with TypeScript and 3 with Python, and 56 are its own
+
+### For developers
+
+- `javascriptAdapter` in `packages/language-adapters`, with its grammar and its syntax. `ProgrammingLanguageId` names `javascript`, so the schema and the compiler find every text that lacks it
+- 47 files of JavaScript in `content/code-examples`: a class and the programs of each lesson, as ES modules. `examples.test.ts` runs each of them with Node.js and compares the output with the manifest
+- Every parity test loads the JavaScript classes too. The tests of lessons 4.1 and 6.1 compare each contract that a JavaScript program writes as a comment, also in one line in a short program, with the interface of the same program in TypeScript, and the tests of the code panels run the line that JavaScript refuses
+- Each adapter spells the code that the pictures show, through `syntax` of `LanguageAdapter`, so no picture asks for the language any more
+- The journeys of the bank, the vehicles and the assembly laboratory read the code in TypeScript and then in JavaScript and answer the quiz with the texts for JavaScript, and the journey of the preferences switches to JavaScript
+- Eleven reference pictures changed on each platform: the third choice of the switch, a row of the checkout that fills its control, and two new sources at the end of lesson 2.1 in Arabic
+- The backlog has B-65, a list of languages that loads only the code of the chosen one, before Java, and B-66, the sources of the chosen language
+
 ## 0.7.0 – not published yet
 
 Built on December 25, 2026, with the lesson _Names and objects_, the first part of the memory visualizer. A date follows when the version goes online.

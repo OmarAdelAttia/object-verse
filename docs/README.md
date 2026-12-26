@@ -82,6 +82,8 @@ Everything that is written about ObjectVerse, by topic. If you have never seen t
 | [Review of phase 2, object relationships](reviews/phase-2-object-relationships-review.md) | Which defects did the review of the sixth lesson find? |
 | [Report of phase 2, names and objects](reviews/phase-2-names-and-objects-report.md) | What does the seventh lesson bring, with results, and what is open? |
 | [Review of phase 2, names and objects](reviews/phase-2-names-and-objects-review.md) | Which defects did the review of the seventh lesson find? |
+| [Report of phase 2, JavaScript](reviews/phase-2-javascript-report.md) | What does the third programming language bring, with results, and what is open? |
+| [Review of phase 2, JavaScript](reviews/phase-2-javascript-review.md) | Which defects did the review of JavaScript find? |
 
 ---
 
@@ -118,7 +120,7 @@ The [report](reviews/phase-1-report.md#what-was-built) goes through the list. Th
 
 ### Phase 2 (chapter 37)
 
-In progress. Six lessons are built, _Encapsulation_ with the bank machine, _Abstraction_ with the coffee machines, _Inheritance_ with the vehicle family, _Polymorphism_ with the checkout, _Object relationships_ with the assembly laboratory and _Names and objects_ with the memory visualizer. Their reports go through what was asked: [encapsulation](reviews/phase-2-encapsulation-report.md#what-was-asked-and-what-was-done), [abstraction](reviews/phase-2-abstraction-report.md#what-was-asked-and-what-was-done), [inheritance](reviews/phase-2-inheritance-report.md#what-was-asked-and-what-was-done), [polymorphism](reviews/phase-2-polymorphism-report.md#what-was-asked-and-what-was-done), [object relationships](reviews/phase-2-object-relationships-report.md#what-was-asked-and-what-was-done), [names and objects](reviews/phase-2-names-and-objects-report.md#what-was-asked-and-what-was-done). The rest of the phase is in the [backlog](product/backlog.md#phase-2-core-concepts).
+In progress. Six lessons are built, _Encapsulation_ with the bank machine, _Abstraction_ with the coffee machines, _Inheritance_ with the vehicle family, _Polymorphism_ with the checkout, _Object relationships_ with the assembly laboratory and _Names and objects_ with the memory visualizer. Their reports go through what was asked: [encapsulation](reviews/phase-2-encapsulation-report.md#what-was-asked-and-what-was-done), [abstraction](reviews/phase-2-abstraction-report.md#what-was-asked-and-what-was-done), [inheritance](reviews/phase-2-inheritance-report.md#what-was-asked-and-what-was-done), [polymorphism](reviews/phase-2-polymorphism-report.md#what-was-asked-and-what-was-done), [object relationships](reviews/phase-2-object-relationships-report.md#what-was-asked-and-what-was-done), [names and objects](reviews/phase-2-names-and-objects-report.md#what-was-asked-and-what-was-done). Every lesson offers its code in JavaScript too, the first of the four languages of the phase ([report](reviews/phase-2-javascript-report.md#what-was-asked-and-what-was-done)). The rest of the phase is in the [backlog](product/backlog.md#phase-2-core-concepts).
 
 ### Portfolio (chapter 35)
 
@@ -130,8 +132,8 @@ In progress. Six lessons are built, _Encapsulation_ with the bank machine, _Abst
 | API documentation | **Phase 6,** together with the API. The plan is in the [data models](architecture/data-models.md#part-2-planned-for-phase-6) |
 | Technical documentation | This page |
 | Design system, animation and internationalization documentation | [Design system](design/design-system.md), [motion](animations/storyboards.md), [internationalization](architecture/internationalization.md) |
-| Architecture Decision Records | [21 decisions](decisions/README.md) |
-| Testing strategy, coverage report | [Testing](testing/strategy.md), [latest results](reviews/phase-2-names-and-objects-report.md#results). `pnpm test:coverage` writes the details to `coverage/` |
+| Architecture Decision Records | [23 decisions](decisions/README.md) |
+| Testing strategy, coverage report | [Testing](testing/strategy.md), [latest results](reviews/phase-2-javascript-report.md#results). `pnpm test:coverage` writes the details to `coverage/` |
 | Accessibility report, performance report | [Criteria and evidence](accessibility/strategy.md#criteria-and-evidence), [performance](performance/budgets-and-results.md) |
 | Developer setup, contribution guidelines | [Contributing](../CONTRIBUTING.md#set-up) |
 | Docker configuration | **Phase 6.** A website of plain files needs no container ([backlog](product/backlog.md#put-off-on-purpose)) |
@@ -139,7 +141,7 @@ In progress. Six lessons are built, _Encapsulation_ with the bank machine, _Abst
 | Roadmap, changelog, future improvements | [Roadmap](../ROADMAP.md), [changelog](../CHANGELOG.md), [backlog](product/backlog.md) |
 | Product demonstration script | [Demonstration](demo-script.md) |
 | Engineering case study | **Phase 9.** It needs results from real learners |
-| Technical challenges and solutions | [Four hard problems](../README.md#four-hard-problems), the reviews of [phase 1](reviews/phase-1-review.md), of the [stabilization](reviews/stabilization-review.md) and of phase 2 for [encapsulation](reviews/phase-2-encapsulation-review.md), [abstraction](reviews/phase-2-abstraction-review.md), [inheritance](reviews/phase-2-inheritance-review.md), [polymorphism](reviews/phase-2-polymorphism-review.md), [object relationships](reviews/phase-2-object-relationships-review.md) and [names and objects](reviews/phase-2-names-and-objects-review.md) |
-| Documented limitations | [Known limits](reviews/phase-2-names-and-objects-report.md#known-limits) |
+| Technical challenges and solutions | [Four hard problems](../README.md#four-hard-problems), the reviews of [phase 1](reviews/phase-1-review.md), of the [stabilization](reviews/stabilization-review.md) and of phase 2 for [encapsulation](reviews/phase-2-encapsulation-review.md), [abstraction](reviews/phase-2-abstraction-review.md), [inheritance](reviews/phase-2-inheritance-review.md), [polymorphism](reviews/phase-2-polymorphism-review.md), [object relationships](reviews/phase-2-object-relationships-review.md), [names and objects](reviews/phase-2-names-and-objects-review.md) and [JavaScript](reviews/phase-2-javascript-review.md) |
+| Documented limitations | [Known limits](reviews/phase-2-javascript-report.md#known-limits) of JavaScript, and those of each lesson in its report, last of the [seventh](reviews/phase-2-names-and-objects-report.md#known-limits) |
 | Asset attribution and licensing | [Attribution](../ATTRIBUTION.md) |
 | "Architecture of ObjectVerse" | [The ideas in this code](architecture/patterns.md). A page inside the app follows in phase 3 |

@@ -19,7 +19,7 @@ ObjectVerse shows every event in four ways at once: as a picture, as a sentence,
 - **_Object relationships_** with an assembly laboratory: a house that makes its rooms and a team put together from players who were there before it. The rooms go with the house, and the players stay when the team goes. A book and a library are the new example
 - **_Names and objects_** with a research laboratory: labels that point to jars of samples, a second label on the same jar that shows every reading, a label that moves while its jar stays, a jar that no label reaches any more, and a measurement on a board of its own. In _Developer_ the boards are the call stack and the shelf is the heap. A shared document, through a link and as a copy, is the new example
 - **A timeline** in every lesson that goes back to every moment
-- **Two kinds of explanation,** _Real life_ and _Developer_, and code in Python and TypeScript
+- **Two kinds of explanation,** _Real life_ and _Developer_, and code in Python, TypeScript and JavaScript
 - **English and Arabic,** including the layout from right to left
 - **Light and dark theme,** three text sizes, full, reduced or no animation
 - **Progress** that stays on the device, without an account and without tracking
@@ -99,28 +99,28 @@ One simulation decides, and every view only shows the recorded step. The views c
 - React 19, TypeScript, Vite, Sass, Zustand, i18next, Motion. No server.
 - The rules of the cars, the bank, the coffee machines, the vehicles, the checkout, the assembly laboratory and the research laboratory are a package without any screen code: [`packages/simulation-engine`](packages/simulation-engine/src)
 - The lessons are data, not code: [`content/lessons`](content/lessons)
-- Read more in the [architecture overview](docs/architecture/overview.md), in the 21 [decisions](docs/decisions/README.md), and in [how this code uses the ideas it teaches](docs/architecture/patterns.md)
+- Read more in the [architecture overview](docs/architecture/overview.md), in the 23 [decisions](docs/decisions/README.md), and in [how this code uses the ideas it teaches](docs/architecture/patterns.md)
 
 ## Four hard problems
 
 | Problem | Solution |
 | --- | --- |
-| An animation can look right and teach something false | The same actions run in the simulation, in the Python class and in the TypeScript class. Tests for the [cars](packages/language-adapters/test/parity.test.ts), the [bank](packages/language-adapters/test/bank-parity.test.ts), the [coffee machines](packages/language-adapters/test/coffee-parity.test.ts), the [vehicles](packages/language-adapters/test/vehicle-parity.test.ts), the [checkout](packages/language-adapters/test/payment-parity.test.ts), the [house and the team](packages/language-adapters/test/assembly-parity.test.ts) and the [labels and jars](packages/language-adapters/test/memory-parity.test.ts) compare every result |
+| An animation can look right and teach something false | The same actions run in the simulation and in the classes in Python, TypeScript and JavaScript. Tests for the [cars](packages/language-adapters/test/parity.test.ts), the [bank](packages/language-adapters/test/bank-parity.test.ts), the [coffee machines](packages/language-adapters/test/coffee-parity.test.ts), the [vehicles](packages/language-adapters/test/vehicle-parity.test.ts), the [checkout](packages/language-adapters/test/payment-parity.test.ts), the [house and the team](packages/language-adapters/test/assembly-parity.test.ts) and the [labels and jars](packages/language-adapters/test/memory-parity.test.ts) compare every result |
 | Time travel must show what really was, not a guess | Each step keeps a complete, frozen state. Saving stores only the actions and replays them ([decision](docs/decisions/0004-timeline.md)) |
 | A picture excludes people who cannot see it | Every step is also a sentence, a table and a transcript. The [keyboard test](tests/e2e/keyboard.spec.ts) completes the whole first lesson and uses the bank, the coffee machines, the vehicle family, the tickets, the checkout, the media player, the house and the team, and the labels with a measurement and the shared documents without a pointer |
 | Arabic runs from right to left, code from left to right | The layout follows the language, code and timeline keep their direction ([how](docs/architecture/internationalization.md)) |
 
 ## Quality, measured
 
-On December 25, 2026, on one Mac, and the pictures also in the Linux container of CI. Details and limits are in the [report of the seventh lesson](docs/reviews/phase-2-names-and-objects-report.md).
+On December 26, 2026, on one Mac, and the pictures also in the Linux container of CI. Details and limits are in the [report of JavaScript](docs/reviews/phase-2-javascript-report.md), the third programming language, and in the [report of the seventh lesson](docs/reviews/phase-2-names-and-objects-report.md).
 
 |  | Result |
 | --- | --- |
-| Unit and component tests | 1,090, with 99.7% of all lines and 97.4% of all branches |
+| Unit and component tests | 1,347, with 99.7% of all lines and 97.5% of all branches |
 | Browser tests | 558 in Chromium, Firefox and WebKit, among them every page with large text in both modes |
 | Pictures compared | 143 on macOS and 143 on Linux |
-| Lighthouse | 100 in all four categories, in the laboratory, for the start page and the first lesson. Not measured for lessons 3.1 to 8.1 |
-| Size of the first page | 257.5 KiB in English, 345.3 KiB in Arabic |
+| Lighthouse | 100 in all four categories, in the laboratory, for the start page and the first lesson. Not measured for lessons 3.1 to 8.1, nor with JavaScript |
+| Size of the first page | 257.9 KiB in English, 345.8 KiB in Arabic |
 | Accessibility | Automatic checks for WCAG 2.2 AA find nothing. Tests by people are [still open](docs/accessibility/manual-checklists.md) |
 
 ## Find your way
