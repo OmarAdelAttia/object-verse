@@ -329,16 +329,16 @@
         "id": "vehicle",
         "label": "Vehicle",
         "text": {
-          "python": "Everything that all vehicles share: the wheels, the speed and the constructor that sets them. Both fields are private, so code outside only reads them. The underscore of `_speed` only asks for it.",
-          "typescript": "Everything that all vehicles share: the wheels, the speed and the constructor that sets them. Both fields are private, so code outside only reads them. TypeScript makes sure of it for `#speed`."
+          "python": "Everything that all vehicles share: the wheels, the speed and the constructor that sets them. Both fields are private, so code outside only reads them. The underscores of `_wheels` and `_speed` only ask for it.",
+          "typescript": "Everything that all vehicles share: the wheels, the speed and the constructor that sets them. Both fields are private, so code outside only reads them. TypeScript makes sure of it: code outside the class cannot name `#wheels` or `#speed`."
         }
       },
       {
         "id": "vehicle-speed",
         "label": "Speed",
         "text": {
-          "python": "`accelerate` adds 10 km/h, and `brake` stops. Both change the speed through the helper `_speed_up`, which never goes above the top speed.",
-          "typescript": "`accelerate` adds 10 km/h, and `brake` stops. Both change the speed through the helper `speedUp`, which never goes above the top speed. The helper is `protected`: subclasses may use it, other code may not."
+          "python": "`accelerate` adds 10 km/h through the helper `_speed_up`, which never goes above the top speed, and `brake` stops.",
+          "typescript": "`accelerate` adds 10 km/h through the helper `speedUp`, which never goes above the top speed, and `brake` stops. The helper is `protected`: subclasses may use it, other code may not."
         }
       },
       {
