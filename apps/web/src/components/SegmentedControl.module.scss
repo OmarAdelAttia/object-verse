@@ -20,9 +20,12 @@
   overflow-clip-margin: 6px;
 }
 
+// While the options fit on one line, the track is as wide as they are. When the text grows and they
+// wrap, each line fills the track, so the control still reads as one piece.
 .option {
   position: relative;
   display: flex;
+  flex: 1 1 auto;
   cursor: pointer;
 
   input {
@@ -35,6 +38,7 @@
 
   span {
     display: grid;
+    flex: 1;
     place-items: center;
     min-block-size: 2.25rem;
     padding-inline: var(--space-3);

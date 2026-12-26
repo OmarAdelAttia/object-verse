@@ -78,7 +78,7 @@ The smallest supported width is 320 pixels. Components adapt to the space they g
 | --- | --- | --- |
 | [`Button`, `ButtonLink`](../../apps/web/src/components/Button.tsx) | Actions and links that look like actions. `primary` at most once in an area | Normal, hover, pressed, focus |
 | [`IconButton`](../../apps/web/src/components/IconButton.tsx) | Known symbols of media players. The name is the tooltip and the text for screen readers | Also unavailable, but still reachable with the keyboard |
-| [`SegmentedControl`](../../apps/web/src/components/SegmentedControl.tsx) | Two to four choices that exclude each other | Selected, hover, focus |
+| [`SegmentedControl`](../../apps/web/src/components/SegmentedControl.tsx) | Two to five choices that exclude each other, such as the five ways to pay in lesson 6.1. When larger text makes them wrap, every line fills the control | Selected, hover, focus |
 | [`Tabs`](../../apps/web/src/components/Tabs.tsx) | Views of the same thing | Selected, hover, focus |
 | [`Dialog`](../../apps/web/src/components/Dialog.tsx) | Settings, questions before something is deleted | Open, closed |
 | [`RichText`](../../apps/web/src/components/RichText.tsx) | Emphasis and code inside lesson texts | – |
