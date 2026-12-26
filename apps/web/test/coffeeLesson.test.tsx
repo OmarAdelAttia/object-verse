@@ -169,12 +169,17 @@ describe('the coffee machines', () => {
     );
   });
 
+  // The compiler of TypeScript refuses the missing step before the program runs, as that of Java.
   it.each([
-    ['typescript', /error TS2339: property does not exist/],
-    ['javascript', /throws TypeError/],
+    [
+      'typescript',
+      /error TS2339: property does not exist/,
+      'The compiler refused the first line of the program',
+    ],
+    ['javascript', /throws TypeError/, 'The program stopped at its first line'],
   ] as const)(
     'names everything as %s does in Developer mode',
-    async (programmingLanguage, refusal) => {
+    async (programmingLanguage, refusal, stop) => {
       usePreferences.setState({ mode: 'developer', programmingLanguage });
       const { user, press } = await openStep('inside');
       await user.click(screen.getByRole('tab', { name: 'State' }));
@@ -186,6 +191,9 @@ describe('the coffee machines', () => {
       await press('Capsule machine', 'By hand');
       expect(stateOf('water')).toEqual(['3', '3']);
       expect(screen.getByText(refusal)).toBeInTheDocument();
+      expect(caption()).toHaveTextContent(
+        `${stop}: the capsule machine has no step called grind. Nothing changed.`,
+      );
     },
   );
 

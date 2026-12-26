@@ -210,12 +210,13 @@ describe('the vehicle family', () => {
     expect(stateOf('Speed')).toEqual(['0 km/h']);
   });
 
+  // The compiler of TypeScript refuses the load before the program runs. JavaScript meets it later.
   it.each([
-    ['typescript', /error TS2339/],
-    ['javascript', /throws TypeError/],
+    ['typescript', /error TS2339/, 'The compiler refuses the call before the program runs.'],
+    ['javascript', /throws TypeError/, 'The program stops with an error.'],
   ] as const)(
     'names everything as %s does in Developer mode',
-    async (programmingLanguage, refusal) => {
+    async (programmingLanguage, refusal, stop) => {
       usePreferences.setState({ mode: 'developer', programmingLanguage });
       const { user } = await openStep('experiment');
       await user.click(screen.getByRole('tab', { name: 'State' }));
@@ -229,6 +230,9 @@ describe('the vehicle family', () => {
       expect(stateOf('cargo')).toEqual(['no such field', '0']);
       await user.click(screen.getByRole('button', { name: 'car.load()' }));
       expect(screen.getByText(refusal)).toBeInTheDocument();
+      expect(caption()).toHaveTextContent(
+        `The call looked in Car and then in Vehicle, and neither writes load. ${stop} Nothing changed.`,
+      );
     },
   );
 
