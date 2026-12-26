@@ -96,7 +96,7 @@ The brief lists 31 elements that every lesson should support. This is where each
 
 6. **Write both explanations.** Real life mode uses no word that the lesson has not introduced. Developer mode may use the vocabulary listed under its prerequisites. Where a sentence is true only in one programming language, write it once for each, and keep it neutral where the languages agree. Where a language lacks the word that a sentence teaches, such as an interface in JavaScript, its variant says what stands in for it and whether anything checks it ([ADR 0023](../decisions/0023-javascript-stand-ins.md)).
 7. **Explain every answer**, also the wrong ones. Good feedback names the idea behind the mistake and never only says "wrong".
-8. **Open every source** and add it to the references. A source counts only after its passage was read (`check: "confirmed"`). Unconfirmed sources never appear in the app.
+8. **Open every source** and add it to the references. A source counts only after its passage was read (`check: "confirmed"`). Unconfirmed sources never appear in the app. Cite a source in each concept whose text it supports, in the variant of every programming language that needs it, because a learner sees the sources of the texts that they read. A source that no concept cites is shown to every learner, unless `languages` names those who need it ([ADR 0025](../decisions/0025-sources-of-the-chosen-language.md)). Each source also needs its row in the [claims and sources](claims-and-sources.md), which a test checks.
 9. **Set the review status** to `draft`. Only a person who reviewed the lesson can change it. A test rejects `human-reviewed` until that has happened.
 
 ## Adding a lesson

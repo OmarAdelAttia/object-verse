@@ -259,5 +259,6 @@ Every source was read on December 25, 2026: the documentation of Python 3.15.3, 
 
 1. Open the page and read the passage.
 2. Add or extend the source in the references file, with section, access date and `check`.
-3. Add a row to this table. A test checks that every source of a lesson appears in its part of the table.
-4. Set the review status of the lesson back to `draft` if a reviewed statement changed.
+3. Cite it in the concept that makes the claim, in the variant of each programming language whose text needs it. A learner sees a cited source only in those languages. A source that no concept cites is shown to every learner, unless its `languages` names the languages that need it ([ADR 0025](../decisions/0025-sources-of-the-chosen-language.md)).
+4. Add a row to this table. A test checks that every source of a lesson appears in its part of the table.
+5. Set the review status of the lesson back to `draft` if a reviewed statement changed.

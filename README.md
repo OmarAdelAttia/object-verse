@@ -19,7 +19,7 @@ ObjectVerse shows every event in four ways at once: as a picture, as a sentence,
 - **_Object relationships_** with an assembly laboratory: a house that makes its rooms and a team put together from players who were there before it. The rooms go with the house, and the players stay when the team goes. A book and a library are the new example
 - **_Names and objects_** with a research laboratory: labels that point to jars of samples, a second label on the same jar that shows every reading, a label that moves while its jar stays, a jar that no label reaches any more, and a measurement on a board of its own. In _Developer_ the boards are the call stack and the shelf is the heap. A shared document, through a link and as a copy, is the new example
 - **A timeline** in every lesson that goes back to every moment
-- **Two kinds of explanation,** _Real life_ and _Developer_, and code in Python, TypeScript and JavaScript, chosen from a list. A lesson downloads only the code of the chosen language
+- **Two kinds of explanation,** _Real life_ and _Developer_, and code in Python, TypeScript and JavaScript, chosen from a list. A lesson downloads only the code of the chosen language and lists the sources of its texts in that language
 - **English and Arabic,** including the layout from right to left
 - **Light and dark theme,** three text sizes, full, reduced or no animation
 - **Progress** that stays on the device, without an account and without tracking
@@ -116,7 +116,7 @@ On December 26, 2026, on one Mac, and the pictures also in the Linux container o
 
 |  | Result |
 | --- | --- |
-| Unit and component tests | 1,376, with 99.7% of all lines and 97.5% of all branches |
+| Unit and component tests | 1,394, with 99.7% of all lines and 97.5% of all branches |
 | Browser tests | 564 in Chromium, Firefox and WebKit, among them every page with large text in both modes |
 | Pictures compared | 145 on macOS and 145 on Linux |
 | Lighthouse | 100 in all four categories, in the laboratory, for the start page and the first lesson. Not measured for lessons 3.1 to 8.1, nor since JavaScript |

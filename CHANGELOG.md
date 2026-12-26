@@ -2,6 +2,27 @@
 
 What changes for learners, instructors and developers. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org).
 
+## 0.10.0 – not published yet
+
+Built on December 26, 2026, with the sources of the chosen programming language (B-66). A date follows when the version goes online.
+
+### For learners
+
+- The sources at the end of the concepts are those of the texts in the chosen programming language. A learner of Python no longer finds the pages of MDN about the fields of JavaScript classes, and sees 71 of the 107 sources of the seven lessons, a learner of TypeScript 74 and a learner of JavaScript 75. A source that supports a text shared by all languages is shown to everybody
+
+### For instructors
+
+- The [claims and sources](docs/curriculum/claims-and-sources.md) keep every source, and a test now checks that each source of a lesson appears in its part of the table. It found two that the table did not name: MDN on `extends` in lesson 5.1, and the Python reference on assignment statements in lesson 8.1, which no concept cited either. The second now supports the concept _Reference_ in Python, and both are in the table. No text of a lesson changed
+- [ADR 0025](docs/decisions/0025-sources-of-the-chosen-language.md) gives the rule, and the [lesson format](docs/curriculum/lesson-format.md#the-lesson-template) says when a source needs `languages`
+
+### For developers
+
+- `sourcesFor(concepts, references, language)` in `@objectverse/educational-content` keeps the sources of one language, in their order. `inProgrammingLanguage` applies it, so `LessonData.references` holds the sources of the chosen language and `LessonSource.references` all of them
+- A reference may name `languages`, but only when no concept cites it. Three do: the Python page on `AttributeError` in lesson 4.1, MDN on memory management in lesson 2.1, and the TypeScript handbook on `protected` in lesson 5.1
+- 18 more unit tests, 1,394 in all: the choice of the sources for each language, and two content tests for each lesson, one for the table and one for `languages`. The test of the sources on the page now chooses JavaScript. 7 faults were put into the code and the content on purpose, such as showing every source again, ignoring `languages`, or removing a source from the table. Each made at least one of the new tests fail
+- Two changed reference pictures on each platform, the concepts of lesson 2.1 in dark Arabic, which list 6 sources instead of 9
+- J11 of the [review of JavaScript](docs/reviews/phase-2-javascript-review.md) is repaired
+
 ## 0.9.0 – not published yet
 
 Built on December 26, 2026, with a list of programming languages and the code of the chosen language only (B-65). A date follows when the version goes online.
