@@ -103,11 +103,12 @@ The bank of the lesson _Encapsulation_ takes the same path with its own parts: `
 | 1 | A small script sets the saved theme before the first paint | [`index.html`](../../apps/web/index.html) |
 | 2 | The router reads the language from the address and loads its dictionary | [`router.tsx`](../../apps/web/src/app/router.tsx) |
 | 3 | The page and its content are downloaded together, each as a file of its own. A lesson also brings its own dictionary | [`content.ts`](../../apps/web/src/services/content.ts) |
-| 4 | Only the lesson _Classes and objects_ brings the animation library. The bank, the coffee machines, the vehicle family, the checkout, the assembly laboratory and the research laboratory move with CSS keyframes, and the start page moves its car with a spring of our own ([ADR 0015](../decisions/0015-animation.md)) | [`MotionProvider.tsx`](../../apps/web/src/features/visualizer/MotionProvider.tsx), [`CashMachine.module.scss`](../../apps/web/src/features/lessons/encapsulation/CashMachine.module.scss), [`CoffeeMachine.module.scss`](../../apps/web/src/features/lessons/abstraction/CoffeeMachine.module.scss), [`VehicleStage.module.scss`](../../apps/web/src/features/lessons/inheritance/VehicleStage.module.scss), [`CheckoutStage.module.scss`](../../apps/web/src/features/lessons/polymorphism/CheckoutStage.module.scss), [`MemoryStage.module.scss`](../../apps/web/src/features/lessons/names-and-objects/MemoryStage.module.scss), [`spring.ts`](../../apps/web/src/features/visualizer/spring.ts) |
+| 4 | A lesson brings its classes and programs in the chosen programming language only, as one small file, while its page arrives. Another language comes when the learner chooses it, and until then the lesson shows the language before, its code and the texts about it ([ADR 0022](../decisions/0022-programming-languages.md)) | [`examples.ts`](../../apps/web/src/features/lessons/classes-and-objects/examples.ts) of each lesson, [`createCodeExamples.ts`](../../apps/web/src/features/code/createCodeExamples.ts), [`shownCode.ts`](../../apps/web/src/features/code/shownCode.ts), [`codeExamples.ts`](../../apps/web/codeExamples.ts) beside the Vite configuration, which makes the file of each lesson and language |
+| 5 | Only the lesson _Classes and objects_ brings the animation library. The bank, the coffee machines, the vehicle family, the checkout, the assembly laboratory and the research laboratory move with CSS keyframes, and the start page moves its car with a spring of our own ([ADR 0015](../decisions/0015-animation.md)) | [`MotionProvider.tsx`](../../apps/web/src/features/visualizer/MotionProvider.tsx), [`CashMachine.module.scss`](../../apps/web/src/features/lessons/encapsulation/CashMachine.module.scss), [`CoffeeMachine.module.scss`](../../apps/web/src/features/lessons/abstraction/CoffeeMachine.module.scss), [`VehicleStage.module.scss`](../../apps/web/src/features/lessons/inheritance/VehicleStage.module.scss), [`CheckoutStage.module.scss`](../../apps/web/src/features/lessons/polymorphism/CheckoutStage.module.scss), [`MemoryStage.module.scss`](../../apps/web/src/features/lessons/names-and-objects/MemoryStage.module.scss), [`spring.ts`](../../apps/web/src/features/visualizer/spring.ts) |
 
 On a slow connection the logo stands in for the first page, and a click that takes longer than 0.4 seconds is answered with "Loading the page…".
 
-A visitor who reads Arabic never downloads English lessons, and nobody downloads a lesson on the start page.
+A visitor who reads Arabic never downloads English lessons, and nobody downloads a lesson on the start page. A learner of Python never downloads the code of TypeScript or JavaScript.
 
 ## When something fails
 
@@ -115,6 +116,7 @@ A visitor who reads Arabic never downloads English lessons, and nobody downloads
 | --- | --- |
 | A page cannot be downloaded | A message inside the normal frame and a button to load it again |
 | The dictionary cannot be loaded | A message in English and Arabic that needs no dictionary |
+| The code of a newly chosen programming language cannot be loaded | The lesson goes on in the language before, and a note under the list of languages says so, with a button that tries again. While no language has arrived, the note stands in the place of the code |
 | The address or the step does not exist | "Page not found", with the navigation |
 | The browser does not store anything | The lesson works and says that the progress will be lost |
 | Saved data is damaged | The damaged part is dropped, and the rest is used |
@@ -169,7 +171,7 @@ The brief suggests ten abstractions and asks to create them only where they solv
 | `LanguageAdapter` | Interface with three implementations: Python, TypeScript and JavaScript | Java, C# and C++ follow in phase 2 |
 | `ProgressRepository` | Interface with one implementation, and another one in the tests | The API follows in phase 6 |
 | `AssessmentEngine` | The function `gradeQuiz` | Grading has one rule |
-| `LessonRepository`, `CodeExampleProvider` | The functions `loadLesson` and `getProgram` | Content comes from one place |
+| `LessonRepository`, `CodeExampleProvider` | The function `loadLesson`, and `createCodeExamples` for the code of each lesson | Content comes from one place, and code in the chosen language only |
 | `SimulationRenderer` | React components that receive a step | React already is the common interface |
 | `AnimationController` | `Timeline` for the position, `usePlayback` for the pace | Both are small and separate |
 | `ThemeProvider` | An attribute on `<html>` and CSS variables | No component has to know the theme |
@@ -188,7 +190,7 @@ The brief suggests ten abstractions and asks to create them only where they solv
 | give the coffee machines a new button or step | `coffee.ts`, then `coffee-code.ts` and `coffee-narration.ts`. The parity test of the coffee machines leads to the example programs |
 | give the vehicle family a new method | `vehicles.ts` (`OWN_METHODS`, `EXTENDS_BASE`), then `vehicle-code.ts` and `vehicle-narration.ts`. The parity test of the vehicles leads to the example programs, and `familyPicture.ts` places the new parts on the beats |
 | give the checkout a new way to pay | `payments.ts` (`PAYMENT_OBJECTS`, `PAYMENT_CLASS_OF`, `PAYMENT_BASE_OF`, `PAYMENT_ANSWERS`, `STARTING_MONEY`), then `payment-code.ts` and `payment-narration.ts`. The parity test of the payments leads to the example programs, and the texts of the new kind go into `locales/<language>/polymorphism.json` |
-| add a programming language | One adapter in `packages/language-adapters`, the same programs in `content/code-examples`, and its variant of every text that has variants ([ADR 0022](../decisions/0022-programming-languages.md), [what each language offers](../curriculum/language-compatibility.md)). Where the language lacks a word that a lesson teaches, its variant says what stands in for it ([ADR 0023](../decisions/0023-javascript-stand-ins.md)) |
+| add a programming language | One adapter in `packages/language-adapters`, the same programs in `content/code-examples`, one line in the `examples.ts` of every lesson, which the type checker asks for, and its variant of every text that has variants ([ADR 0022](../decisions/0022-programming-languages.md), [what each language offers](../curriculum/language-compatibility.md)). Where the language lacks a word that a lesson teaches, its variant says what stands in for it ([ADR 0023](../decisions/0023-javascript-stand-ins.md)) |
 | add a theme | [Design system](../design/design-system.md#adding-a-theme) |
 | switch on a planned language | [Internationalization](internationalization.md#switching-on-a-language) |
 | add a page | `router.tsx`, a folder in `features`, and the list of pages in `accessibility.spec.ts` |

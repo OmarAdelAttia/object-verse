@@ -2,6 +2,32 @@
 
 What changes for learners, instructors and developers. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org).
 
+## 0.9.0 – not published yet
+
+Built on December 26, 2026, with a list of programming languages and the code of the chosen language only (B-65). A date follows when the version goes online.
+
+### For learners
+
+- The programming language is chosen from a list instead of a row of buttons: on the start page, above the code of a lesson, in the quiz and in the step _Try a new example_. A list has room for the 28 languages that the brief names. The speed of the timeline is a list of the same kind
+- A lesson downloads the classes and programs of the chosen language only. Another language arrives when it is chosen, and until then the lesson keeps showing the language before, with the texts about it, so the code and its explanation never disagree
+- When the code of a language does not arrive, a note under the list says so, names the language that the lesson still shows and offers a button that tries again. While no language has arrived, the note stands where the code would be. A status message tells screen readers the same, once for the page
+
+### For instructors
+
+- No text of a lesson changed. The [architecture overview](docs/architecture/overview.md#how-a-page-is-loaded) says when the code of a language is downloaded, and [ADR 0024](docs/decisions/0024-code-of-the-chosen-language.md) why a lesson waits for it before its texts change
+
+### For developers
+
+- `codeExamplesPlugin` in `apps/web/codeExamples.ts` offers the code of each lesson in each language as one module, `virtual:code-examples/<lesson>/<language>`. It accepts only names made of lowercase words, so neither the build nor the dev server reads outside `content/code-examples`
+- `createCodeExamples(manifest, languages)` takes one `() => import(…)` for each language from the `examples.ts` of a lesson. It fetches a language once, keeps it, forgets a failed attempt, and reads every file of the manifest when the language arrives, so a missing file shows at once
+- `useCodeToShow` decides which language a lesson shows. The parts of the page take the code from `useLessonCode()` and the language of their texts from `useLanguageAdapter()`, which follow the shown language instead of the preference. The router fetches the chosen language with the lesson, so a page opens with its code
+- New components: `Select`, `CodeArrival` and `LessonLanguageSwitch`. `LanguageSwitch` is now the plain list, so the start page does not load what only lessons need
+- 29 more unit tests, 1,376 in all, among them the plugin, every lesson fetching its code on request, the shown language, and the note. Browser tests in Chromium, Firefox and WebKit check that only the chosen language travels and that a language that does not arrive is reported and comes on a second try. 16 faults were put into the code on purpose, such as fetching every language, ignoring the button that tries again or reading outside the folder of the code, and each made at least one of the new tests fail
+- Two new reference pictures on each platform, the class of lesson 2.1 in JavaScript and the note when the code does not arrive, and eight changed ones, where the list replaces the buttons
+- While it was built, a test found that a second attempt after a failed first one would have left a lesson waiting for ever. A first version made a file of every class and program, which made each lesson 1.1 to 2.3 KiB bigger. Both were repaired before the commit
+- Each lesson after the start page changed by −0.2 to +0.6 KiB of script. The start page got 0.6 KiB more, in English and in Arabic, because the helper that preloads files is now a file of its own ([sizes](docs/performance/budgets-and-results.md#downloads))
+- J9 and J10 of the [review of JavaScript](docs/reviews/phase-2-javascript-review.md) are repaired
+
 ## 0.8.0 – not published yet
 
 Built on December 26, 2026, with JavaScript as the third programming language. A date follows when the version goes online.

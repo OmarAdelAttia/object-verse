@@ -41,7 +41,7 @@ The unit and component tests grew from 1,209 to 1,347: 94 more in `examples.test
 
 | # | Severity | Finding and evidence | File | Solution | Retest |
 | --- | --- | --- | --- | --- | --- |
-| J9 | Low | No reference picture shows code in JavaScript. Unit tests check how it is colored, and the journeys read its texts, but no picture would show a mistake in its layout | `visual.spec.ts` | **Open** for B-65, which replaces the switch with a list and changes the same pictures | `pnpm test:visual` |
+| J9 | Low | No reference picture shows code in JavaScript. Unit tests check how it is colored, and the journeys read its texts, but no picture would show a mistake in its layout | `visual.spec.ts` | **Repaired afterwards** as B-65 on `feature/language-list`: `code-javascript.png` shows the class of lesson 2.1 in JavaScript on both platforms | `pnpm test:visual` |
 
 ## Accessibility specialist
 
@@ -53,7 +53,7 @@ Each lesson loads the classes and programs of every offered language, because th
 
 | # | Severity | Finding and evidence | File | Solution | Retest |
 | --- | --- | --- | --- | --- | --- |
-| J10 | Low | JavaScript added 0.4 to 1.4 KiB of script to each lesson after the start page in English and 0.5 to 1.4 KiB in Arabic, and 0.4 KiB to the start page, because the registry with every adapter loads with every page. Java, C# and C++ would add as much each | `examples.ts` of each lesson, `registry.ts` | **Open** as B-65: a lesson loads the code of the chosen language only, before Java comes. The start page has 7.5 KiB of room to our own limit | `pnpm budget`, 15 of 15 passed |
+| J10 | Low | JavaScript added 0.4 to 1.4 KiB of script to each lesson after the start page in English and 0.5 to 1.4 KiB in Arabic, and 0.4 KiB to the start page, because the registry with every adapter loads with every page. Java, C# and C++ would add as much each | `examples.ts` of each lesson, `registry.ts` | **Repaired afterwards** for the lessons as B-65 on `feature/language-list`: a lesson downloads the code of the chosen language only, one file of about 1 KiB, so Java, C# and C++ add nothing to it. The adapters still come with every page, because the settings and the code of the start page use them | `pnpm budget`, 15 of 15 passed |
 
 ## Creative director
 
