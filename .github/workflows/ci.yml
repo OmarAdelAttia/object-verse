@@ -34,12 +34,19 @@ jobs:
         with:
           persist-credentials: false
       - uses: $/.github/actions/setup
+      # The build of the JDK that the Java examples were checked with (ADR 0026). The signature of
+      # the download is checked as well, and a failed check stops the job.
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '25.0.4+7'
+          verify-signature: true
       - run: pnpm format:check
       - run: pnpm docs:check
       - run: pnpm lint
       - run: pnpm lint:styles
       - run: pnpm typecheck
-      # Also runs every code example of the lessons, with the python3 of the runner.
+      # Also runs every code example of the lessons, with the python3 of the runner and the JDK above.
       - run: pnpm test:coverage
       - run: pnpm --silent i18n:report >> "$GITHUB_STEP_SUMMARY"
       - run: pnpm --silent bundle:report >> "$GITHUB_STEP_SUMMARY"
