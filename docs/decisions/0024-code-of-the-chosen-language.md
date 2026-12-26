@@ -28,5 +28,5 @@ Two things make this harder than it sounds. The bundler makes one file of every 
 
 - A learner of Python never downloads the code of TypeScript or JavaScript. A language is one file of 0.7 to 1.5 KiB, and Java, C# and C++ add nothing to a lesson that does not show them.
 - A lesson fetches two more small files: its manifest with the loaders, about 0.6 KiB, and a stub of 84 bytes that the router imports. Both arrive with the lesson, so its language file can start before the lesson has arrived.
-- The start page has 0.7 KiB more script, 0.6 KiB in Arabic, because the helper of Vite that preloads files is now shared with the lessons and comes as a file of its own. The cost stays the same with every lesson and language ([sizes](../performance/budgets-and-results.md#downloads)).
+- The start page has 0.6 KiB more script, in English and in Arabic, because the helper of Vite that preloads files is now shared with the lessons and comes as a file of its own. The cost stays the same with every lesson and language ([sizes](../performance/budgets-and-results.md#downloads)).
 - A test that chooses another language has to wait for its code, as the [traps](../../AGENTS.md#when-you-test) say.
