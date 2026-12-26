@@ -47,7 +47,7 @@ export function CarStage({ isPaused }: { readonly isPaused: boolean }) {
           <div className={styles.sheet}>
             <Blueprint
               layout={isMedium ? 'wide' : 'narrow'}
-              codeName={isDeveloper ? adapter.identifier : undefined}
+              codeName={isDeveloper ? adapter.member : undefined}
               isDrawing
             />
           </div>

@@ -1,4 +1,8 @@
 {
+  "names": {
+    "members": ["checkout", "pay", "play"],
+    "interfaces": ["PaymentMethod"]
+  },
   "class": {
     "python": "python/payments.py",
     "typescript": "typescript/payments.ts",

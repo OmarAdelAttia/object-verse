@@ -93,7 +93,7 @@ export function CheckoutStage() {
         <p className={styles.columns} aria-hidden="true">
           <span>{t('tile.kicker')}</span>
           <span>
-            {isDeveloper ? <code dir="ltr">{adapter.identifier('money')}</code> : t('tile.money')}
+            {isDeveloper ? <code dir="ltr">{adapter.member('money')}</code> : t('tile.money')}
           </span>
           <span>{t('tile.pays')}</span>
         </p>
@@ -287,7 +287,7 @@ function PaymentTile({ object, money, payment, isNew, isUnchanged }: PaymentTile
 
       <p className={styles.money}>
         <span className={styles.cellLabel}>
-          {isDeveloper ? <code dir="ltr">{adapter.identifier('money')}</code> : t('tile.money')}
+          {isDeveloper ? <code dir="ltr">{adapter.member('money')}</code> : t('tile.money')}
         </span>{' '}
         <span className={styles.amount}>
           {swap ? <Swap before={number(swap.from)} after={number(swap.to)} /> : number(money)}

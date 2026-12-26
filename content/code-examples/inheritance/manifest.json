@@ -1,4 +1,8 @@
 {
+  "names": {
+    "members": ["accelerate", "brake", "fare", "honk", "load", "price"],
+    "interfaces": []
+  },
   "class": {
     "python": "python/vehicles.py",
     "typescript": "typescript/vehicles.ts",

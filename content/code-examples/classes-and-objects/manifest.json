@@ -1,4 +1,8 @@
 {
+  "names": {
+    "members": ["accelerate", "color", "fuel", "max", "ring", "ringing", "speed", "start"],
+    "interfaces": []
+  },
   "class": {
     "python": "python/car.py",
     "typescript": "typescript/car.ts",

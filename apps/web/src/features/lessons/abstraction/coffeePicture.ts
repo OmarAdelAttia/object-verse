@@ -64,11 +64,9 @@ export function screenOf({ command, outcome }: CoffeeStep, object: CoffeeObject)
 }
 
 /** A step as code names it: `grind()`, or a private step as its language writes it, such as `#pierce()`. */
-export function stepCode(adapter: LanguageAdapter, step: MachineStep, isPrivate: boolean): string {
-  const name = adapter.identifier(step);
-  return `${isPrivate ? adapter.syntax.privateMember(name) : name}()`;
-}
+export const stepCode = (adapter: LanguageAdapter, step: MachineStep, isPrivate: boolean): string =>
+  `${isPrivate ? adapter.privateMember(step, 'method') : adapter.member(step)}()`;
 
 /** A button of the contract as code calls it, such as `beans.brew()`. */
 export const requestCode = (adapter: LanguageAdapter, { type, target }: CoffeeCommand): string =>
-  `${adapter.identifier(target)}.${adapter.identifier(type)}()`;
+  `${adapter.identifier(target)}.${adapter.member(type)}()`;

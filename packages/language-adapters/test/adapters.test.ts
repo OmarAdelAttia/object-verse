@@ -13,7 +13,10 @@ import {
   getLanguageAdapter,
   isProgrammingLanguageId,
   parseAnnotatedSource,
+  spellCode,
+  spellCodeInText,
   withoutStatementEnd,
+  type LanguageAdapter,
   type ProgrammingLanguageId,
 } from '../src/index.ts';
 
@@ -281,7 +284,6 @@ describe('pieces of code that the pictures show', () => {
     const { syntax } = getLanguageAdapter(language);
     return [
       syntax.nothing,
-      syntax.privateMember('cargo'),
       syntax.construct('Room', '"Hall"'),
       syntax.declare('own', 'Document', 'shared'),
       syntax.typedName('library', 'Library'),
@@ -291,6 +293,7 @@ describe('pieces of code that the pictures show', () => {
       syntax.constructorHeader('Vehicle', [{ name: 'wheels', kind: 'whole number' }]),
       syntax.constructorHeader('Vehicle', []),
       syntax.superCall('6'),
+      syntax.superWord,
       syntax.overriding('pay(amount)'),
       syntax.append('playlist', 'radio'),
     ];
@@ -299,7 +302,6 @@ describe('pieces of code that the pictures show', () => {
   it('are spelled as Python spells them', () => {
     expect(pieces('python')).toEqual([
       'None',
-      '_cargo',
       'Room("Hall")',
       'own = shared',
       'library: Library',
@@ -309,6 +311,7 @@ describe('pieces of code that the pictures show', () => {
       '__init__(self, wheels)',
       '__init__(self)',
       'super().__init__(6)',
+      'super',
       'pay(amount)',
       'playlist.append(radio)',
     ]);
@@ -317,7 +320,6 @@ describe('pieces of code that the pictures show', () => {
   it('are spelled as TypeScript spells them', () => {
     expect(pieces('typescript')).toEqual([
       'null',
-      '#cargo',
       'new Room("Hall")',
       'const own = shared',
       'library: Library',
@@ -327,6 +329,7 @@ describe('pieces of code that the pictures show', () => {
       'constructor(wheels)',
       'constructor()',
       'super(6)',
+      'super',
       'override pay(amount)',
       'playlist.push(radio)',
     ]);
@@ -345,7 +348,6 @@ describe('pieces of code that the pictures show', () => {
   it('are spelled as Java spells them, which declares types and names a constructor after its class', () => {
     expect(pieces('java')).toEqual([
       'null',
-      'private cargo',
       'new Room("Hall")',
       'Document own = shared',
       'Library library',
@@ -355,6 +357,7 @@ describe('pieces of code that the pictures show', () => {
       'Vehicle(int wheels)',
       'Vehicle()',
       'super(6)',
+      'super',
       '@Override pay(amount)',
       'playlist.add(radio)',
     ]);
@@ -367,6 +370,83 @@ describe('pieces of code that the pictures show', () => {
       expect(withoutStatementEnd(adapter, line)).toBe(`novel = ${adapter.syntax.nothing}`);
       expect(withoutStatementEnd(adapter, 'novel')).toBe('novel');
     }
+  });
+});
+
+describe('names of members', () => {
+  const names = ({ member, privateMember, interfaceName }: LanguageAdapter) => [
+    member('switch-off'),
+    member('pay'),
+    privateMember('cargo', 'field'),
+    privateMember('top-speed', 'field'),
+    privateMember('pierce', 'method'),
+    interfaceName('PaymentMethod'),
+  ];
+
+  it('are spelled as each language spells them', () => {
+    expect(names(getLanguageAdapter('python'))).toEqual([
+      'switch_off',
+      'pay',
+      '_cargo',
+      '_top_speed',
+      '_pierce',
+      'PaymentMethod',
+    ]);
+    for (const language of ['typescript', 'javascript'] as const) {
+      expect(names(getLanguageAdapter(language)), language).toEqual([
+        'switchOff',
+        'pay',
+        '#cargo',
+        '#topSpeed',
+        '#pierce',
+        'PaymentMethod',
+      ]);
+    }
+    expect(names(getLanguageAdapter('java'))).toEqual([
+      'switchOff',
+      'pay',
+      'private cargo',
+      'private topSpeed',
+      'private pierce',
+      'PaymentMethod',
+    ]);
+  });
+});
+
+describe('code in a text that all languages share', () => {
+  const names = { members: ['pay', 'switch-off'], interfaces: ['PaymentMethod'] };
+  /** A language that spells members and interfaces apart, as C# does. */
+  const shouting: LanguageAdapter = {
+    ...getLanguageAdapter('typescript'),
+    member: (name) => name.toUpperCase(),
+    interfaceName: (name) => `I${name}`,
+    syntax: { ...getLanguageAdapter('typescript').syntax, superWord: 'base' },
+  };
+
+  it('spells the names of the lesson, and the word super, as the language does', () => {
+    expect(spellCode('payment.pay(bill)', shouting, names)).toBe('payment.PAY(bill)');
+    expect(spellCode('car.switchOff()', shouting, names)).toBe('car.SWITCH-OFF()');
+    expect(spellCode('PaymentMethod payment', shouting, names)).toBe('IPaymentMethod payment');
+    expect(spellCode('super.pay(5)', shouting, names)).toBe('base.PAY(5)');
+  });
+
+  it('leaves other words, parts of words and strings alone', () => {
+    expect(spellCode('paying(payment)', shouting, names)).toBe('paying(payment)');
+    expect(spellCode('print("pay")', shouting, names)).toBe('print("pay")');
+    expect(spellCode('Card', shouting, names)).toBe('Card');
+  });
+
+  it('changes nothing in the languages that spell members as TypeScript does', () => {
+    for (const language of ['typescript', 'javascript', 'java'] as const) {
+      const adapter = getLanguageAdapter(language);
+      expect(spellCode('super.pay(bill)', adapter, names), language).toBe('super.pay(bill)');
+    }
+  });
+
+  it('spells only the code between backticks', () => {
+    expect(spellCodeInText('Each class writes a `pay`, and pay is a word.', shouting, names)).toBe(
+      'Each class writes a `PAY`, and pay is a word.',
+    );
   });
 });
 

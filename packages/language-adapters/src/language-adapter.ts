@@ -13,13 +13,30 @@ export type ProgrammingLanguageId = 'python' | 'typescript' | 'javascript' | 'ja
 export interface LanguageAdapter {
   readonly id: ProgrammingLanguageId;
   readonly displayName: string;
-  /** Turns a neutral name such as `phone-a` into an identifier in the language's convention. */
+  /** Turns a neutral name such as `phone-a` into the name of a variable in the language's convention. */
   readonly identifier: (name: string) => string;
+  /**
+   * Turns a neutral name such as `switch-off` into the name of a method, a field or a property that
+   * code reaches through an object, or of a function of the program: `switch_off` in Python and
+   * `switchOff` in TypeScript and Java, which spell members as they spell variables.
+   */
+  readonly member: (name: string) => string;
+  /**
+   * A field or a method that only its own class uses, from its neutral name: `_cargo` in Python and
+   * `#cargo` in TypeScript. Java spells such a name as any other and declares it `private`, so it
+   * says so: `private cargo`. The kind matters to a language that spells private fields apart.
+   */
+  readonly privateMember: (name: string, kind: MemberKind) => string;
+  /** The name of an interface that a lesson calls `CoffeeMachine`, as the language's convention writes it. */
+  readonly interfaceName: (name: string) => string;
   readonly literal: (value: Literal) => string;
   readonly write: (statement: Statement) => string;
   readonly syntax: LanguageSyntax;
   readonly tokenize: (line: string) => readonly Token[];
 }
+
+/** What a member of a class is, for a language that spells the kinds apart. */
+export type MemberKind = 'field' | 'method';
 
 /** A kind of value that a parameter takes, named neutrally, because each language names it. */
 export type ValueKind = 'whole number';
@@ -41,11 +58,6 @@ export interface LanguageSyntax {
   readonly statementEnd: string;
   /** What a name refers to when it refers to no object: `None` in Python, `null` in TypeScript. */
   readonly nothing: string;
-  /**
-   * A field or method that only its own class uses: `_balance` in Python, `#balance` in TypeScript.
-   * Java spells such a name as any other and declares it `private`, so it says so: `private balance`.
-   */
-  readonly privateMember: (identifier: string) => string;
   /** The expression that makes an object: `Room("Hall")` in Python, `new Room("Hall")` in TypeScript. */
   readonly construct: (type: string, args: string) => string;
   /**
@@ -69,6 +81,8 @@ export interface LanguageSyntax {
   readonly constructorHeader: (type: string, parameters: readonly Parameter[]) => string;
   /** Hands values to the constructor of the base class: `super().__init__(4)` in Python, `super(4)`. */
   readonly superCall: (args: string) => string;
+  /** The word with which a subclass reaches the methods of its base class: `super`. */
+  readonly superWord: string;
   /** A method that replaces one of its base class: `override pay(amount)` in TypeScript. */
   readonly overriding: (signature: string) => string;
   /** Adds an item at the end of a list: `playlist.append(…)` in Python, `playlist.push(…)`. */

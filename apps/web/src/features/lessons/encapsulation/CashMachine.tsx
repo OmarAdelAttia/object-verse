@@ -48,7 +48,7 @@ export function CashMachine({ step }: { readonly step: BankStep }) {
           <Lock size="1rem" aria-hidden="true" />
           {isDeveloper ? (
             <span>
-              <code dir="ltr">{adapter.identifier('balance')}</code>{' '}
+              <code dir="ltr">{adapter.member('balance')}</code>{' '}
               {t('stage.lockedCode', { language: adapter.id })}
             </span>
           ) : (

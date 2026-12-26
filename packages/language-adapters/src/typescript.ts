@@ -5,6 +5,7 @@ import {
   camelCase,
   javascriptSyntax,
   literal,
+  privateName,
   writeIn,
   type Dialect,
 } from './javascript.ts';
@@ -41,6 +42,9 @@ export const typescriptAdapter: LanguageAdapter = {
   id: 'typescript',
   displayName: 'TypeScript',
   identifier: camelCase,
+  member: camelCase,
+  privateMember: privateName,
+  interfaceName: (name) => name,
   literal,
   syntax,
   write: writeIn(dialect),

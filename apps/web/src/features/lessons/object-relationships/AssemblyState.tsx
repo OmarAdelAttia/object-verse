@@ -100,10 +100,8 @@ export function AssemblyState() {
       fields={
         isDeveloper
           ? [
-              ...['rooms', 'players'].map((field) =>
-                adapter.syntax.privateMember(adapter.identifier(field)),
-              ),
-              'name',
+              ...['rooms', 'players'].map((field) => adapter.privateMember(field, 'field')),
+              adapter.member('name'),
             ]
           : [t('state.rooms'), t('state.players'), t('state.name')]
       }

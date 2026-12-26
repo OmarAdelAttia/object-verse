@@ -5,10 +5,12 @@ import { basename, dirname, join, resolve } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import {
   PROGRAMMING_LANGUAGE_IDS,
+  type CodeNames,
   type ProgrammingLanguageId,
   extractRegion,
   getLanguageAdapter,
   parseAnnotatedSource,
+  spellCode,
 } from '../src/index.ts';
 import { JAVAC, expectCompiled } from './java.ts';
 
@@ -57,6 +59,7 @@ interface ProgramFile {
   readonly compilerError?: string[];
 }
 interface Manifest {
+  readonly names: CodeNames;
   readonly class: Readonly<Record<ProgrammingLanguageId, string | readonly string[]>>;
   readonly programs: readonly ({ readonly id: string } & Readonly<
     Record<ProgrammingLanguageId, ProgramFile>
@@ -75,10 +78,41 @@ const filesOf = (folder: string, language: ProgrammingLanguageId): string[] =>
     .map((name) => name.split('\\').join('/'))
     .sort();
 
+/** A text varies by language where it has one variant for each language (ADR 0022). */
+const VARIANT_KEYS = [...LANGUAGES].sort().join();
+
+/** The texts of a lesson that all languages share, in every locale, without their variants. */
+function sharedTexts(lesson: string): string[] {
+  const texts: string[] = [];
+  const walk = (node: unknown): void => {
+    if (typeof node === 'string') texts.push(node);
+    else if (Array.isArray(node)) node.forEach(walk);
+    else if (typeof node === 'object' && node !== null) {
+      if (Object.keys(node).sort().join() === VARIANT_KEYS) return;
+      Object.values(node).forEach(walk);
+    }
+  };
+  for (const locale of ['en', 'ar']) walk(JSON.parse(read(`lessons/${lesson}/${locale}.json`)));
+  return texts;
+}
+
+/** A name that code reaches through an object or calls, as `pay` in `payment.pay(bill)`. */
+const REACHED = /\.([A-Za-z_]\w*)|\b([A-Za-z_]\w*)(?=\()/g;
+
 /** One folder for each lesson. The files beside them, such as `tsconfig.json`, serve all lessons. */
 const lessons = readdirSync(resolve(content, 'code-examples'), { withFileTypes: true })
   .filter((entry) => entry.isDirectory())
   .map(({ name }) => name);
+
+/** The words of the code of lessons in one language. */
+const wordsOf = (language: ProgrammingLanguageId, ...ofLessons: string[]): Set<string> =>
+  new Set(
+    ofLessons.flatMap((lesson) =>
+      filesOf(`code-examples/${lesson}`, language).flatMap(
+        (file) => read(`code-examples/${lesson}/${language}/${file}`).match(/[A-Za-z_]\w*/g) ?? [],
+      ),
+    ),
+  );
 
 describe.each(lessons)('the code of %s', (lesson) => {
   const folder = `code-examples/${lesson}`;
@@ -167,6 +201,38 @@ describe.each(lessons)('the code of %s', (lesson) => {
         expect(result.stdout.trimEnd().split('\n')).toEqual(output);
       },
     );
+  });
+
+  /**
+   * A text that all languages share writes code as TypeScript does, and the page spells the names
+   * of the manifest for the chosen language (ADR 0027). These tests ask the code of each language
+   * whether it writes the names as the page spells them.
+   */
+  describe.each(LANGUAGES)('names in the shared texts, in %s', (language) => {
+    const adapter = getLanguageAdapter(language);
+    const words = wordsOf(language, lesson);
+
+    // A lesson may name a class of another lesson, as lesson 7.1 names `PaymentMethod` of 6.1.
+    it('are written in its code or in that of another lesson as the page spells them', () => {
+      const everywhere = wordsOf(language, ...lessons);
+      for (const name of manifest.names.members) {
+        expect(everywhere, name).toContain(adapter.member(name));
+      }
+      for (const name of manifest.names.interfaces) {
+        expect(everywhere, name).toContain(adapter.interfaceName(name));
+      }
+    });
+
+    it('reach only what its code writes', () => {
+      for (const text of sharedTexts(lesson)) {
+        for (const [, code = ''] of text.matchAll(/`([^`]+)`/g)) {
+          const spelled = spellCode(code, adapter, manifest.names).replace(/"[^"]*"/g, '""');
+          for (const [, member, called] of spelled.matchAll(REACHED)) {
+            expect(words, `${member ?? called ?? ''} in ${text}`).toContain(member ?? called);
+          }
+        }
+      }
+    });
   });
 
   describe.each(LANGUAGES)('%s code', (language) => {

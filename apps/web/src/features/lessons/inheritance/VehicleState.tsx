@@ -62,9 +62,7 @@ export function VehicleState() {
       caption={t('state.caption')}
       emptyNote={t('state.empty')}
       asCode={isDeveloper}
-      fields={FIELDS.map((field) =>
-        isDeveloper ? adapter.identifier(field) : t(`state.${field}`),
-      )}
+      fields={FIELDS.map((field) => (isDeveloper ? adapter.member(field) : t(`state.${field}`)))}
       objects={VEHICLE_OBJECTS.flatMap((object, index) => {
         const vehicle = state[object];
         if (!vehicle) return [];

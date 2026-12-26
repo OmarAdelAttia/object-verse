@@ -36,7 +36,7 @@ export function PaymentState() {
       caption={t('state.caption')}
       emptyNote={t('state.empty')}
       asCode={isDeveloper}
-      fields={[isDeveloper ? adapter.identifier('money') : t('state.money')]}
+      fields={[isDeveloper ? adapter.member('money') : t('state.money')]}
       objects={PAYMENT_OBJECTS.flatMap((object, index) => {
         const snapshot = step.state[object];
         if (!snapshot) return [];

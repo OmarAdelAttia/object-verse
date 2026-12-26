@@ -101,7 +101,7 @@ export function TicketLab({ part }: TransferPictureProps) {
         {last && (
           <Statement adapter={adapter}>
             {last.type === 'fare'
-              ? `Ticket.fare = ${fare}${adapter.syntax.statementEnd}`
+              ? `Ticket.${adapter.member('fare')} = ${fare}${adapter.syntax.statementEnd}`
               : adapter.write(priceStatement(last.kind))}
           </Statement>
         )}

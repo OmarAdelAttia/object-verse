@@ -52,10 +52,11 @@ export function LessonPage() {
   const { t } = useTranslation();
   const source = useLoaderData<LessonSource>();
   // The texts change with the code, when the code of a newly chosen language has arrived.
-  const programmingLanguage = useLanguageAdapter().id;
+  const adapter = useLanguageAdapter();
+  const { names } = useLesson().examples;
   const data = useMemo(
-    () => inProgrammingLanguage(source, programmingLanguage),
-    [source, programmingLanguage],
+    () => inProgrammingLanguage(source, adapter, names),
+    [source, adapter, names],
   );
   const { lesson, steps, step } = data;
   const { id, kind } = step.outline;

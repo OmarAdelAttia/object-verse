@@ -39,17 +39,18 @@ export function baseCode({ syntax }: LanguageAdapter, owner: PaymentClass): stri
  * A `pay` method as its class writes it. A language may mark the one that replaces a method of the
  * class above, as TypeScript does with `override`.
  */
-export function payCode({ syntax }: LanguageAdapter, owner: PaymentClass | null): string {
-  return owner && PAYMENT_BASE_OF[owner] ? syntax.overriding('pay(amount)') : 'pay(amount)';
+export function payCode(adapter: LanguageAdapter, owner: PaymentClass | null): string {
+  const pay = `${adapter.member('pay')}(amount)`;
+  return owner && PAYMENT_BASE_OF[owner] ? adapter.syntax.overriding(pay) : pay;
 }
 
 /** The one line in the checkout, the same for every way to pay. */
-export const checkoutLine = ({ syntax }: LanguageAdapter): string =>
-  `return payment.pay(bill)${syntax.statementEnd}`;
+export const checkoutLine = (adapter: LanguageAdapter): string =>
+  `return payment.${adapter.member('pay')}(bill)${adapter.syntax.statementEnd}`;
 
 /** A button as code writes it: `checkout(card, 18)`, or the constructor that adds a way to pay. */
 export function requestCode(adapter: LanguageAdapter, { type, target }: PaymentCommand): string {
   if (type === 'pay')
-    return `checkout(${adapter.identifier(target)}, ${String(PAYMENT_RULES.bill)})`;
+    return `${adapter.member('checkout')}(${adapter.identifier(target)}, ${String(PAYMENT_RULES.bill)})`;
   return adapter.syntax.construct(PAYMENT_CLASS_OF[target], String(STARTING_MONEY[target]));
 }

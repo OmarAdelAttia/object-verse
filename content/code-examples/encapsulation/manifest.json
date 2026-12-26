@@ -1,4 +1,8 @@
 {
+  "names": {
+    "members": ["balance", "credit", "deposit", "history", "paid", "used", "withdraw"],
+    "interfaces": []
+  },
   "class": {
     "python": "python/bank.py",
     "typescript": "typescript/bank.ts",

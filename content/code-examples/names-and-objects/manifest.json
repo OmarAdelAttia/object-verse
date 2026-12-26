@@ -1,4 +1,8 @@
 {
+  "names": {
+    "members": ["add", "measure", "readings"],
+    "interfaces": []
+  },
   "class": {
     "python": "python/sample.py",
     "typescript": "typescript/sample.ts",

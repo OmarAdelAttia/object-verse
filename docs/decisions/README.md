@@ -30,5 +30,6 @@ Each record explains one decision that would be expensive to reverse, or that lo
 | [0024](0024-code-of-the-chosen-language.md) | A lesson fetches the code of the chosen language as one file, and shows it when it has arrived | Accepted |
 | [0025](0025-sources-of-the-chosen-language.md) | A learner finds the sources of the texts that they read | Accepted |
 | [0026](0026-java-compact-files-and-watched-classes.md) | Java programs are compact source files, and the parity tests watch the classes with the class-file API | Accepted |
+| [0027](0027-names-spelled-for-the-language.md) | The page spells the names in shared code for the chosen language | Accepted |
 
 **Adding one:** Copy the newest record, take the next number and keep it under one page. A decision is never rewritten. If it changes, a new record replaces it and the old one gets the status "Replaced by …".

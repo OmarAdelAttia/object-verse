@@ -38,7 +38,7 @@ export function BankState() {
   const { state, command, outcome } = useBankSession((session) => session.timeline.current);
 
   const fields = isDeveloper
-    ? ['balance', 'history'].map(adapter.identifier)
+    ? ['balance', 'history'].map(adapter.member)
     : [t('state.fields.balance'), t('state.fields.history'), t('state.fields.total')];
 
   return (

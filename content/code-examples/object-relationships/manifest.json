@@ -1,4 +1,8 @@
 {
+  "names": {
+    "members": ["add", "pay", "remove"],
+    "interfaces": ["PaymentMethod"]
+  },
   "class": {
     "python": "python/assembly.py",
     "typescript": "typescript/assembly.ts",

@@ -33,14 +33,10 @@ const args = (values: readonly Literal[], objects?: readonly string[], asList = 
   return [...given, list(values)].filter(Boolean).join(', ');
 };
 
-/**
- * Java declares the type of every name, and names a constructor after its class. A private member
- * is spelled as any other, so the pictures write the word that declares it.
- */
+/** Java declares the type of every name, and names a constructor after its class. */
 const syntax: LanguageSyntax = {
   statementEnd: ';',
   nothing: 'null',
-  privateMember: (identifier) => `private ${identifier}`,
   construct: (type, args) => `new ${type}(${args})`,
   declare: (name, type, value) => `${type} ${name} = ${value}`,
   typedName: (name, type) => `${type} ${name}`,
@@ -50,6 +46,7 @@ const syntax: LanguageSyntax = {
   constructorHeader: (type, parameters) =>
     `${type}(${parameters.map(({ name, kind }) => `${TYPES[kind]} ${name}`).join(', ')})`,
   superCall: (args) => `super(${args})`,
+  superWord: 'super',
   // The annotation asks the compiler to check that the class above has such a method.
   overriding: (signature) => `@Override ${signature}`,
   append: (list, item) => `${list}.add(${item})`,
@@ -59,6 +56,10 @@ export const javaAdapter: LanguageAdapter = {
   id: 'java',
   displayName: 'Java',
   identifier: camelCase,
+  member: camelCase,
+  // A private member is spelled as any other, so the pictures write the word that declares it.
+  privateMember: (name) => `private ${camelCase(name)}`,
+  interfaceName: (name) => name,
   literal,
   syntax,
   write(statement) {

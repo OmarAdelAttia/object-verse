@@ -37,6 +37,9 @@ const grammar: Grammar = {
 export const camelCase = (name: string): string =>
   name.replace(/-(\w)/g, (_match, letter: string) => letter.toUpperCase());
 
+/** A `#` makes a member private, and JavaScript enforces it when the program runs. */
+export const privateName = (name: string): string => `#${camelCase(name)}`;
+
 export const literal = (value: Literal): string =>
   typeof value === 'string' ? JSON.stringify(value) : String(value);
 
@@ -93,11 +96,9 @@ export const writeIn =
     }
   };
 
-/** A `#` makes a member private, and JavaScript enforces it when the program runs. */
 export const javascriptSyntax: LanguageSyntax = {
   statementEnd: ';',
   nothing: 'null',
-  privateMember: (identifier) => `#${identifier}`,
   construct: (type, args) => `new ${type}(${args})`,
   declare: (name, _type, value) => `const ${name} = ${value}`,
   // JavaScript writes no types. A picture names one as TypeScript and Python annotate it.
@@ -107,6 +108,7 @@ export const javascriptSyntax: LanguageSyntax = {
   constructorHeader: (_type, parameters) =>
     `constructor(${parameters.map(({ name }) => name).join(', ')})`,
   superCall: (args) => `super(${args})`,
+  superWord: 'super',
   // JavaScript has no word for it: a method with the same name replaces the inherited one.
   overriding: (signature) => signature,
   append: (list, item) => `${list}.push(${item})`,
@@ -127,6 +129,10 @@ export const javascriptAdapter: LanguageAdapter = {
   id: 'javascript',
   displayName: 'JavaScript',
   identifier: camelCase,
+  member: camelCase,
+  privateMember: privateName,
+  // JavaScript has no interfaces. The lessons write a contract as a comment with its name.
+  interfaceName: (name) => name,
   literal,
   syntax: javascriptSyntax,
   write: writeIn(dialect),

@@ -46,7 +46,7 @@ export function CarStateTable({ step: { state, outcome }, asCode }: CarStateTabl
       emptyNote={t('workbench.emptyState')}
       asCode={asCode}
       fields={CAR_FIELDS.map((field) =>
-        asCode ? adapter.identifier(field) : t(`cars.fields.${field}`),
+        asCode ? adapter.member(field) : t(`cars.fields.${field}`),
       )}
       objects={state.cars.map((car) => ({
         id: car.id,

@@ -35,16 +35,24 @@ const KEYS = [...PROGRAMMING_LANGUAGE_IDS].sort().join();
 const isByLanguage = (value: object): value is ByLanguage<unknown> =>
   Object.keys(value).sort().join() === KEYS;
 
-/** Replaces every `ByLanguage` in a value by its variant in `language`, at any depth. */
+/**
+ * Replaces every `ByLanguage` in a value by its variant in `language`, at any depth. A text that is
+ * shared by all languages passes through `spellShared`, which may spell the code in it for the
+ * language, as C# writes `pay` as `Pay`. A variant is written for its language and stays as it is.
+ */
 export function inLanguage<Value>(
   value: Value,
   language: ProgrammingLanguageId,
+  spellShared: (text: string) => string = (text) => text,
 ): InLanguage<Value> {
-  const choose = (item: unknown): unknown => {
-    if (Array.isArray(item)) return item.map(choose);
+  const choose = (item: unknown, isVariant: boolean): unknown => {
+    if (typeof item === 'string') return isVariant ? item : spellShared(item);
+    if (Array.isArray(item)) return item.map((entry: unknown) => choose(entry, isVariant));
     if (typeof item !== 'object' || item === null) return item;
-    if (isByLanguage(item)) return choose(item[language]);
-    return Object.fromEntries(Object.entries(item).map(([key, entry]) => [key, choose(entry)]));
+    if (isByLanguage(item)) return choose(item[language], true);
+    return Object.fromEntries(
+      Object.entries(item).map(([key, entry]) => [key, choose(entry, isVariant)]),
+    );
   };
-  return choose(value) as InLanguage<Value>;
+  return choose(value, false) as InLanguage<Value>;
 }

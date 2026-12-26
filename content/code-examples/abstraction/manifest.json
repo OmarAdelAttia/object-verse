@@ -1,4 +1,8 @@
 {
+  "names": {
+    "members": ["brew", "cups", "fill", "grind", "heat", "pump", "serve", "water"],
+    "interfaces": ["CoffeeMachine"]
+  },
   "class": {
     "python": "python/coffee.py",
     "typescript": "typescript/coffee.ts",

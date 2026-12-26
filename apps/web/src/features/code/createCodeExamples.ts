@@ -3,6 +3,7 @@ import {
   extractRegion,
   parseAnnotatedSource,
   type AnnotatedSource,
+  type CodeNames,
   type ProgrammingLanguageId,
 } from '@objectverse/language-adapters';
 
@@ -37,6 +38,8 @@ export function classFileWith(code: LanguageCode, region: string | null | undefi
  * download the code of the languages that the learner did not choose.
  */
 export interface CodeExamples {
+  /** The names that the texts of the lesson write as code and that languages spell apart. */
+  readonly names: CodeNames;
   /** Fetches the class and the programs of a language once. A failed attempt can be repeated. */
   readonly load: (language: ProgrammingLanguageId) => Promise<LanguageCode>;
   /** The code of a language that has arrived, or `undefined`. */
@@ -96,6 +99,7 @@ export function createCodeExamples(
   };
 
   return {
+    names: manifest.names,
     load: (language) => {
       const known = pending.get(language);
       if (known) return known;

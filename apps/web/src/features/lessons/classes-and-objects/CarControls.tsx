@@ -75,7 +75,7 @@ function Actions({ car, onRemoved }: ActionsProps) {
           onClick={() => run({ type: operation, carId: car.id })}
         >
           {isDeveloper ? (
-            <InlineCode code={`${adapter.identifier(operation)}()`} />
+            <InlineCode code={`${adapter.member(operation)}()`} />
           ) : (
             t(`actions.${operation}`)
           )}

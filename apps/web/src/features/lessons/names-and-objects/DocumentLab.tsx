@@ -25,11 +25,12 @@ function linesOf(
   const { syntax } = adapter;
   const end = syntax.statementEnd;
   const text = (value: string) => adapter.literal(value);
+  const field = adapter.member('text');
   return action === 'correct'
-    ? [`link.text = ${text(CORRECTED)}${end}`]
+    ? [`link.${field} = ${text(CORRECTED)}${end}`]
     : [
-        `${syntax.declare('own', 'Document', syntax.construct('Document', 'shared.text'))}${end}`,
-        `own.text = ${text(CHANGED)}${end}`,
+        `${syntax.declare('own', 'Document', syntax.construct('Document', `shared.${field}`))}${end}`,
+        `own.${field} = ${text(CHANGED)}${end}`,
       ];
 }
 

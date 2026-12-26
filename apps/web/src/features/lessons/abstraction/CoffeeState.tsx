@@ -32,7 +32,7 @@ export function CoffeeState() {
     <StateTable
       caption={t('state.caption')}
       asCode={isDeveloper}
-      fields={[isDeveloper ? adapter.identifier('water') : t('state.water')]}
+      fields={[isDeveloper ? adapter.member('water') : t('state.water')]}
       objects={COFFEE_OBJECTS.map((object, index) => {
         const { water } = state[object];
         const isChanged =

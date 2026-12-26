@@ -32,11 +32,9 @@ const args = (values: readonly Literal[], objects?: readonly string[], asList = 
   return [...given, list(values)].filter(Boolean).join(', ');
 };
 
-/** A leading underscore asks other code to keep out, and Python does not enforce it. */
 const syntax: LanguageSyntax = {
   statementEnd: '',
   nothing: 'None',
-  privateMember: (identifier) => `_${identifier}`,
   construct: (type, args) => `${type}(${args})`,
   declare: (name, _type, value) => `${name} = ${value}`,
   typedName: (name, type) => `${name}: ${type}`,
@@ -45,6 +43,7 @@ const syntax: LanguageSyntax = {
   constructorHeader: (_type, parameters) =>
     `__init__(${['self', ...parameters.map(({ name }) => name)].join(', ')})`,
   superCall: (args) => `super().__init__(${args})`,
+  superWord: 'super',
   // Python has no word for it: a method of the same name replaces the one of the base class.
   overriding: (signature) => signature,
   append: (list, item) => `${list}.append(${item})`,
@@ -54,6 +53,11 @@ export const pythonAdapter: LanguageAdapter = {
   id: 'python',
   displayName: 'Python',
   identifier: snakeCase,
+  member: snakeCase,
+  // A leading underscore asks other code to keep out, and Python does not enforce it.
+  privateMember: (name) => `_${snakeCase(name)}`,
+  // A protocol is named like any class.
+  interfaceName: (name) => name,
   literal,
   syntax,
   write(statement) {

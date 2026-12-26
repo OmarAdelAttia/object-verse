@@ -50,6 +50,6 @@ export function requestCode(adapter: LanguageAdapter, { type, target, amount }: 
   const object = adapter.identifier(target);
   const value = amount === null ? '…' : adapter.literal(amount);
   return type === 'write'
-    ? `${object}.${adapter.identifier('balance')} = ${value}`
-    : `${object}.${adapter.identifier(type)}(${value})`;
+    ? `${object}.${adapter.member('balance')} = ${value}`
+    : `${object}.${adapter.member(type)}(${value})`;
 }

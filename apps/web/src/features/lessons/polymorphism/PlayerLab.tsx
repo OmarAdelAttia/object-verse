@@ -163,7 +163,8 @@ function MediaCard({ kind, call, isPlayed, isNew }: MediaCardProps) {
 
   const rule = () => {
     if (isDeveloper) {
-      const code = !isBase && way ? adapter.syntax.overriding('play()') : 'play()';
+      const play = `${adapter.member('play')}()`;
+      const code = !isBase && way ? adapter.syntax.overriding(play) : play;
       return <code dir="ltr">{code}</code>;
     }
     return way ? t(`player.ways.${way}`) : t('player.inherits');

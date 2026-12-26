@@ -131,13 +131,13 @@ export function constructorCode({ syntax }: LanguageAdapter, owner: VehicleClass
 
 /** A private field as the code writes it, such as `_cargo` or `#cargo`. */
 export const fieldCode = (adapter: LanguageAdapter, field: VehicleField): string =>
-  adapter.syntax.privateMember(adapter.identifier(field));
+  adapter.privateMember(field, 'field');
 
 export const methodCode = (adapter: LanguageAdapter, method: VehicleMethod): string =>
-  `${adapter.identifier(method)}()`;
+  `${adapter.member(method)}()`;
 
 /** A button as code writes it: `Truck()` or `new Truck()` to build, `truck.honk()` to call. */
 export function requestCode(adapter: LanguageAdapter, { type, target }: VehicleCommand): string {
   if (type === 'build') return adapter.syntax.construct(CLASS_OF[target], '');
-  return `${adapter.identifier(target)}.${adapter.identifier(type)}()`;
+  return `${adapter.identifier(target)}.${adapter.member(type)}()`;
 }
