@@ -122,6 +122,8 @@ Each of these has cost time once.
 | A picture test stops at its first difference, and an update also rewrites later pictures | Look at **every** changed file before you keep it |
 | Pictures differ between systems | Each has a folder `<platform>-<arch>`. Renew both: `pnpm test:visual:update` on a Mac and `pnpm test:visual:linux:update` |
 | Playwright gets a new version | The image of both jobs in `ci.yml` that run browsers (tag and digest) and both sets of pictures change with it. `visual-linux.sh` refuses two different images. Dependabot proposes it alone for that reason |
+| A second run of Playwright in a job container cannot start its web server | Vite reports another preview process for the project: the one that the first run stopped, kept as a zombie. Start the container with `--init`, as both jobs in `ci.yml` do, so that a first process collects what ends |
+| The log of a job on GitHub needs a sign-in | Its annotations do not: `GET /repos/<owner>/<repo>/check-runs/<job id>/annotations`. A temporary step can write what it found as `::warning` |
 | actionlint reports `ref is missing` for `$/` | It does not know the prefix yet. Run it with `-ignore 'ref is missing'` |
 | Two tabs | The browser tells the other tab later, never the tab that wrote. Test with two pages in one context, as in `tabs.spec.ts` |
 | A page change goes on after the click, and a removed car fades out first | Use `follow` from `apps/web/test/renderApp.tsx`, or `waitFor`. Repeat a new test under load, for example four runs at once |

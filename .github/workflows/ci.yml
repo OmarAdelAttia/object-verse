@@ -65,9 +65,12 @@ jobs:
     timeout-minutes: 15
     # The image of the visual job, which brings the browsers and the system packages that they need,
     # so no step installs them. Installing them from the mirrors of Ubuntu once took 13 minutes.
+    # --init starts a first process that collects every process that ends. Without it the first
+    # process is tail, which collects none: the preview server that the journeys stopped stayed as
+    # a zombie, and Vite took it for a running preview and refused to serve the budget.
     container:
       image: mcr.microsoft.com/playwright:v1.66.1-noble@sha256:6e51ecafc37cbc4a35e851b5610767561f89e7f0de7d2e91032b74a24f854199
-      options: --user 1001
+      options: --init --user 1001
     strategy:
       fail-fast: false
       matrix:
@@ -97,10 +100,11 @@ jobs:
     timeout-minutes: 20
     # Pins the browsers and system fonts. Keep the version equal to that of @playwright/test, and
     # take the digest of the image index, which covers both processor kinds. The job of the browsers
-    # names the same image, and scripts/visual-linux.sh refuses two different ones.
+    # names the same image, and scripts/visual-linux.sh refuses two different ones. --init as in the
+    # job of the browsers.
     container:
       image: mcr.microsoft.com/playwright:v1.66.1-noble@sha256:6e51ecafc37cbc4a35e851b5610767561f89e7f0de7d2e91032b74a24f854199
-      options: --user 1001
+      options: --init --user 1001
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
