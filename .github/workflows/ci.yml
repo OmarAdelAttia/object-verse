@@ -82,19 +82,27 @@ jobs:
           BROWSER: ${{ matrix.browser }}
       # The download size is the same in every browser, so one measurement is enough.
       - if: matrix.browser == 'chromium'
+        # The shell of a step in a container is sh, which is dash here: it has no pipefail.
+        shell: bash
         run: |
-          set -o pipefail
-          pnpm budget 2>&1 | tee budget.log
+          {
+            echo "before the budget, $(date -u +%T), living processes:"
+            ps -eo pid,ppid,pgid,stat,etime,args | awk '$4 !~ /^Z/'
+            echo "listening ports, hexadecimal (4173 is 104D):"
+            awk 'NR > 1 && $4 == "0A" { print $2 }' /proc/net/tcp /proc/net/tcp6
+          } > before.txt 2>&1
+          DEBUG=pw:webserver pnpm budget 2>&1 | tee budget.log
       # Temporary: the log of a job needs a sign-in, its annotations do not.
       - if: failure() && matrix.browser == 'chromium'
         run: |
           {
-            echo "processes:"
-            ps -eo pid,ppid,stat,etime,args | grep -v -e 'ps -eo' | tail -n 25
-            echo "listening ports, hexadecimal (4173 is 104D):"
+            cat before.txt
+            echo "after the budget, $(date -u +%T), living processes:"
+            ps -eo pid,ppid,pgid,stat,etime,args | awk '$4 !~ /^Z/'
+            echo "listening ports:"
             awk 'NR > 1 && $4 == "0A" { print $2 }' /proc/net/tcp /proc/net/tcp6
             echo "web server:"
-            grep -a -e WebServer -e rror budget.log | tail -n 40
+            grep -a -i -e webserver -e rror budget.log | tail -n 60
           } > diagnosis.txt 2>&1
           message=$(sed -e 's/%/%25/g' -e 's/\r/%0D/g' diagnosis.txt | awk 'BEGIN { ORS = "%0A" } { print }')
           echo "::warning title=Budget diagnosis::$message"
