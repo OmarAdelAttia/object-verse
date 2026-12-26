@@ -33,6 +33,15 @@ import {
   Vehicle,
 } from '../../../content/code-examples/inheritance/typescript/vehicles.ts';
 import { getLanguageAdapter } from '../src/index.ts';
+import {
+  JAVA_TIMEOUT,
+  announcedError,
+  compileJava,
+  compileProgram,
+  javaProgram,
+  removeJava,
+  runScenarios,
+} from './java.ts';
 import { loadJavaScript, runJavaScript } from './javascript.ts';
 import { typeCheck } from './type-check.ts';
 
@@ -40,8 +49,8 @@ import { typeCheck } from './type-check.ts';
  * The inheritance lesson shows the vehicle family in the engine of the animation and in every
  * language. These tests give all of them the same requests and compare what each answered, every
  * field of every vehicle, and the classes whose methods ran, in order, because the picture shows
- * the call travelling to them. In Python they also compare which constructor set which field, and
- * in which order the constructors returned.
+ * the call travelling to them. In Python and in Java they also compare which constructor set which
+ * field, and in which order the constructors returned.
  */
 interface Snapshot {
   readonly wheels: number;
@@ -104,6 +113,19 @@ const scenarios: VehicleCommand[][] = [
 const expected = scenarios.map(runEngine);
 const withoutBuilt = ({ built: _built, ...rest }: Observation) => rest;
 
+/** The Java classes of the lesson and the runners of these tests, compiled once for all of them. */
+let javaClasses = '';
+beforeAll(() => {
+  javaClasses = compileJava(
+    'inheritance',
+    ['vehicles', 'Tickets.java'],
+    ['VehicleParityRunner.java', 'TicketParityRunner.java'],
+  );
+}, JAVA_TIMEOUT);
+afterAll(() => {
+  removeJava(javaClasses);
+});
+
 describe('the classes of the inheritance lesson behave like the simulation', () => {
   it('in Python, with the same methods and constructors in the same order', () => {
     const python = getLanguageAdapter('python');
@@ -123,6 +145,42 @@ describe('the classes of the inheritance lesson behave like the simulation', () 
     expect(result.stderr).toBe('');
     expect(JSON.parse(result.stdout)).toEqual(expected);
   });
+
+  /**
+   * Java reports which class's code ran, and which constructor set which field, because the runner
+   * loads the classes with a call written into the start of each method of the lesson, into each
+   * constructor before it sets a field and before it returns (`java/Watch.java`).
+   */
+  it(
+    'in Java, with the same methods and constructors in the same order',
+    () => {
+      const java = getLanguageAdapter('java');
+      const input = scenarios.map((scenario) =>
+        scenario.map(({ target, type }) => `${target}\t${java.identifier(type)}`),
+      );
+      expect(runScenarios(javaClasses, 'VehicleParityRunner', input)).toEqual(
+        expected.map((observations) => observations.map(javaLine)),
+      );
+    },
+    JAVA_TIMEOUT,
+  );
+
+  it(
+    'in Java, with methods in the same classes as in the simulation',
+    () => {
+      const java = getLanguageAdapter('java');
+      const methods = METHODS.map((method) => java.identifier(method)).join(',');
+      const [answers] = runScenarios(javaClasses, 'VehicleParityRunner', [
+        VEHICLE_CLASSES.map((name) => `declares\t${name}\t${methods}`),
+      ]);
+      expect(answers).toEqual(
+        VEHICLE_CLASSES.map((name) =>
+          OWN_METHODS[name].map((method) => java.identifier(method)).join(','),
+        ),
+      );
+    },
+    JAVA_TIMEOUT,
+  );
 
   describe.each([
     [
@@ -280,6 +338,26 @@ describe('what the code panel says about loading the car', () => {
     expect(error?.line).toBe(lines.length - 1);
     expect(lines.at(-1)).toContain(`// error TS${error?.code}: property does not exist`);
   });
+
+  it(
+    'is what the Java compiler reports before the program runs',
+    () => {
+      const java = getLanguageAdapter('java');
+      const statements = program(request('truck', 'build'), request('truck', 'load'), ...load);
+      const lines = javaProgram(
+        ['vehicles.Car', 'vehicles.Truck'],
+        statements.map((statement) => java.write(statement)),
+      );
+      const { errors } = compileProgram(javaClasses, lines);
+      expect(errors).toHaveLength(1);
+      const [error] = errors;
+      // The last statement stands before the brace that closes `main`.
+      expect(error?.line).toBe(lines.length - 1);
+      const announced = announcedError(lines.at(-2));
+      expect(error?.message.slice(0, announced.length)).toBe(announced);
+    },
+    JAVA_TIMEOUT,
+  );
 });
 
 /**
@@ -304,8 +382,32 @@ describe('what the pitfall says about a constructor without super', () => {
       expect(explanation.typescript, locale).toContain(`TS${error?.code}`);
       expect(explanation.python, locale).not.toContain('TS');
       expect(explanation.javascript, locale).not.toContain('TS');
+      expect(explanation.java, locale).not.toContain('TS');
     }
   });
+
+  /**
+   * A constructor that calls no other constructor starts with `super()`, which Java adds, so the
+   * compiler reports the constructor of the bus, and the pitfall says why.
+   */
+  it(
+    'is the error that the Java compiler reports at the constructor without super',
+    () => {
+      const wrong = readFileSync(resolve(examples, 'java', 'ForgotSuperWrong.java'), 'utf8');
+      const lines = wrong.trimEnd().split('\n');
+      const { errors } = compileProgram(javaClasses, lines);
+      expect(errors).toHaveLength(1);
+      const [error] = errors;
+      expect(lines[(error?.line ?? 0) - 1]).toContain('Bus() {}');
+      expect(error?.message).toBe(
+        'constructor Vehicle in class Vehicle cannot be applied to given types;',
+      );
+      for (const locale of ['en', 'ar']) {
+        expect(lessonCode(locale).pitfall.explanation.java, locale).toContain('`super()`');
+      }
+    },
+    JAVA_TIMEOUT,
+  );
 
   it('is the error that JavaScript throws while the program runs', () => {
     const wrong = readFileSync(resolve(examples, 'javascript', 'forgot-super-wrong.js'), 'utf8');
@@ -390,6 +492,23 @@ describe('the ticket classes of the transfer behave like the ticket lab', () => 
     JavaScript: () => readFileSync(resolve(examples, 'javascript', 'tickets.js'), 'utf8'),
   };
 
+  it(
+    'in Java',
+    () => {
+      const requests = [
+        ...names.map((name) => `structure\t${name}`),
+        ...FARES.flatMap((fare) => names.map((name) => `price\t${fare}\t${name}`)),
+      ];
+      expect(runScenarios(javaClasses, 'TicketParityRunner', [requests])).toEqual([
+        [
+          ...names.map((name) => (structure[name] ?? []).map(String).join('\t')),
+          ...calls.map(({ ran, price }) => `${ran.join(',')}\t${price}`),
+        ],
+      ]);
+    },
+    JAVA_TIMEOUT,
+  );
+
   it.each(Object.entries(programs))('in %s', (_language, program) => {
     const classes = runInNewContext(`${program()}\n({ ${names.join(', ')} })`, {
       console: { log: () => undefined },
@@ -441,6 +560,7 @@ interface LessonCode {
         readonly python: string;
         readonly typescript: string;
         readonly javascript: string;
+        readonly java: string;
       };
     };
   };
@@ -493,6 +613,21 @@ function runEngine(scenario: VehicleCommand[]): Observation[] {
         ...snapshots(state),
       };
     });
+}
+
+/**
+ * An observation as the Java runner writes it (`java/VehicleParityRunner.java`): its fields between
+ * tabs, lists with commas, each constructor as its class and the fields it set, and `null` for none.
+ */
+function javaLine({ accepted, ran, built, said, car, motorcycle, truck }: Observation): string {
+  const vehicle = (snapshot: Snapshot | null) =>
+    snapshot
+      ? [snapshot.wheels, snapshot.speed, ...(snapshot.cargo === undefined ? [] : [snapshot.cargo])]
+      : null;
+  const parts = built?.map(([owner, fields]) => `${owner}:${fields.join(',')}`).join(' ');
+  return [accepted, ran.join(','), parts, said, vehicle(car), vehicle(motorcycle), vehicle(truck)]
+    .map((field) => (Array.isArray(field) ? field.join(',') : String(field ?? null)))
+    .join('\t');
 }
 
 /** The family, which the JavaScript module has with the same names. */

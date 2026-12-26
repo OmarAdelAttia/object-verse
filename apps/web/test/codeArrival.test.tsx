@@ -7,6 +7,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import manifest from '@content/code-examples/names-and-objects/manifest.json';
 import { CodeArrival, CodeArrivalAnnouncer } from '@/features/code/CodeArrival.tsx';
 import {
+  classFileWith,
   createCodeExamples,
   type CodeFilesLoader,
   type LanguageCode,
@@ -14,6 +15,7 @@ import {
 import { LanguageSwitch } from '@/features/code/LanguageSwitch.tsx';
 import { ShownCodeContext, useCodeToShow, type ShownCode } from '@/features/code/shownCode.ts';
 import { LessonLanguageSwitch } from '@/features/learning/LessonLanguageSwitch.tsx';
+import { examples as bank } from '@/features/lessons/encapsulation/examples.ts';
 import { examples } from '@/features/lessons/names-and-objects/examples.ts';
 import { activateLocale, createI18n } from '@/i18n/i18n.ts';
 import { usePreferences } from '@/stores/preferences.ts';
@@ -26,6 +28,7 @@ const LANGUAGES: Languages = {
   python: () => import('virtual:code-examples/names-and-objects/python'),
   typescript: () => import('virtual:code-examples/names-and-objects/typescript'),
   javascript: () => import('virtual:code-examples/names-and-objects/javascript'),
+  java: () => import('virtual:code-examples/names-and-objects/java'),
 };
 
 /** The same languages, each fetched through `wrap`. */
@@ -35,6 +38,7 @@ const eachLanguage = (
   python: wrap('python', LANGUAGES.python),
   typescript: wrap('typescript', LANGUAGES.typescript),
   javascript: wrap('javascript', LANGUAGES.javascript),
+  java: wrap('java', LANGUAGES.java),
 });
 
 /** Counts which languages were fetched. */
@@ -102,13 +106,39 @@ describe('the code of a lesson', () => {
 
   it('gives the class with its file name, and each program with what it printed', async () => {
     const code = await createCodeExamples(manifest, LANGUAGES).load('python');
-    expect(code.classFile.fileName).toBe('sample.py');
-    expect(code.classFile.source.lines).toContain('class Sample:');
+    expect(code.classFiles.map(({ fileName }) => fileName)).toEqual(['sample.py']);
+    expect(code.classFiles[0].source.lines).toContain('class Sample:');
     const lab = code.program('lab');
     // Only the region `snippet`, without the import above it.
     expect(lab.source.lines[0]).toBe('today = Sample()');
-    expect(lab.output).toEqual(['[12]', '[] [12]', '[7]']);
+    expect(lab).toMatchObject({ output: ['[12]', '[] [12]', '[7]'], isRefused: false });
     expect(() => code.program('nothing')).toThrow('Unknown program "nothing"');
+  });
+
+  it('gives the classes of Java one file each, in the order of the parts that hold them', async () => {
+    const code = await createCodeExamples(manifest, LANGUAGES).load('java');
+    expect(code.classFiles.map(({ fileName }) => fileName)).toEqual(['Sample.java', 'Lab.java']);
+    expect(classFileWith(code, 'add').fileName).toBe('Sample.java');
+    expect(classFileWith(code, 'measure').fileName).toBe('Lab.java');
+    // Without a part, or with one that no file holds, the first file stands for the class.
+    expect(classFileWith(code, undefined).fileName).toBe('Sample.java');
+    expect(classFileWith(code, 'nothing').fileName).toBe('Sample.java');
+    // A compact source file of Java runs the statements of its method main.
+    expect(code.program('lab').source.lines.slice(0, 2)).toEqual([
+      'void main() {',
+      '    Sample today = new Sample();',
+    ]);
+  });
+
+  it('gives what the compiler said for a program that it refuses on purpose', async () => {
+    const code = await bank.load('java');
+    expect(code.program('write-refused')).toMatchObject({
+      output: ['error: balance has private access in BankAccount'],
+      isRefused: true,
+    });
+    expect(code.program('account-rules').isRefused).toBe(false);
+    // The same program runs in a language that checks while it runs, and says so.
+    expect((await bank.load('python')).program('write-refused').isRefused).toBe(false);
   });
 
   it('fetches a language again after an attempt that failed', async () => {
@@ -119,7 +149,7 @@ describe('the code of a lesson', () => {
     expect(code.examples.loaded('javascript')).toBeUndefined();
     const again = code.examples.load('javascript');
     code.arrive('javascript');
-    expect((await again).classFile.fileName).toBe('sample.js');
+    expect((await again).classFiles[0].fileName).toBe('sample.js');
   });
 
   it('is fetched on request in every lesson, one file for each language', () => {
@@ -142,6 +172,14 @@ describe('the code of a lesson', () => {
       // An import at the top would put the code of every language into the lesson.
       expect.soft(source, path).not.toMatch(/^import [^;]*'virtual:/m);
     }
+  });
+
+  it('refuses a manifest that names no class in a language', async () => {
+    // The schema of the content asks for two files or more; the type of the JSON cannot say so.
+    const withoutClass = { ...manifest, class: { ...manifest.class, java: [] } };
+    await expect(createCodeExamples(withoutClass, LANGUAGES).load('java')).rejects.toThrow(
+      'The manifest names no class in java',
+    );
   });
 
   it.each(['python/sample.py', 'python/lab.py'])(
@@ -180,12 +218,12 @@ describe('the language that a lesson shows', () => {
       chosen: 'typescript',
       state: 'loading',
     });
-    expect(result.current.code?.classFile.fileName).toBe('sample.py');
+    expect(result.current.code?.classFiles[0].fileName).toBe('sample.py');
 
     code.arrive('typescript');
     await waitFor(() => expect(result.current.state).toBe('shown'));
     expect(result.current.language).toBe('typescript');
-    expect(result.current.code?.classFile.fileName).toBe('sample.ts');
+    expect(result.current.code?.classFiles[0].fileName).toBe('sample.ts');
 
     // A language that has arrived before is shown at once, without a moment of waiting.
     rerender({ chosen: 'python' });
@@ -321,7 +359,7 @@ describe('what the page says about the chosen language', () => {
       within(list)
         .getAllByRole('option')
         .map((option) => option.textContent),
-    ).toEqual(['Python', 'TypeScript', 'JavaScript']);
+    ).toEqual(['Python', 'TypeScript', 'JavaScript', 'Java']);
     await userEvent.selectOptions(list, 'JavaScript');
     expect(usePreferences.getState().programmingLanguage).toBe('javascript');
     expect(screen.queryByRole('button')).not.toBeInTheDocument();

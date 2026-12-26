@@ -12,6 +12,7 @@ const CONCEPTS = [
       python: ['python-reference'],
       typescript: ['typescript-handbook', 'web-guide'],
       javascript: ['web-guide'],
+      java: ['java-specification'],
     },
   },
 ];
@@ -21,6 +22,7 @@ const REFERENCES: Source[] = [
   { id: 'python-reference' },
   { id: 'typescript-handbook' },
   { id: 'web-guide' },
+  { id: 'java-specification' },
   { id: 'python-tutorial' },
   { id: 'for-everybody' },
   { id: 'for-python', languages: ['python'] },
@@ -45,6 +47,7 @@ describe('the sources of the chosen programming language', () => {
       ],
     ],
     ['javascript', ['textbook', 'web-guide', 'python-tutorial', 'for-everybody', 'for-the-web']],
+    ['java', ['textbook', 'java-specification', 'python-tutorial', 'for-everybody']],
   ])('are, for a learner of %s, those of the texts they read, in their order', (language, ids) => {
     expect(idsFor(language)).toEqual(ids);
   });

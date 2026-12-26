@@ -115,5 +115,45 @@
     "check": "confirmed",
     "reviewer": "AI self-check, human review pending",
     "status": "draft"
+  },
+  {
+    "id": "java-api-reachability",
+    "claim": "An object is strongly reachable if it is reachable and if it can be accessed without traversing the referent of a Reference object. […] Finally, an object is unreachable, and therefore eligible for reclamation, when it is not reachable in any of the above ways.",
+    "organization": "Oracle",
+    "title": "Java SE 25 API: java.lang.ref",
+    "version": "Java SE 25 & JDK 25",
+    "section": "Reachability",
+    "url": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/ref/package-summary.html#reachability",
+    "accessed": "2026-12-26",
+    "check": "confirmed",
+    "reviewer": "AI self-check, human review pending",
+    "status": "draft"
+  },
+  {
+    "id": "jvms-heap",
+    "claim": "Heap storage for objects is reclaimed by an automatic storage management system (known as a garbage collector); objects are never explicitly deallocated. The Java Virtual Machine assumes no particular type of automatic storage management system, and the storage management technique may be chosen according to the implementor's system requirements.",
+    "organization": "Oracle",
+    "title": "The Java Virtual Machine Specification, Java SE 25 Edition",
+    "version": "Java SE 25 Edition",
+    "section": "2.5.3 Heap",
+    "url": "https://docs.oracle.com/javase/specs/jvms/se25/html/jvms-2.html#jvms-2.5.3",
+    "accessed": "2026-12-26",
+    "check": "confirmed",
+    "reviewer": "AI self-check, human review pending",
+    "status": "draft"
+  },
+  {
+    "id": "jls-instance-creation",
+    "claim": "Execute the instance initializers and instance variable initializers for this class, assigning the values of instance variable initializers to the corresponding instance variables",
+    "organization": "Oracle",
+    "title": "The Java Language Specification, Java SE 25 Edition",
+    "version": "Java SE 25 Edition",
+    "section": "12.5 Creation of New Class Instances",
+    "url": "https://docs.oracle.com/javase/specs/jls/se25/html/jls-12.html#jls-12.5",
+    "accessed": "2026-12-26",
+    "check": "confirmed",
+    "reviewer": "AI self-check, human review pending",
+    "status": "draft",
+    "languages": ["java"]
   }
 ]

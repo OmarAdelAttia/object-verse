@@ -46,7 +46,8 @@
         {
           "python": "`BankAccount` has a getter for `balance` and no setter. Python refuses the assignment while the program runs, with an `AttributeError`.",
           "typescript": "`BankAccount` has a getter for `balance` and no setter. TypeScript reports an error before the program runs, and in strict mode JavaScript refuses the assignment again with a `TypeError`.",
-          "javascript": "`BankAccount` has a getter for `balance` and no setter. JavaScript refuses the assignment while the program runs, with a `TypeError`, because a module always runs in strict mode. Outside strict mode the assignment would be ignored without a word."
+          "javascript": "`BankAccount` has a getter for `balance` and no setter. JavaScript refuses the assignment while the program runs, with a `TypeError`, because a module always runs in strict mode. Outside strict mode the assignment would be ignored without a word.",
+          "java": "`BankAccount` keeps `balance` private and offers only `getBalance()`, with no method that sets it. The Java compiler refuses the assignment before the program runs: `balance has private access in BankAccount`."
         }
       ],
       "tasks": [
@@ -68,7 +69,12 @@
         "Decide before you watch. A wrong guess is useful too, because it shows you what to look for."
       ],
       "developer": [
-        "`account.balance` is 100, and the program calls `account.withdraw(150)`.",
+        {
+          "python": "`account.balance` is 100, and the program calls `account.withdraw(150)`.",
+          "typescript": "`account.balance` is 100, and the program calls `account.withdraw(150)`.",
+          "javascript": "`account.balance` is 100, and the program calls `account.withdraw(150)`.",
+          "java": "`account.getBalance()` is 100, and the program calls `account.withdraw(150)`."
+        },
         "Decide before you run it: what will the balance be afterwards?"
       ]
     },
@@ -84,7 +90,8 @@
         {
           "python": "A refused call returns `False`, and the object stays exactly as it was.",
           "typescript": "A refused call returns `false`, and the object stays exactly as it was.",
-          "javascript": "A refused call returns `false`, and the object stays exactly as it was."
+          "javascript": "A refused call returns `false`, and the object stays exactly as it was.",
+          "java": "A refused call returns `false`, and the object stays exactly as it was."
         }
       ],
       "tasks": [
@@ -130,7 +137,8 @@
         {
           "python": "`CashBox` checks nothing, so every request lights up the whole class. `BankAccount` keeps its data in `_balance` and `_history`. Every change goes through a method that checks first.",
           "typescript": "`CashBox` checks nothing, so every request lights up the whole class. `BankAccount` keeps its data in `#balance` and `#history`. Every change goes through a method that checks first.",
-          "javascript": "`CashBox` checks nothing, so every request lights up the whole class. `BankAccount` keeps its data in `#balance` and `#history`. Every change goes through a method that checks first."
+          "javascript": "`CashBox` checks nothing, so every request lights up the whole class. `BankAccount` keeps its data in `#balance` and `#history`. Every change goes through a method that checks first.",
+          "java": "`CashBox` checks nothing, so every request lights up the whole class. `BankAccount` keeps its data in the private fields `balance` and `history`. Every change goes through a method that checks first."
         },
         "Switch the programming language whenever you like. Both objects stay as they are."
       ]
@@ -232,17 +240,20 @@
       "here": {
         "python": "`_balance` and `_history` in `BankAccount`.",
         "typescript": "`#balance` and `#history` in `BankAccount`.",
-        "javascript": "`#balance` and `#history` in `BankAccount`."
+        "javascript": "`#balance` and `#history` in `BankAccount`.",
+        "java": "The word `private` before `balance` and `history` in `BankAccount`."
       },
       "mixUp": {
         "python": "Languages hide with different strength. In Python an underscore is only a convention, and code outside the class can still change the data.",
         "typescript": "Languages hide with different strength. TypeScript checks `private` only while it compiles. A `#` field stays private while the program runs.",
-        "javascript": "Languages hide with different strength. JavaScript keeps a `#` field private while the program runs: code outside the class cannot even name it. An underscore, as in `_balance`, is only a convention."
+        "javascript": "Languages hide with different strength. JavaScript keeps a `#` field private while the program runs: code outside the class cannot even name it. An underscore, as in `_balance`, is only a convention.",
+        "java": "Languages hide with different strength. In Java the compiler refuses code outside the class that names a `private` field, and the Java Virtual Machine checks the access again while the program runs."
       },
       "sources": {
         "python": ["python-private"],
         "typescript": ["typescript-classes", "mdn-private"],
-        "javascript": ["mdn-private", "mdn-private-underscore"]
+        "javascript": ["mdn-private", "mdn-private-underscore"],
+        "java": ["jls-private", "jvms-access-control"]
       }
     },
     {
@@ -303,14 +314,16 @@
       "formal": {
         "python": "A property with a getter and no setter. Assigning it raises an `AttributeError`.",
         "typescript": "A property with a getter and no setter. Assigning it is an error for the TypeScript compiler and throws a `TypeError` in strict JavaScript.",
-        "javascript": "A property with a getter and no setter. Assigning it throws a `TypeError` in strict mode, which every module uses, and is silently ignored outside it."
+        "javascript": "A property with a getter and no setter. Assigning it throws a `TypeError` in strict mode, which every module uses, and is silently ignored outside it.",
+        "java": "A value that other code can read but not assign. In Java it is a `private` field with a method that only returns its value, such as `getBalance()`."
       },
       "here": "The `balance` of the cash machine.",
       "mixUp": "It is read-only for other code, not for the object. Its own methods still change the value behind it.",
       "sources": {
         "python": ["python-property", "python-descriptor"],
         "typescript": ["typescript-classes", "mdn-getter-only"],
-        "javascript": ["mdn-getter-only", "mdn-strict-mode"]
+        "javascript": ["mdn-getter-only", "mdn-strict-mode"],
+        "java": ["jls-private"]
       }
     }
   ],
@@ -320,7 +333,8 @@
       {
         "python": "Steel protects a cash machine from thieves. Private data only protects an object from careless code. It is no security measure: in Python, hiding is just a naming convention.",
         "typescript": "Steel protects a cash machine from thieves. Private data only protects an object from careless code. It is no security measure: the `private` of TypeScript, for example, is gone when the program runs.",
-        "javascript": "Steel protects a cash machine from thieves. Private data only protects an object from careless code. It is no security measure: in JavaScript, for example, whoever can change the program can simply remove the `#`."
+        "javascript": "Steel protects a cash machine from thieves. Private data only protects an object from careless code. It is no security measure: in JavaScript, for example, whoever can change the program can simply remove the `#`.",
+        "java": "Steel protects a cash machine from thieves. Private data only protects an object from careless code. It is no security measure: in Java, for example, whoever can change the program can simply remove the word `private`."
       },
       "A real cash machine is only a window to an account that the bank keeps elsewhere. Here the machine stands for the account itself.",
       "The rules are simplified. Real accounts can have overdrafts, fees, daily limits and transfers that take time."
@@ -344,7 +358,8 @@
         "text": {
           "python": "Stores the data under private names. It refuses to open an account below zero, so the rules hold from the first moment. A constructor cannot refuse by returning `False`, so it stops with an error instead, with `raise`. No account is created.",
           "typescript": "Stores the data under private names. It refuses to open an account below zero, so the rules hold from the first moment. A constructor cannot refuse by returning `false`, so it stops with an error instead, with `throw`. No account is created.",
-          "javascript": "Stores the data under private names. It refuses to open an account below zero, so the rules hold from the first moment. A constructor cannot refuse by returning `false`, so it stops with an error instead, with `throw`. No account is created."
+          "javascript": "Stores the data under private names. It refuses to open an account below zero, so the rules hold from the first moment. A constructor cannot refuse by returning `false`, so it stops with an error instead, with `throw`. No account is created.",
+          "java": "Stores the data in private fields. It refuses to open an account below zero, so the rules hold from the first moment. A constructor cannot refuse by returning `false`, so it stops with an error instead, with `throw`. No account is created."
         }
       },
       {
@@ -476,7 +491,8 @@
           "feedback": {
             "python": "Private data is no security measure. In Python it is only a convention. It protects against mistakes.",
             "typescript": "Private data is no security measure. The `private` of TypeScript, for example, is gone when the program runs. It protects against mistakes.",
-            "javascript": "Private data is no security measure. Whoever can change the program can simply remove the `#`. It protects against mistakes."
+            "javascript": "Private data is no security measure. Whoever can change the program can simply remove the `#`. It protects against mistakes.",
+            "java": "Private data is no security measure. Whoever can change the program can simply remove the word `private`. It protects against mistakes."
           }
         },
         {
@@ -621,27 +637,48 @@
     {
       "id": "write-balance",
       "concept": "read-only-property",
-      "question": "What happens when this program runs?",
+      "question": {
+        "python": "What happens when this program runs?",
+        "typescript": "What happens when this program runs?",
+        "javascript": "What happens when this program runs?",
+        "java": "What happens when you try to run this program?"
+      },
       "program": "write-refused",
       "options": [
         {
           "id": "refused",
-          "label": "The language refuses the assignment, and the balance stays 100",
+          "label": {
+            "python": "The language refuses the assignment, and the balance stays 100",
+            "typescript": "The language refuses the assignment, and the balance stays 100",
+            "javascript": "The language refuses the assignment, and the balance stays 100",
+            "java": "The compiler refuses the assignment, and the program never runs"
+          },
           "feedback": {
             "python": "Correct. The balance has a getter and no setter. Python stops the assignment with an `AttributeError`. The program catches the error, prints its name and then 100.",
             "typescript": "Correct. The balance has a getter and no setter. TypeScript reports the assignment before the program runs. Run anyway, as JavaScript, it throws a `TypeError`. The program catches the error, prints its name and then 100.",
-            "javascript": "Correct. The balance has a getter and no setter. The module runs in strict mode, so JavaScript stops the assignment with a `TypeError`. The program catches the error, prints its name and then 100."
+            "javascript": "Correct. The balance has a getter and no setter. The module runs in strict mode, so JavaScript stops the assignment with a `TypeError`. The program catches the error, prints its name and then 100.",
+            "java": "Correct. `balance` is private, and `BankAccount` has no method that sets it. The compiler stops with `balance has private access in BankAccount`, so the program never runs."
           }
         },
         {
           "id": "thousand",
           "label": "The balance becomes 1000",
-          "feedback": "Only a setter could change the balance from outside, and there is none."
+          "feedback": {
+            "python": "Only a setter could change the balance from outside, and there is none.",
+            "typescript": "Only a setter could change the balance from outside, and there is none.",
+            "javascript": "Only a setter could change the balance from outside, and there is none.",
+            "java": "Only a method such as `setBalance` could change the balance from outside, and `BankAccount` has none."
+          }
         },
         {
           "id": "nothing-printed",
           "label": "The program stops before it prints anything",
-          "feedback": "The program catches the error and goes on. It prints the name of the error and then 100."
+          "feedback": {
+            "python": "The program catches the error and goes on. It prints the name of the error and then 100.",
+            "typescript": "The program catches the error and goes on. It prints the name of the error and then 100.",
+            "javascript": "The program catches the error and goes on. It prints the name of the error and then 100.",
+            "java": "Nothing is printed, but the program does not stop on the way. It never starts, because the compiler refuses the assignment first."
+          }
         }
       ],
       "correct": "refused"
@@ -661,12 +698,14 @@
       "question": {
         "python": "How does Python hide data?",
         "typescript": "How does TypeScript hide data?",
-        "javascript": "How does JavaScript hide data?"
+        "javascript": "How does JavaScript hide data?",
+        "java": "How does Java hide data?"
       },
       "answer": {
         "python": "Python does not enforce privacy. A leading underscore marks a name as internal by convention, and two underscores only change the name to avoid accidents.",
         "typescript": "TypeScript checks `private` while it compiles, and the check is gone when the program runs. JavaScript, which runs the program, enforces `#` fields while the program runs.",
-        "javascript": "A field whose name starts with `#` is private, and JavaScript enforces this while the program runs: code outside the class cannot even name it. A leading underscore, as in `_balance`, is only a convention."
+        "javascript": "A field whose name starts with `#` is private, and JavaScript enforces this while the program runs: code outside the class cannot even name it. A leading underscore, as in `_balance`, is only a convention.",
+        "java": "A field declared `private` can be used only inside its class. The compiler refuses other code that names it, and the Java Virtual Machine checks the access again while the program runs."
       }
     }
   ],

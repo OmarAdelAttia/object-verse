@@ -14,12 +14,21 @@ import {
   type LedgerSnapshot,
   type Statement,
 } from '@objectverse/simulation-engine';
-import { describe, expect, it } from 'vitest';
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import {
   BankAccount as LessonAccount,
   CashBox,
 } from '../../../content/code-examples/encapsulation/typescript/bank.ts';
 import { getLanguageAdapter } from '../src/index.ts';
+import {
+  JAVA_TIMEOUT,
+  announcedError,
+  compileJava,
+  compileProgram,
+  javaProgram,
+  removeJava,
+  runScenarios,
+} from './java.ts';
 import { loadJavaScript, runJavaScript } from './javascript.ts';
 import { typeCheck } from './type-check.ts';
 
@@ -72,6 +81,15 @@ const scenarios: BankCommand[][] = [
 const asJson = (value: unknown): unknown => JSON.parse(JSON.stringify(value));
 const expected = asJson(scenarios.map(runEngine));
 
+/** The Java classes of the lesson and the runner of these tests, compiled once for all of them. */
+let javaClasses = '';
+beforeAll(() => {
+  javaClasses = compileJava('encapsulation', ['bank'], ['BankParityRunner.java']);
+}, JAVA_TIMEOUT);
+afterAll(() => {
+  removeJava(javaClasses);
+});
+
 describe('the classes of the encapsulation lesson behave like the simulation', () => {
   it('in TypeScript', () => {
     expect(asJson(scenarios.map(runClasses({ CashBox, BankAccount: LessonAccount })))).toEqual(
@@ -105,6 +123,34 @@ describe('the classes of the encapsulation lesson behave like the simulation', (
     expect(result.stderr).toBe('');
     expect(JSON.parse(result.stdout)).toEqual(expected);
   });
+
+  /**
+   * The runner writes whether a request was accepted, then the balance and the history of the box
+   * and of the account, between tabs. Writing the balance of the account is refused because the
+   * field is private, which is why the compiler refuses such a program.
+   */
+  it(
+    'in Java',
+    () => {
+      const java = getLanguageAdapter('java');
+      const input = scenarios.map((scenario) =>
+        scenario.map(({ target, type, amount }) =>
+          [target, java.identifier(type), amount].join('\t'),
+        ),
+      );
+      const states = scenarios
+        .map(runEngine)
+        .map((observations) =>
+          observations.map(({ accepted, box, account }) =>
+            [accepted, box.balance, box.history, account.balance, account.history].join('\t'),
+          ),
+        );
+      expect(
+        runScenarios(javaClasses, 'BankParityRunner', input, [String(BANK_RULES.openingBalance)]),
+      ).toEqual(states);
+    },
+    JAVA_TIMEOUT,
+  );
 
   it('with scenarios that reach every refusal and break every rule of the cash box', () => {
     const steps = scenarios.flatMap((scenario) => replay(scenario).steps);
@@ -192,6 +238,25 @@ describe('what the code panel says about writing a balance', () => {
     expect(error?.line).toBe(lines.length - 1);
     expect(lines.at(-1)).toContain(`// error TS${error?.code}: read-only property`);
   });
+
+  it(
+    'is what the Java compiler reports before the program runs',
+    () => {
+      const java = getLanguageAdapter('java');
+      const lines = javaProgram(
+        ['bank.BankAccount', 'bank.CashBox'],
+        [...opening, writes('box'), writes('account')].map((statement) => java.write(statement)),
+      );
+      const { errors } = compileProgram(javaClasses, lines);
+      expect(errors).toHaveLength(1);
+      const [error] = errors;
+      // The last statement stands before the brace that closes `main`.
+      expect(error?.line).toBe(lines.length - 1);
+      const announced = announcedError(lines.at(-2));
+      expect(error?.message.slice(0, announced.length)).toBe(announced);
+    },
+    JAVA_TIMEOUT,
+  );
 });
 
 function replay(commands: readonly BankCommand[]) {

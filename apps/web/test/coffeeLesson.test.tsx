@@ -189,6 +189,18 @@ describe('the coffee machines', () => {
     },
   );
 
+  it('names everything as Java does in Developer mode, whose compiler refuses the first step', async () => {
+    usePreferences.setState({ mode: 'developer', programmingLanguage: 'java' });
+    const { user, press } = await openStep('inside');
+    await user.click(screen.getByRole('tab', { name: 'State' }));
+    expect(screen.getByText('BeanMachine beans')).toBeInTheDocument();
+    await press('Capsule machine', 'By hand');
+    expect(caption()).toHaveTextContent(
+      'The compiler refused the first line of the program: the capsule machine has no step called grind. Nothing changed.',
+    );
+    expect(screen.getByText(/error: cannot find symbol/)).toBeInTheDocument();
+  });
+
   it('explains the contract in the programming language that the learner chooses', async () => {
     usePreferences.setState({ mode: 'developer', programmingLanguage: 'python' });
     const { user } = await openStep('machines');

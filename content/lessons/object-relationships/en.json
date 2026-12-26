@@ -32,12 +32,14 @@
         {
           "python": "The constructor of `House` makes three `Room` objects itself and keeps them in `_rooms`. No other code gets hold of them. `Team` receives a list of `Player` objects that the program made before, and only keeps them in `_players`.",
           "typescript": "The constructor of `House` makes three `Room` objects itself and keeps them in `#rooms`. No other code gets hold of them. `Team` receives a list of `Player` objects that the program made before, and only keeps them in `#players`.",
-          "javascript": "The constructor of `House` makes three `Room` objects itself and keeps them in `#rooms`. No other code gets hold of them. `Team` receives a list of `Player` objects that the program made before, and only keeps them in `#players`."
+          "javascript": "The constructor of `House` makes three `Room` objects itself and keeps them in `#rooms`. No other code gets hold of them. `Team` receives a list of `Player` objects that the program made before, and only keeps them in `#players`.",
+          "java": "When a `House` is built, the initializer of its field `rooms` makes three `Room` objects, and the house keeps them in that private field. No other code gets hold of them. `Team` receives a list of `Player` objects that the program made before, and only keeps them in its private field `players`."
         },
         {
           "python": "Run `house = House()` and `team = Team([mia, sam, lea])`, and watch which lines make each part.",
           "typescript": "Run `house = new House()` and `team = new Team([mia, sam, lea])`, and watch which lines make each part.",
-          "javascript": "Run `house = new House()` and `team = new Team([mia, sam, lea])`, and watch which lines make each part."
+          "javascript": "Run `house = new House()` and `team = new Team([mia, sam, lea])`, and watch which lines make each part.",
+          "java": "Run `house = new House();` and `team = new Team(List.of(mia, sam, lea));`, and watch which lines make each part."
         }
       ],
       "tasks": [
@@ -62,7 +64,8 @@
         {
           "python": "`house = None` and `team = None` let the two names point to nothing. The program destroys no object, and no method runs.",
           "typescript": "`house = null` and `team = null` let the two names point to nothing. The program destroys no object, and no method runs.",
-          "javascript": "`house = null` and `team = null` let the two names point to nothing. The program destroys no object, and no method runs."
+          "javascript": "`house = null` and `team = null` let the two names point to nothing. The program destroys no object, and no method runs.",
+          "java": "`house = null;` and `team = null;` let the two names point to nothing. The program destroys no object, and no method runs."
         },
         "Nothing in the program reaches the house any more, and only the house reached its rooms, so none of the four can be reached, and the language may remove them. `mia`, `sam` and `lea` still reach the three players, so they stay."
       ],
@@ -88,7 +91,8 @@
         {
           "python": "The button below runs whatever is missing of `house = House()`, `team = Team([mia, sam, lea])` and `team.remove(sam)`, and then `team = None`.",
           "typescript": "The button below runs whatever is missing of `house = new House()`, `team = new Team([mia, sam, lea])` and `team.remove(sam)`, and then `team = null`.",
-          "javascript": "The button below runs whatever is missing of `house = new House()`, `team = new Team([mia, sam, lea])` and `team.remove(sam)`, and then `team = null`."
+          "javascript": "The button below runs whatever is missing of `house = new House()`, `team = new Team([mia, sam, lea])` and `team.remove(sam)`, and then `team = null`.",
+          "java": "The button below runs whatever is missing of `house = new House();`, `team = new Team(List.of(mia, sam, lea));` and `team.remove(sam);`, and then `team = null;`."
         },
         "Decide before you press it: which players can the program still reach?"
       ]
@@ -104,7 +108,8 @@
         {
           "python": "`House` offers no method that gives a room away, so `house.take_room(\"kitchen\")` stops the program with an `AttributeError`. That is a decision of this class, not a rule of the language.",
           "typescript": "`House` offers no method that gives a room away, so TypeScript does not compile `house.takeRoom(\"kitchen\")`. That is a decision of this class, not a rule of the language.",
-          "javascript": "`House` offers no method that gives a room away, so `house.takeRoom(\"kitchen\")` stops the program with a `TypeError`. That is a decision of this class, not a rule of the language."
+          "javascript": "`House` offers no method that gives a room away, so `house.takeRoom(\"kitchen\")` stops the program with a `TypeError`. That is a decision of this class, not a rule of the language.",
+          "java": "`House` offers no method that gives a room away, so the Java compiler does not accept `house.takeRoom(\"kitchen\")`. That is a decision of this class, not a rule of the language."
         },
         "`team.remove(sam)` takes Sam out of the list of the team and leaves the object as it was. `team.add(sam)` puts it back."
       ],
@@ -136,8 +141,18 @@
         "Here are the house and the team, written for a computer. You do not have to memorize anything. Build, demolish, put together and dissolve, and see which lines light up."
       ],
       "developer": [
-        "`Room` and `Player` come first. `House` makes its rooms in its constructor, and `Team` receives its players as a parameter. That one difference decides what goes with the whole.",
-        "Watch the marked part: building marks the constructor of `House`, putting together the one of `Team`. Demolishing and dissolving mark nothing, because no method runs."
+        {
+          "python": "`Room` and `Player` come first. `House` makes its rooms in its constructor, and `Team` receives its players as a parameter. That one difference decides what goes with the whole.",
+          "typescript": "`Room` and `Player` come first. `House` makes its rooms in its constructor, and `Team` receives its players as a parameter. That one difference decides what goes with the whole.",
+          "javascript": "`Room` and `Player` come first. `House` makes its rooms in its constructor, and `Team` receives its players as a parameter. That one difference decides what goes with the whole.",
+          "java": "`Room` and `Player` come first. `House` makes its rooms when it is built, in the initializer of its field `rooms`, and `Team` receives its players as a parameter. That one difference decides what goes with the whole."
+        },
+        {
+          "python": "Watch the marked part: building marks the constructor of `House`, putting together the one of `Team`. Demolishing and dissolving mark nothing, because no method runs.",
+          "typescript": "Watch the marked part: building marks the constructor of `House`, putting together the one of `Team`. Demolishing and dissolving mark nothing, because no method runs.",
+          "javascript": "Watch the marked part: building marks the constructor of `House`, putting together the one of `Team`. Demolishing and dissolving mark nothing, because no method runs.",
+          "java": "Watch the marked part: building marks the field of `House` that makes the rooms, putting together the constructor of `Team`. Demolishing and dissolving mark nothing, because no method runs."
+        }
       ]
     },
     "replay": {
@@ -152,7 +167,8 @@
         {
           "python": "Compare `house = None` with `team = None`. After which one does the state still show the parts?",
           "typescript": "Compare `house = null` with `team = null`. After which one does the state still show the parts?",
-          "javascript": "Compare `house = null` with `team = null`. After which one does the state still show the parts?"
+          "javascript": "Compare `house = null` with `team = null`. After which one does the state still show the parts?",
+          "java": "Compare `house = null;` with `team = null;`. After which one does the state still show the parts?"
         }
       ],
       "tasks": [
@@ -178,7 +194,8 @@
         {
           "python": "Run `novel = None` and `library = None`, and ask which objects the program can still reach.",
           "typescript": "Run `novel = null` and `library = null`, and ask which objects the program can still reach.",
-          "javascript": "Run `novel = null` and `library = null`, and ask which objects the program can still reach."
+          "javascript": "Run `novel = null` and `library = null`, and ask which objects the program can still reach.",
+          "java": "Run `novel = null;` and `library = null;`, and ask which objects the program can still reach."
         }
       ]
     },
@@ -230,7 +247,8 @@
       "here": {
         "python": "`Team` keeps its players in `_players`, and `House` keeps its rooms in `_rooms`. Both are associations.",
         "typescript": "`Team` keeps its players in `#players`, and `House` keeps its rooms in `#rooms`. Both are associations.",
-        "javascript": "`Team` keeps its players in `#players`, and `House` keeps its rooms in `#rooms`. Both are associations."
+        "javascript": "`Team` keeps its players in `#players`, and `House` keeps its rooms in `#rooms`. Both are associations.",
+        "java": "`Team` keeps its players in the private field `players`, and `House` keeps its rooms in `rooms`. Both are associations."
       },
       "mixUp": "An association does not say yet who owns whom. Aggregation and composition are kinds of association that answer that question.",
       "sources": ["ms-uml-association"]
@@ -255,12 +273,14 @@
       "mixUp": {
         "python": "Composition does not mean that the program destroys the parts on command. In Python no object is destroyed that way: the parts become unreachable together with the whole, and the language may remove them later.",
         "typescript": "Composition does not mean that the program destroys the parts on command. In TypeScript no object is destroyed that way: the parts become unreachable together with the whole, and the JavaScript engine may remove them later.",
-        "javascript": "Composition does not mean that the program destroys the parts on command. In JavaScript no object is destroyed that way: the parts become unreachable together with the whole, and the engine may remove them later."
+        "javascript": "Composition does not mean that the program destroys the parts on command. In JavaScript no object is destroyed that way: the parts become unreachable together with the whole, and the engine may remove them later.",
+        "java": "Composition does not mean that the program destroys the parts on command. In Java no object is destroyed that way: the parts become unreachable together with the whole, and the garbage collector may remove them later."
       },
       "sources": {
         "python": ["ms-uml-composition", "python-unreachable"],
         "typescript": ["ms-uml-composition", "mdn-reachability"],
-        "javascript": ["ms-uml-composition", "mdn-reachability"]
+        "javascript": ["ms-uml-composition", "mdn-reachability"],
+        "java": ["ms-uml-composition", "java-api-reachability"]
       }
     },
     {
@@ -272,7 +292,8 @@
       "here": {
         "python": "The methods `add` and `remove` of `Team` take a `Player` as a parameter. Even without its field `_players`, `Team` would depend on `Player`.",
         "typescript": "The methods `add` and `remove` of `Team` take a `Player` as a parameter. Even without its field `#players`, `Team` would depend on `Player`.",
-        "javascript": "The methods `add` and `remove` of `Team` take a `Player` as a parameter. Even without its field `#players`, `Team` would depend on `Player`."
+        "javascript": "The methods `add` and `remove` of `Team` take a `Player` as a parameter. Even without its field `#players`, `Team` would depend on `Player`.",
+        "java": "The methods `add` and `remove` of `Team` take a `Player` as a parameter. Even without its field `players`, `Team` would depend on `Player`."
       },
       "mixUp": "Using a class is not the same as holding its objects. A method can depend on `Player` for one call and keep nothing afterwards.",
       "sources": ["ms-uml-dependency"]
@@ -306,17 +327,20 @@
       "here": {
         "python": "After `house = None`, nothing reaches the house, and only the house reached its rooms, so all four are unreachable. After `team = None`, `mia`, `sam` and `lea` still reach the players.",
         "typescript": "After `house = null`, nothing reaches the house, and only the house reached its rooms, so all four are unreachable. After `team = null`, `mia`, `sam` and `lea` still reach the players.",
-        "javascript": "After `house = null`, nothing reaches the house, and only the house reached its rooms, so all four are unreachable. After `team = null`, `mia`, `sam` and `lea` still reach the players."
+        "javascript": "After `house = null`, nothing reaches the house, and only the house reached its rooms, so all four are unreachable. After `team = null`, `mia`, `sam` and `lea` still reach the players.",
+        "java": "After `house = null;`, nothing reaches the house, and only the house reached its rooms, so all four are unreachable. After `team = null;`, `mia`, `sam` and `lea` still reach the players."
       },
       "mixUp": {
         "python": "Unreachable does not mean removed at once. Each implementation decides when it collects. CPython collects most such objects at once, but a program should not depend on the moment.",
         "typescript": "Unreachable does not mean removed at once. Each JavaScript engine decides when it collects, and a program should not depend on the moment.",
-        "javascript": "Unreachable does not mean removed at once. Each JavaScript engine decides when it collects, and a program should not depend on the moment."
+        "javascript": "Unreachable does not mean removed at once. Each JavaScript engine decides when it collects, and a program should not depend on the moment.",
+        "java": "Unreachable does not mean removed at once. The Java Virtual Machine decides when its garbage collector runs, and a program should not depend on the moment."
       },
       "sources": {
         "python": ["python-unreachable"],
         "typescript": ["mdn-reachability"],
-        "javascript": ["mdn-reachability"]
+        "javascript": ["mdn-reachability"],
+        "java": ["java-api-reachability", "jvms-heap"]
       }
     }
   ],
@@ -326,7 +350,8 @@
       {
         "python": "A real room cannot leave its house. In code, ownership is a decision of the class: this house offers no way to hand out a room, but Python does not stop other code that reaches into `_rooms` anyway.",
         "typescript": "A real room cannot leave its house. In code, ownership is a decision of the class: this house offers no way to hand out a room, but a method that returned one would let the room go.",
-        "javascript": "A real room cannot leave its house. In code, ownership is a decision of the class: this house offers no way to hand out a room, but a method that returned one would let the room go."
+        "javascript": "A real room cannot leave its house. In code, ownership is a decision of the class: this house offers no way to hand out a room, but a method that returned one would let the room go.",
+        "java": "A real room cannot leave its house. In code, ownership is a decision of the class: this house offers no way to hand out a room, but a method that returned one would let the room go."
       },
       "Real players have contracts, clubs and rules. Here a team only keeps a list. In code, the difference between an aggregation and a plain association is often only the intention of the author.",
       "Demolishing a house takes time and leaves rubble. In the program, the rooms become unreachable the moment `house` points to nothing, and the language decides when it frees them."
@@ -342,7 +367,12 @@
       {
         "id": "house",
         "label": "The house",
-        "text": "The constructor makes the three rooms and keeps them. No method hands a room out, so nothing outside the house holds one."
+        "text": {
+          "python": "The constructor makes the three rooms and keeps them. No method hands a room out, so nothing outside the house holds one.",
+          "typescript": "The constructor makes the three rooms and keeps them. No method hands a room out, so nothing outside the house holds one.",
+          "javascript": "The constructor makes the three rooms and keeps them. No method hands a room out, so nothing outside the house holds one.",
+          "java": "Building a house makes the three rooms, in the initializer of the field `rooms`, and the house keeps them. No method hands a room out, so nothing outside the house holds one."
+        }
       },
       {
         "id": "player",
@@ -383,7 +413,8 @@
       "explanation": {
         "python": "Each `OwnTeam` made a Sam of its own, so the program has two players with one name, and the comparison with `is` tells them apart. Dissolving one team would take its Sam along. When the program makes the players and hands the same `sam` to both teams, Sam plays in both and stays when either team goes.",
         "typescript": "Each `OwnTeam` made a Sam of its own, so the program has two players with one name, and the comparison with `===` tells them apart. Dissolving one team would take its Sam along. When the program makes the players and hands the same `sam` to both teams, Sam plays in both and stays when either team goes.",
-        "javascript": "Each `OwnTeam` made a Sam of its own, so the program has two players with one name, and the comparison with `===` tells them apart. Dissolving one team would take its Sam along. When the program makes the players and hands the same `sam` to both teams, Sam plays in both and stays when either team goes."
+        "javascript": "Each `OwnTeam` made a Sam of its own, so the program has two players with one name, and the comparison with `===` tells them apart. Dissolving one team would take its Sam along. When the program makes the players and hands the same `sam` to both teams, Sam plays in both and stays when either team goes.",
+        "java": "Each `OwnTeam` made a Sam of its own, so the program has two players with one name, and the comparison with `==` tells them apart. Dissolving one team would take its Sam along. When the program makes the players and hands the same `sam` to both teams, Sam plays in both and stays when either team goes."
       }
     }
   },
@@ -528,7 +559,8 @@
       "question": {
         "python": "After `house = None`, which objects may the language remove?",
         "typescript": "After `house = null`, which objects may the language remove?",
-        "javascript": "After `house = null`, which objects may the language remove?"
+        "javascript": "After `house = null`, which objects may the language remove?",
+        "java": "After `house = null;`, which objects may the language remove?"
       },
       "options": [
         {
@@ -689,7 +721,8 @@
     {
       "python": "In Python no object is destroyed on command. An object that nothing reaches any more may be removed by the language.",
       "typescript": "In TypeScript no object is destroyed on command. An object that nothing reaches any more may be removed by the JavaScript engine.",
-      "javascript": "In JavaScript no object is destroyed on command. An object that nothing reaches any more may be removed by the engine."
+      "javascript": "In JavaScript no object is destroyed on command. An object that nothing reaches any more may be removed by the engine.",
+      "java": "In Java no object is destroyed on command. An object that nothing reaches any more may be removed by the garbage collector."
     },
     "Has a is not is a. A house has rooms, and a motorcycle is a vehicle: association and generalization are different relationships."
   ]

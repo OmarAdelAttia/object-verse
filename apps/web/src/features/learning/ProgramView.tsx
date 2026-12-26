@@ -11,13 +11,16 @@ interface ProgramViewProps {
   readonly showOutput?: boolean;
 }
 
-/** A verified program in the chosen language, with the output it really produced. */
+/**
+ * A verified program in the chosen language, with the output it really produced, or with the message
+ * of the compiler for a program that the compiler refuses on purpose.
+ */
 export function ProgramView({ id, label, showOutput = true }: ProgramViewProps) {
   const { t } = useTranslation();
   const adapter = useLanguageAdapter();
   const { code } = useLessonCode();
   if (!code) return <CodeArrival />;
-  const { source, output } = code.program(id);
+  const { source, output, isRefused } = code.program(id);
 
   return (
     <div className={styles.program}>
@@ -30,7 +33,7 @@ export function ProgramView({ id, label, showOutput = true }: ProgramViewProps) 
       />
       {showOutput && (
         <div className={styles.output}>
-          <span>{t('code.output')}</span>
+          <span>{t(isRefused ? 'code.refused' : 'code.output')}</span>
           <samp dir="ltr">{output.join('\n')}</samp>
         </div>
       )}

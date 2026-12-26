@@ -118,7 +118,8 @@
         {
           "python": "The class is written once. Every call runs the same lines. `self` stands for the one object that was called.",
           "typescript": "The class is written once. Every call runs the same lines. `this` stands for the one object that was called.",
-          "javascript": "The class is written once. Every call runs the same lines. `this` stands for the one object that was called."
+          "javascript": "The class is written once. Every call runs the same lines. `this` stands for the one object that was called.",
+          "java": "The class is written once. Every call runs the same lines. `this` stands for the one object that was called. Inside the class, a field such as `speed` can be written without `this`. `this.color` tells the field apart from the parameter `color`."
         },
         "Switch the programming language whenever you like. Your cars stay as they are."
       ]
@@ -232,14 +233,16 @@
       "formal": {
         "python": "A named value stored in an object. The Python tutorial calls it a data attribute.",
         "typescript": "A named value stored in an object. TypeScript calls it a field or a property.",
-        "javascript": "A named value stored in an object. JavaScript calls it a property. The properties that a class declares in its body are its fields."
+        "javascript": "A named value stored in an object. JavaScript calls it a property. The properties that a class declares in its body are its fields.",
+        "java": "A named value stored in an object. Java calls it a field. A field that is not declared `static` is an instance variable, and every object gets its own."
       },
       "here": "The rows of the State tab.",
       "mixUp": "The class says that every car has a color. Which color is up to each car.",
       "sources": {
         "python": ["python-classes"],
         "typescript": ["typescript-classes"],
-        "javascript": ["mdn-public-class-fields"]
+        "javascript": ["mdn-public-class-fields"],
+        "java": ["jls-fields"]
       }
     },
     {
@@ -292,12 +295,14 @@
       "mixUp": {
         "python": "In Python the method is called `__init__`. Strictly speaking, it sets up an object that has just been created.",
         "typescript": "In TypeScript the method is called `constructor`. It declares no return type, because `new` always gives back an object of the class.",
-        "javascript": "In JavaScript the method is called `constructor`, and a class can have only one. Strictly speaking, it sets up an object that `new` has just created."
+        "javascript": "In JavaScript the method is called `constructor`, and a class can have only one. Strictly speaking, it sets up an object that `new` has just created.",
+        "java": "In Java a constructor has the name of its class and declares no return type. A class can have several, such as `Car()` and `Car(String color)`. Strictly speaking, a constructor sets up an object that `new` has just created."
       },
       "sources": {
         "python": ["python-classes"],
         "typescript": ["typescript-classes"],
-        "javascript": ["mdn-constructor"]
+        "javascript": ["mdn-constructor"],
+        "java": ["jls-constructors", "jls-instance-creation"]
       }
     }
   ],
@@ -307,12 +312,14 @@
       {
         "python": "A real blueprint is only paper. In Python a class is itself an object in the running program and can hold data of its own.",
         "typescript": "A real blueprint is only paper. In TypeScript, which runs as JavaScript, a class is itself an object in the running program and can hold data of its own.",
-        "javascript": "A real blueprint is only paper. In JavaScript a class is itself an object in the running program and can hold data of its own."
+        "javascript": "A real blueprint is only paper. In JavaScript a class is itself an object in the running program and can hold data of its own.",
+        "java": "A real blueprint is only paper. A running Java program keeps an object of the class `Class` for each class, and a class can hold data of its own in `static` fields."
       },
       {
         "python": "A factory uses up metal. Creating an object uses memory, which Python can free automatically once nothing refers to the object any more.",
         "typescript": "A factory uses up metal. Creating an object uses memory, which the JavaScript engine that runs the program can free automatically once nothing refers to the object any more.",
-        "javascript": "A factory uses up metal. Creating an object uses memory, which the JavaScript engine can free automatically once nothing refers to the object any more."
+        "javascript": "A factory uses up metal. Creating an object uses memory, which the JavaScript engine can free automatically once nothing refers to the object any more.",
+        "java": "A factory uses up metal. Creating an object uses memory, which the garbage collector of the Java Virtual Machine can free automatically once nothing refers to the object any more."
       },
       "Our car follows simplified rules. A real car also uses fuel while it keeps a steady speed."
     ]
@@ -325,7 +332,8 @@
         "text": {
           "python": "Names the class. The indented lines below belong to it.",
           "typescript": "Names the class. The lines inside the braces belong to it.",
-          "javascript": "Names the class. The lines inside the braces belong to it."
+          "javascript": "Names the class. The lines inside the braces belong to it.",
+          "java": "Names the class. The lines inside the braces belong to it."
         }
       },
       {
@@ -336,7 +344,12 @@
       {
         "id": "constructor",
         "label": "Constructor",
-        "text": "Runs once for each new car and gives it starting values of its own."
+        "text": {
+          "python": "Runs once for each new car and gives it starting values of its own.",
+          "typescript": "Runs once for each new car and gives it starting values of its own.",
+          "javascript": "Runs once for each new car and gives it starting values of its own.",
+          "java": "Runs once for each new car and gives it starting values of its own. `Car()` hands the work to `Car(String color)` with `this(\"red\")`, so a car built without a color is red."
+        }
       },
       {
         "id": "start",
@@ -627,7 +640,8 @@
       "answer": {
         "python": "Yes. Identity asks whether two names refer to one object. Equality asks whether two values count as the same, by rules a class may define. In Python, `is` compares identity and `==` can be customized with `__eq__`.",
         "typescript": "Yes. Identity asks whether two names refer to one object. Equality asks whether two values count as the same, by rules a class may define. In TypeScript, `===` compares the identity of objects, so comparing by value takes code of your own.",
-        "javascript": "Yes. Identity asks whether two names refer to one object. Equality asks whether two values count as the same, by rules a class may define. In JavaScript, `===` compares the identity of objects, so comparing by value takes code of your own."
+        "javascript": "Yes. Identity asks whether two names refer to one object. Equality asks whether two values count as the same, by rules a class may define. In JavaScript, `===` compares the identity of objects, so comparing by value takes code of your own.",
+        "java": "Yes. Identity asks whether two names refer to one object. Equality asks whether two values count as the same, by rules a class may define. In Java, `==` compares the identity of objects. So does `equals`, unless the class overrides it to compare by value."
       }
     },
     {

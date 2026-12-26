@@ -8,8 +8,10 @@ import {
 
 export interface Program {
   readonly source: AnnotatedSource;
-  /** What the program printed when the tests ran it. */
+  /** What the program printed when the tests ran it, or what the compiler said when it refused it. */
   readonly output: readonly string[];
+  /** The compiler refuses the program, as the lesson shows on purpose (ADR 0026). */
+  readonly isRefused: boolean;
 }
 
 export interface ClassFile {
@@ -19,9 +21,15 @@ export interface ClassFile {
 
 /** The code of a lesson in one programming language. The test suite runs the very same files. */
 export interface LanguageCode {
-  /** The class that the lesson explains part by part. */
-  readonly classFile: ClassFile;
+  /** The class that the lesson explains part by part: one file, or in Java one for each class. */
+  readonly classFiles: readonly [ClassFile, ...ClassFile[]];
   readonly program: (id: string) => Program;
+}
+
+/** The file of the class that holds a marked part, or the first file without such a part. */
+export function classFileWith(code: LanguageCode, region: string | null | undefined): ClassFile {
+  const holds = ({ source }: ClassFile) => source.regions.some(({ name }) => name === region);
+  return code.classFiles.find(holds) ?? code.classFiles[0];
 }
 
 /**
@@ -55,20 +63,28 @@ export function createCodeExamples(
       if (text === undefined) throw new Error(`Missing code example ${file}`);
       return parseAnnotatedSource(text);
     };
-    const classPath = manifest.class[language];
-    const classFile = {
-      fileName: classPath.slice(classPath.lastIndexOf('/') + 1),
-      source: read(classPath),
-    };
+    const classFile = (path: string): ClassFile => ({
+      fileName: path.slice(path.lastIndexOf('/') + 1),
+      source: read(path),
+    });
+    const paths = manifest.class[language];
+    const [first, ...others] = (typeof paths === 'string' ? [paths] : paths).map(classFile);
+    if (!first) throw new Error(`The manifest names no class in ${language}`);
+    const classFiles: LanguageCode['classFiles'] = [first, ...others];
     // Every program is read now, so that a missing file shows when the language arrives.
     const programs = new Map(
-      manifest.programs.map(({ id, [language]: { file, output } }): [string, Program] => [
+      manifest.programs.map(({ id, [language]: program }): [string, Program] => [
         id,
-        { source: extractRegion(read(file), 'snippet'), output },
+        {
+          source: extractRegion(read(program.file), 'snippet'),
+          ...('compilerError' in program
+            ? { output: program.compilerError, isRefused: true }
+            : { output: program.output, isRefused: false }),
+        },
       ]),
     );
     const code: LanguageCode = {
-      classFile,
+      classFiles,
       program: (id) => {
         const program = programs.get(id);
         if (!program) throw new Error(`Unknown program "${id}"`);

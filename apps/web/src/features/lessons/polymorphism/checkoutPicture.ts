@@ -27,7 +27,8 @@ export const paymentOf = ({ outcome }: PaymentStep): PayOutcome | null =>
 
 /**
  * How a class names the class that it extends, as its first line does, or `null` for a class that
- * extends none: `extends BankTransfer`, or `InstantTransfer(BankTransfer)` in Python.
+ * extends none: `extends BankTransfer`, `InstantTransfer(BankTransfer)` in Python, or
+ * `InstantTransfer extends BankTransfer` in Java.
  */
 export function baseCode({ syntax }: LanguageAdapter, owner: PaymentClass): string | null {
   const base = PAYMENT_BASE_OF[owner];

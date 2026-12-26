@@ -281,6 +281,12 @@ describe('two kinds of explanation', () => {
     await act(() => examples.load('javascript'));
     expect(button('switchOff()')).toBeInTheDocument();
     expect(stateOf('engineOn')).toEqual(['true', 'false']);
+
+    // So does Java.
+    await user.selectOptions(languageList(), 'Java');
+    await act(() => examples.load('java'));
+    expect(button('switchOff()')).toBeInTheDocument();
+    expect(stateOf('engineOn')).toEqual(['true', 'false']);
   });
 
   it('labels the blueprint with the names from the code', async () => {
@@ -297,6 +303,13 @@ describe('two kinds of explanation', () => {
     expect(program).toHaveTextContent('car_a = Car("red") car_b = Car("red") car_a.start()');
     const active = program.querySelectorAll('[data-active="true"]');
     expect([...active].map((line) => line.textContent.trim())).toEqual(['car_b = Car("red")']);
+
+    // Java declares each name with its type.
+    await user.selectOptions(languageList(), 'Java');
+    await act(() => examples.load('java'));
+    expect(program).toHaveTextContent(
+      'Car carA = new Car("red"); Car carB = new Car("red"); carA.start();',
+    );
   });
 });
 
@@ -398,6 +411,8 @@ describe('reading the code', () => {
     await waitFor(() => expect(highlighted()[0]).toBe('accelerate(): boolean {'));
     await user.selectOptions(languageList(), 'JavaScript');
     await waitFor(() => expect(highlighted()[0]).toBe('accelerate() {'));
+    await user.selectOptions(languageList(), 'Java');
+    await waitFor(() => expect(highlighted()[0]).toBe('public boolean accelerate() {'));
   });
 
   it('shows the output of the sharing mistake and of its repair', async () => {

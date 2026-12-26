@@ -96,7 +96,8 @@
         {
           "python": "`InstantTransfer` overrides `pay`, but it inherits the helper that sends the money, `_send`. The rule about the money is written there, once, for both transfers.",
           "typescript": "`InstantTransfer` overrides `pay`, but it inherits the helper that sends the money, `send`. The rule about the money is written there, once, for both transfers.",
-          "javascript": "`InstantTransfer` overrides `pay`, but it inherits the helper that sends the money, `_send`. The rule about the money is written there, once, for both transfers."
+          "javascript": "`InstantTransfer` overrides `pay`, but it inherits the helper that sends the money, `_send`. The rule about the money is written there, once, for both transfers.",
+          "java": "`InstantTransfer` overrides `pay`, but it inherits the helper that sends the money, `send`. The rule about the money is written there, once, for both transfers."
         },
         "Pay with `transfer` while `instant` exists, then pay with `instant` until it says no. It returns `refused`, because the rule of `BankTransfer` decides."
       ],
@@ -128,7 +129,12 @@
         "Here are the ways to pay, written for a computer. You do not have to memorize anything. Pay with one of them and see which lines light up."
       ],
       "developer": [
-        "The interface `PaymentMethod` comes first, then the checkout, which knows nothing but the interface. Each class writes its own `pay`. `InstantTransfer` names `BankTransfer` in its first line and writes only `pay`.",
+        {
+          "python": "The interface `PaymentMethod` comes first, then the checkout, which knows nothing but the interface. Each class writes its own `pay`. `InstantTransfer` names `BankTransfer` in its first line and writes only `pay`.",
+          "typescript": "The interface `PaymentMethod` comes first, then the checkout, which knows nothing but the interface. Each class writes its own `pay`. `InstantTransfer` names `BankTransfer` in its first line and writes only `pay`.",
+          "javascript": "The interface `PaymentMethod` comes first, then the checkout, which knows nothing but the interface. Each class writes its own `pay`. `InstantTransfer` names `BankTransfer` in its first line and writes only `pay`.",
+          "java": "The interface `PaymentMethod` comes first, then the checkout, which knows nothing but the interface. Each class writes its own `pay`. `InstantTransfer` names `BankTransfer` in its first line and writes only a constructor and `pay`."
+        },
         "Watch the marked part when you pay: it is always the `pay` of the class of the object, never the one of a class above it."
       ]
     },
@@ -235,12 +241,14 @@
       "mixUp": {
         "python": "In Python a class fits a protocol by its methods, even without naming it, and the classes here do not name `PaymentMethod` at all.",
         "typescript": "In TypeScript a class fits an interface by its methods, even without naming it. `implements PaymentMethod` only asks the compiler to check the class.",
-        "javascript": "In JavaScript an object fits an interface by its methods alone. The classes here do not name `PaymentMethod` at all: it exists only as a comment."
+        "javascript": "In JavaScript an object fits an interface by its methods alone. The classes here do not name `PaymentMethod` at all: it exists only as a comment.",
+        "java": "In Java a class fits an interface only if it names it: `Card`, `Cash`, `Wallet` and `BankTransfer` each say `implements PaymentMethod`. A class with the same `pay` that does not say so cannot be handed to the checkout."
       },
       "sources": {
         "python": ["python-protocols", "python-duck-typing"],
         "typescript": ["typescript-implements", "typescript-compatibility"],
-        "javascript": ["mdn-iteration-protocols"]
+        "javascript": ["mdn-iteration-protocols"],
+        "java": ["jls-implements", "jls-subtyping"]
       }
     },
     {
@@ -248,17 +256,24 @@
       "term": "Overriding",
       "englishTerm": "Method overriding",
       "simple": "A subclass writes its own version of a method that it inherits. Its objects then use their own version, also where the code only knows the base class.",
-      "formal": "A derived class overrides a method of its base class by defining a method of the same name. A call on an object of the derived class runs the overriding method, even when the calling code refers to the object through the base class.",
+      "formal": {
+        "python": "A derived class overrides a method of its base class by defining a method of the same name. A call on an object of the derived class runs the overriding method, even when the calling code refers to the object through the base class.",
+        "typescript": "A derived class overrides a method of its base class by defining a method of the same name. A call on an object of the derived class runs the overriding method, even when the calling code refers to the object through the base class.",
+        "javascript": "A derived class overrides a method of its base class by defining a method of the same name. A call on an object of the derived class runs the overriding method, even when the calling code refers to the object through the base class.",
+        "java": "A derived class overrides a method of its base class by defining a method with the same name and parameter types. A call on an object of the derived class runs the overriding method, even when the calling code refers to the object through the base class."
+      },
       "here": "InstantTransfer overrides the pay of BankTransfer. The checkout calls pay, and the pay of InstantTransfer runs.",
       "mixUp": {
         "python": "Overriding changes the method only for objects of the subclass. An ordinary bank transfer still runs the pay of BankTransfer. Languages differ in what they allow, and in Python every method can be overridden.",
         "typescript": "Overriding changes the method only for objects of the subclass. An ordinary bank transfer still runs the pay of BankTransfer. Languages differ in what they allow, and TypeScript asks for the word `override` under the rule `noImplicitOverride`.",
-        "javascript": "Overriding changes the method only for objects of the subclass. An ordinary bank transfer still runs the pay of BankTransfer. Languages differ in what they allow, and in JavaScript every method can be overridden unless its name starts with `#`."
+        "javascript": "Overriding changes the method only for objects of the subclass. An ordinary bank transfer still runs the pay of BankTransfer. Languages differ in what they allow, and in JavaScript every method can be overridden unless its name starts with `#`.",
+        "java": "Overriding changes the method only for objects of the subclass. An ordinary bank transfer still runs the pay of BankTransfer. Languages differ in what they allow, and in Java every method can be overridden unless it is `private`, `static` or `final`."
       },
       "sources": {
         "python": ["python-overriding"],
         "typescript": ["typescript-overriding", "typescript-override-keyword"],
-        "javascript": ["mdn-prototype-chain"]
+        "javascript": ["mdn-prototype-chain"],
+        "java": ["jls-overriding", "jls-final-methods"]
       }
     },
     {
@@ -269,14 +284,21 @@
       "formal": {
         "python": "The method that a call runs is selected while the program runs, from the class of the object that receives the call, not from the type that the calling code declares. In Python every method is selected in this way.",
         "typescript": "The method that a call runs is selected while the program runs, from the class of the object that receives the call, not from the type that the calling code declares. JavaScript, which runs the program, looks a method up along the prototype chain of the object.",
-        "javascript": "The method that a call runs is selected while the program runs, from the class of the object that receives the call, not from the type that the calling code declares. JavaScript looks a method up along the prototype chain of the object."
+        "javascript": "The method that a call runs is selected while the program runs, from the class of the object that receives the call, not from the type that the calling code declares. JavaScript looks a method up along the prototype chain of the object.",
+        "java": "The method that a call runs is selected while the program runs, from the class of the object that receives the call, not from the type that the calling code declares. Java looks the method up from the class of the object upward."
       },
       "here": "The checkout is written once. Which pay runs is decided again for every payment, by the object that the customer hands over.",
-      "mixUp": "The program does not run one version after another until one works. It looks for the method by its name, from the class of the object upward, and runs the first one that it finds, as in lesson 5.1. Lesson 6.2 shows how languages find it, and how a choice made by the compiler differs.",
+      "mixUp": {
+        "python": "The program does not run one version after another until one works. It looks for the method by its name, from the class of the object upward, and runs the first one that it finds, as in lesson 5.1. Lesson 6.2 shows how languages find it, and how a choice made by the compiler differs.",
+        "typescript": "The program does not run one version after another until one works. It looks for the method by its name, from the class of the object upward, and runs the first one that it finds, as in lesson 5.1. Lesson 6.2 shows how languages find it, and how a choice made by the compiler differs.",
+        "javascript": "The program does not run one version after another until one works. It looks for the method by its name, from the class of the object upward, and runs the first one that it finds, as in lesson 5.1. Lesson 6.2 shows how languages find it, and how a choice made by the compiler differs.",
+        "java": "The program does not run one version after another until one works. It looks for a method with the name and parameter types that the compiler chose, from the class of the object upward, and runs the first one that it finds, as in lesson 5.1. Lesson 6.2 shows how languages find it, and how a choice made by the compiler differs."
+      },
       "sources": {
         "python": ["csharp-polymorphism", "python-overriding"],
         "typescript": ["csharp-polymorphism", "mdn-prototype-chain"],
-        "javascript": ["csharp-polymorphism", "mdn-prototype-chain"]
+        "javascript": ["csharp-polymorphism", "mdn-prototype-chain"],
+        "java": ["csharp-polymorphism", "jls-method-lookup"]
       }
     },
     {
@@ -288,17 +310,20 @@
       "here": {
         "python": "In `transfer: BankTransfer = InstantTransfer()`, the declared type is BankTransfer and the run-time type is InstantTransfer. `transfer.pay(18)` runs the pay of InstantTransfer.",
         "typescript": "In `const transfer: BankTransfer = new InstantTransfer()`, the declared type is BankTransfer and the run-time type is InstantTransfer. `transfer.pay(18)` runs the pay of InstantTransfer.",
-        "javascript": "The comment `@type {BankTransfer}` above `const transfer = new InstantTransfer()` declares the type BankTransfer, while the run-time type is InstantTransfer. `transfer.pay(18)` runs the pay of InstantTransfer."
+        "javascript": "The comment `@type {BankTransfer}` above `const transfer = new InstantTransfer()` declares the type BankTransfer, while the run-time type is InstantTransfer. `transfer.pay(18)` runs the pay of InstantTransfer.",
+        "java": "In `BankTransfer transfer = new InstantTransfer();`, the declared type is BankTransfer and the run-time type is InstantTransfer. `transfer.pay(18)` runs the pay of InstantTransfer."
       },
       "mixUp": {
         "python": "The declared type decides which methods the code may call. It does not decide which version runs. Python does not check annotations while the program runs at all, but tools can check them beforehand.",
         "typescript": "The declared type decides which methods the code may call, and TypeScript checks that before the program runs. It does not decide which version runs.",
-        "javascript": "The declared type decides which methods the code may call. It does not decide which version runs. JavaScript itself ignores a type written in a JSDoc comment, but tools such as editors can check it before the program runs."
+        "javascript": "The declared type decides which methods the code may call. It does not decide which version runs. JavaScript itself ignores a type written in a JSDoc comment, but tools such as editors can check it before the program runs.",
+        "java": "The declared type decides which methods the code may call, and the Java compiler checks that before the program runs. It does not decide which version runs."
       },
       "sources": {
         "python": ["csharp-polymorphism", "python-typing"],
         "typescript": ["csharp-polymorphism", "typescript-overriding"],
-        "javascript": ["csharp-polymorphism", "jsdoc-type", "typescript-jsdoc"]
+        "javascript": ["csharp-polymorphism", "jsdoc-type", "typescript-jsdoc"],
+        "java": ["csharp-polymorphism", "jls-class-type-variables", "jls-method-lookup"]
       }
     },
     {
@@ -309,18 +334,21 @@
       "formal": {
         "python": "`isinstance` tests whether an object belongs to a class or to one of its subclasses. A chain of such tests chooses behavior by type in the calling code, instead of letting each class supply its own.",
         "typescript": "`instanceof` tests whether an object belongs to a class or to one of its subclasses. A chain of such tests chooses behavior by type in the calling code, instead of letting each class supply its own.",
-        "javascript": "`instanceof` tests whether an object belongs to a class or to one of its subclasses. A chain of such tests chooses behavior by type in the calling code, instead of letting each class supply its own."
+        "javascript": "`instanceof` tests whether an object belongs to a class or to one of its subclasses. A chain of such tests chooses behavior by type in the calling code, instead of letting each class supply its own.",
+        "java": "`instanceof` tests whether an object belongs to a class or to one of its subclasses. A chain of such tests chooses behavior by type in the calling code, instead of letting each class supply its own."
       },
       "here": "A checkout that asks for the type treats an instant transfer like an ordinary bank transfer, because an instant transfer passes the test for BankTransfer. And it fails for the phone wallet, which it does not know.",
       "mixUp": {
         "python": "`isinstance` is not wrong in itself, and it helps where values of unknown kind come in. The Python documentation points out that duck typing avoids such tests: it simply calls the method.",
         "typescript": "`instanceof` is not wrong in itself, and it helps where values of unknown kind come in. Duck typing avoids such tests: it simply calls the method.",
-        "javascript": "`instanceof` is not wrong in itself, and it helps where values of unknown kind come in. Duck typing avoids such tests: it simply calls the method."
+        "javascript": "`instanceof` is not wrong in itself, and it helps where values of unknown kind come in. Duck typing avoids such tests: it simply calls the method.",
+        "java": "`instanceof` is not wrong in itself, and it helps where values of unknown kind come in. Calling a method that each class writes itself avoids such tests."
       },
       "sources": {
         "python": ["python-isinstance", "python-duck-typing"],
         "typescript": ["mdn-instanceof", "python-duck-typing"],
-        "javascript": ["mdn-instanceof", "python-duck-typing"]
+        "javascript": ["mdn-instanceof", "python-duck-typing"],
+        "java": ["jls-instanceof"]
       }
     }
   ],
@@ -339,12 +367,14 @@
         "label": {
           "python": "The interface",
           "typescript": "The interface",
-          "javascript": "The contract"
+          "javascript": "The contract",
+          "java": "The interface"
         },
         "text": {
           "python": "`PaymentMethod` names the one thing that the checkout needs: a method `pay` that takes the amount and returns what happened. It contains no code that runs. Python calls it a protocol.",
           "typescript": "`PaymentMethod` names the one thing that the checkout needs: a method `pay` that takes the amount and returns what happened. It contains no code that runs. TypeScript calls it an interface.",
-          "javascript": "`PaymentMethod` names the one thing that the checkout needs: a method `pay` that takes the amount and returns what happened. JavaScript has no interfaces, so the contract is only a comment."
+          "javascript": "`PaymentMethod` names the one thing that the checkout needs: a method `pay` that takes the amount and returns what happened. JavaScript has no interfaces, so the contract is only a comment.",
+          "java": "`PaymentMethod` names the one thing that the checkout needs: a method `pay` that takes the amount and returns what happened. It contains no code that runs. Java calls it an interface."
         }
       },
       {
@@ -373,7 +403,8 @@
         "text": {
           "python": "Hands over notes of 10 for the amount, or everything in the purse if that is less, and takes the change back. `math.ceil` rounds up to the next note.",
           "typescript": "Hands over notes of 10 for the amount, or everything in the purse if that is less, and takes the change back. `Math.ceil` rounds up to the next note.",
-          "javascript": "Hands over notes of 10 for the amount, or everything in the purse if that is less, and takes the change back. `Math.ceil` rounds up to the next note."
+          "javascript": "Hands over notes of 10 for the amount, or everything in the purse if that is less, and takes the change back. `Math.ceil` rounds up to the next note.",
+          "java": "Hands over notes of 10 for the amount, or everything in the purse if that is less, and takes the change back. `Math.ceilDiv` divides and rounds up, so the amount is paid in whole notes."
         }
       },
       {
@@ -392,7 +423,8 @@
         "text": {
           "python": "Sends money from an account. The helper `_send` holds the rule about the money.",
           "typescript": "Sends money from an account. The helper `send` holds the rule about the money. It is `protected`: subclasses may call it, other code may not.",
-          "javascript": "Sends money from an account. The helper `_send` holds the rule about the money. JavaScript has no `protected`: the underscore only asks other code not to call it."
+          "javascript": "Sends money from an account. The helper `_send` holds the rule about the money. JavaScript has no `protected`: the underscore only asks other code not to call it.",
+          "java": "Sends money from an account. The helper `send` holds the rule about the money. It is `protected`: subclasses may call it, and so may the code in the package `payments`, but other code may not."
         }
       },
       {
@@ -406,7 +438,8 @@
         "text": {
           "python": "An instant transfer is a kind of bank transfer: `class InstantTransfer(BankTransfer)`. It inherits the money and the helper.",
           "typescript": "An instant transfer is a kind of bank transfer: `class InstantTransfer extends BankTransfer`. It inherits the money and the helper.",
-          "javascript": "An instant transfer is a kind of bank transfer: `class InstantTransfer extends BankTransfer`. It inherits the money and the helper."
+          "javascript": "An instant transfer is a kind of bank transfer: `class InstantTransfer extends BankTransfer`. It inherits the money and the helper.",
+          "java": "An instant transfer is a kind of bank transfer: `public class InstantTransfer extends BankTransfer`. Its constructor hands the money to `BankTransfer` with `super(money)`, and it inherits the helper `send`."
         }
       },
       {
@@ -415,7 +448,8 @@
         "text": {
           "python": "Overrides `pay` of `BankTransfer`. It sends the money with the inherited helper, and the money arrives at once.",
           "typescript": "Overrides `pay` of `BankTransfer`, with the word `override`. It sends the money with the inherited helper, and the money arrives at once.",
-          "javascript": "Overrides `pay` of `BankTransfer`. It sends the money with the inherited helper, and the money arrives at once."
+          "javascript": "Overrides `pay` of `BankTransfer`. It sends the money with the inherited helper, and the money arrives at once.",
+          "java": "Overrides `pay` of `BankTransfer`, with `@Override`. It sends the money with the inherited helper, and the money arrives at once."
         }
       }
     ],
@@ -434,7 +468,12 @@
         "program": "ask-type-right",
         "label": "Asks the object to pay"
       },
-      "explanation": "An instant transfer is a bank transfer, so it passes the test for `BankTransfer`, and the checkout sends it the old way: pending instead of arrived. The phone wallet passes no test at all, and the checkout raises a `TypeError`. Every new way to pay would need a new branch, in the right order. When each class writes `pay` itself, the checkout stays one line and works with kinds that are added later."
+      "explanation": {
+        "python": "An instant transfer is a bank transfer, so it passes the test for `BankTransfer`, and the checkout sends it the old way: pending instead of arrived. The phone wallet passes no test at all, and the checkout raises a `TypeError`. Every new way to pay would need a new branch, in the right order. When each class writes `pay` itself, the checkout stays one line and works with kinds that are added later.",
+        "typescript": "An instant transfer is a bank transfer, so it passes the test for `BankTransfer`, and the checkout sends it the old way: pending instead of arrived. The phone wallet passes no test at all, and the checkout raises a `TypeError`. Every new way to pay would need a new branch, in the right order. When each class writes `pay` itself, the checkout stays one line and works with kinds that are added later.",
+        "javascript": "An instant transfer is a bank transfer, so it passes the test for `BankTransfer`, and the checkout sends it the old way: pending instead of arrived. The phone wallet passes no test at all, and the checkout raises a `TypeError`. Every new way to pay would need a new branch, in the right order. When each class writes `pay` itself, the checkout stays one line and works with kinds that are added later.",
+        "java": "An instant transfer is a bank transfer, so it passes the test for `BankTransfer`, and the checkout sends it the old way: pending instead of arrived. The phone wallet passes no test at all, and the checkout throws an `IllegalArgumentException`. Every new way to pay would need a new branch, in the right order. When each class writes `pay` itself, the checkout stays one line and works with kinds that are added later."
+      }
     }
   },
   "whenToUse": {
@@ -571,7 +610,8 @@
           "feedback": {
             "python": "An instant transfer is a bank transfer, so the variable may refer to it. Besides, Python does not check the annotation while it runs.",
             "typescript": "An instant transfer is a bank transfer, so the variable may refer to it, and TypeScript accepts it.",
-            "javascript": "An instant transfer is a bank transfer, so the variable may refer to it. Besides, JavaScript ignores the comment that declares the type."
+            "javascript": "An instant transfer is a bank transfer, so the variable may refer to it. Besides, JavaScript ignores the comment that declares the type.",
+            "java": "An instant transfer is a bank transfer, so the variable may refer to it, and the Java compiler accepts it."
           }
         },
         {
@@ -645,7 +685,8 @@
       "question": {
         "python": "A checkout tests whether the payment is a `BankTransfer`, with `isinstance`, and then sends the money the old way. What happens with an instant transfer?",
         "typescript": "A checkout tests whether the payment is a `BankTransfer`, with `instanceof`, and then sends the money the old way. What happens with an instant transfer?",
-        "javascript": "A checkout tests whether the payment is a `BankTransfer`, with `instanceof`, and then sends the money the old way. What happens with an instant transfer?"
+        "javascript": "A checkout tests whether the payment is a `BankTransfer`, with `instanceof`, and then sends the money the old way. What happens with an instant transfer?",
+        "java": "A checkout tests whether the payment is a `BankTransfer`, with `instanceof`, and then sends the money the old way. What happens with an instant transfer?"
       },
       "options": [
         {
@@ -669,7 +710,8 @@
           "feedback": {
             "python": "`isinstance` is true for objects of subclasses as well.",
             "typescript": "`instanceof` is true for objects of subclasses as well.",
-            "javascript": "`instanceof` is true for objects of subclasses as well."
+            "javascript": "`instanceof` is true for objects of subclasses as well.",
+            "java": "`instanceof` is true for objects of subclasses as well."
           }
         }
       ],
@@ -678,7 +720,12 @@
     {
       "id": "new-kind",
       "concept": "interface-polymorphism",
-      "question": "The shop wants to accept gift vouchers. A new class `Voucher` writes `pay(amount)`. What has to change in `checkout`?",
+      "question": {
+        "python": "The shop wants to accept gift vouchers. A new class `Voucher` writes `pay(amount)`. What has to change in `checkout`?",
+        "typescript": "The shop wants to accept gift vouchers. A new class `Voucher` writes `pay(amount)`. What has to change in `checkout`?",
+        "javascript": "The shop wants to accept gift vouchers. A new class `Voucher` writes `pay(amount)`. What has to change in `checkout`?",
+        "java": "The shop wants to accept gift vouchers. A new class `Voucher` says `implements PaymentMethod` and writes `pay(int amount)`. What has to change in `checkout`?"
+      },
       "options": [
         {
           "id": "nothing",
@@ -696,7 +743,8 @@
           "feedback": {
             "python": "It does not have to extend anything. In Python, a pay that fits PaymentMethod is enough.",
             "typescript": "It does not have to extend anything. In TypeScript, a pay that fits PaymentMethod is enough.",
-            "javascript": "It does not have to extend anything. In JavaScript, a pay that fits PaymentMethod is enough."
+            "javascript": "It does not have to extend anything. In JavaScript, a pay that fits PaymentMethod is enough.",
+            "java": "It does not have to extend anything. In Java, a class that says `implements PaymentMethod` and writes its pay is enough."
           }
         },
         {
@@ -727,12 +775,14 @@
           "label": {
             "python": "By the declared type of the parameter, PaymentMethod",
             "typescript": "By the declared type of the parameter, PaymentMethod",
-            "javascript": "By the contract that the parameter is meant for, PaymentMethod"
+            "javascript": "By the contract that the parameter is meant for, PaymentMethod",
+            "java": "By the declared type of the parameter, PaymentMethod"
           },
           "feedback": {
             "python": "PaymentMethod contains no pay that could run. The declared type only says what the checkout may ask.",
             "typescript": "PaymentMethod contains no pay that could run. The declared type only says what the checkout may ask.",
-            "javascript": "PaymentMethod is only a comment, with no pay that could run. The contract only says what the checkout may ask."
+            "javascript": "PaymentMethod is only a comment, with no pay that could run. The contract only says what the checkout may ask.",
+            "java": "PaymentMethod contains no pay that could run. The declared type only says what the checkout may ask."
           }
         },
         {

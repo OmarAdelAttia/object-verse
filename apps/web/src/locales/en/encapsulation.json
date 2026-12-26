@@ -27,7 +27,7 @@
       "skip": "not checked"
     },
     "locked": "Nobody can write the balance",
-    "lockedCode": "has a getter and no setter",
+    "lockedCode": "{language, select, python {has a getter and no setter} typescript {has a getter and no setter} javascript {has a getter and no setter} java {is private, and the class offers only a getter} other {has a getter and no setter}}",
     "screen": {
       "checking": "Checking…",
       "ready": "Ready",

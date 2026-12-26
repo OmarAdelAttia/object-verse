@@ -86,7 +86,7 @@
     "honked": "{horn, select, beep {{target, select, car {أطلقت السيارة} motorcycle {أطلقت الدرّاجة النارية} other {أطلقت الشاحنة}} البوق: beep.} other {أطلقت الشاحنة البوق: beep ثم toot.}}",
     "loaded": "صار على الشاحنة صندوق آخر: {count} من {capacity}.",
     "full": "صندوق حمولة الشاحنة ممتلئ: {count} من {capacity} صناديق. لم يتغيّر شيء.",
-    "no-such-method": "بحث الاستدعاء في {owner} ثم في Vehicle، ولا يكتب أيٌّ منهما {method}. يتوقّف البرنامج بخطأ. لم يتغيّر شيء.",
+    "no-such-method": "بحث الاستدعاء في {owner} ثم في Vehicle، ولا يكتب أيٌّ منهما {method}. {language, select, python {يتوقّف البرنامج بخطأ.} typescript {يتوقّف البرنامج بخطأ.} javascript {يتوقّف البرنامج بخطأ.} java {يرفض المترجم البرنامج، فلا يعمل أبدًا.} other {يتوقّف البرنامج بخطأ.}} لم يتغيّر شيء.",
     "not-built": "{target, select, car {السيارة} motorcycle {الدرّاجة النارية} other {الشاحنة}} لم تُبنَ بعد. لم يتغيّر شيء.",
     "built-already": "{target, select, car {السيارة} motorcycle {الدرّاجة النارية} other {الشاحنة}} مبنية بالفعل. لم يتغيّر شيء."
   },

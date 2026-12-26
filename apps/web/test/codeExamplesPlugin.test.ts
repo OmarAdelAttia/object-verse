@@ -31,6 +31,20 @@ describe('the code of a lesson in one language, as the build offers it', () => {
     );
   });
 
+  it('holds the classes of Java by the path of their package', () => {
+    const files = filesIn(codeModule(FOLDER, 'names-and-objects', 'java', () => undefined));
+    expect(Object.keys(files)).toEqual([
+      'java/BackupRight.java',
+      'java/BackupWrong.java',
+      'java/Documents.java',
+      'java/LabDay.java',
+      'java/QuizAlias.java',
+      'java/lab/Lab.java',
+      'java/lab/Sample.java',
+    ]);
+    expect(files['java/lab/Sample.java']).toContain('public class Sample {');
+  });
+
   it('is what a lesson imports under the names of its folder and its language', async () => {
     const { default: files } = await import('virtual:code-examples/names-and-objects/typescript');
     expect(files['typescript/sample.ts']).toContain('class Sample {');

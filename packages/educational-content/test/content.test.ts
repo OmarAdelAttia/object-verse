@@ -65,6 +65,7 @@ const MAY_NAME: Readonly<Record<ProgrammingLanguageId, readonly string[]>> = {
   python: ['Python', 'CPython'],
   typescript: ['TypeScript', 'JavaScript'],
   javascript: ['JavaScript'],
+  java: ['Java'],
 };
 const NAME = new RegExp(
   `(?<![\\w.])(?:${LANGUAGE_NAMES.map((name) => name.replaceAll('+', '\\+')).join('|')})(?![\\w+#])`,

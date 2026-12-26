@@ -167,5 +167,45 @@
     "check": "confirmed",
     "reviewer": "AI self-check, human review pending",
     "status": "draft"
+  },
+  {
+    "id": "jls-private",
+    "claim": "Otherwise, the member or constructor is declared private. Access is permitted only when one of the following is true: Access occurs from within the body of the top level class or interface that encloses the declaration of the member or constructor.",
+    "organization": "Oracle",
+    "title": "The Java Language Specification, Java SE 25 Edition",
+    "version": "Java SE 25 Edition",
+    "section": "6.6.1 Determining Accessibility",
+    "url": "https://docs.oracle.com/javase/specs/jls/se25/html/jls-6.html#jls-6.6.1",
+    "accessed": "2026-12-26",
+    "check": "confirmed",
+    "reviewer": "AI self-check, human review pending",
+    "status": "draft"
+  },
+  {
+    "id": "jvms-access-control",
+    "claim": "Access control is applied during resolution (§5.4.3) to ensure that a reference to a class, interface, field, or method is permitted. […] R is private and is declared by a class or interface C that belongs to the same nest as D, according to the nestmate test below. If R is not accessible to D, then access control throws an IllegalAccessError.",
+    "organization": "Oracle",
+    "title": "The Java Virtual Machine Specification, Java SE 25 Edition",
+    "version": "Java SE 25 Edition",
+    "section": "5.4.4 Access Control",
+    "url": "https://docs.oracle.com/javase/specs/jvms/se25/html/jvms-5.html#jvms-5.4.4",
+    "accessed": "2026-12-26",
+    "check": "confirmed",
+    "reviewer": "AI self-check, human review pending",
+    "status": "draft"
+  },
+  {
+    "id": "java-api-illegal-argument",
+    "claim": "Thrown to indicate that a method has been passed an illegal or inappropriate argument.",
+    "organization": "Oracle",
+    "title": "Java SE 25 API: IllegalArgumentException",
+    "version": "Java SE 25 & JDK 25",
+    "section": "Class description",
+    "url": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/IllegalArgumentException.html",
+    "accessed": "2026-12-26",
+    "check": "confirmed",
+    "reviewer": "AI self-check, human review pending",
+    "status": "draft",
+    "languages": ["java"]
   }
 ]

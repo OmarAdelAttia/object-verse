@@ -1,4 +1,5 @@
 import type { LanguageAdapter, ProgrammingLanguageId } from './language-adapter.ts';
+import { javaAdapter } from './java.ts';
 import { javascriptAdapter } from './javascript.ts';
 import { pythonAdapter } from './python.ts';
 import { typescriptAdapter } from './typescript.ts';
@@ -7,6 +8,7 @@ const ADAPTERS: Readonly<Record<ProgrammingLanguageId, LanguageAdapter>> = {
   python: pythonAdapter,
   typescript: typescriptAdapter,
   javascript: javascriptAdapter,
+  java: javaAdapter,
 };
 
 export const PROGRAMMING_LANGUAGES: readonly LanguageAdapter[] = Object.values(ADAPTERS);

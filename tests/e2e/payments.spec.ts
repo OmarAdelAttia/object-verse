@@ -1,8 +1,11 @@
 import english from '../../content/lessons/polymorphism/en.json' with { type: 'json' };
 import { expect, inLanguage, plain, test, withPreferences } from '../support/app.ts';
 
-/** The journey chooses TypeScript before the quiz, so the quiz explains TypeScript. */
-const quiz = inLanguage(english.quiz, 'typescript');
+/**
+ * The journey reads the code in TypeScript and then in Java, so the quiz explains Java. The journeys
+ * of lessons 2.1 and 4.1 end in TypeScript, those of lessons 3.1, 5.1 and 7.1 in JavaScript.
+ */
+const quiz = inLanguage(english.quiz, 'java');
 
 for (const motion of ['full', 'off'] as const) {
   test(`a student pays in four ways at one checkout, adds a fifth and finds everything again after a reload, animation ${motion}`, async ({
@@ -101,6 +104,8 @@ for (const motion of ['full', 'off'] as const) {
       await expect(
         page.getByText('class InstantTransfer extends BankTransfer {').first(),
       ).toBeVisible();
+      await payments.chooseLanguage('Java');
+      await expect(page.getByText('List<PaymentMethod> payments = List.of(').first()).toBeVisible();
     });
 
     await test.step('go back in time and forward again', async () => {

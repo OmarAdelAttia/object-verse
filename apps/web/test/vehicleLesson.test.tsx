@@ -232,6 +232,22 @@ describe('the vehicle family', () => {
     },
   );
 
+  it('names everything as Java does in Developer mode, whose compiler refuses the load of the car', async () => {
+    usePreferences.setState({ mode: 'developer', programmingLanguage: 'java' });
+    const { user } = await openStep('experiment');
+    await user.click(screen.getByRole('tab', { name: 'State' }));
+    expect(blueprint('Class Truck')).toHaveTextContent('class Truck extends Vehicle {');
+    expect(blueprint('Class Truck')).toHaveTextContent('super(6)');
+    await user.click(screen.getByRole('button', { name: 'new Truck()' }));
+    await user.click(screen.getByRole('button', { name: 'new Car()' }));
+    expect(screen.getByText('Truck truck')).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'car.load()' }));
+    expect(screen.getByText(/error: cannot find symbol/)).toBeInTheDocument();
+    expect(caption()).toHaveTextContent(
+      'The call looked in Car and then in Vehicle, and neither writes load. The compiler refuses the program, so it never runs. Nothing changed.',
+    );
+  });
+
   it('starts again with an empty garage', async () => {
     const { user, press } = await openStep('experiment');
     await press('The truck', 'Build');
@@ -239,6 +255,40 @@ describe('the vehicle family', () => {
     expect(within(bayOf('The truck')).getByText('Not built yet')).toBeInTheDocument();
     expect(useVehicleSession.getState().timeline.lastIndex).toBe(0);
   });
+});
+
+describe('the code of the vehicle family', () => {
+  /** What the page says above the output of a program, and the output itself. */
+  async function outputOf(program: string) {
+    let element: HTMLElement | null = await screen.findByRole('region', { name: program });
+    while (element && !element.querySelector('samp')) element = element.parentElement;
+    const output = element?.querySelector('samp');
+    if (!output) throw new Error(`No output below ${program}`);
+    return { label: output.previousElementSibling?.textContent, text: output.textContent };
+  }
+
+  it.each([
+    ['python', 'Prints', '40\nAttributeError'],
+    ['typescript', 'Prints', 'ReferenceError'],
+    [
+      'java',
+      'The compiler refuses it',
+      [
+        'error: constructor Vehicle in class Vehicle cannot be applied to given types;',
+        '  required: int',
+        '  found:    no arguments',
+        '  reason: actual and formal argument lists differ in length',
+      ].join('\n'),
+    ],
+  ] as const)(
+    'shows in %s what becomes of the bus that forgets super, and of its repair',
+    async (programmingLanguage, label, text) => {
+      usePreferences.setState({ programmingLanguage });
+      await openStep('code');
+      expect(await outputOf('Forgets super')).toEqual({ label, text });
+      expect(await outputOf('Calls super first')).toEqual({ label: 'Prints', text: '40\n0' });
+    },
+  );
 });
 
 describe('the prediction of the vehicle family', () => {

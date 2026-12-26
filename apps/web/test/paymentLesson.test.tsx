@@ -257,6 +257,19 @@ describe('the instant transfer', () => {
     },
   );
 
+  it('writes the objects as Java declares them, with the type before the name', async () => {
+    usePreferences.setState({ mode: 'developer', programmingLanguage: 'java' });
+    const { user } = await openStep('experiment');
+    await user.click(screen.getByRole('tab', { name: 'State' }));
+    expect(spoken(wayTo('Class Card'))).toMatch(/^Card card money 40 /);
+    await user.click(screen.getByRole('button', { name: 'new InstantTransfer(60)' }));
+    expect(spoken(wayTo('Class InstantTransfer'))).toMatch(
+      /^InstantTransfer instant InstantTransfer extends BankTransfer money 60 /,
+    );
+    await user.click(screen.getByRole('button', { name: 'checkout(instant, 18)' }));
+    expect(spoken(till('The function checkout'))).toContain('Returned "arrived"');
+  });
+
   it('writes the subclass as Python does', async () => {
     usePreferences.setState({ mode: 'developer', programmingLanguage: 'python' });
     const { user } = await openStep('experiment');
@@ -384,9 +397,11 @@ describe('the media player', () => {
     }
   });
 
+  // Java marks a method that replaces another one with the annotation that the compiler checks.
   it.each([
     ['typescript', 'override play()'],
     ['javascript', 'play()'],
+    ['java', '@Override play()'],
   ] as const)(
     'names the classes and the calls as %s does in Developer mode',
     async (programmingLanguage, plays) => {

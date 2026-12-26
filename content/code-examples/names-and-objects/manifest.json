@@ -2,7 +2,8 @@
   "class": {
     "python": "python/sample.py",
     "typescript": "typescript/sample.ts",
-    "javascript": "javascript/sample.js"
+    "javascript": "javascript/sample.js",
+    "java": ["java/lab/Sample.java", "java/lab/Lab.java"]
   },
   "programs": [
     {
@@ -30,6 +31,14 @@
           "[] [ 12 ]",
           "[ 7 ]"
         ]
+      },
+      "java": {
+        "file": "java/LabDay.java",
+        "output": [
+          "[12]",
+          "[] [12]",
+          "[7]"
+        ]
       }
     },
     {
@@ -50,6 +59,13 @@
       },
       "javascript": {
         "file": "javascript/documents.js",
+        "output": [
+          "Hello",
+          "Hello Hi"
+        ]
+      },
+      "java": {
+        "file": "java/Documents.java",
         "output": [
           "Hello",
           "Hello Hi"
@@ -78,6 +94,13 @@
           "[ 12, 15 ]",
           "true"
         ]
+      },
+      "java": {
+        "file": "java/BackupWrong.java",
+        "output": [
+          "[12, 15]",
+          "true"
+        ]
       }
     },
     {
@@ -102,6 +125,13 @@
           "[ 12 ]",
           "false"
         ]
+      },
+      "java": {
+        "file": "java/BackupRight.java",
+        "output": [
+          "[12]",
+          "false"
+        ]
       }
     },
     {
@@ -122,6 +152,12 @@
         "file": "javascript/quiz-alias.js",
         "output": [
           "[ 4 ]"
+        ]
+      },
+      "java": {
+        "file": "java/QuizAlias.java",
+        "output": [
+          "[4]"
         ]
       }
     }

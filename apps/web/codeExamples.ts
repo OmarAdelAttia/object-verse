@@ -1,16 +1,17 @@
 import { readdirSync, readFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { join, sep } from 'node:path';
 import type { Plugin } from 'vite';
 
 const PREFIX = 'virtual:code-examples/';
 /** The zero byte keeps other plugins away from a virtual module, by a convention of Rollup. */
 const RESOLVED = `\0${PREFIX}`;
 const NAME = /^[a-z]+(?:-[a-z]+)*$/;
-const CODE_FILE = /\.(?:py|ts|js)$/;
+const CODE_FILE = /\.(?:py|ts|js|java)$/;
 
 /**
  * The module with the code of one lesson in one programming language: the text of each file, by
- * its path in the folder of the lesson, such as `python/car.py`, as the manifest names it.
+ * its path in the folder of the lesson, such as `python/car.py`, as the manifest names it. Java keeps
+ * the classes of a lesson in the folder of their package, such as `java/cars/Car.java`.
  */
 export function codeModule(
   folder: string,
@@ -23,12 +24,12 @@ export function codeModule(
   }
   const directory = join(folder, lesson, language);
   const files: Record<string, string> = {};
-  for (const name of readdirSync(directory)
+  for (const name of readdirSync(directory, { recursive: true, encoding: 'utf8' })
     .filter((file) => CODE_FILE.test(file))
     .sort()) {
     const path = join(directory, name);
     watch(path);
-    files[`${language}/${name}`] = readFileSync(path, 'utf8');
+    files[`${language}/${name.split(sep).join('/')}`] = readFileSync(path, 'utf8');
   }
   return `export default ${JSON.stringify(files)};\n`;
 }

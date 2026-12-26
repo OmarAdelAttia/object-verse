@@ -6,4 +6,5 @@ export const examples = createCodeExamples(manifest, {
   python: () => import('virtual:code-examples/encapsulation/python'),
   typescript: () => import('virtual:code-examples/encapsulation/typescript'),
   javascript: () => import('virtual:code-examples/encapsulation/javascript'),
+  java: () => import('virtual:code-examples/encapsulation/java'),
 });

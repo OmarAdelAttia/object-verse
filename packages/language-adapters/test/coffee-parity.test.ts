@@ -15,12 +15,21 @@ import {
   type Statement,
 } from '@objectverse/simulation-engine';
 import ts from 'typescript';
-import { describe, expect, it } from 'vitest';
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import {
   BeanMachine,
   CapsuleMachine,
 } from '../../../content/code-examples/abstraction/typescript/coffee.ts';
 import { getLanguageAdapter } from '../src/index.ts';
+import {
+  JAVA_TIMEOUT,
+  announcedError,
+  compileJava,
+  compileProgram,
+  javaProgram,
+  removeJava,
+  runScenarios,
+} from './java.ts';
 import { contractOf, loadJavaScript, runJavaScript } from './javascript.ts';
 import { typeCheck } from './type-check.ts';
 
@@ -64,6 +73,15 @@ const scenarios: CoffeeCommand[][] = [
 const expected = scenarios.map(runEngine);
 const withoutSteps = ({ called: _called, ...rest }: Observation) => rest;
 
+/** The Java classes of the lesson and the runner of these tests, compiled once for all of them. */
+let javaClasses = '';
+beforeAll(() => {
+  javaClasses = compileJava('abstraction', ['coffee', 'Bulbs.java'], ['CoffeeParityRunner.java']);
+}, JAVA_TIMEOUT);
+afterAll(() => {
+  removeJava(javaClasses);
+});
+
 describe('the classes of the abstraction lesson behave like the simulation', () => {
   it('in Python, with the same steps in the same order', () => {
     const python = getLanguageAdapter('python');
@@ -86,6 +104,56 @@ describe('the classes of the abstraction lesson behave like the simulation', () 
     expect(result.stderr).toBe('');
     expect(JSON.parse(result.stdout)).toEqual(expected);
   });
+
+  /**
+   * Java watches the private steps too, while they run: the runner loads the classes with a call
+   * written into the start of each step (`java/Watch.java`).
+   */
+  it(
+    'in Java, with the same steps in the same order',
+    () => {
+      const java = getLanguageAdapter('java');
+      const input = scenarios.map((scenario) =>
+        scenario.map(({ target, type }) => `${target}\t${java.identifier(type)}`),
+      );
+      const steps = BY_HAND_STEPS.map((step) => java.identifier(step)).join(',');
+      expect(runScenarios(javaClasses, 'CoffeeParityRunner', input, [steps])).toEqual(
+        expected.map((observations) =>
+          observations.map(({ accepted, called, beans, capsules }) =>
+            [accepted, called.join(','), beans, capsules].join('\t'),
+          ),
+        ),
+      );
+    },
+    JAVA_TIMEOUT,
+  );
+
+  /**
+   * Java has interfaces, but no properties: where the contract of TypeScript names the property
+   * `water`, the Java interface names its getter.
+   */
+  it(
+    'in Java, whose interfaces name the members of the contracts of TypeScript',
+    () => {
+      const java = getLanguageAdapter('java');
+      const inJava = (members: readonly string[]) =>
+        members
+          .map((member) => {
+            const [name = '', parameters] = member.split('(');
+            const getter = `get-${name}`;
+            return java.identifier(parameters === undefined ? getter : name);
+          })
+          .sort()
+          .join(',');
+      const { coffee } = contractOf('abstraction', 'CoffeeMachine');
+      const { bulbs } = contractOf('abstraction', 'Bulb');
+      const [answers] = runScenarios(javaClasses, 'CoffeeParityRunner', [
+        ['contract\tcoffee.CoffeeMachine', 'contract\tBulbs$Bulb'],
+      ]);
+      expect(answers).toEqual([inJava(coffee?.typescript ?? []), inJava(bulbs?.typescript ?? [])]);
+    },
+    JAVA_TIMEOUT,
+  );
 
   it('in TypeScript', () => {
     expect(scenarios.map(runClasses({ BeanMachine, CapsuleMachine }))).toEqual(
@@ -214,6 +282,27 @@ describe('what the code panel says about calling a step of the capsule machine',
     expect(error?.line).toBe(lines.length - 1);
     expect(lines.at(-1)).toContain(`// error TS${error?.code}: property does not exist`);
   });
+
+  it(
+    'is what the Java compiler reports before the program runs',
+    () => {
+      const java = getLanguageAdapter('java');
+      const lines = javaProgram(
+        ['coffee.BeanMachine', 'coffee.CapsuleMachine'],
+        [...opening, ...byHand('beans'), ...byHand('capsules')].map((statement) =>
+          java.write(statement),
+        ),
+      );
+      const { errors } = compileProgram(javaClasses, lines);
+      expect(errors).toHaveLength(1);
+      const [error] = errors;
+      // The last statement stands before the brace that closes `main`.
+      expect(error?.line).toBe(lines.length - 1);
+      const announced = announcedError(lines.at(-2));
+      expect(error?.message.slice(0, announced.length)).toBe(announced);
+    },
+    JAVA_TIMEOUT,
+  );
 });
 
 function replay(commands: readonly CoffeeCommand[]) {

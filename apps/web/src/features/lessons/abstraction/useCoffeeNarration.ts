@@ -5,13 +5,19 @@ import {
 } from '@objectverse/simulation-engine';
 import { useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
+import { useLanguageAdapter } from '@/hooks/useLanguageAdapter.ts';
 import { numberFormat } from '@/i18n/numbers.ts';
 import { useLocale } from '@/i18n/useLocale.ts';
 
-/** Phrases a recorded step of the coffee machines in the language of the page, one sentence each. */
+/**
+ * Phrases a recorded step of the coffee machines in the language of the page, one sentence each. A
+ * step that a machine does not offer stops a program in some languages and is refused by the
+ * compiler in others, so that sentence follows the chosen programming language.
+ */
 export function useCoffeeNarration(): (step: CoffeeStep) => readonly string[] {
   const locale = useLocale();
   const { t } = useTranslation('abstraction', { lng: locale });
+  const language = useLanguageAdapter().id;
 
   return useCallback(
     (step) => {
@@ -29,11 +35,15 @@ export function useCoffeeNarration(): (step: CoffeeStep) => readonly string[] {
           case 'full-already':
             return t(`narration.${message.id}`, { target: message.target });
           case 'no-such-step':
-            return t('narration.no-such-step', { target: message.target, step: message.step });
+            return t('narration.no-such-step', {
+              target: message.target,
+              step: message.step,
+              language,
+            });
         }
       };
       return narrateCoffee(step).map(phrase);
     },
-    [t, locale],
+    [t, locale, language],
   );
 }

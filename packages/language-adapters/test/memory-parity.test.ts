@@ -14,12 +14,20 @@ import {
   type MemoryStep,
 } from '@objectverse/simulation-engine';
 import ts from 'typescript';
-import { describe, expect, it } from 'vitest';
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import {
   Sample,
   measure,
 } from '../../../content/code-examples/names-and-objects/typescript/sample.ts';
 import { getLanguageAdapter } from '../src/index.ts';
+import {
+  JAVA_TIMEOUT,
+  compileJava,
+  compileProgram,
+  javaProgram,
+  removeJava,
+  runScenarios,
+} from './java.ts';
 import { loadJavaScript, runJavaScript } from './javascript.ts';
 import { typeCheck } from './type-check.ts';
 
@@ -30,8 +38,9 @@ import { typeCheck } from './type-check.ts';
  *
  * In Python they also compare the moment at which a sample goes: the runner holds only weak
  * references, so a sample is gone in the step in which CPython freed it. And they compare which
- * sample the name of `measure` leads to, read from the frame of the running function. TypeScript
- * and JavaScript offer neither, so there the tests compare names and readings only.
+ * sample the name of `measure` leads to, read from the frame of the running function. In Java they
+ * compare that sample too, which the runner sees when `measure` starts. TypeScript and JavaScript
+ * offer neither, so there the tests compare names and readings only.
  */
 interface Observation {
   readonly changed: boolean;
@@ -106,6 +115,20 @@ const observe = ({ state, outcome }: MemoryStep): Observation => ({
 });
 const expected = scenarios.map((scenario) => replay(scenario).steps.slice(1).map(observe));
 
+/** The names as the Java runner gets them (`java/MemoryParityRunner.java`), with their readings. */
+const JAVA_NAMES = [NAMES.map((name) => `${name}:${READINGS[name]}`).join(',')];
+/** What a program of the code panel imports: the class, and the function as a static method. */
+const JAVA_IMPORTS = ['lab.Sample', 'static lab.Lab.measure'];
+
+/** The Java class of the lesson and the runner of these tests, compiled once for all of them. */
+let javaClasses = '';
+beforeAll(() => {
+  javaClasses = compileJava('names-and-objects', ['lab'], ['MemoryParityRunner.java']);
+}, JAVA_TIMEOUT);
+afterAll(() => {
+  removeJava(javaClasses);
+});
+
 describe('the class of the lesson Names and objects behaves like the simulation', () => {
   it('in Python, with the same names, readings and the same step in which a sample goes', () => {
     const result = spawnSync(
@@ -134,6 +157,29 @@ describe('the class of the lesson Names and objects behaves like the simulation'
       observations: expected,
     });
   });
+
+  /**
+   * Java does not say when its garbage collector frees an object, so a sample counts as there while
+   * a name or `measure` reaches it, as in TypeScript and JavaScript.
+   */
+  it(
+    'in Java, with the same names, readings and the sample that measure received',
+    () => {
+      const input = scenarios.map((scenario) =>
+        scenario.map((command) =>
+          [
+            command.type,
+            ...('name' in command ? [command.name] : []),
+            ...('sameAs' in command ? [command.sameAs] : []),
+          ].join('\t'),
+        ),
+      );
+      expect(runScenarios(javaClasses, 'MemoryParityRunner', input, JAVA_NAMES)).toEqual(
+        expected.map((steps) => steps.map(javaLine)),
+      );
+    },
+    JAVA_TIMEOUT,
+  );
 
   it.each(LANGUAGES)(
     'in %s, with the same names and readings after every step',
@@ -236,6 +282,21 @@ describe('the program that the code panel shows', () => {
     });
     expect(printed).toEqual([[[7], true]]);
   });
+
+  it(
+    'passes the Java compiler and ends with the same readings',
+    () => {
+      const java = getLanguageAdapter('java');
+      const lines = [
+        ...statements.map((statement) => java.write(statement)),
+        'IO.println(today.readings + " " + (backup == null));',
+      ];
+      const result = compileProgram(javaClasses, javaProgram(JAVA_IMPORTS, lines)).run();
+      expect(result.stderr).toBe('');
+      expect(result.stdout.trimEnd()).toBe('[7] true');
+    },
+    JAVA_TIMEOUT,
+  );
 });
 
 /**
@@ -288,6 +349,28 @@ describe('a request through a name that leads to no sample', () => {
     expect(result.stderr).toMatch(/^TypeError: Cannot read properties of null \(reading 'add'\)$/m);
   });
 
+  /**
+   * The compiler of Java does not know that the name leads to no sample, so the program runs and
+   * stops at that line, or in `measure`, which calls `add` on its parameter.
+   */
+  it.each(refused)(
+    'stops Java with a NullPointerException: $type',
+    (command) => {
+      const java = getLanguageAdapter('java');
+      const lines = javaProgram(JAVA_IMPORTS, [
+        ...MEMORY_OPENING.map((statement) => java.write(statement)),
+        lineOf(java, command),
+      ]);
+      const result = compileProgram(javaClasses, lines).run();
+      expect(result.status).toBe(1);
+      expect(result.stdout).toBe('');
+      expect(result.stderr).toMatch(
+        /^Exception in thread "main" java\.lang\.NullPointerException:/,
+      );
+    },
+    JAVA_TIMEOUT,
+  );
+
   // TS18047: the name is possibly `null`. TS2345: `null` is no `Sample` for the parameter.
   it.each([
     [refused[0], 18047],
@@ -304,6 +387,19 @@ describe('a request through a name that leads to no sample', () => {
     ]);
   });
 });
+
+/**
+ * An observation as the Java runner writes it: whether it changed something, the sample of each
+ * name, the sample that `measure` received, and each sample with its readings, between tabs.
+ */
+function javaLine({ changed, names, measuring, samples }: Observation): string {
+  return [
+    changed,
+    ...NAMES.map((name) => names[name] ?? 'null'),
+    measuring ?? 'null',
+    samples.map(({ id, readings }) => `${id}:${readings.join(',')}`).join(' '),
+  ].join('\t');
+}
 
 /**
  * Runs a scenario with the class of TypeScript or of JavaScript, following the same rules as the

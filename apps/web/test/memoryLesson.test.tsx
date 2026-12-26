@@ -195,6 +195,7 @@ describe('the research laboratory', () => {
     ['python', 'today = Sample()', 'None', 'Python would stop with an AttributeError.'],
     ['typescript', 'today = new Sample()', 'null', 'TypeScript would not compile the line.'],
     ['javascript', 'today = new Sample()', 'null', 'JavaScript would stop with a TypeError.'],
+    ['java', 'today = new Sample()', 'null', 'Java would stop with a NullPointerException.'],
   ] as const)(
     'writes the requests, the names and the objects as %s writes them in Developer',
     async (programmingLanguage, make, nothing, refusal) => {
@@ -227,6 +228,7 @@ describe('the research laboratory', () => {
     ['python', 'today = Sample()', 'None'],
     ['typescript', 'today = new Sample()', 'null'],
     ['javascript', 'today = new Sample()', 'null'],
+    ['java', 'today = new Sample()', 'null'],
   ] as const)(
     'lists the frames, the names and the objects in the state as %s writes them in Developer',
     async (programmingLanguage, make, nothing) => {
@@ -368,32 +370,54 @@ describe('the documents of the transfer step', () => {
     );
   });
 
-  it.each<[ProgrammingLanguageId, string, string, string]>([
-    ['python', 'link.text = "Hello"', 'own = Document(shared.text)', 'own.text = "Hi"'],
+  // The documents are named as the language declares them: Java writes the type before the name.
+  it.each<[ProgrammingLanguageId, string, string, string, string, string]>([
+    [
+      'python',
+      'link.text = "Hello"',
+      'own = Document(shared.text)',
+      'own.text = "Hi"',
+      'shared: Document',
+      'own: Document',
+    ],
     [
       'typescript',
       'link.text = "Hello";',
       'const own = new Document(shared.text);',
       'own.text = "Hi";',
+      'shared: Document',
+      'own: Document',
     ],
     [
       'javascript',
       'link.text = "Hello";',
       'const own = new Document(shared.text);',
       'own.text = "Hi";',
+      'shared: Document',
+      'own: Document',
+    ],
+    [
+      'java',
+      'link.text = "Hello";',
+      'Document own = new Document(shared.text);',
+      'own.text = "Hi";',
+      'Document shared',
+      'Document own',
     ],
   ])(
     'shows the lines of the program in %s in Developer',
-    async (programmingLanguage, correct, copy, change) => {
+    async (programmingLanguage, correct, copy, change, shared, own) => {
       usePreferences.setState({ programmingLanguage });
       const { press } = await openStep('transfer', 'developer');
+      // Both parts show the same shared document.
+      expect(screen.getAllByText(shared)).toHaveLength(2);
       await press(correct.replace(/;$/, ''), copy.replace(/;$/, ''));
       // A line of the program is a code element whose words are coloured one by one.
       const lines = screen
         .getAllByText((_, element) => element?.tagName === 'CODE')
         .map((element) => element.textContent);
       expect(lines).toEqual(expect.arrayContaining([correct, copy, change]));
-      expect(screen.getAllByText('own: Document')).toHaveLength(2);
+      expect(screen.getAllByText(own)).toHaveLength(2);
     },
   );
 });
@@ -512,6 +536,7 @@ describe('the sentences of the laboratory', () => {
     const python = await narratorIn('en', 'developer', 'python');
     const typescript = await narratorIn('en', 'developer', 'typescript');
     const javascript = await narratorIn('en', 'developer', 'javascript');
+    const java = await narratorIn('en', 'developer', 'java');
     expect(python[2]).toBe(
       'today refers to None, so there is no Sample to work with. Python would stop with an AttributeError. Nothing changed.',
     );
@@ -520,6 +545,9 @@ describe('the sentences of the laboratory', () => {
     );
     expect(javascript[2]).toBe(
       'today refers to null, so there is no Sample to work with. JavaScript would stop with a TypeError. Nothing changed.',
+    );
+    expect(java[2]).toBe(
+      'today refers to null, so there is no Sample to work with. Java would stop with a NullPointerException. Nothing changed.',
     );
     // The sign of an object stays a sign, also where the sentence counts names.
     expect(python[9]).toBe(
@@ -532,6 +560,9 @@ describe('the sentences of the laboratory', () => {
       'backup refers to null now. No name refers to object #1 any more. It is unreachable, and the language may free it: a JavaScript engine does so when its collector runs.',
     );
     expect(javascript[10]).toBe(typescript[10]);
+    expect(java[10]).toBe(
+      'backup refers to null now. No name refers to object #1 any more. It is unreachable, and the language may free it: the garbage collector of the Java Virtual Machine does so when it runs.',
+    );
     expect(python[14]).toBe(
       'measure returned, and its frame went with the name sample. Object #2 keeps the reading, because today and backup still refer to it.',
     );
@@ -561,6 +592,13 @@ describe('the sentences of the laboratory', () => {
     const javascript = await narratorIn('ar', 'developer', 'javascript');
     expect(javascript[2]).toBe(
       'today يشير إلى null، فلا يوجد Sample يُعمل عليه. ستتوقّف JavaScript بخطأ TypeError. لم يتغيّر شيء.',
+    );
+    const java = await narratorIn('ar', 'developer', 'java');
+    expect(java[2]).toBe(
+      'today يشير إلى null، فلا يوجد Sample يُعمل عليه. ستتوقّف Java بخطأ NullPointerException. لم يتغيّر شيء.',
+    );
+    expect(java[10]).toContain(
+      'لا يمكن الوصول إليه، وقد تحرّره اللغة: يفعل جامع المهملات في آلة Java الافتراضية ذلك حين يعمل.',
     );
     expect(developer[9]).toBe(
       'صار today يشير إلى الكائن الجديد رقم 2. ولم يتغيّر الكائن رقم 1. يبقى الكائن رقم 1، لأن backup ما زال يشير إليه.',

@@ -7,13 +7,19 @@ import {
 } from '@objectverse/simulation-engine';
 import { useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
+import { useLanguageAdapter } from '@/hooks/useLanguageAdapter.ts';
 import { numberFormat } from '@/i18n/numbers.ts';
 import { useLocale } from '@/i18n/useLocale.ts';
 
-/** Phrases a recorded step of the vehicle family in the language of the page, one sentence each. */
+/**
+ * Phrases a recorded step of the vehicle family in the language of the page, one sentence each. A
+ * method that no class of the family writes stops a program in some languages and is refused by the
+ * compiler in others, so that sentence follows the chosen programming language.
+ */
 export function useVehicleNarration(): (step: VehicleStep) => readonly string[] {
   const locale = useLocale();
   const { t } = useTranslation('inheritance', { lng: locale });
+  const language = useLanguageAdapter().id;
 
   return useCallback(
     (step) => {
@@ -76,6 +82,7 @@ export function useVehicleNarration(): (step: VehicleStep) => readonly string[] 
             return t('narration.no-such-method', {
               owner: CLASS_OF[message.target],
               method: message.method,
+              language,
             });
           case 'not-built':
           case 'built-already':
@@ -84,6 +91,6 @@ export function useVehicleNarration(): (step: VehicleStep) => readonly string[] 
       };
       return narrateVehicles(step).map(phrase);
     },
-    [t, locale],
+    [t, locale, language],
   );
 }

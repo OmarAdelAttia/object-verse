@@ -198,6 +198,7 @@
     "parts": "Choose a part of the class",
     "lastRun": "Your last action ran this part.",
     "output": "Prints",
+    "refused": "The compiler refuses it",
     "copy": "Copy code",
     "copied": "Copied",
     "copyFailed": "Copying is blocked in this browser",

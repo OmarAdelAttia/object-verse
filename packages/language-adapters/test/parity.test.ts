@@ -9,9 +9,10 @@ import {
   type FactoryCommand,
   type PaintColor,
 } from '@objectverse/simulation-engine';
-import { describe, expect, it } from 'vitest';
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { Car } from '../../../content/code-examples/classes-and-objects/typescript/car.ts';
 import { getLanguageAdapter } from '../src/index.ts';
+import { JAVA_TIMEOUT, compileJava, removeJava, runScenarios } from './java.ts';
 import { loadJavaScript } from './javascript.ts';
 
 /**
@@ -81,6 +82,40 @@ describe('the lesson code behaves like the simulation', () => {
     expect(result.error, 'python3 is required to verify the Python examples').toBeUndefined();
     expect(result.stderr).toBe('');
     expect(JSON.parse(result.stdout)).toEqual(expected);
+  });
+
+  describe('in Java', () => {
+    let classes = '';
+    beforeAll(() => {
+      classes = compileJava('classes-and-objects', ['cars'], ['CarParityRunner.java']);
+    }, JAVA_TIMEOUT);
+    afterAll(() => {
+      removeJava(classes);
+    });
+
+    /** The runner writes what each method returned and the fields of the car, between tabs. */
+    it(
+      'with the same answers and fields',
+      () => {
+        const java = getLanguageAdapter('java');
+        const input = scenarios.map((scenario) =>
+          scenario.map((action) =>
+            [
+              java.identifier(action.type),
+              ...(action.type === 'repaint' ? [action.color] : []),
+            ].join('\t'),
+          ),
+        );
+        expect(runScenarios(classes, 'CarParityRunner', input)).toEqual(
+          expected.map((states) =>
+            states.map(({ accepted, color, engineOn, speed, fuel }) =>
+              [accepted, color, engineOn, speed, fuel].join('\t'),
+            ),
+          ),
+        );
+      },
+      JAVA_TIMEOUT,
+    );
   });
 
   it('with scenarios that reach every refusal', () => {

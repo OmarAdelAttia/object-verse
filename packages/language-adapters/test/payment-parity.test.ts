@@ -38,6 +38,14 @@ import {
   type PaymentMethod,
 } from '../../../content/code-examples/polymorphism/typescript/payments.ts';
 import { getLanguageAdapter } from '../src/index.ts';
+import {
+  JAVA_TIMEOUT,
+  compileJava,
+  compileProgram,
+  javaProgram,
+  removeJava,
+  runScenarios,
+} from './java.ts';
 import { contractOf, loadJavaScript, runJavaScript } from './javascript.ts';
 import { typeCheck } from './type-check.ts';
 
@@ -116,6 +124,35 @@ const structure = Object.fromEntries(
   PAYMENT_CLASSES.map((name) => [name, [PAYMENT_BASE_OF[name], true]]),
 );
 
+/**
+ * The rules of the page as the Java runner gets them (`java/PaymentParityRunner.java`): the bill,
+ * every object with its class and its starting money, and the objects that exist from the start.
+ */
+const JAVA_RULES = [
+  String(bill),
+  PAYMENT_OBJECTS.map(
+    (target) => `${target}:${PAYMENT_CLASS_OF[target]}:${STARTING_MONEY[target]}`,
+  ).join(','),
+  OPENING_PAYMENTS.join(','),
+];
+
+/** The Java classes of the lesson and the runners of these tests, compiled once for all of them. */
+let javaClasses = '';
+beforeAll(() => {
+  javaClasses = compileJava(
+    'polymorphism',
+    ['payments', 'Player.java'],
+    ['PaymentParityRunner.java', 'MediaParityRunner.java'],
+  );
+}, JAVA_TIMEOUT);
+afterAll(() => {
+  removeJava(javaClasses);
+});
+
+/** Asks the Java runner of the payments, with the rules of the page. */
+const askJava = (scenarios: readonly (readonly string[])[]) =>
+  runScenarios(javaClasses, 'PaymentParityRunner', scenarios, JAVA_RULES);
+
 describe('the classes of the polymorphism lesson behave like the simulation', () => {
   it('in Python, with the same answers, money and methods', () => {
     const result = spawnSync(
@@ -140,6 +177,50 @@ describe('the classes of the polymorphism lesson behave like the simulation', ()
     expect(result.stderr).toBe('');
     expect(JSON.parse(result.stdout)).toEqual({ structure, observations: expected });
   });
+
+  /**
+   * The runner writes whether the request was accepted, the classes whose `pay` ran, what the
+   * checkout returned and the money of every object, between tabs.
+   */
+  it(
+    'in Java, with the same answers, money and methods',
+    () => {
+      const input = scenarios.map((scenario) =>
+        scenario.map(({ target, type }) => `${target}\t${type}`),
+      );
+      expect(askJava(input)).toEqual(
+        expected.map((observations) =>
+          observations.map(({ accepted, ran, returned, money }) =>
+            [
+              accepted,
+              ran.join(','),
+              returned ?? 'null',
+              PAYMENT_OBJECTS.map((target) => money[target] ?? 'null').join(','),
+            ].join('\t'),
+          ),
+        ),
+      );
+    },
+    JAVA_TIMEOUT,
+  );
+
+  /**
+   * Java keeps the interfaces in the compiled classes, so the runner asks each class what it
+   * extends, whether it writes `pay`, and which interface it names after `implements`.
+   */
+  it(
+    'in Java, whose classes implement PaymentMethod or extend the class above',
+    () => {
+      const [answers] = askJava([PAYMENT_CLASSES.map((name) => `structure\t${name}`)]);
+      expect(answers).toEqual(
+        PAYMENT_CLASSES.map((name) => {
+          const base = PAYMENT_BASE_OF[name];
+          return [base ?? 'null', true, base ? '' : 'PaymentMethod'].join('\t');
+        }),
+      );
+    },
+    JAVA_TIMEOUT,
+  );
 
   describe.each([
     ['TypeScript', (): Promise<PaymentModule> => Promise.resolve(TYPESCRIPT)],
@@ -310,6 +391,17 @@ describe('every way to pay treats the edge of its money like the simulation', ()
     expect(JSON.parse(result.stdout)).toEqual(answers);
   });
 
+  it(
+    'in Java',
+    () => {
+      const [lines] = askJava([
+        cases.map(([target, money]) => `edge\t${PAYMENT_CLASS_OF[target]}\t${money}`),
+      ]);
+      expect(lines).toEqual(answers.map(([returned, money]) => `${returned}\t${money}`));
+    },
+    JAVA_TIMEOUT,
+  );
+
   it.each([
     ['TypeScript', (): Promise<PaymentModule> => Promise.resolve(TYPESCRIPT)],
     ['JavaScript', loadJavaScriptPayments],
@@ -392,6 +484,29 @@ describe('the program that the code panel shows', () => {
     });
     expect(printed).toEqual(receipts);
   });
+
+  /** The program imports the checkout as the program of the lesson does, as a static method. */
+  it(
+    'passes the Java compiler and returns the receipts of the simulation',
+    () => {
+      const java = getLanguageAdapter('java');
+      const imports = [
+        'static payments.Checkout.checkout',
+        ...PAYMENT_CLASSES.map((name) => `payments.${name}`),
+      ];
+      const lines = statements.map((statement) => java.write(statement));
+      expect(compileProgram(javaClasses, javaProgram(imports, lines)).errors).toEqual([]);
+
+      const printed = statements.map((statement, index) => {
+        const line = lines[index] ?? '';
+        return statement.kind === 'function' ? `IO.println(${line.replace(/;$/, '')});` : line;
+      });
+      const result = compileProgram(javaClasses, javaProgram(imports, printed)).run();
+      expect(result.stderr).toBe('');
+      expect(result.stdout.trimEnd().split('\n')).toEqual(receipts);
+    },
+    JAVA_TIMEOUT,
+  );
 });
 
 /**
@@ -448,6 +563,23 @@ describe('the media classes of the transfer behave like the player lab', () => {
     expect(result.stderr).toBe('');
     expect(JSON.parse(result.stdout)).toEqual({ structure: mediaStructure, calls });
   });
+
+  it(
+    'in Java',
+    () => {
+      const requests = [
+        ...names.map((name) => `structure\t${name}`),
+        ...itemClasses.map((name) => `play\t${name}`),
+      ];
+      expect(runScenarios(javaClasses, 'MediaParityRunner', [requests])).toEqual([
+        [
+          ...names.map((name) => (mediaStructure[name] ?? []).map(String).join('\t')),
+          ...calls.map(({ ran, returned }) => `${ran.join(',')}\t${returned}`),
+        ],
+      ]);
+    },
+    JAVA_TIMEOUT,
+  );
 
   const programs = {
     TypeScript: () =>

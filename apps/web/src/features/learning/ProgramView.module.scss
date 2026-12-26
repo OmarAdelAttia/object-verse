@@ -2,9 +2,12 @@
   min-inline-size: 0;
 }
 
+/* A long output, such as a message of the Java compiler, moves below its label and wraps its own
+   lines, instead of running under the panel beside it. */
 .output {
   display: flex;
-  gap: var(--space-4);
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-4);
   padding: var(--space-2) var(--space-4);
   font-size: var(--text-sm);
 
@@ -13,7 +16,9 @@
   }
 
   samp {
+    min-inline-size: 0;
     font-weight: var(--weight-semibold);
-    white-space: pre;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
   }
 }

@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { RichText } from '@/components/RichText.tsx';
 import { CodeArrival } from '@/features/code/CodeArrival.tsx';
 import { CodeView } from '@/features/code/CodeView.tsx';
+import { classFileWith } from '@/features/code/createCodeExamples.ts';
 import { useLanguageAdapter } from '@/hooks/useLanguageAdapter.ts';
 import type { LessonData } from '@/services/content.ts';
 import { ProgramView } from '../ProgramView.tsx';
@@ -67,7 +68,7 @@ export function CodeStep({ lesson: { code, whenToUse } }: Pick<LessonData, 'less
 function ClassParts({ parts }: Pick<LessonData['lesson']['code'], 'parts'>) {
   const { t } = useTranslation();
   const adapter = useLanguageAdapter();
-  const classFile = useLessonCode().code?.classFile;
+  const { code } = useLessonCode();
   const { current } = useRecording();
 
   // A choice made by hand lasts until the next action in the workbench.
@@ -75,6 +76,7 @@ function ClassParts({ parts }: Pick<LessonData['lesson']['code'], 'parts'>) {
   const chosen = choice?.at === current ? choice.id : null;
   const executed = parts.find(({ id }) => id === current.code.region);
   const part = parts.find(({ id }) => id === chosen) ?? executed ?? parts[0];
+  const classFile = code && classFileWith(code, part?.id);
 
   return (
     <section className={styles.section}>

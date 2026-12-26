@@ -2,7 +2,13 @@
   "class": {
     "python": "python/assembly.py",
     "typescript": "typescript/assembly.ts",
-    "javascript": "javascript/assembly.js"
+    "javascript": "javascript/assembly.js",
+    "java": [
+      "java/assembly/Room.java",
+      "java/assembly/House.java",
+      "java/assembly/Player.java",
+      "java/assembly/Team.java"
+    ]
   },
   "programs": [
     {
@@ -25,6 +31,14 @@
       },
       "javascript": {
         "file": "javascript/street.js",
+        "output": [
+          "kitchen, living room, bedroom",
+          "Mia, Sam, Lea",
+          "Mia Sam Lea"
+        ]
+      },
+      "java": {
+        "file": "java/Street.java",
         "output": [
           "kitchen, living room, bedroom",
           "Mia, Sam, Lea",
@@ -57,6 +71,14 @@
           "Novel 3",
           "Atlas 2"
         ]
+      },
+      "java": {
+        "file": "java/LibraryClosing.java",
+        "output": [
+          "Novel, Atlas",
+          "Novel 3",
+          "Atlas 2"
+        ]
       }
     },
     {
@@ -77,6 +99,13 @@
       },
       "javascript": {
         "file": "javascript/own-players-wrong.js",
+        "output": [
+          "Sam Sam",
+          "false"
+        ]
+      },
+      "java": {
+        "file": "java/OwnPlayersWrong.java",
         "output": [
           "Sam Sam",
           "false"
@@ -105,6 +134,13 @@
           "Mia, Sam / Sam, Lea",
           "true true"
         ]
+      },
+      "java": {
+        "file": "java/SharedPlayersRight.java",
+        "output": [
+          "Mia, Sam / Sam, Lea",
+          "true true"
+        ]
       }
     },
     {
@@ -123,6 +159,12 @@
       },
       "javascript": {
         "file": "javascript/quiz-left.js",
+        "output": [
+          "Sam"
+        ]
+      },
+      "java": {
+        "file": "java/QuizLeft.java",
         "output": [
           "Sam"
         ]

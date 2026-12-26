@@ -1,8 +1,11 @@
 import english from '../../content/lessons/names-and-objects/en.json' with { type: 'json' };
 import { MemoryDriver, expect, inLanguage, plain, test, withPreferences } from '../support/app.ts';
 
-/** The journey chooses TypeScript before the quiz, so the quiz explains TypeScript. */
-const quiz = inLanguage(english.quiz, 'typescript');
+/**
+ * The journey reads the code in TypeScript and then in Java, so the quiz explains Java. The journeys
+ * of lessons 2.1 and 4.1 end in TypeScript, those of lessons 3.1, 5.1 and 7.1 in JavaScript.
+ */
+const quiz = inLanguage(english.quiz, 'java');
 
 for (const motion of ['full', 'off'] as const) {
   test(`a student hangs two labels on one jar, lets a jar go, measures a sample and finds everything again after a reload, animation ${motion}`, async ({
@@ -126,6 +129,8 @@ for (const motion of ['full', 'off'] as const) {
       await memory.next('The same idea in code');
       await memory.chooseLanguage('TypeScript');
       await expect(page.getByText('export class Sample {').first()).toBeVisible();
+      await memory.chooseLanguage('Java');
+      await expect(page.getByText('Sample today = new Sample();').first()).toBeVisible();
     });
 
     await test.step('go back in time and forward again', async () => {

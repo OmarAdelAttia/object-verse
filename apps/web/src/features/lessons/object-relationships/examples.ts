@@ -6,4 +6,5 @@ export const examples = createCodeExamples(manifest, {
   python: () => import('virtual:code-examples/object-relationships/python'),
   typescript: () => import('virtual:code-examples/object-relationships/typescript'),
   javascript: () => import('virtual:code-examples/object-relationships/javascript'),
+  java: () => import('virtual:code-examples/object-relationships/java'),
 });

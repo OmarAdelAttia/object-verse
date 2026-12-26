@@ -285,6 +285,20 @@ test.describe('states', () => {
     );
   });
 
+  // Java declares the type of every field and method, and writes the class in a file named after it.
+  test('the class in Java', async ({ page, lesson }) => {
+    await withPreferences(page, {
+      theme: 'light',
+      motion: 'off',
+      programmingLanguage: 'java',
+    });
+    await lesson.open('code');
+    await lesson.press('Accelerate');
+    await expect(page.getByRole('region', { name: 'The class: Car.java' })).toHaveScreenshot(
+      'code-java.png',
+    );
+  });
+
   test.describe('when the code of a language does not arrive', () => {
     // Chromium reports the failed download in the console.
     test.use({ expectsProblems: true });

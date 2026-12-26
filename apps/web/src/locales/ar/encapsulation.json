@@ -27,7 +27,7 @@
       "skip": "لم يُفحص"
     },
     "locked": "لا أحد يستطيع أن يكتب الرصيد",
-    "lockedCode": "له دالة قراءة (getter) بلا دالة كتابة (setter)",
+    "lockedCode": "{language, select, python {له دالة قراءة (getter) بلا دالة كتابة (setter)} typescript {له دالة قراءة (getter) بلا دالة كتابة (setter)} javascript {له دالة قراءة (getter) بلا دالة كتابة (setter)} java {خاصّ، ولا يقدّم الصنف سوى دالة قراءة (getter)} other {له دالة قراءة (getter) بلا دالة كتابة (setter)}}",
     "screen": {
       "checking": "جارٍ التحقّق…",
       "ready": "جاهز",

@@ -86,7 +86,7 @@
     "honked": "{horn, select, beep {The {target, select, car {car} motorcycle {motorcycle} other {truck}} honked: beep.} other {The truck honked: beep, then toot.}}",
     "loaded": "The truck has one more crate: {count} of {capacity}.",
     "full": "The bed of the truck is full: {count} of {capacity} crates. Nothing changed.",
-    "no-such-method": "The call looked in {owner} and then in Vehicle, and neither writes {method}. The program stops with an error. Nothing changed.",
+    "no-such-method": "The call looked in {owner} and then in Vehicle, and neither writes {method}. {language, select, python {The program stops with an error.} typescript {The program stops with an error.} javascript {The program stops with an error.} java {The compiler refuses the program, so it never runs.} other {The program stops with an error.}} Nothing changed.",
     "not-built": "The {target, select, car {car} motorcycle {motorcycle} other {truck}} is not built yet. Nothing changed.",
     "built-already": "The {target, select, car {car} motorcycle {motorcycle} other {truck}} is built already. Nothing changed."
   },

@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next';
 import { CodeArrival } from '@/features/code/CodeArrival.tsx';
 import { CodeView } from '@/features/code/CodeView.tsx';
 import { collectStatements } from '@/features/code/collectStatements.ts';
+import { classFileWith } from '@/features/code/createCodeExamples.ts';
 import { useLanguageAdapter } from '@/hooks/useLanguageAdapter.ts';
 import { usePreferences } from '@/stores/preferences.ts';
 import { LessonLanguageSwitch } from '../LessonLanguageSwitch.tsx';
@@ -22,6 +23,7 @@ export function CodePanel({ emptyProgram }: CodePanelProps) {
   const { steps, current } = useRecording();
   const statements = steps.map(({ code }) => code.statements);
   const program = collectStatements(statements, current.index, adapter);
+  const classFile = code && classFileWith(code, current.code.region);
 
   return (
     <div className={styles.panel}>
@@ -43,15 +45,13 @@ export function CodePanel({ emptyProgram }: CodePanelProps) {
       </section>
       <section>
         <h3 className={styles.heading}>{t('workbench.class')}</h3>
-        {code ? (
+        {classFile ? (
           <CodeView
             adapter={adapter}
-            source={code.classFile.source}
-            label={`${t('workbench.class')}: ${code.classFile.fileName}`}
-            fileName={code.classFile.fileName}
-            highlight={code.classFile.source.regions.find(
-              ({ name }) => name === current.code.region,
-            )}
+            source={classFile.source}
+            label={`${t('workbench.class')}: ${classFile.fileName}`}
+            fileName={classFile.fileName}
+            highlight={classFile.source.regions.find(({ name }) => name === current.code.region)}
             maxHeight="18rem"
             canCopy
           />

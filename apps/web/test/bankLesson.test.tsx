@@ -184,6 +184,20 @@ describe('the bank', () => {
     },
   );
 
+  it('names everything as Java does in Developer mode, whose compiler refuses writing the balance', async () => {
+    usePreferences.setState({ mode: 'developer', programmingLanguage: 'java' });
+    const { user, ask } = await openStep('experiment');
+    await user.click(screen.getByRole('tab', { name: 'State' }));
+    expect(screen.getByText('CashBox box')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'account.withdraw(50)' })).toBeInTheDocument();
+    await ask('Cash machine', 'account.balance = 75', '75');
+    expect(stateOf('balance')).toEqual(['100', '100']);
+    expect(screen.getByText(/error: balance has private access/)).toBeInTheDocument();
+    expect(
+      within(bank()).getByText('is private, and the class offers only a getter'),
+    ).toBeInTheDocument();
+  });
+
   it('starts again with 100 each', async () => {
     const { user, ask } = await openStep('experiment');
     await ask('Cash box', 'Pay in', '50');

@@ -10,12 +10,15 @@ export interface Grammar {
   readonly comment: RegExp;
   readonly keywords: ReadonlySet<string>;
   readonly constants: ReadonlySet<string>;
+  /** A word that starts with `@` and is colored as a keyword, such as `@Override` in Java. */
+  readonly annotation?: RegExp;
 }
 
 const STRING = /"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'/y;
 const NUMBER = /\d+(?:\.\d+)?/y;
 const WORD = /[A-Za-z_]\w*/y;
-const OTHER = /[^\w"'#/]+|./y;
+/** Stops before `@`, so that an annotation after spaces starts a token of its own. */
+const OTHER = /[^\w"'#/@]+|./y;
 
 /**
  * Splits one line into tokens for syntax coloring. It covers the subset of each language the
@@ -35,6 +38,11 @@ export function tokenizeLine(line: string, grammar: Grammar): readonly Token[] {
     const comment = match(grammar.comment);
     if (comment) {
       tokens.push({ kind: 'comment', text: comment });
+      continue;
+    }
+    const annotation = grammar.annotation && match(grammar.annotation);
+    if (annotation) {
+      tokens.push({ kind: 'keyword', text: annotation });
       continue;
     }
     const string = match(STRING);

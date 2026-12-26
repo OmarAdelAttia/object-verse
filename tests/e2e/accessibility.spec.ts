@@ -39,7 +39,7 @@ async function violations(page: Page): Promise<string[]> {
 const cutOffContent = (page: Page) =>
   page.evaluate(() => {
     const selector =
-      'a, button, input, select, label, legend, summary, p, h1, h2, h3, li, dt, dd, th, td';
+      'a, button, input, select, label, legend, summary, p, h1, h2, h3, li, dt, dd, th, td, samp';
     const edgeOf = (element: Element): DOMRect | null => {
       for (let parent = element.parentElement; parent; parent = parent.parentElement) {
         const { overflowX } = getComputedStyle(parent);
@@ -464,6 +464,23 @@ test.describe('the page adapts', () => {
         });
       }
     }
+  }
+
+  // The messages of the Java compiler are the longest outputs that a program shows, and the other
+  // tests read the code in Python. Lesson 5.1 shows one on its code step, before any answer.
+  for (const locale of ['en', 'ar'] as const) {
+    test(`to 320 pixels with the code of every lesson in Java, ${locale}`, async ({ page }) => {
+      await page.setViewportSize({ width: 320, height: 640 });
+      await withPreferences(page, { motion: 'off', programmingLanguage: 'java' });
+      for (const { pages } of LESSON_GROUPS) {
+        for (const path of pages.filter((step) => step.endsWith('/code'))) {
+          await openPage(page, `/${locale}/${path}`);
+          // The code of a language arrives after the page.
+          await expect(page.locator('samp').first()).toBeVisible();
+          expect.soft(await cutOffContent(page), path).toEqual([]);
+        }
+      }
+    });
   }
 
   // Content in an area that can be scrolled counts as fine above. Three objects side by side did

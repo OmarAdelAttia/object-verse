@@ -64,6 +64,19 @@ describe('statements', () => {
     expect(statements('javascript')).toEqual(statements('typescript'));
   });
 
+  it('reads like Java, which names the type of each new name', () => {
+    expect(statements('java')).toEqual([
+      'Car carA = new Car("red");',
+      'Car carB = new Car("blue");',
+      'carA.start();',
+      'carA.accelerate();',
+      'carB.repaint("green");',
+      'carA.brake();',
+      'carA.switchOff();',
+      '// carA is not used from here on',
+    ]);
+  });
+
   it('expresses calls and second names for the phone example', () => {
     const write = (language: ProgrammingLanguageId, command: ReferenceLabCommand) => {
       const statement = phoneStatement(command);
@@ -76,6 +89,8 @@ describe('statements', () => {
     expect(write('typescript', bind)).toBe('const workPhone = phoneA;');
     expect(write('typescript', call)).toBe('workPhone.ring();');
     expect(write('javascript', bind)).toBe('const workPhone = phoneA;');
+    expect(write('java', bind)).toBe('Phone workPhone = phoneA;');
+    expect(write('java', call)).toBe('workPhone.ring();');
     expect(write('python', { type: 'hang-up' })).toBeNull();
   });
 });
@@ -88,6 +103,7 @@ describe('assignments', () => {
     expect(getLanguageAdapter('python').write(box)).toBe('box.balance = 1000');
     expect(getLanguageAdapter('typescript').write(box)).toBe('box.balance = 1000;');
     expect(getLanguageAdapter('javascript').write(box)).toBe('box.balance = 1000;');
+    expect(getLanguageAdapter('java').write(box)).toBe('box.balance = 1000;');
   });
 
   it('say how each language refuses a field without a setter', () => {
@@ -101,6 +117,10 @@ describe('assignments', () => {
     expect(getLanguageAdapter('javascript').write(account)).toBe(
       'account.balance = 1000; // throws TypeError',
     );
+    // Java has no properties: the field behind the getter is private, which the compiler refuses.
+    expect(getLanguageAdapter('java').write(account)).toBe(
+      'account.balance = 1000; // error: balance has private access',
+    );
   });
 });
 
@@ -110,6 +130,7 @@ describe('calls of a function of the program', () => {
     expect(getLanguageAdapter('python').write(pay)).toBe('checkout(card, 18)');
     expect(getLanguageAdapter('typescript').write(pay)).toBe('checkout(card, 18);');
     expect(getLanguageAdapter('javascript').write(pay)).toBe('checkout(card, 18);');
+    expect(getLanguageAdapter('java').write(pay)).toBe('checkout(card, 18);');
   });
 
   it('follow the naming of each language and may have no values', () => {
@@ -121,16 +142,20 @@ describe('calls of a function of the program', () => {
     } as const;
     expect(getLanguageAdapter('python').write(show)).toBe('show_all(work_phone)');
     expect(getLanguageAdapter('typescript').write(show)).toBe('showAll(workPhone);');
+    expect(getLanguageAdapter('java').write(show)).toBe('showAll(workPhone);');
     const nothing = { kind: 'function', name: 'start', objects: [], values: [] } as const;
     expect(getLanguageAdapter('python').write(nothing)).toBe('start()');
+    expect(getLanguageAdapter('java').write(nothing)).toBe('start();');
   });
 });
 
 describe('names that point to nothing, and objects handed over', () => {
-  const both = (statement: Parameters<ReturnType<typeof getLanguageAdapter>['write']>[0]) => [
+  type Written = Parameters<ReturnType<typeof getLanguageAdapter>['write']>[0];
+  const both = (statement: Written) => [
     getLanguageAdapter('python').write(statement),
     getLanguageAdapter('typescript').write(statement),
   ];
+  const java = (statement: Written) => getLanguageAdapter('java').write(statement);
 
   it('declare a name that points to nothing yet, which TypeScript must not make constant', () => {
     expect(both({ kind: 'empty', name: 'house', type: 'House' })).toEqual([
@@ -140,6 +165,7 @@ describe('names that point to nothing, and objects handed over', () => {
     expect(
       getLanguageAdapter('javascript').write({ kind: 'empty', name: 'house', type: 'House' }),
     ).toBe('let house = null;');
+    expect(java({ kind: 'empty', name: 'house', type: 'House' })).toBe('House house = null;');
   });
 
   it('are written in JavaScript as in TypeScript, apart from the types', () => {
@@ -168,6 +194,7 @@ describe('names that point to nothing, and objects handed over', () => {
       'work_phone = None',
       'workPhone = null;',
     ]);
+    expect(java({ kind: 'release', name: 'work-phone' })).toBe('workPhone = null;');
   });
 
   it('point a name that exists to a new object, with objects handed over as one list', () => {
@@ -182,16 +209,33 @@ describe('names that point to nothing, and objects handed over', () => {
       }),
     ).toEqual(['team = Team([mia, work_phone])', 'team = new Team([mia, workPhone]);']);
     expect(
+      java({
+        kind: 'create',
+        name: 'team',
+        type: 'Team',
+        values: [],
+        objects: ['mia', 'work-phone'],
+        isAssignment: true,
+      }),
+    ).toBe('team = new Team(List.of(mia, workPhone));');
+    expect(
       both({ kind: 'create', name: 'house', type: 'House', values: [], isAssignment: true }),
     ).toEqual(['house = House()', 'house = new House();']);
+    expect(java({ kind: 'create', name: 'house', type: 'House', values: [] })).toBe(
+      'House house = new House();',
+    );
   });
 
   it('point a name that exists to the object of another name, without a second declaration', () => {
     expect(
       both({ kind: 'alias', name: 'backup', sameAs: 'work-phone', isAssignment: true }),
     ).toEqual(['backup = work_phone', 'backup = workPhone;']);
+    expect(java({ kind: 'alias', name: 'backup', sameAs: 'work-phone', isAssignment: true })).toBe(
+      'backup = workPhone;',
+    );
     const second = { kind: 'alias', name: 'backup', sameAs: 'work-phone', type: 'Phone' } as const;
     expect(both(second)).toEqual(['backup = work_phone', 'const backup = workPhone;']);
+    expect(java(second)).toBe('Phone backup = workPhone;');
   });
 
   it('hand objects to a method by name, before the values', () => {
@@ -201,6 +245,9 @@ describe('names that point to nothing, and objects handed over', () => {
     expect(
       both({ kind: 'call', name: 'shelf', method: 'put', values: [2], objects: ['atlas'] }),
     ).toEqual(['shelf.put(atlas, 2)', 'shelf.put(atlas, 2);']);
+    expect(
+      java({ kind: 'call', name: 'team', method: 'remove', values: [], objects: ['sam'] }),
+    ).toBe('team.remove(sam);');
   });
 });
 
@@ -222,6 +269,9 @@ describe('calls of a method that the object does not offer', () => {
     );
     expect(getLanguageAdapter('javascript').write(missing)).toBe(
       'capsules.grind(); // throws TypeError',
+    );
+    expect(getLanguageAdapter('java').write(missing)).toBe(
+      'capsules.grind(); // error: cannot find symbol',
     );
   });
 });
@@ -290,6 +340,24 @@ describe('pieces of code that the pictures show', () => {
     expect(javascript.filter((_, index) => index !== overriding)).toEqual(
       typescript.filter((_, index) => index !== overriding),
     );
+  });
+
+  it('are spelled as Java spells them, which declares types and names a constructor after its class', () => {
+    expect(pieces('java')).toEqual([
+      'null',
+      'private cargo',
+      'new Room("Hall")',
+      'Document own = shared',
+      'Library library',
+      'class Vehicle {',
+      'class Truck extends Vehicle {',
+      'Truck extends Vehicle',
+      'Vehicle(int wheels)',
+      'Vehicle()',
+      'super(6)',
+      '@Override pay(amount)',
+      'playlist.add(radio)',
+    ]);
   });
 
   it('end the statements that the adapter writes, which a button shows without the end', () => {
@@ -471,6 +539,80 @@ describe('syntax coloring', () => {
     expect(kinds('javascript', 'this._speedUp(20); // replaces accelerate')).toContain(
       'comment:// replaces accelerate',
     );
+  });
+
+  it('classifies Java, where each name comes after its type', () => {
+    const words = (line: string) =>
+      kinds('java', line).filter((token) => !token.startsWith('plain:'));
+    expect(kinds('java', 'Car carA = new Car("red");')).toEqual([
+      'type:Car',
+      'plain:carA',
+      'plain: = ',
+      'keyword:new',
+      'type:Car',
+      'plain:(',
+      'string:"red"',
+      'plain:);',
+    ]);
+    expect(words('public class Truck extends Vehicle {')).toEqual([
+      'keyword:public',
+      'keyword:class',
+      'type:Truck',
+      'keyword:extends',
+      'type:Vehicle',
+    ]);
+    expect(words('private final List<String> history = new ArrayList<>();')).toEqual([
+      'keyword:private',
+      'keyword:final',
+      'type:List',
+      'type:String',
+      'keyword:new',
+      'type:ArrayList',
+    ]);
+    expect(words('protected void speedUp(int by) {')).toEqual([
+      'keyword:protected',
+      'keyword:void',
+      'function:speedUp',
+      'keyword:int',
+    ]);
+    expect(words('void main() {')).toEqual(['keyword:void', 'function:main']);
+    expect(words('if (payment instanceof Card card) return null;')).toEqual([
+      'keyword:if',
+      'keyword:instanceof',
+      'type:Card',
+      'keyword:return',
+      'constant:null',
+    ]);
+    expect(words('super(6);')).toEqual(['constant:super', 'number:6']);
+  });
+
+  it('colors an annotation of Java as one word, and leaves an @ in a string alone', () => {
+    expect(kinds('java', '@Override')).toEqual(['keyword:@Override']);
+    expect(kinds('java', '    @Override public String pay(int amount) {').slice(0, 4)).toEqual([
+      'keyword:@Override',
+      'keyword:public',
+      'type:String',
+      'function:pay',
+    ]);
+    expect(kinds('java', 'IO.println("@Override");')).toEqual([
+      'plain:IO',
+      'plain:.',
+      'function:println',
+      'plain:(',
+      'string:"@Override"',
+      'plain:);',
+    ]);
+    // Python and TypeScript have no such word, and their lines keep every character.
+    expect(kinds('python', '@property')).toEqual(['plain:@', 'plain:property']);
+  });
+
+  it('leaves the words of other languages that Java lacks as plain names', () => {
+    for (const word of ['override', 'readonly', 'function', 'let', 'of', 'def', 'self']) {
+      expect(kinds('java', word), word).toEqual([`plain:${word}`]);
+    }
+    for (const word of ['interface', 'implements', 'protected', 'final', 'static', 'var']) {
+      expect(kinds('java', word), word).toEqual([`keyword:${word}`]);
+    }
   });
 
   it('colors a block comment in TypeScript, also before code on the same line', () => {

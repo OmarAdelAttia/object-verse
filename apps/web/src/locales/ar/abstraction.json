@@ -45,7 +45,7 @@
     "brewed": "{target, select, beans {حضّرت آلة الحبوب} other {حضّرت آلة الكبسولات}} كوب قهوة. {count, plural, =0 {وصار خزّانها الآن فارغًا.} one {وبقي ماء لكوب واحد.} two {وبقي ماء لكوبين.} few {وبقي ماء لـ{shown} أكواب.} many {وبقي ماء لـ{shown} كوبًا.} other {وبقي ماء لـ{shown} كوب.}}",
     "empty": "{target, select, beans {لم تحضّر آلة الحبوب} other {لم تحضّر آلة الكبسولات}} قهوة، لأن خزّانها فارغ.",
     "by-hand": "نفّذ البرنامج خطوات {target, select, beans {آلة الحبوب} other {آلة الكبسولات}} الثلاث بنفسه: الطحن ثم التسخين ثم الضخ.",
-    "no-such-step": "توقّف البرنامج عند سطره الأول: ليس في {target, select, beans {آلة الحبوب} other {آلة الكبسولات}} خطوة اسمها {step, select, grind {الطحن} heat {التسخين} pump {الضخ} other {الثقب}}. لم يتغيّر شيء.",
+    "no-such-step": "{language, select, python {توقّف البرنامج عند سطره الأول} typescript {توقّف البرنامج عند سطره الأول} javascript {توقّف البرنامج عند سطره الأول} java {رفض المترجم السطر الأول من البرنامج} other {توقّف البرنامج عند سطره الأول}}: ليس في {target, select, beans {آلة الحبوب} other {آلة الكبسولات}} خطوة اسمها {step, select, grind {الطحن} heat {التسخين} pump {الضخ} other {الثقب}}. لم يتغيّر شيء.",
     "filled": "مُلئ خزّان {target, select, beans {آلة الحبوب} other {آلة الكبسولات}}، وصار فيه من جديد ماء {count, plural, one {لكوب واحد} two {لكوبين} few {لـ{shown} أكواب} many {لـ{shown} كوبًا} other {لـ{shown} كوب}}.",
     "full-already": "كان خزّان {target, select, beans {آلة الحبوب} other {آلة الكبسولات}} ممتلئًا بالفعل. لم يتغيّر شيء."
   },

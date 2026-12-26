@@ -13,13 +13,22 @@ import {
   type AssemblyStep,
 } from '@objectverse/simulation-engine';
 import ts from 'typescript';
-import { describe, expect, it } from 'vitest';
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import {
   House,
   Player,
   Team,
 } from '../../../content/code-examples/object-relationships/typescript/assembly.ts';
 import { getLanguageAdapter } from '../src/index.ts';
+import {
+  JAVA_TIMEOUT,
+  announcedError,
+  compileJava,
+  compileProgram,
+  javaProgram,
+  removeJava,
+  runScenarios,
+} from './java.ts';
 import { loadJavaScript, runJavaScript } from './javascript.ts';
 import { typeCheck } from './type-check.ts';
 
@@ -98,6 +107,18 @@ const observe = ({ state, outcome }: AssemblyStep): Observation => ({
 });
 const expected = scenarios.map((scenario) => replay(scenario).steps.slice(1).map(observe));
 
+/** The players as the Java runner gets them (`java/AssemblyParityRunner.java`): key and name. */
+const JAVA_PLAYERS = [PLAYERS.map((player) => `${player}:${PLAYER_NAMES[player]}`).join(',')];
+
+/** The Java classes of the lesson and the runner of these tests, compiled once for all of them. */
+let javaClasses = '';
+beforeAll(() => {
+  javaClasses = compileJava('object-relationships', ['assembly'], ['AssemblyParityRunner.java']);
+}, JAVA_TIMEOUT);
+afterAll(() => {
+  removeJava(javaClasses);
+});
+
 describe('the classes of the lesson Object relationships behave like the simulation', () => {
   it('in Python, with the same rooms and teams after every step', () => {
     const result = spawnSync(
@@ -122,6 +143,43 @@ describe('the classes of the lesson Object relationships behave like the simulat
     // The house offers its room names to read and nothing that hands a room out.
     expect(JSON.parse(result.stdout)).toEqual({ public: ['room_names'], observations: expected });
   });
+
+  /** The runner writes whether a step changed something, the rooms and the team, between tabs. */
+  it(
+    'in Java, with the same rooms and teams after every step',
+    () => {
+      const input = scenarios.map((scenario) =>
+        scenario.map((command) => {
+          const argument =
+            'room' in command ? [command.room] : 'player' in command ? [command.player] : [];
+          return [command.type, ...argument].join('\t');
+        }),
+      );
+      expect(runScenarios(javaClasses, 'AssemblyParityRunner', input, JAVA_PLAYERS)).toEqual(
+        expected.map((observations) =>
+          observations.map(({ changed, rooms, team }) =>
+            [changed, rooms?.join(',') ?? 'null', team?.join(',') ?? 'null'].join('\t'),
+          ),
+        ),
+      );
+    },
+    JAVA_TIMEOUT,
+  );
+
+  it(
+    'in Java, whose house offers nothing that hands a room out',
+    () => {
+      expect(
+        runScenarios(
+          javaClasses,
+          'AssemblyParityRunner',
+          [['public\tassembly.House']],
+          JAVA_PLAYERS,
+        ),
+      ).toEqual([['getRoomNames']]);
+    },
+    JAVA_TIMEOUT,
+  );
 
   it.each(LANGUAGES)('in %s, with the same rooms and teams after every step', async (_, load) => {
     expect(scenarios.map(runClasses(await load()))).toEqual(expected);
@@ -253,6 +311,32 @@ describe('the program that the code panel shows', () => {
     });
     expect(printed).toEqual([[true, true, 'Mia', 'Sam', 'Lea']]);
   });
+
+  it(
+    'passes the Java compiler except for the one line that takes a room out',
+    () => {
+      const java = getLanguageAdapter('java');
+      const imports = ['assembly.House', 'assembly.Player', 'assembly.Team'];
+      const lines = statements.map((statement) => java.write(statement));
+      const program = javaProgram(imports, lines);
+      const missing = program.findIndex((line) => line.includes('takeRoom'));
+      expect(missing).toBeGreaterThan(0);
+      const { errors } = compileProgram(javaClasses, program);
+      expect(errors).toHaveLength(1);
+      const [error] = errors;
+      expect(error?.line).toBe(missing + 1);
+      const announced = announcedError(program[missing]);
+      expect(error?.message.slice(0, announced.length)).toBe(announced);
+
+      const report =
+        'IO.println((house == null) + " " + (team == null) + " " + mia.name + " " + sam.name + " " + lea.name);';
+      const runnable = lines.filter((line) => !line.includes('takeRoom'));
+      const result = compileProgram(javaClasses, javaProgram(imports, [...runnable, report])).run();
+      expect(result.stderr).toBe('');
+      expect(result.stdout.trimEnd().split('\n')).toEqual(['true true Mia Sam Lea']);
+    },
+    JAVA_TIMEOUT,
+  );
 });
 
 /**

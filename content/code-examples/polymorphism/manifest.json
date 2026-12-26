@@ -2,7 +2,16 @@
   "class": {
     "python": "python/payments.py",
     "typescript": "typescript/payments.ts",
-    "javascript": "javascript/payments.js"
+    "javascript": "javascript/payments.js",
+    "java": [
+      "java/payments/PaymentMethod.java",
+      "java/payments/Checkout.java",
+      "java/payments/Card.java",
+      "java/payments/Cash.java",
+      "java/payments/Wallet.java",
+      "java/payments/BankTransfer.java",
+      "java/payments/InstantTransfer.java"
+    ]
   },
   "programs": [
     {
@@ -17,6 +26,10 @@
       },
       "javascript": {
         "file": "javascript/shop.js",
+        "output": ["approved", "handed 20, change 2", "paid by phone", "pending", "arrived"]
+      },
+      "java": {
+        "file": "java/Shop.java",
         "output": ["approved", "handed 20, change 2", "paid by phone", "pending", "arrived"]
       }
     },
@@ -33,6 +46,10 @@
       "javascript": {
         "file": "javascript/ask-type-wrong.js",
         "output": ["approved 18", "pending 18", "TypeError: unknown way to pay"]
+      },
+      "java": {
+        "file": "java/AskTypeWrong.java",
+        "output": ["approved 18", "pending 18", "IllegalArgumentException: unknown way to pay"]
       }
     },
     {
@@ -48,19 +65,25 @@
       "javascript": {
         "file": "javascript/ask-type-right.js",
         "output": ["approved 18", "arrived 18", "paid 18"]
+      },
+      "java": {
+        "file": "java/AskTypeRight.java",
+        "output": ["approved 18", "arrived 18", "paid 18"]
       }
     },
     {
       "id": "quiz-declared",
       "python": { "file": "python/quiz_declared.py", "output": ["arrived 18"] },
       "typescript": { "file": "typescript/quiz-declared.ts", "output": ["arrived 18"] },
-      "javascript": { "file": "javascript/quiz-declared.js", "output": ["arrived 18"] }
+      "javascript": { "file": "javascript/quiz-declared.js", "output": ["arrived 18"] },
+      "java": { "file": "java/QuizDeclared.java", "output": ["arrived 18"] }
     },
     {
       "id": "quiz-loop",
       "python": { "file": "python/quiz_loop.py", "output": ["cash 5", "card 5", "card 5"] },
       "typescript": { "file": "typescript/quiz-loop.ts", "output": ["cash 5", "card 5", "card 5"] },
-      "javascript": { "file": "javascript/quiz-loop.js", "output": ["cash 5", "card 5", "card 5"] }
+      "javascript": { "file": "javascript/quiz-loop.js", "output": ["cash 5", "card 5", "card 5"] },
+      "java": { "file": "java/QuizLoop.java", "output": ["cash 5", "card 5", "card 5"] }
     },
     {
       "id": "player",
@@ -84,6 +107,15 @@
       },
       "javascript": {
         "file": "javascript/player.js",
+        "output": [
+          "plays from the start",
+          "plays with subtitles",
+          "continues where you stopped",
+          "joins the live broadcast"
+        ]
+      },
+      "java": {
+        "file": "java/Player.java",
         "output": [
           "plays from the start",
           "plays with subtitles",

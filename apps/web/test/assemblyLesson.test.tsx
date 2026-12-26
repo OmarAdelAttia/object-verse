@@ -109,21 +109,53 @@ describe('the assembly laboratory', () => {
     expect(row('Name')[0]).toBe('does not apply');
   });
 
+  // Java writes the type before the name, and hands the players over as one list.
   it.each([
-    ['python', 'house = House()', 'team = Team([mia, sam, lea])', 'None', '_rooms'],
-    ['typescript', 'house = new House()', 'team = new Team([mia, sam, lea])', 'null', '#rooms'],
-    ['javascript', 'house = new House()', 'team = new Team([mia, sam, lea])', 'null', '#rooms'],
+    [
+      'python',
+      'house = House()',
+      'team = Team([mia, sam, lea])',
+      'None',
+      '_rooms',
+      'house: House',
+      'sam: Player',
+    ],
+    [
+      'typescript',
+      'house = new House()',
+      'team = new Team([mia, sam, lea])',
+      'null',
+      '#rooms',
+      'house: House',
+      'sam: Player',
+    ],
+    [
+      'javascript',
+      'house = new House()',
+      'team = new Team([mia, sam, lea])',
+      'null',
+      '#rooms',
+      'house: House',
+      'sam: Player',
+    ],
+    [
+      'java',
+      'house = new House()',
+      'team = new Team(List.of(mia, sam, lea))',
+      'null',
+      'private rooms',
+      'House house',
+      'Player sam',
+    ],
   ] as const)(
     'writes the requests and the objects as %s writes them in Developer',
-    async (programmingLanguage, build, form, nothing, field) => {
+    async (programmingLanguage, build, form, nothing, field, house, sam) => {
       usePreferences.setState({ programmingLanguage });
       const { press, user } = await openStep('experiment', 'developer');
       expect(within(workbench()).getByText(`house = ${nothing}`)).toBeInTheDocument();
       await press(build, form, 'team.remove(sam)');
-      expect(part('house: House')).toBeInTheDocument();
-      expect(
-        within(workbench()).getByText('sam: Player', { selector: 'li code' }),
-      ).toBeInTheDocument();
+      expect(part(house)).toBeInTheDocument();
+      expect(within(workbench()).getByText(sam, { selector: 'li code' })).toBeInTheDocument();
       expect(button('team.add(sam)')).toBeInTheDocument();
       expect(
         button(
@@ -247,14 +279,18 @@ describe('the library of the transfer step', () => {
   });
 
   it.each([
-    ['python', 'None', ''],
-    ['typescript', 'null', ';'],
-    ['javascript', 'null', ';'],
+    ['python', 'None', '', 'library: Library', 'novel: Book', 'atlas: Book'],
+    ['typescript', 'null', ';', 'library: Library', 'novel: Book', 'atlas: Book'],
+    ['javascript', 'null', ';', 'library: Library', 'novel: Book', 'atlas: Book'],
+    ['java', 'null', ';', 'Library library', 'Book novel', 'Book atlas'],
   ] as const)(
     'shows the lines of the program in %s in Developer',
-    async (programmingLanguage, nothing, end) => {
+    async (programmingLanguage, nothing, end, library, novel, atlas) => {
       usePreferences.setState({ programmingLanguage });
       const { press } = await openStep('transfer', 'developer');
+      // Both parts show the same library with its books, each named as the language declares it.
+      expect(screen.getAllByText(library, { selector: 'code' })).toHaveLength(2);
+      expect(screen.getAllByText(novel, { selector: 'code' })).toHaveLength(2);
       await press(`novel = ${nothing}`, `library = ${nothing}`);
       // A line of the program is a code element whose words are coloured one by one.
       const lines = screen
@@ -263,8 +299,8 @@ describe('the library of the transfer step', () => {
       expect(lines).toEqual(
         expect.arrayContaining([`novel = ${nothing}${end}`, `library = ${nothing}${end}`]),
       );
-      expect(screen.getAllByText('atlas: Book', { selector: 'code' })).toHaveLength(2);
-      expect(screen.queryByText('novel: Book', { selector: 'code' })).toBeNull();
+      expect(screen.getAllByText(atlas, { selector: 'code' })).toHaveLength(2);
+      expect(screen.queryByText(novel, { selector: 'code' })).toBeNull();
     },
   );
 });
