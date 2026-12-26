@@ -38,13 +38,14 @@ import {
   type PaymentMethod,
 } from '../../../content/code-examples/polymorphism/typescript/payments.ts';
 import { getLanguageAdapter } from '../src/index.ts';
+import { contractOf, loadJavaScript, runJavaScript } from './javascript.ts';
 import { typeCheck } from './type-check.ts';
 
 /**
- * The polymorphism lesson shows the ways to pay three times: in the engine of the animation, in
- * Python and in TypeScript. These tests give all three the same requests and compare what each
- * answered, word for word, the money of every object, and the classes whose `pay` ran, because the
- * picture marks the one that ran and the receipt of the developer view shows what it returned.
+ * The polymorphism lesson shows the ways to pay in the engine of the animation and in every
+ * language. These tests give all of them the same requests and compare what each answered, word for
+ * word, the money of every object, and the classes whose `pay` ran, because the picture marks the
+ * one that ran and the receipt of the developer view shows what it returned.
  */
 interface Observation {
   /** Whether the money covered the bill, or whether the object was added. */
@@ -65,15 +66,21 @@ interface PaymentConstructor {
   readonly prototype: object;
 }
 
+/** The ways to pay and the checkout, which the JavaScript module has with the same names. */
+interface PaymentModule {
+  readonly Card: typeof Card;
+  readonly Cash: typeof Cash;
+  readonly Wallet: typeof Wallet;
+  readonly BankTransfer: typeof BankTransfer;
+  readonly InstantTransfer: typeof InstantTransfer;
+  readonly checkout: typeof checkout;
+}
+
 const examples = resolve(import.meta.dirname, '../../../content/code-examples/polymorphism');
 const { bill } = PAYMENT_RULES;
-const CONSTRUCTORS: Readonly<Record<PaymentClass, PaymentConstructor>> = {
-  Card,
-  Cash,
-  Wallet,
-  BankTransfer,
-  InstantTransfer,
-};
+const TYPESCRIPT: PaymentModule = { Card, Cash, Wallet, BankTransfer, InstantTransfer, checkout };
+const CONSTRUCTORS = constructorsOf(TYPESCRIPT);
+const loadJavaScriptPayments = () => loadJavaScript<PaymentModule>('polymorphism', 'payments.js');
 
 const scenarios: PaymentCommand[][] = [
   // Every way to pay pays until its money runs short and then says no in its own words. The
@@ -134,13 +141,18 @@ describe('the classes of the polymorphism lesson behave like the simulation', ()
     expect(JSON.parse(result.stdout)).toEqual({ structure, observations: expected });
   });
 
-  describe('in TypeScript', () => {
+  describe.each([
+    ['TypeScript', (): Promise<PaymentModule> => Promise.resolve(TYPESCRIPT)],
+    ['JavaScript', loadJavaScriptPayments],
+  ])('in %s', (_language, load) => {
     const ran: string[] = [];
     const originals: [object, unknown][] = [];
+    let payments = TYPESCRIPT;
 
     // Each `pay` that a class writes itself reports its class while it runs.
-    beforeAll(() => {
-      for (const constructor of Object.values(CONSTRUCTORS)) {
+    beforeAll(async () => {
+      payments = await load();
+      for (const constructor of Object.values(constructorsOf(payments))) {
         const { prototype } = constructor;
         if (!Object.hasOwn(prototype, 'pay')) continue;
         const method = Reflect.get(prototype, 'pay') as (amount: number) => string;
@@ -156,7 +168,7 @@ describe('the classes of the polymorphism lesson behave like the simulation', ()
     });
 
     it('with the same answers, money and methods', () => {
-      expect(scenarios.map((scenario) => runTypeScript(scenario, ran))).toEqual(expected);
+      expect(scenarios.map((scenario) => runClasses(payments, scenario, ran))).toEqual(expected);
     });
 
     it('with the classes that the simulation names, each with a pay of its own', () => {
@@ -164,7 +176,7 @@ describe('the classes of the polymorphism lesson behave like the simulation', ()
         (Object.getPrototypeOf(constructor) as { readonly name: string }).name || null;
       expect(
         Object.fromEntries(
-          Object.entries(CONSTRUCTORS).map(([name, constructor]) => [
+          Object.entries(constructorsOf(payments)).map(([name, constructor]) => [
             name,
             [base(constructor), Object.hasOwn(constructor.prototype, 'pay')],
           ]),
@@ -185,21 +197,7 @@ describe('the classes of the polymorphism lesson behave like the simulation', ()
       ts.ScriptTarget.ES2023,
       true,
     );
-    const heritage = Object.fromEntries(
-      source.statements
-        .filter(ts.isClassDeclaration)
-        .map(
-          (declaration) =>
-            [
-              declaration.name?.text ?? '',
-              (declaration.heritageClauses ?? []).map((clause) => [
-                clause.token === ts.SyntaxKind.ExtendsKeyword ? 'extends' : 'implements',
-                clause.types.map((type) => type.expression.getText(source)),
-              ]),
-            ] as const,
-        ),
-    );
-    expect(heritage).toEqual(
+    expect(heritageOf(source)).toEqual(
       Object.fromEntries(
         PAYMENT_CLASSES.map((name) => {
           const base = PAYMENT_BASE_OF[name];
@@ -207,6 +205,35 @@ describe('the classes of the polymorphism lesson behave like the simulation', ()
         }),
       ),
     );
+  });
+
+  /**
+   * JavaScript has no interfaces: a comment writes the contract of the checkout, and the classes
+   * that extend no other simply keep it. The comment names the members of the interface of its
+   * TypeScript twin, also in the short program that asks for the type, so the two cannot drift apart.
+   */
+  it('in JavaScript, whose contracts in words name the members of PaymentMethod', () => {
+    const file = resolve(examples, 'javascript', 'payments.js');
+    const source = ts.createSourceFile(
+      file,
+      readFileSync(file, 'utf8'),
+      ts.ScriptTarget.ES2023,
+      true,
+    );
+    expect(heritageOf(source)).toEqual(
+      Object.fromEntries(
+        PAYMENT_CLASSES.map((name) => {
+          const base = PAYMENT_BASE_OF[name];
+          return [name, base ? [['extends', [base]]] : []];
+        }),
+      ),
+    );
+
+    const pay = { typescript: ['pay(amount)'], javascript: ['pay(amount)'] };
+    expect(contractOf('polymorphism', 'PaymentMethod')).toEqual({
+      'ask-type-right': pay,
+      payments: pay,
+    });
   });
 
   it('with scenarios that reach every answer and every request that the page never offers', () => {
@@ -241,8 +268,9 @@ describe('the classes of the polymorphism lesson behave like the simulation', ()
 
 /**
  * The starting money never meets the bill exactly, and cash never holds less than the next note.
- * These tests give the engine and both programs other amounts around the bill, for every way to pay.
- * The engine answers from a state that holds the amount, with the same rules as on the page.
+ * These tests give the engine and the program of every language other amounts around the bill, for
+ * every way to pay. The engine answers from a state that holds the amount, with the same rules as on
+ * the page.
  */
 describe('every way to pay treats the edge of its money like the simulation', () => {
   const engine = new PaymentEngine();
@@ -282,10 +310,14 @@ describe('every way to pay treats the edge of its money like the simulation', ()
     expect(JSON.parse(result.stdout)).toEqual(answers);
   });
 
-  it('in TypeScript', () => {
+  it.each([
+    ['TypeScript', (): Promise<PaymentModule> => Promise.resolve(TYPESCRIPT)],
+    ['JavaScript', loadJavaScriptPayments],
+  ])('in %s', async (_language, load) => {
+    const constructors = constructorsOf(await load());
     expect(
       cases.map(([target, money]) => {
-        const payment = new CONSTRUCTORS[PAYMENT_CLASS_OF[target]](money);
+        const payment = new constructors[PAYMENT_CLASS_OF[target]](money);
         return [payment.pay(bill), payment.money];
       }),
     ).toEqual(answers);
@@ -294,7 +326,7 @@ describe('every way to pay treats the edge of its money like the simulation', ()
 
 /**
  * The code panel writes a line for each step of the page. These tests run the lines of the example
- * run in both languages, with the classes of the lesson, and compare what each checkout returned
+ * run in every language, with the classes of the lesson, and compare what each checkout returned
  * with the receipts of the simulation.
  */
 describe('the program that the code panel shows', () => {
@@ -320,6 +352,20 @@ describe('the program that the code panel shows', () => {
       encoding: 'utf8',
       env: { ...process.env, PYTHONDONTWRITEBYTECODE: '1' },
     });
+    expect(result.stderr).toBe('');
+    expect(result.stdout.trimEnd().split('\n')).toEqual(receipts);
+  });
+
+  it('runs in JavaScript and returns the receipts of the simulation', () => {
+    const javascript = getLanguageAdapter('javascript');
+    const source = [
+      'import { BankTransfer, Card, Cash, checkout, InstantTransfer, Wallet } from "./payments.js";',
+      ...statements.map((statement) => {
+        const line = javascript.write(statement);
+        return statement.kind === 'function' ? `console.log(${line.replace(/;$/, '')});` : line;
+      }),
+    ].join('\n');
+    const result = runJavaScript('polymorphism', source);
     expect(result.stderr).toBe('');
     expect(result.stdout.trimEnd().split('\n')).toEqual(receipts);
   });
@@ -350,7 +396,7 @@ describe('the program that the code panel shows', () => {
 
 /**
  * The media player of the transfer step runs as a simulation in the lab, and in the lesson as one
- * program per language. These tests run the classes of both programs and compare which `play` ran
+ * program per language. These tests run the classes of every program and compare which `play` ran
  * and what it returned, and which classes write `play` themselves. The programs print when they
  * run, so the tests keep their classes and drop what they print.
  */
@@ -403,12 +449,16 @@ describe('the media classes of the transfer behave like the player lab', () => {
     expect(JSON.parse(result.stdout)).toEqual({ structure: mediaStructure, calls });
   });
 
-  it('in TypeScript', () => {
-    const file = resolve(examples, 'typescript', 'player.ts');
-    const { outputText } = ts.transpileModule(readFileSync(file, 'utf8'), {
-      compilerOptions: { target: ts.ScriptTarget.ES2023 },
-    });
-    const classes = runInNewContext(`${outputText}\n({ ${names.join(', ')} })`, {
+  const programs = {
+    TypeScript: () =>
+      ts.transpileModule(readFileSync(resolve(examples, 'typescript', 'player.ts'), 'utf8'), {
+        compilerOptions: { target: ts.ScriptTarget.ES2023 },
+      }).outputText,
+    JavaScript: () => readFileSync(resolve(examples, 'javascript', 'player.js'), 'utf8'),
+  };
+
+  it.each(Object.entries(programs))('in %s', (_language, program) => {
+    const classes = runInNewContext(`${program()}\n({ ${names.join(', ')} })`, {
       console: { log: () => undefined },
     }) as Record<string, MediaClass>;
     const classOf = (name: string): MediaClass => {
@@ -472,13 +522,49 @@ function runEngine(scenario: readonly PaymentCommand[]): Observation[] {
     });
 }
 
-function runTypeScript(scenario: readonly PaymentCommand[], ran: string[]): Observation[] {
+function constructorsOf(
+  payments: PaymentModule,
+): Readonly<Record<PaymentClass, PaymentConstructor>> {
+  return {
+    Card: payments.Card,
+    Cash: payments.Cash,
+    Wallet: payments.Wallet,
+    BankTransfer: payments.BankTransfer,
+    InstantTransfer: payments.InstantTransfer,
+  };
+}
+
+/** What each class of a program extends or implements, by the name of the class. */
+function heritageOf(source: ts.SourceFile) {
+  return Object.fromEntries(
+    source.statements
+      .filter(ts.isClassDeclaration)
+      .map(
+        (declaration) =>
+          [
+            declaration.name?.text ?? '',
+            (declaration.heritageClauses ?? []).map((clause) => [
+              clause.token === ts.SyntaxKind.ExtendsKeyword ? 'extends' : 'implements',
+              clause.types.map((type) => type.expression.getText(source)),
+            ]),
+          ] as const,
+      ),
+  );
+}
+
+/** Runs a scenario through the ways to pay and the checkout of TypeScript or of JavaScript. */
+function runClasses(
+  payments: PaymentModule,
+  scenario: readonly PaymentCommand[],
+  ran: string[],
+): Observation[] {
+  const constructors = constructorsOf(payments);
   const objects = Object.fromEntries(PAYMENT_OBJECTS.map((target) => [target, null])) as Record<
     PaymentObject,
     Payment | null
   >;
   const create = (target: PaymentObject) =>
-    new CONSTRUCTORS[PAYMENT_CLASS_OF[target]](STARTING_MONEY[target]);
+    new constructors[PAYMENT_CLASS_OF[target]](STARTING_MONEY[target]);
   for (const target of OPENING_PAYMENTS) objects[target] = create(target);
   return scenario.map(({ target, type }) => {
     ran.length = 0;
@@ -492,7 +578,7 @@ function runTypeScript(scenario: readonly PaymentCommand[], ran: string[]): Obse
       }
     } else if (payment) {
       const before = payment.money;
-      returned = checkout(payment, bill);
+      returned = payments.checkout(payment, bill);
       accepted = payment.money !== before;
     }
     const money = Object.fromEntries(

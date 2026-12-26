@@ -20,17 +20,24 @@ import {
   CashBox,
 } from '../../../content/code-examples/encapsulation/typescript/bank.ts';
 import { getLanguageAdapter } from '../src/index.ts';
+import { loadJavaScript, runJavaScript } from './javascript.ts';
 import { typeCheck } from './type-check.ts';
 
 /**
- * The encapsulation lesson shows the cash box and the account three times: in the engine of the
- * animation, in Python and in TypeScript. These tests give all three the same requests and compare
- * every state, so the classes that a learner reads keep the rules that the learner sees.
+ * The encapsulation lesson shows the cash box and the account in the engine of the animation and in
+ * every language. These tests give all of them the same requests and compare every state, so the
+ * classes that a learner reads keep the rules that the learner sees.
  */
 interface Observation {
   readonly accepted: boolean;
   readonly box: LedgerSnapshot;
   readonly account: LedgerSnapshot;
+}
+
+/** The classes of the bank, which the JavaScript module has with the same names. */
+interface BankModule {
+  readonly CashBox: typeof CashBox;
+  readonly BankAccount: typeof LessonAccount;
 }
 
 const examples = resolve(import.meta.dirname, '../../../content/code-examples/encapsulation');
@@ -67,7 +74,14 @@ const expected = asJson(scenarios.map(runEngine));
 
 describe('the classes of the encapsulation lesson behave like the simulation', () => {
   it('in TypeScript', () => {
-    expect(asJson(scenarios.map(runTypeScript))).toEqual(expected);
+    expect(asJson(scenarios.map(runClasses({ CashBox, BankAccount: LessonAccount })))).toEqual(
+      expected,
+    );
+  });
+
+  it('in JavaScript', async () => {
+    const javascript = await loadJavaScript<BankModule>('encapsulation', 'bank.js');
+    expect(asJson(scenarios.map(runClasses(javascript)))).toEqual(expected);
   });
 
   it('in Python', () => {
@@ -144,6 +158,26 @@ describe('what the code panel says about writing a balance', () => {
     expect(result.stdout.trimEnd().split('\n')).toEqual(['1000', 'AttributeError', '100']);
   });
 
+  it('is what JavaScript does while the program runs, because a module is in strict mode', () => {
+    const javascript = getLanguageAdapter('javascript');
+    expect(javascript.write(writes('account'))).toContain('// throws TypeError');
+    const program = [
+      'import { BankAccount, CashBox } from "./bank.js";',
+      ...opening.map((statement) => javascript.write(statement)),
+      javascript.write(writes('box')),
+      'console.log(box.balance);',
+      'try {',
+      `  ${javascript.write(writes('account'))}`,
+      '} catch (error) {',
+      '  console.log(error.constructor.name);',
+      '}',
+      'console.log(account.balance);',
+    ].join('\n');
+    const result = runJavaScript('encapsulation', program);
+    expect(result.stderr).toBe('');
+    expect(result.stdout.trimEnd().split('\n')).toEqual(['1000', 'TypeError', '100']);
+  });
+
   it('is what the TypeScript compiler reports before the program runs', () => {
     const typescript = getLanguageAdapter('typescript');
     const lines = [
@@ -173,18 +207,21 @@ function runEngine(scenario: BankCommand[]): Observation[] {
     });
 }
 
-function runTypeScript(scenario: BankCommand[]): Observation[] {
-  const box = new CashBox(BANK_RULES.openingBalance);
-  const account = new LessonAccount(BANK_RULES.openingBalance);
-  return scenario.map(({ target, type, amount }) => {
-    const accepted =
-      target === 'box' ? useBox(box, type, amount) : useAccount(account, type, amount);
-    return {
-      accepted,
-      box: { balance: box.balance, history: [...box.history] },
-      account: { balance: account.balance, history: account.history },
-    };
-  });
+/** Runs a scenario through the classes of TypeScript or of JavaScript. */
+function runClasses({ CashBox: Box, BankAccount: Account }: BankModule) {
+  return (scenario: BankCommand[]): Observation[] => {
+    const box = new Box(BANK_RULES.openingBalance);
+    const account = new Account(BANK_RULES.openingBalance);
+    return scenario.map(({ target, type, amount }) => {
+      const accepted =
+        target === 'box' ? useBox(box, type, amount) : useAccount(account, type, amount);
+      return {
+        accepted,
+        box: { balance: box.balance, history: [...box.history] },
+        account: { balance: account.balance, history: account.history },
+      };
+    });
+  };
 }
 
 function useBox(box: CashBox, type: BankOperation, amount: number): boolean {
@@ -194,8 +231,8 @@ function useBox(box: CashBox, type: BankOperation, amount: number): boolean {
 }
 
 function useAccount(account: LessonAccount, type: BankOperation, amount: number): boolean {
-  // The compiler refuses this assignment in a program. Reflect.set tries it while the program
-  // runs, where a getter without a setter refuses it again, and reports that as false.
+  // The compiler of TypeScript refuses this assignment in a program. Reflect.set tries it while
+  // the program runs, where a getter without a setter refuses it, and reports that as false.
   if (type === 'write') return Reflect.set(account, 'balance', amount);
   return account[type](amount);
 }

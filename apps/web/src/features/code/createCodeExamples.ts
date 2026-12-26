@@ -1,5 +1,6 @@
 import type { CodeManifest } from '@objectverse/educational-content';
 import {
+  PROGRAMMING_LANGUAGE_IDS,
   extractRegion,
   parseAnnotatedSource,
   type AnnotatedSource,
@@ -38,10 +39,9 @@ export function createCodeExamples(
     fileName: file.slice(file.lastIndexOf('/') + 1),
     source: read(file),
   });
-  const classFiles: Readonly<Record<ProgrammingLanguageId, ClassFile>> = {
-    python: readClass(manifest.class.python),
-    typescript: readClass(manifest.class.typescript),
-  };
+  const classFiles = Object.fromEntries(
+    PROGRAMMING_LANGUAGE_IDS.map((language) => [language, readClass(manifest.class[language])]),
+  ) as Readonly<Record<ProgrammingLanguageId, ClassFile>>;
 
   return {
     classFile: (language) => classFiles[language],

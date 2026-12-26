@@ -61,8 +61,10 @@ describe('writing amounts', () => {
   it('writes a request as each language writes it', () => {
     const python = getLanguageAdapter('python');
     const typescript = getLanguageAdapter('typescript');
+    const javascript = getLanguageAdapter('javascript');
     expect(requestCode(python, request('withdraw', 'account', 150))).toBe('account.withdraw(150)');
     expect(requestCode(typescript, request('write', 'box', -50))).toBe('box.balance = -50');
+    expect(requestCode(javascript, request('write', 'box', -50))).toBe('box.balance = -50');
     expect(requestCode(python, { type: 'deposit', target: 'box', amount: null })).toBe(
       'box.deposit(…)',
     );

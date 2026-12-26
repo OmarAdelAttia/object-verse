@@ -21,12 +21,13 @@ import {
   CapsuleMachine,
 } from '../../../content/code-examples/abstraction/typescript/coffee.ts';
 import { getLanguageAdapter } from '../src/index.ts';
+import { contractOf, loadJavaScript, runJavaScript } from './javascript.ts';
 import { typeCheck } from './type-check.ts';
 
 /**
- * The abstraction lesson shows both coffee machines three times: in the engine of the animation, in
- * Python and in TypeScript. These tests give all three the same requests and compare what each
- * answered and how much water each machine keeps. They also compare the steps that ran, in order,
+ * The abstraction lesson shows both coffee machines in the engine of the animation and in every
+ * language. These tests give all of them the same requests and compare what each answered and how
+ * much water each machine keeps. They also compare the steps that ran, in order,
  * because the picture shows them.
  */
 interface Observation {
@@ -87,17 +88,42 @@ describe('the classes of the abstraction lesson behave like the simulation', () 
   });
 
   it('in TypeScript', () => {
-    expect(scenarios.map(runTypeScript)).toEqual(
+    expect(scenarios.map(runClasses({ BeanMachine, CapsuleMachine }))).toEqual(
+      expected.map((observations) => observations.map(withoutSteps)),
+    );
+  });
+
+  it('in JavaScript', async () => {
+    const javascript = await loadJavaScript<CoffeeModule>('abstraction', 'coffee.js');
+    expect(scenarios.map(runClasses(javascript))).toEqual(
       expected.map((observations) => observations.map(withoutSteps)),
     );
   });
 
   /**
-   * The private steps of the TypeScript capsule machine cannot be watched while they run, so the
-   * order of the steps is read from the code of `brew` instead.
+   * JavaScript has no interfaces, so a comment writes the contract of both machines, and one line
+   * the contract of the bulbs. Each names the members of the interface of its TypeScript twin, so
+   * the two programs cannot drift apart.
    */
-  it('in TypeScript, whose brew calls the steps of the picture in their order', () => {
-    const file = resolve(examples, 'typescript', 'coffee.ts');
+  it('in JavaScript, whose contracts in words name the members of CoffeeMachine and Bulb', () => {
+    const machine = ['water', 'brew()', 'fill()'];
+    expect(contractOf('abstraction', 'CoffeeMachine')).toEqual({
+      coffee: { typescript: machine, javascript: machine },
+    });
+    expect(contractOf('abstraction', 'Bulb')).toEqual({
+      bulbs: { typescript: ['light(power)'], javascript: ['light(power)'] },
+    });
+  });
+
+  /**
+   * The private steps of the capsule machine cannot be watched while they run, so the order of the
+   * steps is read from the code of `brew` instead.
+   */
+  it.each([
+    ['TypeScript', 'typescript/coffee.ts'],
+    ['JavaScript', 'javascript/coffee.js'],
+  ])('in %s, whose brew calls the steps of the picture in their order', (_language, path) => {
+    const file = resolve(examples, path);
     const source = ts.createSourceFile(file, readFileSync(file, 'utf8'), ts.ScriptTarget.ES2023);
     expect(stepsOfBrew(source, 'BeanMachine')).toEqual(MACHINE_STEPS.beans);
     expect(stepsOfBrew(source, 'CapsuleMachine')).toEqual(MACHINE_STEPS.capsules);
@@ -152,6 +178,28 @@ describe('what the code panel says about calling a step of the capsule machine',
     expect(result.stdout.trimEnd().split('\n')).toEqual(['2', 'AttributeError', '3']);
   });
 
+  it('is what JavaScript does while the program runs', () => {
+    const javascript = getLanguageAdapter('javascript');
+    const [refused] = byHand('capsules');
+    if (!refused) throw new Error('The capsule machine shows no statement');
+    expect(javascript.write(refused)).toContain('// throws TypeError');
+    const program = [
+      'import { BeanMachine, CapsuleMachine } from "./coffee.js";',
+      ...opening.map((statement) => javascript.write(statement)),
+      ...byHand('beans').map((statement) => javascript.write(statement)),
+      'console.log(beans.water);',
+      'try {',
+      `  ${javascript.write(refused)}`,
+      '} catch (error) {',
+      '  console.log(error.constructor.name);',
+      '}',
+      'console.log(capsules.water);',
+    ].join('\n');
+    const result = runJavaScript('abstraction', program);
+    expect(result.stderr).toBe('');
+    expect(result.stdout.trimEnd().split('\n')).toEqual(['2', 'TypeError', '3']);
+  });
+
   it('is what the TypeScript compiler reports before the program runs', () => {
     const typescript = getLanguageAdapter('typescript');
     const lines = [
@@ -187,21 +235,30 @@ function runEngine(scenario: CoffeeCommand[]): Observation[] {
     });
 }
 
-function runTypeScript(scenario: CoffeeCommand[]): Omit<Observation, 'called'>[] {
-  const machines = { beans: new BeanMachine(), capsules: new CapsuleMachine() };
-  return scenario.map(({ target, type }) => {
-    const machine = machines[target];
-    let accepted = true;
-    if (type === 'fill') machine.fill();
-    else if (type === 'brew') accepted = machine.brew();
-    else accepted = byHand(machine);
-    return { accepted, beans: machines.beans.water, capsules: machines.capsules.water };
-  });
+/** The machines, which the JavaScript module has with the same names. */
+interface CoffeeModule {
+  readonly BeanMachine: typeof BeanMachine;
+  readonly CapsuleMachine: typeof CapsuleMachine;
+}
+
+/** Runs a scenario through the machines of TypeScript or of JavaScript. */
+function runClasses({ BeanMachine: Beans, CapsuleMachine: Capsules }: CoffeeModule) {
+  return (scenario: CoffeeCommand[]): Omit<Observation, 'called'>[] => {
+    const machines = { beans: new Beans(), capsules: new Capsules() };
+    return scenario.map(({ target, type }) => {
+      const machine = machines[target];
+      let accepted = true;
+      if (type === 'fill') machine.fill();
+      else if (type === 'brew') accepted = machine.brew();
+      else accepted = byHand(machine);
+      return { accepted, beans: machines.beans.water, capsules: machines.capsules.water };
+    });
+  };
 }
 
 /**
- * The compiler refuses the steps of the capsule machine in a program. While the program runs, a
- * method that does not exist is `undefined`, and calling it throws a `TypeError`.
+ * The compiler of TypeScript refuses the steps of the capsule machine in a program. While the
+ * program runs, a method that does not exist is `undefined`, and calling it throws a `TypeError`.
  */
 function byHand(machine: object): boolean {
   let result: unknown = false;

@@ -160,31 +160,38 @@ describe('the blueprints of the family', () => {
 describe('the code of the family', () => {
   const python = getLanguageAdapter('python');
   const typescript = getLanguageAdapter('typescript');
+  const javascript = getLanguageAdapter('javascript');
 
   it('starts a class as each language does', () => {
     expect(classHeader(python, 'Vehicle')).toBe('class Vehicle:');
     expect(classHeader(python, 'Truck')).toBe('class Truck(Vehicle):');
     expect(classHeader(typescript, 'Vehicle')).toBe('class Vehicle {');
     expect(classHeader(typescript, 'Truck')).toBe('class Truck extends Vehicle {');
+    expect(classHeader(javascript, 'Truck')).toBe('class Truck extends Vehicle {');
   });
 
   it('shows the constructor of Vehicle, and the call with which a subclass hands it the wheels', () => {
     expect(constructorCode(python, 'Vehicle')).toBe('__init__(self, wheels)');
     expect(constructorCode(typescript, 'Vehicle')).toBe('constructor(wheels)');
+    expect(constructorCode(javascript, 'Vehicle')).toBe('constructor(wheels)');
     expect(constructorCode(python, 'Motorcycle')).toBe('super().__init__(2)');
     expect(constructorCode(typescript, 'Truck')).toBe('super(6)');
+    expect(constructorCode(javascript, 'Motorcycle')).toBe('super(2)');
   });
 
   it('writes private fields and methods as each language does', () => {
     expect(fieldCode(python, 'speed')).toBe('_speed');
     expect(fieldCode(typescript, 'cargo')).toBe('#cargo');
+    expect(fieldCode(javascript, 'cargo')).toBe('#cargo');
     expect(methodCode(python, 'honk')).toBe('honk()');
+    expect(methodCode(javascript, 'honk')).toBe('honk()');
   });
 
   it('writes a button as a constructor call or as a method call', () => {
     expect(requestCode(python, build('truck'))).toBe('Truck()');
     expect(requestCode(typescript, build('truck'))).toBe('new Truck()');
     expect(requestCode(typescript, honk('car'))).toBe('car.honk()');
+    expect(requestCode(javascript, build('truck'))).toBe('new Truck()');
   });
 });
 

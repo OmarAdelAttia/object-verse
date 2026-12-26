@@ -1,8 +1,11 @@
 import english from '../../content/lessons/object-relationships/en.json' with { type: 'json' };
 import { expect, inLanguage, plain, test, withPreferences } from '../support/app.ts';
 
-/** The journey chooses TypeScript before the quiz, so the quiz explains TypeScript. */
-const quiz = inLanguage(english.quiz, 'typescript');
+/**
+ * The journey reads the code in TypeScript and then in JavaScript, so the quiz explains JavaScript.
+ * The journeys of the other lessons end in TypeScript.
+ */
+const quiz = inLanguage(english.quiz, 'javascript');
 
 for (const motion of ['full', 'off'] as const) {
   test(`a student builds a house and a team, removes both and finds everything again after a reload, animation ${motion}`, async ({
@@ -107,6 +110,9 @@ for (const motion of ['full', 'off'] as const) {
       await assembly.next('The same idea in code');
       await assembly.choose('TypeScript');
       await expect(page.getByText('export class House {').first()).toBeVisible();
+      await assembly.choose('JavaScript');
+      await expect(page.getByText('constructor(players) {').first()).toBeVisible();
+      await expect(page.getByText('readonly #rooms')).toHaveCount(0);
     });
 
     await test.step('go back in time and forward again', async () => {

@@ -20,17 +20,18 @@ import {
   measure,
 } from '../../../content/code-examples/names-and-objects/typescript/sample.ts';
 import { getLanguageAdapter } from '../src/index.ts';
+import { loadJavaScript, runJavaScript } from './javascript.ts';
 import { typeCheck } from './type-check.ts';
 
 /**
- * The lesson Names and objects shows the same names and samples three times: in the engine of the
- * memory visualizer, in Python and in TypeScript. These tests give all three the same requests and
- * compare after every step which sample each name leads to and the readings of each sample.
+ * The lesson Names and objects shows the same names and samples in the engine of the memory
+ * visualizer and in every language. These tests give all of them the same requests and compare
+ * after every step which sample each name leads to and the readings of each sample.
  *
  * In Python they also compare the moment at which a sample goes: the runner holds only weak
  * references, so a sample is gone in the step in which CPython freed it. And they compare which
  * sample the name of `measure` leads to, read from the frame of the running function. TypeScript
- * offers neither, so there the tests compare names and readings only.
+ * and JavaScript offer neither, so there the tests compare names and readings only.
  */
 interface Observation {
   readonly changed: boolean;
@@ -40,6 +41,16 @@ interface Observation {
 }
 
 const examples = resolve(import.meta.dirname, '../../../content/code-examples/names-and-objects');
+/** The class and the function of the lesson, which the JavaScript module has with the same names. */
+interface SampleModule {
+  readonly Sample: typeof Sample;
+  readonly measure: typeof measure;
+}
+const LANGUAGES = [
+  ['TypeScript', (): Promise<SampleModule> => Promise.resolve({ Sample, measure })],
+  ['JavaScript', () => loadJavaScript<SampleModule>('names-and-objects', 'sample.js')],
+] as const;
+
 const engine = new MemoryEngine();
 const replay = (commands: readonly MemoryCommand[]) => Timeline.replay(engine, commands);
 
@@ -124,12 +135,15 @@ describe('the class of the lesson Names and objects behaves like the simulation'
     });
   });
 
-  it('in TypeScript, with the same names and readings after every step', () => {
-    const withoutFrames = expected.map((steps) =>
-      steps.map(({ measuring: _measuring, ...rest }) => rest),
-    );
-    expect(scenarios.map(runTypeScript)).toEqual(withoutFrames);
-  });
+  it.each(LANGUAGES)(
+    'in %s, with the same names and readings after every step',
+    async (_, load) => {
+      const withoutFrames = expected.map((steps) =>
+        steps.map(({ measuring: _measuring, ...rest }) => rest),
+      );
+      expect(scenarios.map(runClasses(await load()))).toEqual(withoutFrames);
+    },
+  );
 
   it('with scenarios that reach every outcome, also those that the page never offers', () => {
     const events = new Set(
@@ -167,7 +181,7 @@ describe('the class of the lesson Names and objects behaves like the simulation'
 
 /**
  * The code panel writes a line for each step of the page. These tests run the lines of the example
- * run in both languages with the class of the lesson.
+ * run in every language with the class of the lesson.
  */
 describe('the program that the code panel shows', () => {
   const steps = replay(EXAMPLE).steps;
@@ -190,6 +204,18 @@ describe('the program that the code panel shows', () => {
     expect(result.stdout.trimEnd()).toBe('[7] True');
     expect(last?.samples).toEqual([{ id: 2, readings: [7] }]);
     expect(last?.names).toEqual({ today: 2, backup: null });
+  });
+
+  it('runs in JavaScript and ends with the same readings', () => {
+    const javascript = getLanguageAdapter('javascript');
+    const source = [
+      'import { Sample, measure } from "./sample.js";',
+      ...statements.map((statement) => javascript.write(statement)),
+      'console.log(JSON.stringify(today.readings), backup === null);',
+    ].join('\n');
+    const result = runJavaScript('names-and-objects', source);
+    expect(result.stderr).toBe('');
+    expect(result.stdout.trimEnd()).toBe('[7] true');
   });
 
   it('passes the TypeScript compiler and ends with the same readings', () => {
@@ -215,7 +241,7 @@ describe('the program that the code panel shows', () => {
 /**
  * In _Developer_, the caption of a request through a name that leads to no sample says what each
  * language does with that line. These tests write the line as its button does, after the opening of
- * the code panel, and ask Python and the compiler of TypeScript.
+ * the code panel, and ask Python, JavaScript and the compiler of TypeScript.
  */
 describe('a request through a name that leads to no sample', () => {
   const refused = [add('today'), call('backup')] as const;
@@ -250,6 +276,18 @@ describe('a request through a name that leads to no sample', () => {
     );
   });
 
+  it.each(refused)('stops JavaScript with a TypeError: $type', (command) => {
+    const javascript = getLanguageAdapter('javascript');
+    const source = [
+      'import { Sample, measure } from "./sample.js";',
+      ...MEMORY_OPENING.map((statement) => javascript.write(statement)),
+      lineOf(javascript, command),
+    ].join('\n');
+    const result = runJavaScript('names-and-objects', source);
+    expect(result.status).toBe(1);
+    expect(result.stderr).toMatch(/^TypeError: Cannot read properties of null \(reading 'add'\)$/m);
+  });
+
   // TS18047: the name is possibly `null`. TS2345: `null` is no `Sample` for the parameter.
   it.each([
     [refused[0], 18047],
@@ -268,45 +306,47 @@ describe('a request through a name that leads to no sample', () => {
 });
 
 /**
- * Runs a scenario with the TypeScript class, following the same rules as the Python runner. A
- * sample counts as there while a name leads to it, because JavaScript does not say when it frees
- * an object.
+ * Runs a scenario with the class of TypeScript or of JavaScript, following the same rules as the
+ * Python runner. A sample counts as there while a name leads to it, because JavaScript does not say
+ * when it frees an object.
  */
-function runTypeScript(scenario: readonly MemoryCommand[]): Omit<Observation, 'measuring'>[] {
-  const names: Record<MemoryName, Sample | null> = { today: null, backup: null };
-  const made: Sample[] = [];
-  let inside: Sample | null = null;
-  const numberOf = (sample: Sample | null) => (sample ? made.indexOf(sample) + 1 : null);
-  return scenario.map((command) => {
-    let changed = true;
-    if (command.type === 'return') {
-      changed = inside !== null;
-      inside = null;
-    } else if (inside) changed = false;
-    else if (command.type === 'create') {
-      const sample = new Sample();
-      names[command.name] = sample;
-      made.push(sample);
-    } else if (command.type === 'alias') names[command.name] = names[command.sameAs];
-    else if (command.type === 'release') names[command.name] = null;
-    else {
-      const sample = names[command.name];
-      if (!sample) changed = false;
-      else if (command.type === 'add') sample.add(READINGS[command.name]);
+function runClasses({ Sample: SampleClass, measure: measureSample }: SampleModule) {
+  return (scenario: readonly MemoryCommand[]): Omit<Observation, 'measuring'>[] => {
+    const names: Record<MemoryName, Sample | null> = { today: null, backup: null };
+    const made: Sample[] = [];
+    let inside: Sample | null = null;
+    const numberOf = (sample: Sample | null) => (sample ? made.indexOf(sample) + 1 : null);
+    return scenario.map((command) => {
+      let changed = true;
+      if (command.type === 'return') {
+        changed = inside !== null;
+        inside = null;
+      } else if (inside) changed = false;
+      else if (command.type === 'create') {
+        const sample = new SampleClass();
+        names[command.name] = sample;
+        made.push(sample);
+      } else if (command.type === 'alias') names[command.name] = names[command.sameAs];
+      else if (command.type === 'release') names[command.name] = null;
       else {
-        measure(sample);
-        inside = sample;
+        const sample = names[command.name];
+        if (!sample) changed = false;
+        else if (command.type === 'add') sample.add(READINGS[command.name]);
+        else {
+          measureSample(sample);
+          inside = sample;
+        }
       }
-    }
-    const reached = new Set([...NAMES.map((name) => names[name]), inside]);
-    return {
-      changed,
-      names: { today: numberOf(names.today), backup: numberOf(names.backup) },
-      samples: made
-        .filter((sample) => reached.has(sample))
-        .map((sample) => ({ id: numberOf(sample) ?? 0, readings: [...sample.readings] })),
-    };
-  });
+      const reached = new Set([...NAMES.map((name) => names[name]), inside]);
+      return {
+        changed,
+        names: { today: numberOf(names.today), backup: numberOf(names.backup) },
+        samples: made
+          .filter((sample) => reached.has(sample))
+          .map((sample) => ({ id: numberOf(sample) ?? 0, readings: [...sample.readings] })),
+      };
+    });
+  };
 }
 
 function pseudoRandomScenarios(count: number, length: number): MemoryCommand[][] {

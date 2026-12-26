@@ -1,7 +1,8 @@
 {
   "class": {
     "python": "python/assembly.py",
-    "typescript": "typescript/assembly.ts"
+    "typescript": "typescript/assembly.ts",
+    "javascript": "javascript/assembly.js"
   },
   "programs": [
     {
@@ -16,6 +17,14 @@
       },
       "typescript": {
         "file": "typescript/street.ts",
+        "output": [
+          "kitchen, living room, bedroom",
+          "Mia, Sam, Lea",
+          "Mia Sam Lea"
+        ]
+      },
+      "javascript": {
+        "file": "javascript/street.js",
         "output": [
           "kitchen, living room, bedroom",
           "Mia, Sam, Lea",
@@ -40,6 +49,14 @@
           "Novel 3",
           "Atlas 2"
         ]
+      },
+      "javascript": {
+        "file": "javascript/library.js",
+        "output": [
+          "Novel, Atlas",
+          "Novel 3",
+          "Atlas 2"
+        ]
       }
     },
     {
@@ -53,6 +70,13 @@
       },
       "typescript": {
         "file": "typescript/own-players-wrong.ts",
+        "output": [
+          "Sam Sam",
+          "false"
+        ]
+      },
+      "javascript": {
+        "file": "javascript/own-players-wrong.js",
         "output": [
           "Sam Sam",
           "false"
@@ -74,6 +98,13 @@
           "Mia, Sam / Sam, Lea",
           "true true"
         ]
+      },
+      "javascript": {
+        "file": "javascript/shared-players-right.js",
+        "output": [
+          "Mia, Sam / Sam, Lea",
+          "true true"
+        ]
       }
     },
     {
@@ -86,6 +117,12 @@
       },
       "typescript": {
         "file": "typescript/quiz-left.ts",
+        "output": [
+          "Sam"
+        ]
+      },
+      "javascript": {
+        "file": "javascript/quiz-left.js",
         "output": [
           "Sam"
         ]

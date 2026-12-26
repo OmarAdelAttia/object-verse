@@ -4,13 +4,13 @@ For an instructor who teaches object-oriented programming. Each lesson has its o
 
 **Status: pending for all seven lessons.** Nobody has reviewed them yet. Until that happens, the app calls their texts drafts.
 
-**Time needed:** about 60 minutes for each lesson. **Not needed:** any knowledge of the project or of web development.
+**Time needed:** about 60 minutes for each lesson, and more for each further programming language. **Not needed:** any knowledge of the project or of web development.
 
 ## What we ask for
 
 Please answer one question: _May students learn from this lesson?_ Wrong, misleading or missing statements matter most. Remarks on wording or design are welcome, but second.
 
-Where a text depends on the programming language, it exists once for each language, and the switch shows one of them. Please read _Developer_ mode, the code, the quiz and the interview questions of each lesson once with Python and once with TypeScript. The [compatibility matrix](language-compatibility.md) says what each language offers and where they differ.
+Where a text depends on the programming language, it exists once for each language, and the switch shows one of them. Please read _Developer_ mode, the code, the quiz and the interview questions of each lesson once with each programming language: Python, TypeScript and JavaScript. JavaScript lacks some words that the lessons teach, and [ADR 0023](../decisions/0023-javascript-stand-ins.md) explains what the lessons write instead. The [compatibility matrix](language-compatibility.md) says what each language offers and where they differ.
 
 How to start the app is described in the [README](../../README.md#run-it).
 
@@ -81,10 +81,11 @@ How to start the app is described in the [README](../../README.md#run-it).
 | 5 | Is it fair to call a `Protocol` in Python and an `interface` in TypeScript named contracts, although Python checks nothing while the program runs? |  |
 | 6 | Are the three limits of the coffee machine analogy the important ones? Is one missing? |  |
 | 7 | Is it acceptable that `brew()` returns false with an empty tank instead of raising an exception? Module 13 compares both |  |
-| 8 | Does each quiz question test the concept it names? Can a wrong option be defended as correct? Question 4 has one correct option for Python and TypeScript, which refuse the call at different times |  |
+| 8 | Does each quiz question test the concept it names? Can a wrong option be defended as correct? Question 4 has one correct option for Python, TypeScript and JavaScript, which refuse the call at different times |  |
 | 9 | Is the smart bulb a fair first look at substitution, before the lesson names Liskov's principle? |  |
 | 10 | Is the advice in "When is an abstraction worth it?" sound? |  |
 | 11 | Does the lesson fit your course? Which terms do you use differently? |  |
+| 12 | JavaScript has no interfaces, so the contracts `CoffeeMachine` and `Bulb` are comments, and the lesson says that nothing checks them before the program runs. Is a comment a fair stand-in for a first course, or would you show another idiom, such as a base class whose methods throw? [ADR 0023](../decisions/0023-javascript-stand-ins.md) gives our reasons |  |
 
 ## Lesson 5.1: Inheritance
 
@@ -102,7 +103,7 @@ How to start the app is described in the [README](../../README.md#run-it).
 | --- | --- | --- |
 | 1 | Are the seven terms correct, and kept apart well enough for a first course: inheritance, base class and subclass, single, multilevel and hierarchical inheritance, method lookup, overriding, `super`, constructor chaining? |  |
 | 2 | The lesson says that a private field of the base class is part of every truck, while only the code of the base class may use it. The Java tutorial says that private members are "not inherited". Does the lesson explain this difference well enough, in the mix-up of _Inheritance_ and in quiz question 6? |  |
-| 3 | The picture shows a call that looks in the class of the object and then climbs to the base class. Is this a fair model of method lookup in Python and TypeScript for a first course? |  |
+| 3 | The picture shows a call that looks in the class of the object and then climbs to the base class. Is this a fair model of method lookup in Python, TypeScript and JavaScript for a first course? |  |
 | 4 | Lesson 5.1 shows the order of the constructors, and lesson 5.2 is planned for constructor rules. Is the first look enough, and is the mix-up about constructors that are inherited in Python and not in Java correct? |  |
 | 5 | Is the vehicle family a good first example, although the curriculum warns against inheritance that only shares code? Does _When is inheritance worth it?_ balance it? |  |
 | 6 | Are the three limits of the vehicle analogy the important ones? Is one missing? |  |
@@ -111,6 +112,7 @@ How to start the app is described in the [README](../../README.md#run-it).
 | 9 | Are the names multilevel and hierarchical inheritance used as in your course? Which textbook would you cite for them? |  |
 | 10 | Is the advice in "When is inheritance worth it?" sound, in particular the trailer that may never accelerate as a reason not to inherit? |  |
 | 11 | Does the lesson fit your course? Which terms do you use differently? |  |
+| 12 | JavaScript has no `protected`, so the helper of `Vehicle` is `_speedUp`, and the lesson says that the underscore only asks code outside the family not to call it. Is that clear enough, and is the underscore the idiom that you would teach? |  |
 
 ## Lesson 6.1: Polymorphism
 
@@ -138,6 +140,7 @@ How to start the app is described in the [README](../../README.md#run-it).
 | 10 | The mix-up of _Subtype polymorphism_ names the Liskov substitution principle, which lesson 9.3 teaches. Does this look ahead help, or does it distract? |  |
 | 11 | Is the advice in _When is polymorphism worth it?_ sound, in particular that a refund is not a payment with a negative bill? |  |
 | 12 | Does the lesson fit your course? Which terms do you use differently? |  |
+| 13 | In JavaScript the contract `PaymentMethod` is a comment, and the declared type of quiz question 2 is a JSDoc comment, `/** @type {BankTransfer} */`, which JavaScript ignores. Do the concept _Declared type and run-time type_ and quiz question 2 still make sense in JavaScript? |  |
 
 ## Lesson 7.1: Object relationships
 
@@ -155,7 +158,7 @@ How to start the app is described in the [README](../../README.md#run-it).
 | --- | --- | --- |
 | 1 | Are the seven terms correct, and kept apart well enough for a first course: association, aggregation, composition, dependency, generalization, realization, unreachable object? |  |
 | 2 | The curriculum planned aggregation and composition for lesson 7.2. Lesson 7.1 introduces them, because removing a whole is the experience of the module. Is that a fair order? |  |
-| 3 | The lesson does not say that UML deletes the parts with their composite. In Python and TypeScript it shows the same moment through reachability: nothing reaches the house any more, and only the house reached its rooms. Is that correct, and is it the right picture for a first course? |  |
+| 3 | The lesson does not say that UML deletes the parts with their composite. In Python, TypeScript and JavaScript it shows the same moment through reachability: nothing reaches the house any more, and only the house reached its rooms. Is that correct, and is it the right picture for a first course? |  |
 | 4 | Is the refusal fair: the house keeps its rooms because the class `House` offers no method that hands one out, which the lesson calls a decision of the class and not a rule of the language? |  |
 | 5 | The mix-up of _Aggregation_ says that in code an aggregation often looks exactly like a plain association. Is that accurate, or too strong? |  |
 | 6 | Is the pitfall fair: a team that makes its players, so that two teams make two players named Sam? |  |
@@ -186,8 +189,8 @@ How to start the app is described in the [README](../../README.md#run-it).
 | 3 | Concept _Value semantics_ says that Python numbers are objects that names share, and that they only seem to be copied because no operation can change them. Is that accurate, and helpful at this point? |  |
 | 4 | Concept _Reference semantics_ says that passing a reference is not call by reference, as the Python documentation says of passing by assignment. Is the wording right for TypeScript too? |  |
 | 5 | A jar that no label reaches leaves in the same step. _Developer_ says that CPython frees most such objects at once and a JavaScript engine when its collector runs. Is that correct, and is the simplification acceptable? |  |
-| 6 | Concept _Pointer_ explains a term of C++ in a lesson about Python and TypeScript, says that `id()` is the address only in CPython, and the picture numbers the objects instead. Is it right to name pointers here at all? |  |
-| 7 | _Developer_ shows one refusal for two different reasons: Python would stop with an `AttributeError` while the program runs, and TypeScript would not compile the line. Is that fair to both languages? |  |
+| 6 | Concept _Pointer_ explains a term of C++ in a lesson about Python, TypeScript and JavaScript, says that `id()` is the address only in CPython, and the picture numbers the objects instead. Is it right to name pointers here at all? |  |
+| 7 | _Developer_ shows one refusal for different reasons: Python would stop with an `AttributeError` and JavaScript with a `TypeError` while the program runs, and TypeScript would not compile the line. Is that fair to every language? |  |
 | 8 | Are the three limits of the comparison with labels and jars the important ones? Is one missing? |  |
 | 9 | Is the transfer fair: a link to a shared document, and a copy of it? |  |
 | 10 | Does each quiz question test the concept it names? In particular: is question 7 about `id()` right for a first course? |  |

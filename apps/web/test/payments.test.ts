@@ -62,12 +62,15 @@ describe('the payment of a step', () => {
 describe('the code of the checkout', () => {
   const python = getLanguageAdapter('python');
   const typescript = getLanguageAdapter('typescript');
+  const javascript = getLanguageAdapter('javascript');
 
   it('names the class that a class extends as its first line does, and nothing for the others', () => {
     expect(baseCode(python, 'Card')).toBeNull();
     expect(baseCode(typescript, 'BankTransfer')).toBeNull();
+    expect(baseCode(javascript, 'Card')).toBeNull();
     expect(baseCode(python, 'InstantTransfer')).toBe('InstantTransfer(BankTransfer)');
     expect(baseCode(typescript, 'InstantTransfer')).toBe('extends BankTransfer');
+    expect(baseCode(javascript, 'InstantTransfer')).toBe('extends BankTransfer');
   });
 
   it('marks only the pay that replaces one above it, and only in TypeScript', () => {
@@ -76,11 +79,14 @@ describe('the code of the checkout', () => {
     expect(payCode(typescript, 'BankTransfer')).toBe('pay(amount)');
     expect(payCode(typescript, 'InstantTransfer')).toBe('override pay(amount)');
     expect(payCode(typescript, null)).toBe('pay(amount)');
+    // JavaScript has no word for it: the method of the subclass simply replaces the other one.
+    expect(payCode(javascript, 'InstantTransfer')).toBe('pay(amount)');
   });
 
   it('has one line in the checkout for every way to pay', () => {
     expect(checkoutLine(python)).toBe('return payment.pay(bill)');
     expect(checkoutLine(typescript)).toBe('return payment.pay(bill);');
+    expect(checkoutLine(javascript)).toBe('return payment.pay(bill);');
   });
 
   it('writes a button as a call of the checkout, or as the constructor that adds a way to pay', () => {
@@ -88,6 +94,7 @@ describe('the code of the checkout', () => {
     expect(requestCode(typescript, pay('instant'))).toBe('checkout(instant, 18)');
     expect(requestCode(python, add('instant'))).toBe('InstantTransfer(60)');
     expect(requestCode(typescript, add('instant'))).toBe('new InstantTransfer(60)');
+    expect(requestCode(javascript, add('instant'))).toBe('new InstantTransfer(60)');
   });
 });
 

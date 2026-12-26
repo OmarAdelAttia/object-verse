@@ -154,5 +154,31 @@
     "check": "confirmed",
     "reviewer": "AI self-check, human review pending",
     "status": "draft"
+  },
+  {
+    "id": "mdn-iteration-protocols",
+    "claim": "Iteration protocols aren't new built-ins or syntax, but protocols. These protocols can be implemented by any object by following some conventions.",
+    "organization": "Mozilla",
+    "title": "MDN Web Docs: Iteration protocols",
+    "version": "Current documentation, last modified November 2, 2026",
+    "section": "Introduction",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Iteration_protocols",
+    "accessed": "2026-12-26",
+    "check": "confirmed",
+    "reviewer": "AI self-check, human review pending",
+    "status": "draft"
+  },
+  {
+    "id": "mdn-not-a-function",
+    "claim": "The JavaScript exception \"is not a function\" occurs when there was an attempt to call a value from a function, but the value is not actually a function. Error type: TypeError.",
+    "organization": "Mozilla",
+    "title": "MDN Web Docs: TypeError: \"x\" is not a function",
+    "version": "Current documentation, last modified July 8, 2025",
+    "section": "Introduction, Error type",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Errors/Not_a_function",
+    "accessed": "2026-12-26",
+    "check": "confirmed",
+    "reviewer": "AI self-check, human review pending",
+    "status": "draft"
   }
 ]

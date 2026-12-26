@@ -1,7 +1,8 @@
 {
   "class": {
     "python": "python/sample.py",
-    "typescript": "typescript/sample.ts"
+    "typescript": "typescript/sample.ts",
+    "javascript": "javascript/sample.js"
   },
   "programs": [
     {
@@ -16,6 +17,14 @@
       },
       "typescript": {
         "file": "typescript/lab.ts",
+        "output": [
+          "[ 12 ]",
+          "[] [ 12 ]",
+          "[ 7 ]"
+        ]
+      },
+      "javascript": {
+        "file": "javascript/lab.js",
         "output": [
           "[ 12 ]",
           "[] [ 12 ]",
@@ -38,6 +47,13 @@
           "Hello",
           "Hello Hi"
         ]
+      },
+      "javascript": {
+        "file": "javascript/documents.js",
+        "output": [
+          "Hello",
+          "Hello Hi"
+        ]
       }
     },
     {
@@ -51,6 +67,13 @@
       },
       "typescript": {
         "file": "typescript/backup-wrong.ts",
+        "output": [
+          "[ 12, 15 ]",
+          "true"
+        ]
+      },
+      "javascript": {
+        "file": "javascript/backup-wrong.js",
         "output": [
           "[ 12, 15 ]",
           "true"
@@ -72,6 +95,13 @@
           "[ 12 ]",
           "false"
         ]
+      },
+      "javascript": {
+        "file": "javascript/backup-right.js",
+        "output": [
+          "[ 12 ]",
+          "false"
+        ]
       }
     },
     {
@@ -84,6 +114,12 @@
       },
       "typescript": {
         "file": "typescript/quiz-alias.ts",
+        "output": [
+          "[ 4 ]"
+        ]
+      },
+      "javascript": {
+        "file": "javascript/quiz-alias.js",
         "output": [
           "[ 4 ]"
         ]

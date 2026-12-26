@@ -210,21 +210,27 @@ describe('the vehicle family', () => {
     expect(stateOf('Speed')).toEqual(['0 km/h']);
   });
 
-  it('names everything as the code does in Developer mode', async () => {
-    usePreferences.setState({ mode: 'developer', programmingLanguage: 'typescript' });
-    const { user } = await openStep('experiment');
-    await user.click(screen.getByRole('tab', { name: 'State' }));
-    expect(blueprint('Class Truck')).toHaveTextContent('class Truck extends Vehicle {');
-    expect(blueprint('Class Truck')).toHaveTextContent('super(6)');
-    await user.click(screen.getByRole('button', { name: 'new Truck()' }));
-    await user.click(screen.getByRole('button', { name: 'new Car()' }));
-    await user.click(screen.getByRole('button', { name: 'truck.honk()' }));
-    expect(within(blueprint('Class Truck')).getByText('calls super')).toBeInTheDocument();
-    expect(screen.getByText('truck: Truck')).toBeInTheDocument();
-    expect(stateOf('cargo')).toEqual(['no such field', '0']);
-    await user.click(screen.getByRole('button', { name: 'car.load()' }));
-    expect(screen.getByText(/error TS2339/)).toBeInTheDocument();
-  });
+  it.each([
+    ['typescript', /error TS2339/],
+    ['javascript', /throws TypeError/],
+  ] as const)(
+    'names everything as %s does in Developer mode',
+    async (programmingLanguage, refusal) => {
+      usePreferences.setState({ mode: 'developer', programmingLanguage });
+      const { user } = await openStep('experiment');
+      await user.click(screen.getByRole('tab', { name: 'State' }));
+      expect(blueprint('Class Truck')).toHaveTextContent('class Truck extends Vehicle {');
+      expect(blueprint('Class Truck')).toHaveTextContent('super(6)');
+      await user.click(screen.getByRole('button', { name: 'new Truck()' }));
+      await user.click(screen.getByRole('button', { name: 'new Car()' }));
+      await user.click(screen.getByRole('button', { name: 'truck.honk()' }));
+      expect(within(blueprint('Class Truck')).getByText('calls super')).toBeInTheDocument();
+      expect(screen.getByText('truck: Truck')).toBeInTheDocument();
+      expect(stateOf('cargo')).toEqual(['no such field', '0']);
+      await user.click(screen.getByRole('button', { name: 'car.load()' }));
+      expect(screen.getByText(refusal)).toBeInTheDocument();
+    },
+  );
 
   it('starts again with an empty garage', async () => {
     const { user, press } = await openStep('experiment');

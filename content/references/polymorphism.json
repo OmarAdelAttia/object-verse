@@ -91,6 +91,19 @@
     "status": "draft"
   },
   {
+    "id": "mdn-iteration-protocols",
+    "claim": "Iteration protocols aren't new built-ins or syntax, but protocols. These protocols can be implemented by any object by following some conventions.",
+    "organization": "Mozilla",
+    "title": "MDN Web Docs: Iteration protocols",
+    "version": "Current documentation, last modified November 2, 2026",
+    "section": "Introduction",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Iteration_protocols",
+    "accessed": "2026-12-26",
+    "check": "confirmed",
+    "reviewer": "AI self-check, human review pending",
+    "status": "draft"
+  },
+  {
     "id": "typescript-overriding",
     "claim": "A derived class can also override a base class field or property. […] It's important that a derived class follow its base class contract. […] Remember that it's very common (and always legal!) to refer to a derived class instance through a base class reference.",
     "organization": "Microsoft",
@@ -164,6 +177,32 @@
     "section": "Type Compatibility (introduction)",
     "url": "https://www.typescriptlang.org/docs/handbook/type-compatibility.html",
     "accessed": "2026-12-21",
+    "check": "confirmed",
+    "reviewer": "AI self-check, human review pending",
+    "status": "draft"
+  },
+  {
+    "id": "jsdoc-type",
+    "claim": "The @type tag allows you to provide a type expression identifying the type of value that a symbol may contain […] Example: /** @type {number} */",
+    "organization": "JSDoc",
+    "title": "Use JSDoc: @type",
+    "version": "Current documentation",
+    "section": "Overview, Examples",
+    "url": "https://jsdoc.app/tags-type",
+    "accessed": "2026-12-26",
+    "check": "confirmed",
+    "reviewer": "AI self-check, human review pending",
+    "status": "draft"
+  },
+  {
+    "id": "typescript-jsdoc",
+    "claim": "The list below outlines which constructs are currently supported when using JSDoc annotations to provide type information in JavaScript files. […] You can reference types with the “@type” tag.",
+    "organization": "Microsoft",
+    "title": "The TypeScript Handbook: JSDoc Reference",
+    "version": "Current handbook",
+    "section": "JSDoc Reference, @type",
+    "url": "https://www.typescriptlang.org/docs/handbook/jsdoc-supported-types.html",
+    "accessed": "2026-12-26",
     "check": "confirmed",
     "reviewer": "AI self-check, human review pending",
     "status": "draft"

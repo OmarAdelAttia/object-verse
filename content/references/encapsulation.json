@@ -104,6 +104,32 @@
     "status": "draft"
   },
   {
+    "id": "mdn-private-underscore",
+    "claim": "The hash prefix is an inherent part of the property name — you can draw relationship with the old underscore prefix convention _privateField — but it's not an ordinary string property, so you can't dynamically access it with the bracket notation.",
+    "organization": "Mozilla",
+    "title": "MDN Web Docs: Private elements",
+    "version": "Current documentation, last modified July 8, 2025",
+    "section": "Description",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes/Private_elements",
+    "accessed": "2026-12-26",
+    "check": "confirmed",
+    "reviewer": "AI self-check, human review pending",
+    "status": "draft"
+  },
+  {
+    "id": "mdn-strict-mode",
+    "claim": "The entire contents of JavaScript modules are automatically in strict mode, with no statement needed to initiate it. […] All parts of a class's body are strict mode code. […] Failing to assign to an object's property (e.g., it's read-only) throws a TypeError. In sloppy mode, this would silently fail.",
+    "organization": "Mozilla",
+    "title": "MDN Web Docs: Strict mode",
+    "version": "Current documentation, last modified November 2, 2026",
+    "section": "Invoking strict mode, Changes in strict mode",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Strict_mode",
+    "accessed": "2026-12-26",
+    "check": "confirmed",
+    "reviewer": "AI self-check, human review pending",
+    "status": "draft"
+  },
+  {
     "id": "eiffel-contracts",
     "claim": "A precondition states what a client must satisfy before requesting a service. A class invariant must be ensured by every creation procedure and maintained by every exported routine of the class. The tutorial's ACCOUNT class has the invariant that its balance equals the total of all deposits. In the Eiffel method, a routine body does not test its own precondition, because ensuring it is the client's responsibility.",
     "organization": "eiffel.org",

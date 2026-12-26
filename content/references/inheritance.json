@@ -143,6 +143,32 @@
     "status": "draft"
   },
   {
+    "id": "mdn-extends",
+    "claim": "The extends keyword is used in class declarations or class expressions to create a class that is a child of another class. […] extends sets the prototype for both ChildClass and ChildClass.prototype.",
+    "organization": "Mozilla",
+    "title": "MDN Web Docs: extends",
+    "version": "Current documentation, last modified July 8, 2025",
+    "section": "Introduction, Description",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes/extends",
+    "accessed": "2026-12-26",
+    "check": "confirmed",
+    "reviewer": "AI self-check, human review pending",
+    "status": "draft"
+  },
+  {
+    "id": "mdn-prototype-chain",
+    "claim": "When trying to access a property of an object, the property will not only be sought on the object, but also on the prototype of the object, the prototype of the prototype, and so on, until either a property with a matching name is found or the end of the prototype chain is reached. […] An inherited function acts just as any other property, including property shadowing as shown above (in this case, a form of method overriding).",
+    "organization": "Mozilla",
+    "title": "MDN Web Docs: Inheritance and the prototype chain",
+    "version": "Current page, no date shown",
+    "section": "Inheriting properties, Inheriting \"methods\"",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Inheritance_and_the_prototype_chain",
+    "accessed": "2026-12-25",
+    "check": "confirmed",
+    "reviewer": "AI self-check, human review pending",
+    "status": "draft"
+  },
+  {
     "id": "mdn-private-fields",
     "claim": "Private elements are not part of the prototypical inheritance model since they can only be accessed within the current class's body and aren't inherited by subclasses. […] Like their public counterparts, private instance fields: are added before the constructor runs in a base class, or immediately after super() is invoked in a subclass, and are only available on instances of the class.",
     "organization": "Mozilla",

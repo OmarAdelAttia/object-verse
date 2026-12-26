@@ -1,8 +1,11 @@
 import english from '../../content/lessons/encapsulation/en.json' with { type: 'json' };
 import { expect, inLanguage, plain, test, withPreferences } from '../support/app.ts';
 
-/** The journey chooses TypeScript before the quiz, so the quiz explains TypeScript. */
-const quiz = inLanguage(english.quiz, 'typescript');
+/**
+ * The journey reads the code in TypeScript and then in JavaScript, so the quiz explains JavaScript.
+ * The journeys of the other lessons end in TypeScript.
+ */
+const quiz = inLanguage(english.quiz, 'javascript');
 
 for (const motion of ['full', 'off'] as const) {
   test(`a student tries to break the rules of the bank and finds everything again after a reload, animation ${motion}`, async ({
@@ -74,6 +77,8 @@ for (const motion of ['full', 'off'] as const) {
       await bank.next('The same idea in code');
       await bank.choose('TypeScript');
       await expect(page.getByText('get balance(): number {').first()).toBeVisible();
+      await bank.choose('JavaScript');
+      await expect(page.getByText('get balance() {').first()).toBeVisible();
     });
 
     await test.step('go back in time and forward again', async () => {

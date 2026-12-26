@@ -12,11 +12,12 @@ import {
 import { describe, expect, it } from 'vitest';
 import { Car } from '../../../content/code-examples/classes-and-objects/typescript/car.ts';
 import { getLanguageAdapter } from '../src/index.ts';
+import { loadJavaScript } from './javascript.ts';
 
 /**
- * The lesson shows three versions of one car: the animation's engine, a Python class and a
- * TypeScript class. These tests run the same scenarios through all three and compare every state,
- * so the code a learner reads is known to behave like the car a learner sees.
+ * The lesson shows one car in the animation's engine and as a class in every language. These tests
+ * run the same scenarios through all of them and compare every state, so the code a learner reads
+ * is known to behave like the car a learner sees.
  */
 type Action = { type: CarOperation } | { type: 'repaint'; color: PaintColor };
 
@@ -49,7 +50,12 @@ const expected = scenarios.map(runEngine);
 
 describe('the lesson code behaves like the simulation', () => {
   it('in TypeScript', () => {
-    expect(scenarios.map(runTypeScript)).toEqual(expected);
+    expect(scenarios.map(runClass(Car))).toEqual(expected);
+  });
+
+  it('in JavaScript', async () => {
+    const javascript = await loadJavaScript<{ Car: typeof Car }>('classes-and-objects', 'car.js');
+    expect(scenarios.map(runClass(javascript.Car))).toEqual(expected);
   });
 
   it('in Python', () => {
@@ -101,13 +107,16 @@ function runEngine(scenario: Action[]): Observation[] {
     });
 }
 
-function runTypeScript(scenario: Action[]): Observation[] {
-  const car = new Car();
-  return scenario.map((action) => {
-    const accepted = callMethod(car, action);
-    const { color, engineOn, speed, fuel } = car;
-    return { accepted, color, engineOn, speed, fuel };
-  });
+/** Runs a scenario through the class `Car` of TypeScript or of JavaScript. */
+function runClass(CarClass: typeof Car) {
+  return (scenario: Action[]): Observation[] => {
+    const car = new CarClass();
+    return scenario.map((action) => {
+      const accepted = callMethod(car, action);
+      const { color, engineOn, speed, fuel } = car;
+      return { accepted, color, engineOn, speed, fuel };
+    });
+  };
 }
 
 function callMethod(car: Car, action: Action): boolean {

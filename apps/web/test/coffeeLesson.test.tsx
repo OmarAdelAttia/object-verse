@@ -169,19 +169,25 @@ describe('the coffee machines', () => {
     );
   });
 
-  it('names everything as the code does in Developer mode', async () => {
-    usePreferences.setState({ mode: 'developer', programmingLanguage: 'typescript' });
-    const { user, press } = await openStep('inside');
-    await user.click(screen.getByRole('tab', { name: 'State' }));
-    expect(screen.getByText('beans: BeanMachine')).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'capsules.brew()' })).toBeInTheDocument();
-    await user.click(seeInside());
-    const inside = screen.getByRole('group', { name: 'Inside the capsule machine' });
-    expect(itemsOf(inside)).toEqual(['#pierce()', '#heat()', '#pump()']);
-    await press('Capsule machine', 'By hand');
-    expect(stateOf('water')).toEqual(['3', '3']);
-    expect(screen.getByText(/error TS2339: property does not exist/)).toBeInTheDocument();
-  });
+  it.each([
+    ['typescript', /error TS2339: property does not exist/],
+    ['javascript', /throws TypeError/],
+  ] as const)(
+    'names everything as %s does in Developer mode',
+    async (programmingLanguage, refusal) => {
+      usePreferences.setState({ mode: 'developer', programmingLanguage });
+      const { user, press } = await openStep('inside');
+      await user.click(screen.getByRole('tab', { name: 'State' }));
+      expect(screen.getByText('beans: BeanMachine')).toBeInTheDocument();
+      expect(screen.getByRole('button', { name: 'capsules.brew()' })).toBeInTheDocument();
+      await user.click(seeInside());
+      const inside = screen.getByRole('group', { name: 'Inside the capsule machine' });
+      expect(itemsOf(inside)).toEqual(['#pierce()', '#heat()', '#pump()']);
+      await press('Capsule machine', 'By hand');
+      expect(stateOf('water')).toEqual(['3', '3']);
+      expect(screen.getByText(refusal)).toBeInTheDocument();
+    },
+  );
 
   it('explains the contract in the programming language that the learner chooses', async () => {
     usePreferences.setState({ mode: 'developer', programmingLanguage: 'python' });
@@ -190,6 +196,11 @@ describe('the coffee machines', () => {
     await user.click(screen.getByRole('radio', { name: 'TypeScript' }));
     expect(screen.getByText(/In TypeScript the contract is the interface/)).toBeInTheDocument();
     expect(screen.queryByText(/In Python/)).not.toBeInTheDocument();
+    await user.click(screen.getByRole('radio', { name: 'JavaScript' }));
+    expect(
+      screen.getByText(/JavaScript has no interfaces, so a comment describes the contract/),
+    ).toBeInTheDocument();
+    expect(screen.queryByText(/In TypeScript/)).not.toBeInTheDocument();
   });
 
   it('starts again with full tanks', async () => {

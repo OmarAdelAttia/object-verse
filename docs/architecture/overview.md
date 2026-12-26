@@ -28,7 +28,7 @@ Versions 0.1 and 0.2 have no server of their own. Nothing that a learner does le
 ```mermaid
 flowchart TD
   web["apps/web<br>React interface"]
-  adapters["language-adapters<br>Python, TypeScript"]
+  adapters["language-adapters<br>Python, TypeScript, JavaScript"]
   engine["simulation-engine<br>cars, phones, bank, coffee machines, vehicles, payments, assembly, memory, time travel, sentences"]
   education["educational-content<br>lesson schema, quiz grading"]
   tokens["design-tokens<br>themes, contrast rules"]
@@ -166,7 +166,7 @@ The brief suggests ten abstractions and asks to create them only where they solv
 | Suggested | What we have | Why |
 | --- | --- | --- |
 | `SimulationEngine` | Interface with eight implementations | Cars, phones, the bank, the coffee machines, the vehicle family, the checkout, the assembly laboratory and the research laboratory share time travel |
-| `LanguageAdapter` | Interface with two implementations | More languages follow in phase 2 |
+| `LanguageAdapter` | Interface with three implementations: Python, TypeScript and JavaScript | Java, C# and C++ follow in phase 2 |
 | `ProgressRepository` | Interface with one implementation, and another one in the tests | The API follows in phase 6 |
 | `AssessmentEngine` | The function `gradeQuiz` | Grading has one rule |
 | `LessonRepository`, `CodeExampleProvider` | The functions `loadLesson` and `getProgram` | Content comes from one place |
@@ -188,7 +188,7 @@ The brief suggests ten abstractions and asks to create them only where they solv
 | give the coffee machines a new button or step | `coffee.ts`, then `coffee-code.ts` and `coffee-narration.ts`. The parity test of the coffee machines leads to the example programs |
 | give the vehicle family a new method | `vehicles.ts` (`OWN_METHODS`, `EXTENDS_BASE`), then `vehicle-code.ts` and `vehicle-narration.ts`. The parity test of the vehicles leads to the example programs, and `familyPicture.ts` places the new parts on the beats |
 | give the checkout a new way to pay | `payments.ts` (`PAYMENT_OBJECTS`, `PAYMENT_CLASS_OF`, `PAYMENT_BASE_OF`, `PAYMENT_ANSWERS`, `STARTING_MONEY`), then `payment-code.ts` and `payment-narration.ts`. The parity test of the payments leads to the example programs, and the texts of the new kind go into `locales/<language>/polymorphism.json` |
-| add a programming language | One adapter in `packages/language-adapters`, the same programs in `content/code-examples`, and its variant of every text that has variants ([ADR 0022](../decisions/0022-programming-languages.md), [what each language offers](../curriculum/language-compatibility.md)) |
+| add a programming language | One adapter in `packages/language-adapters`, the same programs in `content/code-examples`, and its variant of every text that has variants ([ADR 0022](../decisions/0022-programming-languages.md), [what each language offers](../curriculum/language-compatibility.md)). Where the language lacks a word that a lesson teaches, its variant says what stands in for it ([ADR 0023](../decisions/0023-javascript-stand-ins.md)) |
 | add a theme | [Design system](../design/design-system.md#adding-a-theme) |
 | switch on a planned language | [Internationalization](internationalization.md#switching-on-a-language) |
 | add a page | `router.tsx`, a folder in `features`, and the list of pages in `accessibility.spec.ts` |

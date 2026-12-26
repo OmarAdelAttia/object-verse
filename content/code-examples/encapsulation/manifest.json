@@ -1,5 +1,9 @@
 {
-  "class": { "python": "python/bank.py", "typescript": "typescript/bank.ts" },
+  "class": {
+    "python": "python/bank.py",
+    "typescript": "typescript/bank.ts",
+    "javascript": "javascript/bank.js"
+  },
   "programs": [
     {
       "id": "account-rules",
@@ -10,32 +14,41 @@
       "typescript": {
         "file": "typescript/account-rules.ts",
         "output": ["true", "false", "true", "120", "[ 100, 50, -30 ]"]
+      },
+      "javascript": {
+        "file": "javascript/account-rules.js",
+        "output": ["true", "false", "true", "120", "[ 100, 50, -30 ]"]
       }
     },
     {
       "id": "write-refused",
       "python": { "file": "python/write_refused.py", "output": ["AttributeError", "100"] },
-      "typescript": { "file": "typescript/write-refused.ts", "output": ["TypeError", "100"] }
+      "typescript": { "file": "typescript/write-refused.ts", "output": ["TypeError", "100"] },
+      "javascript": { "file": "javascript/write-refused.js", "output": ["TypeError", "100"] }
     },
     {
       "id": "history-leak-wrong",
       "python": { "file": "python/history_leak_wrong.py", "output": ["100", "[100, 1000]"] },
-      "typescript": { "file": "typescript/history-leak-wrong.ts", "output": ["100", "[ 100, 1000 ]"] }
+      "typescript": { "file": "typescript/history-leak-wrong.ts", "output": ["100", "[ 100, 1000 ]"] },
+      "javascript": { "file": "javascript/history-leak-wrong.js", "output": ["100", "[ 100, 1000 ]"] }
     },
     {
       "id": "history-leak-right",
       "python": { "file": "python/history_leak_right.py", "output": ["100", "[100]"] },
-      "typescript": { "file": "typescript/history-leak-right.ts", "output": ["100", "[ 100 ]"] }
+      "typescript": { "file": "typescript/history-leak-right.ts", "output": ["100", "[ 100 ]"] },
+      "javascript": { "file": "javascript/history-leak-right.js", "output": ["100", "[ 100 ]"] }
     },
     {
       "id": "quiz-refused-withdrawal",
       "python": { "file": "python/quiz_refused_withdrawal.py", "output": ["False", "70"] },
-      "typescript": { "file": "typescript/quiz-refused-withdrawal.ts", "output": ["false", "70"] }
+      "typescript": { "file": "typescript/quiz-refused-withdrawal.ts", "output": ["false", "70"] },
+      "javascript": { "file": "javascript/quiz-refused-withdrawal.js", "output": ["false", "70"] }
     },
     {
       "id": "prepaid-meter",
       "python": { "file": "python/prepaid_meter.py", "output": ["False", "True", "True", "5 5"] },
-      "typescript": { "file": "typescript/prepaid-meter.ts", "output": ["false", "true", "true", "5 5"] }
+      "typescript": { "file": "typescript/prepaid-meter.ts", "output": ["false", "true", "true", "5 5"] },
+      "javascript": { "file": "javascript/prepaid-meter.js", "output": ["false", "true", "true", "5 5"] }
     }
   ]
 }

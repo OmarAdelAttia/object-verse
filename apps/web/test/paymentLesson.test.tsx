@@ -234,21 +234,28 @@ describe('the instant transfer', () => {
     );
   });
 
-  it('names everything as the code does in Developer mode', async () => {
-    usePreferences.setState({ mode: 'developer', programmingLanguage: 'typescript' });
-    const { user } = await openStep('experiment');
-    await user.click(screen.getByRole('tab', { name: 'State' }));
-    expect(spoken(till('The function checkout'))).toContain('return payment.pay(bill);');
-    expect(spoken(wayTo('Class Card'))).toBe('card: Card money 40 Pays pay(amount)');
-    await user.click(screen.getByRole('button', { name: 'new InstantTransfer(60)' }));
-    expect(spoken(wayTo('Class InstantTransfer'))).toBe(
-      'instant: InstantTransfer extends BankTransfer money 60 Pays override pay(amount) overrides From the bank transfer pay(amount) New',
-    );
-    expect(screen.getByRole('radio', { name: 'instant' })).toBeChecked();
-    await user.click(screen.getByRole('button', { name: 'checkout(instant, 18)' }));
-    expect(spoken(till('The function checkout'))).toContain('Returned "arrived"');
-    expect(money('money')).toEqual(['40', '30', '25', '60', '42']);
-  });
+  // JavaScript has no word that marks a method that replaces another one.
+  it.each([
+    ['typescript', 'override pay(amount)'],
+    ['javascript', 'pay(amount)'],
+  ] as const)(
+    'names everything as %s does in Developer mode',
+    async (programmingLanguage, pays) => {
+      usePreferences.setState({ mode: 'developer', programmingLanguage });
+      const { user } = await openStep('experiment');
+      await user.click(screen.getByRole('tab', { name: 'State' }));
+      expect(spoken(till('The function checkout'))).toContain('return payment.pay(bill);');
+      expect(spoken(wayTo('Class Card'))).toBe('card: Card money 40 Pays pay(amount)');
+      await user.click(screen.getByRole('button', { name: 'new InstantTransfer(60)' }));
+      expect(spoken(wayTo('Class InstantTransfer'))).toBe(
+        `instant: InstantTransfer extends BankTransfer money 60 Pays ${pays} overrides From the bank transfer pay(amount) New`,
+      );
+      expect(screen.getByRole('radio', { name: 'instant' })).toBeChecked();
+      await user.click(screen.getByRole('button', { name: 'checkout(instant, 18)' }));
+      expect(spoken(till('The function checkout'))).toContain('Returned "arrived"');
+      expect(money('money')).toEqual(['40', '30', '25', '60', '42']);
+    },
+  );
 
   it('writes the subclass as Python does', async () => {
     usePreferences.setState({ mode: 'developer', programmingLanguage: 'python' });
@@ -377,24 +384,30 @@ describe('the media player', () => {
     }
   });
 
-  it('names the classes and the calls as the code does in Developer mode', async () => {
-    usePreferences.setState({ mode: 'developer', programmingLanguage: 'typescript' });
-    const { user } = await openStep('transfer');
-    const [first] = screen.getAllByRole('group', { name: 'Play' });
-    if (!first) throw new Error('A part with Play buttons');
-    await user.click(within(first).getByRole('button', { name: 'film.play()' }));
-    expect(sentences()[0]).toBe(
-      'The film ran its own play: it plays with subtitles. The player did not ask what it is.',
-    );
-    const [film] = screen.getAllByRole('group', { name: 'Class Film' });
-    if (!film) throw new Error('A class Film');
-    expect(spoken(film)).toBe(
-      'Film a kind of media override play() (ran) overrides "plays with subtitles"',
-    );
-    const [media] = screen.getAllByRole('group', { name: 'Class Media' });
-    if (!media) throw new Error('A class Media');
-    expect(spoken(media)).toContain('play() Did not run');
-  });
+  it.each([
+    ['typescript', 'override play()'],
+    ['javascript', 'play()'],
+  ] as const)(
+    'names the classes and the calls as %s does in Developer mode',
+    async (programmingLanguage, plays) => {
+      usePreferences.setState({ mode: 'developer', programmingLanguage });
+      const { user } = await openStep('transfer');
+      const [first] = screen.getAllByRole('group', { name: 'Play' });
+      if (!first) throw new Error('A part with Play buttons');
+      await user.click(within(first).getByRole('button', { name: 'film.play()' }));
+      expect(sentences()[0]).toBe(
+        'The film ran its own play: it plays with subtitles. The player did not ask what it is.',
+      );
+      const [film] = screen.getAllByRole('group', { name: 'Class Film' });
+      if (!film) throw new Error('A class Film');
+      expect(spoken(film)).toBe(
+        `Film a kind of media ${plays} (ran) overrides "plays with subtitles"`,
+      );
+      const [media] = screen.getAllByRole('group', { name: 'Class Media' });
+      if (!media) throw new Error('A class Media');
+      expect(spoken(media)).toContain('play() Did not run');
+    },
+  );
 });
 
 describe('the checkout in Arabic', () => {

@@ -1,35 +1,45 @@
 {
-  "class": { "python": "python/car.py", "typescript": "typescript/car.ts" },
+  "class": {
+    "python": "python/car.py",
+    "typescript": "typescript/car.ts",
+    "javascript": "javascript/car.js"
+  },
   "programs": [
     {
       "id": "two-cars",
       "python": { "file": "python/two_cars.py", "output": ["10", "0", "False"] },
-      "typescript": { "file": "typescript/two-cars.ts", "output": ["10", "0", "false"] }
+      "typescript": { "file": "typescript/two-cars.ts", "output": ["10", "0", "false"] },
+      "javascript": { "file": "javascript/two-cars.js", "output": ["10", "0", "false"] }
     },
     {
       "id": "shared-state-wrong",
       "python": { "file": "python/shared_state_wrong.py", "output": ["['Cairo']"] },
-      "typescript": { "file": "typescript/shared-state-wrong.ts", "output": ["[ 'Cairo' ]"] }
+      "typescript": { "file": "typescript/shared-state-wrong.ts", "output": ["[ 'Cairo' ]"] },
+      "javascript": { "file": "javascript/shared-state-wrong.js", "output": ["[ 'Cairo' ]"] }
     },
     {
       "id": "shared-state-right",
       "python": { "file": "python/shared_state_right.py", "output": ["[]"] },
-      "typescript": { "file": "typescript/shared-state-right.ts", "output": ["[]"] }
+      "typescript": { "file": "typescript/shared-state-right.ts", "output": ["[]"] },
+      "javascript": { "file": "javascript/shared-state-right.js", "output": ["[]"] }
     },
     {
       "id": "phone-references",
       "python": { "file": "python/phone_references.py", "output": ["True", "False", "True"] },
-      "typescript": { "file": "typescript/phone-references.ts", "output": ["true", "false", "true"] }
+      "typescript": { "file": "typescript/phone-references.ts", "output": ["true", "false", "true"] },
+      "javascript": { "file": "javascript/phone-references.js", "output": ["true", "false", "true"] }
     },
     {
       "id": "quiz-independent-state",
       "python": { "file": "python/quiz_independent_state.py", "output": ["0"] },
-      "typescript": { "file": "typescript/quiz-independent-state.ts", "output": ["0"] }
+      "typescript": { "file": "typescript/quiz-independent-state.ts", "output": ["0"] },
+      "javascript": { "file": "javascript/quiz-independent-state.js", "output": ["0"] }
     },
     {
       "id": "quiz-alias",
       "python": { "file": "python/quiz_alias.py", "output": ["blue"] },
-      "typescript": { "file": "typescript/quiz-alias.ts", "output": ["blue"] }
+      "typescript": { "file": "typescript/quiz-alias.ts", "output": ["blue"] },
+      "javascript": { "file": "javascript/quiz-alias.js", "output": ["blue"] }
     }
   ]
 }

@@ -1,35 +1,45 @@
 {
-  "class": { "python": "python/coffee.py", "typescript": "typescript/coffee.ts" },
+  "class": {
+    "python": "python/coffee.py",
+    "typescript": "typescript/coffee.ts",
+    "javascript": "javascript/coffee.js"
+  },
   "programs": [
     {
       "id": "serve",
       "python": { "file": "python/serve.py", "output": ["False 0", "True 2", "True 2"] },
-      "typescript": { "file": "typescript/serve.ts", "output": ["false 0", "true 2", "true 2"] }
+      "typescript": { "file": "typescript/serve.ts", "output": ["false 0", "true 2", "true 2"] },
+      "javascript": { "file": "javascript/serve.js", "output": ["false 0", "true 2", "true 2"] }
     },
     {
       "id": "hidden-water-wrong",
       "python": { "file": "python/hidden_water_wrong.py", "output": ["None", "None"] },
-      "typescript": { "file": "typescript/hidden-water-wrong.ts", "output": ["undefined", "undefined"] }
+      "typescript": { "file": "typescript/hidden-water-wrong.ts", "output": ["undefined", "undefined"] },
+      "javascript": { "file": "javascript/hidden-water-wrong.js", "output": ["undefined", "undefined"] }
     },
     {
       "id": "hidden-water-right",
       "python": { "file": "python/hidden_water_right.py", "output": ["True", "False 0"] },
-      "typescript": { "file": "typescript/hidden-water-right.ts", "output": ["true", "false 0"] }
+      "typescript": { "file": "typescript/hidden-water-right.ts", "output": ["true", "false 0"] },
+      "javascript": { "file": "javascript/hidden-water-right.js", "output": ["true", "false 0"] }
     },
     {
       "id": "quiz-cups",
       "python": { "file": "python/quiz_cups.py", "output": ["2 3"] },
-      "typescript": { "file": "typescript/quiz-cups.ts", "output": ["2 3"] }
+      "typescript": { "file": "typescript/quiz-cups.ts", "output": ["2 3"] },
+      "javascript": { "file": "javascript/quiz-cups.js", "output": ["2 3"] }
     },
     {
       "id": "quiz-missing-step",
       "python": { "file": "python/quiz_missing_step.py", "output": ["AttributeError", "3"] },
-      "typescript": { "file": "typescript/quiz-missing-step.ts", "output": ["TypeError", "3"] }
+      "typescript": { "file": "typescript/quiz-missing-step.ts", "output": ["TypeError", "3"] },
+      "javascript": { "file": "javascript/quiz-missing-step.js", "output": ["TypeError", "3"] }
     },
     {
       "id": "bulbs",
       "python": { "file": "python/bulbs.py", "output": ["True", "True", "False"] },
-      "typescript": { "file": "typescript/bulbs.ts", "output": ["true", "true", "false"] }
+      "typescript": { "file": "typescript/bulbs.ts", "output": ["true", "true", "false"] },
+      "javascript": { "file": "javascript/bulbs.js", "output": ["true", "true", "false"] }
     }
   ]
 }

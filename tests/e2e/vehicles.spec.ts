@@ -1,8 +1,11 @@
 import english from '../../content/lessons/inheritance/en.json' with { type: 'json' };
 import { expect, inLanguage, plain, test, withPreferences } from '../support/app.ts';
 
-/** The journey chooses TypeScript before the quiz, so the quiz explains TypeScript. */
-const quiz = inLanguage(english.quiz, 'typescript');
+/**
+ * The journey reads the code in TypeScript and then in JavaScript, so the quiz explains JavaScript.
+ * The journeys of the other lessons end in TypeScript.
+ */
+const quiz = inLanguage(english.quiz, 'javascript');
 
 for (const motion of ['full', 'off'] as const) {
   test(`a student builds a vehicle family, follows each call and finds everything again after a reload, animation ${motion}`, async ({
@@ -115,6 +118,8 @@ for (const motion of ['full', 'off'] as const) {
       await vehicles.next('The same idea in code');
       await vehicles.choose('TypeScript');
       await expect(page.getByText('class Truck extends Vehicle {').first()).toBeVisible();
+      await vehicles.choose('JavaScript');
+      await expect(page.getByText('_speedUp(by) {').first()).toBeVisible();
     });
 
     await test.step('go back in time and forward again', async () => {

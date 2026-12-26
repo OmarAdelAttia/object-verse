@@ -106,17 +106,20 @@ describe('the picture of a coffee machine', () => {
 describe('the code of a coffee machine', () => {
   const python = getLanguageAdapter('python');
   const typescript = getLanguageAdapter('typescript');
+  const javascript = getLanguageAdapter('javascript');
 
   it('names the steps as each language does, also the private ones', () => {
     expect(stepCode(python, 'grind', false)).toBe('grind()');
     expect(stepCode(typescript, 'grind', false)).toBe('grind()');
     expect(stepCode(python, 'pierce', true)).toBe('_pierce()');
     expect(stepCode(typescript, 'pierce', true)).toBe('#pierce()');
+    expect(stepCode(javascript, 'pierce', true)).toBe('#pierce()');
   });
 
   it('writes a button of the contract as a call', () => {
     expect(requestCode(python, brew('beans'))).toBe('beans.brew()');
     expect(requestCode(typescript, fill('capsules'))).toBe('capsules.fill()');
+    expect(requestCode(javascript, brew('beans'))).toBe('beans.brew()');
   });
 
   it('writes cups with Western digits in both languages', () => {

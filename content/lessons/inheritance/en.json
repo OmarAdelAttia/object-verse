@@ -31,7 +31,8 @@
       "developer": [
         {
           "python": "`Car`, `Motorcycle` and `Truck` are subclasses of `Vehicle`. Each constructor first calls the constructor of `Vehicle` with its number of wheels, for the car with `super().__init__(4)`. Only then does `Truck` set its own field, the cargo.",
-          "typescript": "`Car`, `Motorcycle` and `Truck` are subclasses of `Vehicle`. Each constructor first calls the constructor of `Vehicle` with its number of wheels, for the car with `super(4)`. Only then does `Truck` set its own field, the cargo."
+          "typescript": "`Car`, `Motorcycle` and `Truck` are subclasses of `Vehicle`. Each constructor first calls the constructor of `Vehicle` with its number of wheels, for the car with `super(4)`. Only then does `Truck` set its own field, the cargo.",
+          "javascript": "`Car`, `Motorcycle` and `Truck` are subclasses of `Vehicle`. Each constructor first calls the constructor of `Vehicle` with its number of wheels, for the car with `super(4)`. Only then does `Truck` set its own field, the cargo."
         },
         "Build all three and watch the order. Each time one object comes out, with every field that the constructors set."
       ],
@@ -82,7 +83,8 @@
       "developer": [
         {
           "python": "`Motorcycle` writes its own `accelerate()`, which calls `_speed_up(20)`. `Vehicle.accelerate()` adds 10.",
-          "typescript": "`Motorcycle` writes its own `accelerate()`, which calls `speedUp(20)`. `Vehicle.accelerate()` adds 10."
+          "typescript": "`Motorcycle` writes its own `accelerate()`, which calls `speedUp(20)`. `Vehicle.accelerate()` adds 10.",
+          "javascript": "`Motorcycle` writes its own `accelerate()`, which calls `_speedUp(20)`. `Vehicle.accelerate()` adds 10."
         },
         "Decide before you run `motorcycle.accelerate()`: which code runs?"
       ]
@@ -97,7 +99,8 @@
       "developer": [
         {
           "python": "`Truck.honk()` calls `super().honk()` and adds toot to its result: it extends the inherited method instead of replacing it. `load()` is a new method that only `Truck` writes.",
-          "typescript": "`Truck.honk()` calls `super.honk()` and adds toot to its result: it extends the inherited method instead of replacing it. `load()` is a new method that only `Truck` writes."
+          "typescript": "`Truck.honk()` calls `super.honk()` and adds toot to its result: it extends the inherited method instead of replacing it. `load()` is a new method that only `Truck` writes.",
+          "javascript": "`Truck.honk()` calls `super.honk()` and adds toot to its result: it extends the inherited method instead of replacing it. `load()` is a new method that only `Truck` writes."
         },
         "Call `honk()` and `load()` on the truck, then `load()` on the car or the motorcycle. Inheritance passes methods down, never up or sideways."
       ],
@@ -135,7 +138,8 @@
       "developer": [
         {
           "python": "`Vehicle` comes first, with everything that all vehicles share. Each subclass names it in its first line, such as `class Car(Vehicle)`, and writes only what is different.",
-          "typescript": "`Vehicle` comes first, with everything that all vehicles share. Each subclass names it in its first line, such as `class Car extends Vehicle`, and writes only what is different."
+          "typescript": "`Vehicle` comes first, with everything that all vehicles share. Each subclass names it in its first line, such as `class Car extends Vehicle`, and writes only what is different.",
+          "javascript": "`Vehicle` comes first, with everything that all vehicles share. Each subclass names it in its first line, such as `class Car extends Vehicle`, and writes only what is different."
         },
         "Watch the marked part when you call a method: it is the method that ran, wherever it is written."
       ]
@@ -172,7 +176,8 @@
       "developer": [
         {
           "python": "`ReducedTicket.price()` returns half of `super().price()`. `StudentTicket` extends `ReducedTicket` and writes no price. `FreeTicket.price()` returns 0 without asking `Ticket`.",
-          "typescript": "`ReducedTicket.price()` returns half of `super.price()`. `StudentTicket` extends `ReducedTicket` and writes no price. `FreeTicket.price()` returns 0 without asking `Ticket`."
+          "typescript": "`ReducedTicket.price()` returns half of `super.price()`. `StudentTicket` extends `ReducedTicket` and writes no price. `FreeTicket.price()` returns 0 without asking `Ticket`.",
+          "javascript": "`ReducedTicket.price()` returns half of `super.price()`. `StudentTicket` extends `ReducedTicket` and writes no price. `FreeTicket.price()` returns 0 without asking `Ticket`."
         },
         "Change `Ticket.fare` and call `price()` on each ticket."
       ]
@@ -225,11 +230,13 @@
       "here": "Car, Motorcycle and Truck take over the wheels, the speed and the three methods of Vehicle.",
       "mixUp": {
         "python": "Inheriting is not copying. The methods stay in Vehicle, and a call finds them there. A private field of Vehicle, such as its speed, is part of every truck too. The underscore of `_speed` is only a convention that asks the code of Truck not to use it, as in lesson 3.1.",
-        "typescript": "Inheriting is not copying. The methods stay in Vehicle, and a call finds them there. A private field of Vehicle, such as its speed, is part of every truck too, but the code of Truck cannot use `#speed` by name."
+        "typescript": "Inheriting is not copying. The methods stay in Vehicle, and a call finds them there. A private field of Vehicle, such as its speed, is part of every truck too, but the code of Truck cannot use `#speed` by name.",
+        "javascript": "Inheriting is not copying. The methods stay in Vehicle, and a call finds them there. A private field of Vehicle, such as its speed, is part of every truck too, but the code of Truck cannot use `#speed` by name."
       },
       "sources": {
         "python": ["python-inheritance", "csharp-is-a", "python-private"],
-        "typescript": ["typescript-extends", "csharp-is-a", "mdn-private-fields"]
+        "typescript": ["typescript-extends", "csharp-is-a", "mdn-private-fields"],
+        "javascript": ["mdn-extends", "mdn-prototype-chain", "csharp-is-a", "mdn-private-fields"]
       }
     },
     {
@@ -279,13 +286,15 @@
       "simple": "Inside a subclass, super calls the version of the class above, for the same object.",
       "formal": {
         "python": "A call through `super()` delegates to the next class in the method resolution order, which here is the base class. It gives access to inherited methods that have been overridden. In a constructor it runs the constructor of the base class.",
-        "typescript": "A call through `super` delegates to the method of the base class. It gives access to inherited methods that have been overridden. In a constructor, `super(…)` runs the constructor of the base class."
+        "typescript": "A call through `super` delegates to the method of the base class. It gives access to inherited methods that have been overridden. In a constructor, `super(…)` runs the constructor of the base class.",
+        "javascript": "A call through `super` delegates to the method of the base class. It gives access to inherited methods that have been overridden. In a constructor, `super(…)` runs the constructor of the base class."
       },
       "here": "The honk of Truck calls the honk of Vehicle with super and then adds toot. Every constructor of a subclass starts with super.",
       "mixUp": "super is not a second object. It is the same truck, asked to run the method of the class above. Like any call, it climbs further if that class does not write the method.",
       "sources": {
         "python": ["python-super"],
-        "typescript": ["mdn-super"]
+        "typescript": ["mdn-super"],
+        "javascript": ["mdn-super"]
       }
     },
     {
@@ -295,12 +304,14 @@
       "simple": "The constructor of a subclass first lets the constructor of its base class set up its part of the object, and then adds its own part.",
       "formal": {
         "python": "The constructor of a derived class calls a constructor of its base class to initialize the base class part of the instance before it initializes its own members. Python does not make the call by itself, so it has to be written explicitly.",
-        "typescript": "The constructor of a derived class calls a constructor of its base class to initialize the base class part of the instance before it initializes its own members. TypeScript requires the call before `this` is used."
+        "typescript": "The constructor of a derived class calls a constructor of its base class to initialize the base class part of the instance before it initializes its own members. TypeScript requires the call before `this` is used.",
+        "javascript": "The constructor of a derived class calls a constructor of its base class to initialize the base class part of the instance before it initializes its own members. JavaScript requires the call before `this` is used and before the constructor returns."
       },
       "here": "Building the truck hands six wheels to Vehicle. Vehicle sets the wheels and the speed, and only then does Truck set its cargo.",
       "mixUp": {
         "python": "A constructor that a subclass writes replaces the one of its base class, so it has to call that one with `super()`. A subclass that writes none inherits `__init__` like any other method.",
-        "typescript": "A constructor that a subclass writes replaces the one of its base class, so it has to call that one with `super`. A subclass that writes none gets a constructor that hands every value on to `super`."
+        "typescript": "A constructor that a subclass writes replaces the one of its base class, so it has to call that one with `super`. A subclass that writes none gets a constructor that hands every value on to `super`.",
+        "javascript": "A constructor that a subclass writes replaces the one of its base class, so it has to call that one with `super`. A subclass that writes none gets a constructor that hands every value on to `super`."
       },
       "sources": {
         "python": ["python-init"],
@@ -308,7 +319,8 @@
           "typescript-super-calls",
           "typescript-initialization-order",
           "mdn-constructor"
-        ]
+        ],
+        "javascript": ["mdn-super", "mdn-constructor"]
       }
     }
   ],
@@ -318,7 +330,8 @@
       "In everyday life, saying that a truck is a vehicle only describes it. In code it also ties the classes together: a change in `Vehicle` reaches every subclass, also the ones that other people wrote.",
       {
         "python": "A real truck is built in one go. In code, the constructor of the subclass starts, hands its wheels to the constructor of `Vehicle` and goes on only when that one has finished. Python lets a constructor forget the call.",
-        "typescript": "A real truck is built in one go. In code, the constructor of the subclass starts, hands its wheels to the constructor of `Vehicle` and goes on only when that one has finished. TypeScript does not let a constructor forget the call."
+        "typescript": "A real truck is built in one go. In code, the constructor of the subclass starts, hands its wheels to the constructor of `Vehicle` and goes on only when that one has finished. TypeScript does not let a constructor forget the call.",
+        "javascript": "A real truck is built in one go. In code, the constructor of the subclass starts, hands its wheels to the constructor of `Vehicle` and goes on only when that one has finished. JavaScript does not let a constructor forget the call: creating the object throws a `ReferenceError`."
       },
       "The rules here are simplified. The speeds, the top speed of 60 km/h and the three crates are invented numbers that stand in for real behavior."
     ]
@@ -330,7 +343,8 @@
         "label": "Vehicle",
         "text": {
           "python": "Everything that all vehicles share: the wheels, the speed and the constructor that sets them. Both fields are private, so code outside only reads them. The underscores of `_wheels` and `_speed` only ask for it.",
-          "typescript": "Everything that all vehicles share: the wheels, the speed and the constructor that sets them. Both fields are private, so code outside only reads them. TypeScript makes sure of it: code outside the class cannot name `#wheels` or `#speed`."
+          "typescript": "Everything that all vehicles share: the wheels, the speed and the constructor that sets them. Both fields are private, so code outside only reads them. TypeScript makes sure of it: code outside the class cannot name `#wheels` or `#speed`.",
+          "javascript": "Everything that all vehicles share: the wheels, the speed and the constructor that sets them. Both fields are private, so code outside only reads them. JavaScript makes sure of it: code outside the class cannot name `#wheels` or `#speed`."
         }
       },
       {
@@ -338,7 +352,8 @@
         "label": "Speed",
         "text": {
           "python": "`accelerate` adds 10 km/h through the helper `_speed_up`, which never goes above the top speed, and `brake` stops.",
-          "typescript": "`accelerate` adds 10 km/h through the helper `speedUp`, which never goes above the top speed, and `brake` stops. The helper is `protected`: subclasses may use it, other code may not."
+          "typescript": "`accelerate` adds 10 km/h through the helper `speedUp`, which never goes above the top speed, and `brake` stops. The helper is `protected`: subclasses may use it, other code may not.",
+          "javascript": "`accelerate` adds 10 km/h through the helper `_speedUp`, which never goes above the top speed, and `brake` stops. JavaScript has no `protected`: the underscore only asks code outside the family not to call the helper."
         }
       },
       {
@@ -361,7 +376,8 @@
         "label": "Motorcycle accelerates",
         "text": {
           "python": "Replaces `accelerate` of `Vehicle` and adds 20 km/h. A method with the same name is all it takes.",
-          "typescript": "Replaces `accelerate` of `Vehicle` and adds 20 km/h. With the rule `noImplicitOverride`, which these examples turn on, TypeScript asks for the word `override`, so that a typo cannot create a second method by mistake."
+          "typescript": "Replaces `accelerate` of `Vehicle` and adds 20 km/h. With the rule `noImplicitOverride`, which these examples turn on, TypeScript asks for the word `override`, so that a typo cannot create a second method by mistake.",
+          "javascript": "Replaces `accelerate` of `Vehicle` and adds 20 km/h. A method with the same name is all it takes."
         }
       },
       {
@@ -374,7 +390,8 @@
         "label": "Truck honks",
         "text": {
           "python": "Extends `honk` of `Vehicle`: `super().honk()` calls the inherited horn, and the truck adds its air horn.",
-          "typescript": "Extends `honk` of `Vehicle`: `super.honk()` calls the inherited horn, and the truck adds its air horn."
+          "typescript": "Extends `honk` of `Vehicle`: `super.honk()` calls the inherited horn, and the truck adds its air horn.",
+          "javascript": "Extends `honk` of `Vehicle`: `super.honk()` calls the inherited horn, and the truck adds its air horn."
         }
       },
       {
@@ -400,7 +417,8 @@
       },
       "explanation": {
         "python": "Python runs the program and builds half a bus: it has seats, but reading its speed fails with an `AttributeError`. Call the constructor of the base class first, so that its part of the object is ready before the subclass adds its own.",
-        "typescript": "TypeScript refuses the program before it runs, with error TS2377. If it ran anyway, the bus would never be built, and JavaScript would throw a `ReferenceError`. Call the constructor of the base class first, so that its part of the object is ready before the subclass adds its own."
+        "typescript": "TypeScript refuses the program before it runs, with error TS2377. If it ran anyway, the bus would never be built, and JavaScript would throw a `ReferenceError`. Call the constructor of the base class first, so that its part of the object is ready before the subclass adds its own.",
+        "javascript": "JavaScript runs the program, but it cannot build the bus: creating it throws a `ReferenceError`, because the constructor of `Bus` never calls `super`. Call the constructor of the base class first, so that its part of the object is ready before the subclass adds its own."
       }
     }
   },
@@ -645,7 +663,8 @@
           "label": "No, because private fields are not inherited",
           "feedback": {
             "python": "Private fields are not inherited in the sense that the subclass should not use them by name. They are still part of every object of the subclass.",
-            "typescript": "Private fields are not inherited in the sense that the subclass cannot use them by name. They are still part of every object of the subclass."
+            "typescript": "Private fields are not inherited in the sense that the subclass cannot use them by name. They are still part of every object of the subclass.",
+            "javascript": "Private fields are not inherited in the sense that the subclass cannot use them by name. They are still part of every object of the subclass."
           }
         },
         {
@@ -653,7 +672,8 @@
           "label": "Yes, and the code of Truck should change the field directly",
           "feedback": {
             "python": "The underscore of `_speed` asks the code of Truck not to use it, although Python would let it. Truck uses the methods of Vehicle instead.",
-            "typescript": "The compiler refuses `#speed` outside of Vehicle, also in a subclass. Truck uses the methods of Vehicle instead."
+            "typescript": "The compiler refuses `#speed` outside of Vehicle, also in a subclass. Truck uses the methods of Vehicle instead.",
+            "javascript": "JavaScript refuses `#speed` outside of Vehicle, also in a subclass: such a program does not even start. Truck uses the methods of Vehicle instead."
           }
         }
       ],
@@ -697,7 +717,8 @@
       "question": "In which order do constructors run when an object of a subclass is created?",
       "answer": {
         "python": "The constructor of the subclass starts and first calls the constructor of the base class, with `super().__init__()`. The base class sets up its part of the object, and only then does the subclass set its own fields. It is one object with the fields of both classes. Python does not check the call, so forgetting it leaves the object half built.",
-        "typescript": "The constructor of the subclass starts and first calls the constructor of the base class, with `super()`. The base class sets up its part of the object, and only then does the subclass set its own fields. It is one object with the fields of both classes. TypeScript requires the call before `this` is used."
+        "typescript": "The constructor of the subclass starts and first calls the constructor of the base class, with `super()`. The base class sets up its part of the object, and only then does the subclass set its own fields. It is one object with the fields of both classes. TypeScript requires the call before `this` is used.",
+        "javascript": "The constructor of the subclass starts and first calls the constructor of the base class, with `super()`. The base class sets up its part of the object, and only then does the subclass set its own fields. It is one object with the fields of both classes. JavaScript requires the call before `this` is used, and throws a `ReferenceError` without it."
       }
     }
   ],

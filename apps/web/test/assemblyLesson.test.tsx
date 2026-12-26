@@ -112,6 +112,7 @@ describe('the assembly laboratory', () => {
   it.each([
     ['python', 'house = House()', 'team = Team([mia, sam, lea])', 'None', '_rooms'],
     ['typescript', 'house = new House()', 'team = new Team([mia, sam, lea])', 'null', '#rooms'],
+    ['javascript', 'house = new House()', 'team = new Team([mia, sam, lea])', 'null', '#rooms'],
   ] as const)(
     'writes the requests and the objects as %s writes them in Developer',
     async (programmingLanguage, build, form, nothing, field) => {
@@ -248,6 +249,7 @@ describe('the library of the transfer step', () => {
   it.each([
     ['python', 'None', ''],
     ['typescript', 'null', ';'],
+    ['javascript', 'null', ';'],
   ] as const)(
     'shows the lines of the program in %s in Developer',
     async (programmingLanguage, nothing, end) => {

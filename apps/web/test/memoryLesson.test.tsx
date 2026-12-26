@@ -194,6 +194,7 @@ describe('the research laboratory', () => {
   it.each([
     ['python', 'today = Sample()', 'None', 'Python would stop with an AttributeError.'],
     ['typescript', 'today = new Sample()', 'null', 'TypeScript would not compile the line.'],
+    ['javascript', 'today = new Sample()', 'null', 'JavaScript would stop with a TypeError.'],
   ] as const)(
     'writes the requests, the names and the objects as %s writes them in Developer',
     async (programmingLanguage, make, nothing, refusal) => {
@@ -225,6 +226,7 @@ describe('the research laboratory', () => {
   it.each([
     ['python', 'today = Sample()', 'None'],
     ['typescript', 'today = new Sample()', 'null'],
+    ['javascript', 'today = new Sample()', 'null'],
   ] as const)(
     'lists the frames, the names and the objects in the state as %s writes them in Developer',
     async (programmingLanguage, make, nothing) => {
@@ -374,6 +376,12 @@ describe('the documents of the transfer step', () => {
       'const own = new Document(shared.text);',
       'own.text = "Hi";',
     ],
+    [
+      'javascript',
+      'link.text = "Hello";',
+      'const own = new Document(shared.text);',
+      'own.text = "Hi";',
+    ],
   ])(
     'shows the lines of the program in %s in Developer',
     async (programmingLanguage, correct, copy, change) => {
@@ -503,11 +511,15 @@ describe('the sentences of the laboratory', () => {
   it('tells the steps with names and objects in Developer, as each language of code has them', async () => {
     const python = await narratorIn('en', 'developer', 'python');
     const typescript = await narratorIn('en', 'developer', 'typescript');
+    const javascript = await narratorIn('en', 'developer', 'javascript');
     expect(python[2]).toBe(
       'today refers to None, so there is no Sample to work with. Python would stop with an AttributeError. Nothing changed.',
     );
     expect(typescript[2]).toBe(
       'today refers to null, so there is no Sample to work with. TypeScript would not compile the line. Nothing changed.',
+    );
+    expect(javascript[2]).toBe(
+      'today refers to null, so there is no Sample to work with. JavaScript would stop with a TypeError. Nothing changed.',
     );
     // The sign of an object stays a sign, also where the sentence counts names.
     expect(python[9]).toBe(
@@ -519,6 +531,7 @@ describe('the sentences of the laboratory', () => {
     expect(typescript[10]).toBe(
       'backup refers to null now. No name refers to object #1 any more. It is unreachable, and the language may free it: a JavaScript engine does so when its collector runs.',
     );
+    expect(javascript[10]).toBe(typescript[10]);
     expect(python[14]).toBe(
       'measure returned, and its frame went with the name sample. Object #2 keeps the reading, because today and backup still refer to it.',
     );
@@ -544,6 +557,10 @@ describe('the sentences of the laboratory', () => {
     const developer = await narratorIn('ar', 'developer', 'typescript');
     expect(developer[2]).toBe(
       'today يشير إلى null، فلا يوجد Sample يُعمل عليه. لن يقبل مترجم TypeScript هذا السطر. لم يتغيّر شيء.',
+    );
+    const javascript = await narratorIn('ar', 'developer', 'javascript');
+    expect(javascript[2]).toBe(
+      'today يشير إلى null، فلا يوجد Sample يُعمل عليه. ستتوقّف JavaScript بخطأ TypeError. لم يتغيّر شيء.',
     );
     expect(developer[9]).toBe(
       'صار today يشير إلى الكائن الجديد رقم 2. ولم يتغيّر الكائن رقم 1. يبقى الكائن رقم 1، لأن backup ما زال يشير إليه.',

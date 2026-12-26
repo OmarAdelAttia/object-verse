@@ -40,7 +40,7 @@ For a presentation at the university. One person speaks and clicks. Rehearse it 
 | 1:25 | Type 1200 and take it out of the cash box | "The cash box pays out more than it holds and goes below zero, to −200. Nobody asked." |
 | 1:45 | Choose _Developer_, then _Read the code_ | "The balance is private, and deposit and withdraw check every request before they change anything. Python refuses the assignment with an `AttributeError` while the program runs. TypeScript refuses it before the program runs." |
 | 2:15 | _Try a new example_: press _Set credit to 100_ on the meter | "One careless method is enough to break the rule again. Private fields alone protect nothing. The methods decide." |
-| 2:40 | Leave the page as it is | "A test gives the same requests to the classes in Python and TypeScript and to this simulation. It checks that the cash box breaks both rules and the cash machine none." |
+| 2:40 | Leave the page as it is | "A test gives the same requests to the classes in Python, TypeScript and JavaScript and to this simulation. It checks that the cash box breaks both rules and the cash machine none." |
 
 ## Three more minutes: the third lesson
 
@@ -99,7 +99,7 @@ For a presentation at the university. One person speaks and clicks. Rehearse it 
 | 1:30 | _Experiment_: _Take the kitchen out_, then _Put the team together_ and _Sam leaves_ | "The house keeps its kitchen. It offers no way to take a room out, and that is what keeps the rooms its own. Sam may leave the team and is still a player." |
 | 1:55 | Choose _Developer_, then _Read the code_ | "The house makes its rooms in its constructor. The team gets players that the program made before it. After `house = None` nothing reaches the house, and only the house reached its rooms, so the language may remove all four. `mia`, `sam` and `lea` still reach the players." |
 | 2:25 | _Try a new example_: _Recycle the novel_, then _Close the library_ | "The same question with a book and a library. The novel takes its pages along, and the atlas stays when the library closes. Both parts show the same library." |
-| 2:45 | Leave the page as it is | "A test gives the same requests to the classes in Python, in TypeScript and to this simulation, and compares the rooms and the players after every step. It also asks both languages whether the house hands out a room. Neither does." |
+| 2:45 | Leave the page as it is | "A test gives the same requests to the classes in Python, TypeScript and JavaScript and to this simulation, and compares the rooms and the players after every step. It also asks every language whether the house hands out a room. None does." |
 
 ## Three more minutes: the seventh lesson
 
@@ -127,7 +127,7 @@ For a presentation at the university. One person speaks and clicks. Rehearse it 
 | Why vehicles? | Everybody knows that a truck is a vehicle. The lesson says where the comparison ends: in everyday life that sentence only describes a truck, while in code it ties the classes together, a real truck is built in one go while the constructors run one after the other, and the speeds and the three crates are invented numbers |
 | Why a checkout? | Everybody has paid at a checkout that does not ask how. The lesson says where the comparison ends: a cashier sees what is handed over, while the checkout in the code does not know which object it got and should not ask. Real payments involve banks, fees and laws, while each way to pay here only counts its own money, and whether a bank offers instant transfers depends on the bank and the country |
 | Why a house and a team? | Everybody knows that a demolished house takes its rooms along, and that the players of a dissolved team are still there. The lesson says where the comparison ends: in code, ownership is a decision of the class, and Python does not stop other code that reaches into `_rooms`. Real players have contracts, while the team here only keeps a list. And the rooms become unreachable the moment `house` points to nothing, while the language decides when it frees them |
-| Why labels and jars? | Everybody knows that two labels can hang on one jar, and that a jar nobody can find is lost. The lesson says where the comparison ends: a real jar has a place on the shelf, while Python and TypeScript promise no place, the readings are objects or values of their own, and the language decides when it frees an object that nothing reaches |
+| Why labels and jars? | Everybody knows that two labels can hang on one jar, and that a jar nobody can find is lost. The lesson says where the comparison ends: a real jar has a place on the shelf, while Python, TypeScript and JavaScript promise no place, the readings are objects or values of their own, and the language decides when it frees an object that nothing reaches |
 | Does it teach better than a lecture? | We do not know. The material for testing it with students is ready, but no test has taken place |
 | What did AI do? | Say it openly. The texts and the review so far were made with AI, and the app marks them as drafts |
 | Can blind students use it? | Every event exists as a sentence, as a table and as a transcript, and everything works with the keyboard. A person who uses a screen reader has not tested it yet |

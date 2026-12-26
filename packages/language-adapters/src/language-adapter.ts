@@ -1,7 +1,7 @@
 import type { Literal, Statement } from '@objectverse/simulation-engine';
 import type { Token } from './tokenizer.ts';
 
-export type ProgrammingLanguageId = 'python' | 'typescript';
+export type ProgrammingLanguageId = 'python' | 'typescript' | 'javascript';
 
 /**
  * Expresses simulation concepts in one programming language (the Adapter pattern).

@@ -91,6 +91,32 @@
     "status": "draft"
   },
   {
+    "id": "mdn-public-class-fields",
+    "claim": "Public fields are writable, enumerable, and configurable properties defined on each class instance or class constructor.",
+    "organization": "Mozilla",
+    "title": "MDN Web Docs: Public class fields",
+    "version": "Current documentation, last modified November 2, 2026",
+    "section": "Introduction",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes/Public_class_fields",
+    "accessed": "2026-12-26",
+    "check": "confirmed",
+    "reviewer": "AI self-check, human review pending",
+    "status": "draft"
+  },
+  {
+    "id": "mdn-constructor",
+    "claim": "The constructor method is a special method of a class for creating and initializing an object instance of that class. […] A class cannot have more than one constructor method.",
+    "organization": "Mozilla",
+    "title": "MDN Web Docs: constructor",
+    "version": "Current documentation, last modified November 2, 2026",
+    "section": "Introduction, Syntax",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes/constructor",
+    "accessed": "2026-12-26",
+    "check": "confirmed",
+    "reviewer": "AI self-check, human review pending",
+    "status": "draft"
+  },
+  {
     "id": "uml-notation",
     "claim": "UML distinguishes a Class from an InstanceSpecification, the model element that represents an instance.",
     "organization": "Object Management Group",

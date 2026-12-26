@@ -48,7 +48,7 @@ pnpm licenses list --recursive
 
 ## Names
 
-Python, TypeScript, React, Figma and other product names belong to their owners. They are mentioned to say what is used. ObjectVerse is not connected with them.
+Python, TypeScript, JavaScript, Node.js, React, Figma and other product names belong to their owners. They are mentioned to say what is used. ObjectVerse is not connected with them.
 
 ## License of ObjectVerse
 

@@ -33,14 +33,15 @@ import {
   Vehicle,
 } from '../../../content/code-examples/inheritance/typescript/vehicles.ts';
 import { getLanguageAdapter } from '../src/index.ts';
+import { loadJavaScript, runJavaScript } from './javascript.ts';
 import { typeCheck } from './type-check.ts';
 
 /**
- * The inheritance lesson shows the vehicle family three times: in the engine of the animation, in
- * Python and in TypeScript. These tests give all three the same requests and compare what each
- * answered, every field of every vehicle, and the classes whose methods ran, in order, because the
- * picture shows the call travelling to them. In Python they also compare which constructor set
- * which field, and in which order the constructors returned.
+ * The inheritance lesson shows the vehicle family in the engine of the animation and in every
+ * language. These tests give all of them the same requests and compare what each answered, every
+ * field of every vehicle, and the classes whose methods ran, in order, because the picture shows
+ * the call travelling to them. In Python they also compare which constructor set which field, and
+ * in which order the constructors returned.
  */
 interface Snapshot {
   readonly wheels: number;
@@ -123,13 +124,22 @@ describe('the classes of the inheritance lesson behave like the simulation', () 
     expect(JSON.parse(result.stdout)).toEqual(expected);
   });
 
-  describe('in TypeScript', () => {
+  describe.each([
+    [
+      'TypeScript',
+      (): Promise<VehicleClasses> => Promise.resolve({ Vehicle, Car, Motorcycle, Truck }),
+    ],
+    ['JavaScript', () => loadJavaScript<VehicleClasses>('inheritance', 'vehicles.js')],
+  ])('in %s', (_language, load) => {
     const ran: string[] = [];
     const originals: [object, string, unknown][] = [];
+    let classes: VehicleClasses = { Vehicle, Car, Motorcycle, Truck };
+    const family = () => [classes.Vehicle, classes.Car, classes.Motorcycle, classes.Truck];
 
     // Each method of the lesson that a class writes itself reports its class while it runs.
-    beforeAll(() => {
-      for (const constructor of [Vehicle, Car, Motorcycle, Truck]) {
+    beforeAll(async () => {
+      classes = await load();
+      for (const constructor of family()) {
         const prototype: object = constructor.prototype;
         for (const name of METHODS.filter((method) => Object.hasOwn(prototype, method))) {
           const method = Reflect.get(prototype, name) as (...args: unknown[]) => unknown;
@@ -146,13 +156,13 @@ describe('the classes of the inheritance lesson behave like the simulation', () 
     });
 
     it('with the same answers, fields and methods', () => {
-      expect(scenarios.map((scenario) => runTypeScript(scenario, ran))).toEqual(
+      expect(scenarios.map((scenario) => runClasses(classes, scenario, ran))).toEqual(
         expected.map((observations) => observations.map(withoutBuilt)),
       );
     });
 
     it('with methods in the same classes as in the simulation', () => {
-      for (const constructor of [Vehicle, Car, Motorcycle, Truck]) {
+      for (const constructor of family()) {
         const own = METHODS.filter((method) => Object.hasOwn(constructor.prototype, method));
         expect(own, constructor.name).toEqual(OWN_METHODS[classOf(constructor.name)]);
       }
@@ -160,11 +170,15 @@ describe('the classes of the inheritance lesson behave like the simulation', () 
   });
 
   /**
-   * TypeScript does not let a constructor be watched while it runs, so the order is read from the
-   * code: each subclass hands its wheels to `super` first and then sets the fields of its own part.
+   * A constructor of TypeScript or JavaScript cannot be watched while it runs, so the order is read
+   * from the code: each subclass hands its wheels to `super` first and then sets the fields of its
+   * own part.
    */
-  it('in TypeScript, whose constructors set the fields of the picture in its order', () => {
-    const file = resolve(examples, 'typescript', 'vehicles.ts');
+  it.each([
+    ['TypeScript', 'typescript/vehicles.ts'],
+    ['JavaScript', 'javascript/vehicles.js'],
+  ])('in %s, whose constructors set the fields of the picture in its order', (_language, path) => {
+    const file = resolve(examples, path);
     const source = ts.createSourceFile(file, readFileSync(file, 'utf8'), ts.ScriptTarget.ES2023);
     expect(constructorOf(source, 'Vehicle')).toEqual({ super: null, sets: OWN_FIELDS.Vehicle });
     for (const object of VEHICLE_OBJECTS) {
@@ -232,6 +246,26 @@ describe('what the code panel says about loading the car', () => {
     expect(result.stdout.trimEnd().split('\n')).toEqual(['AttributeError', '0']);
   });
 
+  it('is what JavaScript does while the program runs', () => {
+    const javascript = getLanguageAdapter('javascript');
+    const [create, refused] = program(...load);
+    if (!create || !refused) throw new Error('The car shows no program');
+    expect(javascript.write(refused)).toContain('// throws TypeError');
+    const source = [
+      'import { Car } from "./vehicles.js";',
+      javascript.write(create),
+      'try {',
+      `  ${javascript.write(refused)}`,
+      '} catch (error) {',
+      '  console.log(error.constructor.name);',
+      '}',
+      'console.log(car.speed);',
+    ].join('\n');
+    const result = runJavaScript('inheritance', source);
+    expect(result.stderr).toBe('');
+    expect(result.stdout.trimEnd().split('\n')).toEqual(['TypeError', '0']);
+  });
+
   it('is what the TypeScript compiler reports before the program runs', () => {
     const typescript = getLanguageAdapter('typescript');
     const lines = [
@@ -249,9 +283,9 @@ describe('what the code panel says about loading the car', () => {
 });
 
 /**
- * The pitfall of the code step names the error with which TypeScript refuses a subclass whose
- * constructor never calls super. The program expects that error, so this test removes the
- * expectation and asks the compiler which error it is.
+ * The pitfall of the code step names the error with which TypeScript and JavaScript refuse a
+ * subclass whose constructor never calls super. Each program expects that error, so these tests
+ * remove the expectation and ask the language which error it is.
  */
 describe('what the pitfall says about a constructor without super', () => {
   it('is the error that the TypeScript compiler reports', () => {
@@ -266,14 +300,26 @@ describe('what the pitfall says about a constructor without super', () => {
     const [error] = errors;
     expect(lines[error?.line ?? -1]).toContain('constructor() {}');
     for (const locale of ['en', 'ar']) {
-      const file = resolve(
-        import.meta.dirname,
-        '../../../content/lessons/inheritance',
-        `${locale}.json`,
-      );
-      const { code } = JSON.parse(readFileSync(file, 'utf8')) as LessonCode;
-      expect(code.pitfall.explanation.typescript, locale).toContain(`TS${error?.code}`);
-      expect(code.pitfall.explanation.python, locale).not.toContain('TS');
+      const { explanation } = lessonCode(locale).pitfall;
+      expect(explanation.typescript, locale).toContain(`TS${error?.code}`);
+      expect(explanation.python, locale).not.toContain('TS');
+      expect(explanation.javascript, locale).not.toContain('TS');
+    }
+  });
+
+  it('is the error that JavaScript throws while the program runs', () => {
+    const wrong = readFileSync(resolve(examples, 'javascript', 'forgot-super-wrong.js'), 'utf8');
+    const expectation = 'if (error instanceof ReferenceError) console.log("ReferenceError");';
+    expect(wrong).toContain(expectation);
+    const result = runJavaScript(
+      'inheritance',
+      wrong.replace(expectation, 'console.log(error.constructor.name);'),
+    );
+    expect(result.stderr).toBe('');
+    const thrown = result.stdout.trim();
+    expect(thrown, 'creating the bus throws an error').toMatch(/^[A-Za-z]+Error$/);
+    for (const locale of ['en', 'ar']) {
+      expect(lessonCode(locale).pitfall.explanation.javascript, locale).toContain(`\`${thrown}\``);
     }
   });
 });
@@ -336,12 +382,16 @@ describe('the ticket classes of the transfer behave like the ticket lab', () => 
     expect(JSON.parse(result.stdout)).toEqual({ structure, calls });
   });
 
-  it('in TypeScript', () => {
-    const file = resolve(examples, 'typescript', 'tickets.ts');
-    const { outputText } = ts.transpileModule(readFileSync(file, 'utf8'), {
-      compilerOptions: { target: ts.ScriptTarget.ES2023 },
-    });
-    const classes = runInNewContext(`${outputText}\n({ ${names.join(', ')} })`, {
+  const programs = {
+    TypeScript: () =>
+      ts.transpileModule(readFileSync(resolve(examples, 'typescript', 'tickets.ts'), 'utf8'), {
+        compilerOptions: { target: ts.ScriptTarget.ES2023 },
+      }).outputText,
+    JavaScript: () => readFileSync(resolve(examples, 'javascript', 'tickets.js'), 'utf8'),
+  };
+
+  it.each(Object.entries(programs))('in %s', (_language, program) => {
+    const classes = runInNewContext(`${program()}\n({ ${names.join(', ')} })`, {
       console: { log: () => undefined },
     }) as Record<string, TicketClass>;
     const ran: string[] = [];
@@ -387,9 +437,22 @@ interface TicketClass {
 interface LessonCode {
   readonly code: {
     readonly pitfall: {
-      readonly explanation: { readonly python: string; readonly typescript: string };
+      readonly explanation: {
+        readonly python: string;
+        readonly typescript: string;
+        readonly javascript: string;
+      };
     };
   };
+}
+
+function lessonCode(locale: string): LessonCode['code'] {
+  const file = resolve(
+    import.meta.dirname,
+    '../../../content/lessons/inheritance',
+    `${locale}.json`,
+  );
+  return (JSON.parse(readFileSync(file, 'utf8')) as LessonCode).code;
 }
 
 function replay(commands: readonly VehicleCommand[]) {
@@ -432,9 +495,21 @@ function runEngine(scenario: VehicleCommand[]): Observation[] {
     });
 }
 
-const CONSTRUCTORS = { car: Car, motorcycle: Motorcycle, truck: Truck } as const;
+/** The family, which the JavaScript module has with the same names. */
+interface VehicleClasses {
+  readonly Vehicle: typeof Vehicle;
+  readonly Car: typeof Car;
+  readonly Motorcycle: typeof Motorcycle;
+  readonly Truck: typeof Truck;
+}
 
-function runTypeScript(scenario: VehicleCommand[], ran: string[]): Omit<Observation, 'built'>[] {
+/** Runs a scenario through the vehicles of TypeScript or of JavaScript. */
+function runClasses(
+  { Car: CarClass, Motorcycle: MotorcycleClass, Truck: TruckClass }: VehicleClasses,
+  scenario: VehicleCommand[],
+  ran: string[],
+): Omit<Observation, 'built'>[] {
+  const constructors = { car: CarClass, motorcycle: MotorcycleClass, truck: TruckClass };
   const vehicles: Record<VehicleObject, Vehicle | null> = {
     car: null,
     motorcycle: null,
@@ -444,14 +519,14 @@ function runTypeScript(scenario: VehicleCommand[], ran: string[]): Omit<Observat
     vehicle && {
       wheels: vehicle.wheels,
       speed: vehicle.speed,
-      ...(vehicle instanceof Truck && { cargo: vehicle.cargo }),
+      ...(vehicle instanceof TruckClass && { cargo: vehicle.cargo }),
     };
   return scenario.map(({ target, type }) => {
     ran.length = 0;
     let accepted = true;
     let said: string | null = null;
     if (type === 'build') {
-      vehicles[target] = new CONSTRUCTORS[target]();
+      vehicles[target] = new constructors[target]();
     } else {
       const result = call(vehicles[target], type);
       if (result === refused) accepted = false;
@@ -472,8 +547,8 @@ function runTypeScript(scenario: VehicleCommand[], ran: string[]): Omit<Observat
 const refused = Symbol('refused');
 
 /**
- * The compiler refuses `load` on a car in a program. While the program runs, a method that does not
- * exist is `undefined`, and calling it throws a `TypeError`.
+ * The compiler of TypeScript refuses `load` on a car in a program. While the program runs, a method
+ * that does not exist is `undefined`, and calling it throws a `TypeError`.
  */
 function call(vehicle: Vehicle | null, method: string): unknown {
   try {

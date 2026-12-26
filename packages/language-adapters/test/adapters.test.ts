@@ -60,6 +60,10 @@ describe('statements', () => {
     ]);
   });
 
+  it('reads like JavaScript, which writes the statements of TypeScript without types', () => {
+    expect(statements('javascript')).toEqual(statements('typescript'));
+  });
+
   it('expresses calls and second names for the phone example', () => {
     const write = (language: ProgrammingLanguageId, command: ReferenceLabCommand) => {
       const statement = phoneStatement(command);
@@ -71,6 +75,7 @@ describe('statements', () => {
     expect(write('python', call)).toBe('work_phone.ring()');
     expect(write('typescript', bind)).toBe('const workPhone = phoneA;');
     expect(write('typescript', call)).toBe('workPhone.ring();');
+    expect(write('javascript', bind)).toBe('const workPhone = phoneA;');
     expect(write('python', { type: 'hang-up' })).toBeNull();
   });
 });
@@ -82,6 +87,7 @@ describe('assignments', () => {
   it('write a field from outside, as each language does', () => {
     expect(getLanguageAdapter('python').write(box)).toBe('box.balance = 1000');
     expect(getLanguageAdapter('typescript').write(box)).toBe('box.balance = 1000;');
+    expect(getLanguageAdapter('javascript').write(box)).toBe('box.balance = 1000;');
   });
 
   it('say how each language refuses a field without a setter', () => {
@@ -91,6 +97,10 @@ describe('assignments', () => {
     expect(getLanguageAdapter('typescript').write(account)).toBe(
       'account.balance = 1000; // error TS2540: read-only property',
     );
+    // A module is always in strict mode, where the assignment throws instead of doing nothing.
+    expect(getLanguageAdapter('javascript').write(account)).toBe(
+      'account.balance = 1000; // throws TypeError',
+    );
   });
 });
 
@@ -99,6 +109,7 @@ describe('calls of a function of the program', () => {
     const pay = { kind: 'function', name: 'checkout', objects: ['card'], values: [18] } as const;
     expect(getLanguageAdapter('python').write(pay)).toBe('checkout(card, 18)');
     expect(getLanguageAdapter('typescript').write(pay)).toBe('checkout(card, 18);');
+    expect(getLanguageAdapter('javascript').write(pay)).toBe('checkout(card, 18);');
   });
 
   it('follow the naming of each language and may have no values', () => {
@@ -126,6 +137,30 @@ describe('names that point to nothing, and objects handed over', () => {
       'house = None',
       'let house: House | null = null;',
     ]);
+    expect(
+      getLanguageAdapter('javascript').write({ kind: 'empty', name: 'house', type: 'House' }),
+    ).toBe('let house = null;');
+  });
+
+  it('are written in JavaScript as in TypeScript, apart from the types', () => {
+    const statements = [
+      { kind: 'release', name: 'work-phone' },
+      {
+        kind: 'create',
+        name: 'team',
+        type: 'Team',
+        values: [],
+        objects: ['mia'],
+        isAssignment: true,
+      },
+      { kind: 'alias', name: 'backup', sameAs: 'work-phone' },
+      { kind: 'call', name: 'shelf', method: 'put', values: [2], objects: ['atlas'] },
+    ] as const;
+    for (const statement of statements) {
+      expect(getLanguageAdapter('javascript').write(statement)).toBe(
+        getLanguageAdapter('typescript').write(statement),
+      );
+    }
   });
 
   it('let a name point to nothing again, so that the object loses this reference', () => {
@@ -187,6 +222,9 @@ describe('calls of a method that the object does not offer', () => {
     expect(getLanguageAdapter('typescript').write(missing)).toBe(
       'capsules.grind(); // error TS2339: property does not exist',
     );
+    expect(getLanguageAdapter('javascript').write(missing)).toBe(
+      'capsules.grind(); // throws TypeError',
+    );
   });
 });
 
@@ -241,6 +279,16 @@ describe('pieces of code that the pictures show', () => {
       'override pay(amount)',
       'playlist.push(radio)',
     ]);
+  });
+
+  it('are spelled as JavaScript spells them, which has no word for overriding', () => {
+    const javascript = pieces('javascript');
+    const typescript = pieces('typescript');
+    const overriding = typescript.indexOf('override pay(amount)');
+    expect(javascript[overriding]).toBe('pay(amount)');
+    expect(javascript.filter((_, index) => index !== overriding)).toEqual(
+      typescript.filter((_, index) => index !== overriding),
+    );
   });
 
   it('end the statements that the adapter writes, which a button shows without the end', () => {
@@ -396,6 +444,32 @@ describe('syntax coloring', () => {
       'keyword:import',
       'keyword:type',
     ]);
+  });
+
+  it('classifies JavaScript, and leaves the words that only TypeScript has as plain names', () => {
+    expect(kinds('javascript', 'const carA = new Car();').slice(0, 5)).toEqual([
+      'keyword:const',
+      'plain:carA',
+      'plain: = ',
+      'keyword:new',
+      'type:Car',
+    ]);
+    expect(kinds('javascript', 'export class Truck extends Vehicle {').slice(0, 4)).toEqual([
+      'keyword:export',
+      'keyword:class',
+      'type:Truck',
+      'keyword:extends',
+    ]);
+    for (const word of ['interface', 'implements', 'override', 'protected', 'readonly', 'type']) {
+      expect(kinds('typescript', word), word).toEqual([`keyword:${word}`]);
+      expect(kinds('javascript', word), word).toEqual([`plain:${word}`]);
+    }
+    expect(kinds('javascript', '/** @type {BankTransfer} */')).toEqual([
+      'comment:/** @type {BankTransfer} */',
+    ]);
+    expect(kinds('javascript', 'this._speedUp(20); // replaces accelerate')).toContain(
+      'comment:// replaces accelerate',
+    );
   });
 
   it('colors a block comment in TypeScript, also before code on the same line', () => {

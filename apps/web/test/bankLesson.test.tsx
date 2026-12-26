@@ -165,18 +165,24 @@ describe('the bank', () => {
     expect(stateOf('Balance')).toEqual(['100', '150']);
   });
 
-  it('names everything as the code does in Developer mode', async () => {
-    usePreferences.setState({ mode: 'developer', programmingLanguage: 'typescript' });
-    const { user, ask } = await openStep('experiment');
-    await user.click(screen.getByRole('tab', { name: 'State' }));
-    expect(screen.getByText('box: CashBox')).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'account.withdraw(50)' })).toBeInTheDocument();
-    await ask('Cash machine', 'account.balance = 75', '75');
-    expect(stateOf('balance')).toEqual(['100', '100']);
-    expect(stateOf('history')).toEqual(['[100]', '[100]']);
-    expect(within(bank()).getByText('has a getter and no setter')).toBeInTheDocument();
-    expect(screen.getByText(/error TS2540: read-only property/)).toBeInTheDocument();
-  });
+  it.each([
+    ['typescript', /error TS2540: read-only property/],
+    ['javascript', /throws TypeError/],
+  ] as const)(
+    'names everything as %s does in Developer mode',
+    async (programmingLanguage, refusal) => {
+      usePreferences.setState({ mode: 'developer', programmingLanguage });
+      const { user, ask } = await openStep('experiment');
+      await user.click(screen.getByRole('tab', { name: 'State' }));
+      expect(screen.getByText('box: CashBox')).toBeInTheDocument();
+      expect(screen.getByRole('button', { name: 'account.withdraw(50)' })).toBeInTheDocument();
+      await ask('Cash machine', 'account.balance = 75', '75');
+      expect(stateOf('balance')).toEqual(['100', '100']);
+      expect(stateOf('history')).toEqual(['[100]', '[100]']);
+      expect(within(bank()).getByText('has a getter and no setter')).toBeInTheDocument();
+      expect(screen.getByText(refusal)).toBeInTheDocument();
+    },
+  );
 
   it('starts again with 100 each', async () => {
     const { user, ask } = await openStep('experiment');

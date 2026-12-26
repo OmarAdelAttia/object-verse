@@ -153,6 +153,7 @@ The lesson shows the English term beside the Arabic one. Please confirm the term
 32. Is الكومة understood for the heap of a program, next to مكدّس الاستدعاءات for the call stack?
 33. When the learner presses a button of the library of lesson 7.1 a second time, the sentence says that its whole is gone already with «من قبل», as in «أُعيد تدوير الرواية من قبل» and «أُغلقت المكتبة من قبل». Is that natural, or would «سبق أن» read better?
 34. Since December 25, 2026, every text that depends on the programming language exists once for each language, and the switch shows one of them. These texts replaced sentences that compared Python and TypeScript, and AI wrote them in both languages. Please read _Developer_ mode, the code, the quiz and the interview questions of each lesson once with Python and once with TypeScript. Does each text read naturally on its own?
+35. Since December 26, 2026, these texts also exist for JavaScript, and AI wrote them in both languages. JavaScript lacks some words that the lessons teach, so several texts name what stands in for them: a comment, «تعليق», for an interface, and the underscore, «الشرطة السفلية», for `protected`. Please read the lessons once more with JavaScript. Do these sentences read naturally, and is «الشرطة السفلية» the word that your students use?
 
 ## Checks
 

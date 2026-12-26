@@ -57,6 +57,7 @@ const LANGUAGE_NAMES = ['C++', 'C#', 'CPython', 'Python', 'TypeScript', 'JavaScr
 const MAY_NAME: Readonly<Record<ProgrammingLanguageId, readonly string[]>> = {
   python: ['Python', 'CPython'],
   typescript: ['TypeScript', 'JavaScript'],
+  javascript: ['JavaScript'],
 };
 const NAME = new RegExp(
   `(?<![\\w.])(?:${LANGUAGE_NAMES.map((name) => name.replaceAll('+', '\\+')).join('|')})(?![\\w+#])`,

@@ -273,6 +273,10 @@ describe('two kinds of explanation', () => {
     await user.click(screen.getByRole('radio', { name: 'TypeScript' }));
     expect(button('switchOff()')).toBeInTheDocument();
     expect(stateOf('engineOn')).toEqual(['true', 'false']);
+
+    await user.click(screen.getByRole('radio', { name: 'JavaScript' }));
+    expect(button('switchOff()')).toBeInTheDocument();
+    expect(stateOf('engineOn')).toEqual(['true', 'false']);
   });
 
   it('labels the blueprint with the names from the code', async () => {
@@ -365,7 +369,7 @@ describe('reading the code', () => {
     expect(parts.getByRole('button', { pressed: true })).toHaveTextContent('Start');
   });
 
-  it('highlights the lines of the chosen part in both languages', async () => {
+  it('highlights the lines of the chosen part in every language', async () => {
     const { user } = await openStep('code');
     const highlighted = () =>
       [...document.querySelectorAll('[data-active="true"]')].map((line) => line.textContent.trim());
@@ -373,6 +377,8 @@ describe('reading the code', () => {
     expect(highlighted()[0]).toBe('def accelerate(self):');
     await user.click(screen.getByRole('radio', { name: 'TypeScript' }));
     expect(highlighted()[0]).toBe('accelerate(): boolean {');
+    await user.click(screen.getByRole('radio', { name: 'JavaScript' }));
+    expect(highlighted()[0]).toBe('accelerate() {');
   });
 
   it('shows the output of the sharing mistake and of its repair', async () => {

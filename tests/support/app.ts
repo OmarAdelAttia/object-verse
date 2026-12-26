@@ -27,6 +27,7 @@ import englishCoffeeLesson from '../../content/lessons/abstraction/en.json' with
 import englishBankLesson from '../../content/lessons/encapsulation/en.json' with { type: 'json' };
 import englishVehicleLesson from '../../content/lessons/inheritance/en.json' with { type: 'json' };
 import englishPaymentLesson from '../../content/lessons/polymorphism/en.json' with { type: 'json' };
+import type { ProgrammingLanguageId } from '../../packages/language-adapters/src/language-adapter.ts';
 
 export { expect };
 
@@ -109,7 +110,7 @@ interface SavedPreferences {
   readonly motion?: 'system' | 'full' | 'reduced' | 'off';
   readonly textSize?: 'normal' | 'large' | 'extra-large';
   readonly mode?: 'realLife' | 'developer';
-  readonly programmingLanguage?: 'python' | 'typescript';
+  readonly programmingLanguage?: ProgrammingLanguageId;
 }
 
 interface Fixtures {

@@ -20,12 +20,13 @@ import {
   Team,
 } from '../../../content/code-examples/object-relationships/typescript/assembly.ts';
 import { getLanguageAdapter } from '../src/index.ts';
+import { loadJavaScript, runJavaScript } from './javascript.ts';
 import { typeCheck } from './type-check.ts';
 
 /**
- * The lesson Object relationships shows the house and the team three times: in the engine of the
- * animation, in Python and in TypeScript. These tests give all three the same requests and compare
- * after every step whether it changed something, the rooms of the house and the names of the team.
+ * The lesson Object relationships shows the house and the team in the engine of the animation and
+ * in every language. These tests give all of them the same requests and compare after every step
+ * whether it changed something, the rooms of the house and the names of the team.
  */
 interface Observation {
   readonly changed: boolean;
@@ -37,6 +38,18 @@ const examples = resolve(
   import.meta.dirname,
   '../../../content/code-examples/object-relationships',
 );
+/** The classes of the lesson, which the JavaScript module has with the same names. */
+interface AssemblyModule {
+  readonly House: typeof House;
+  readonly Player: typeof Player;
+  readonly Team: typeof Team;
+}
+const TYPESCRIPT: AssemblyModule = { House, Player, Team };
+const LANGUAGES = [
+  ['TypeScript', (): Promise<AssemblyModule> => Promise.resolve(TYPESCRIPT)],
+  ['JavaScript', () => loadJavaScript<AssemblyModule>('object-relationships', 'assembly.js')],
+] as const;
+
 const engine = new AssemblyEngine();
 const replay = (commands: readonly AssemblyCommand[]) => Timeline.replay(engine, commands);
 
@@ -110,12 +123,13 @@ describe('the classes of the lesson Object relationships behave like the simulat
     expect(JSON.parse(result.stdout)).toEqual({ public: ['room_names'], observations: expected });
   });
 
-  it('in TypeScript, with the same rooms and teams after every step', () => {
-    expect(scenarios.map(runTypeScript)).toEqual(expected);
+  it.each(LANGUAGES)('in %s, with the same rooms and teams after every step', async (_, load) => {
+    expect(scenarios.map(runClasses(await load()))).toEqual(expected);
   });
 
-  it('in TypeScript, whose house offers nothing that hands a room out', () => {
-    expect(Object.getOwnPropertyNames(House.prototype).sort()).toEqual([
+  it.each(LANGUAGES)('in %s, whose house offers nothing that hands a room out', async (_, load) => {
+    const { House: HouseClass } = await load();
+    expect(Object.getOwnPropertyNames(HouseClass.prototype).sort()).toEqual([
       'constructor',
       'roomNames',
     ]);
@@ -156,7 +170,7 @@ describe('the classes of the lesson Object relationships behave like the simulat
 
 /**
  * The code panel writes a line for each step of the page. These tests run the lines of the example
- * run in both languages with the classes of the lesson. The line that tries to take the kitchen out
+ * run in every language with the classes of the lesson. The line that tries to take the kitchen out
  * has to fail in the way that its comment says, and everything else has to run.
  */
 describe('the program that the code panel shows', () => {
@@ -189,6 +203,29 @@ describe('the program that the code panel shows', () => {
     expect(last).toEqual({ house: null, team: null });
   });
 
+  it('runs in JavaScript, where only taking a room throws a TypeError', () => {
+    const javascript = getLanguageAdapter('javascript');
+    const missing = statements.filter(
+      (statement) => statement.kind === 'call' && statement.isMissing,
+    );
+    expect(missing.map((statement) => javascript.write(statement))).toEqual([
+      expect.stringContaining('// throws TypeError') as string,
+    ]);
+    const source = [
+      'import { House, Player, Team } from "./assembly.js";',
+      ...statements.map((statement) => {
+        const line = javascript.write(statement);
+        if (!missing.includes(statement)) return line;
+        // The line has to stop the program as its comment says. The test catches that and goes on.
+        return `try {\n  ${line}\n} catch (error) {\n  console.log(error.constructor.name);\n}`;
+      }),
+      'console.log(house === null, team === null, mia.name, sam.name, lea.name);',
+    ].join('\n');
+    const result = runJavaScript('object-relationships', source);
+    expect(result.stderr).toBe('');
+    expect(result.stdout.trimEnd().split('\n')).toEqual(['TypeError', 'true true Mia Sam Lea']);
+  });
+
   it('passes the TypeScript compiler except for the one line that takes a room out', () => {
     const typescript = getLanguageAdapter('typescript');
     const lines = statements.map((statement) => typescript.write(statement));
@@ -218,31 +255,36 @@ describe('the program that the code panel shows', () => {
   });
 });
 
-/** Runs a scenario with the TypeScript classes, following the same rules as the Python runner. */
-function runTypeScript(scenario: readonly AssemblyCommand[]): Observation[] {
-  const players = {
-    mia: new Player(PLAYER_NAMES.mia),
-    sam: new Player(PLAYER_NAMES.sam),
-    lea: new Player(PLAYER_NAMES.lea),
+/**
+ * Runs a scenario with the classes of TypeScript or of JavaScript, following the same rules as the
+ * Python runner.
+ */
+function runClasses({ House: HouseClass, Player: PlayerClass, Team: TeamClass }: AssemblyModule) {
+  return (scenario: readonly AssemblyCommand[]): Observation[] => {
+    const players = {
+      mia: new PlayerClass(PLAYER_NAMES.mia),
+      sam: new PlayerClass(PLAYER_NAMES.sam),
+      lea: new PlayerClass(PLAYER_NAMES.lea),
+    };
+    let house: House | null = null;
+    let team: Team | null = null;
+    return scenario.map((command) => {
+      let changed = false;
+      if (command.type === 'build' && !house) [house, changed] = [new HouseClass(), true];
+      else if (command.type === 'demolish' && house) [house, changed] = [null, true];
+      else if (command.type === 'form' && !team)
+        [team, changed] = [new TeamClass(Object.values(players)), true];
+      else if (command.type === 'dissolve' && team) [team, changed] = [null, true];
+      else if ((command.type === 'leave' || command.type === 'join') && team) {
+        // The class decides by itself whether the player is in the team already.
+        const before = team.names.join();
+        if (command.type === 'leave') team.remove(players[command.player]);
+        else team.add(players[command.player]);
+        changed = team.names.join() !== before;
+      }
+      return { changed, rooms: house?.roomNames ?? null, team: team?.names ?? null };
+    });
   };
-  let house: House | null = null;
-  let team: Team | null = null;
-  return scenario.map((command) => {
-    let changed = false;
-    if (command.type === 'build' && !house) [house, changed] = [new House(), true];
-    else if (command.type === 'demolish' && house) [house, changed] = [null, true];
-    else if (command.type === 'form' && !team)
-      [team, changed] = [new Team(Object.values(players)), true];
-    else if (command.type === 'dissolve' && team) [team, changed] = [null, true];
-    else if ((command.type === 'leave' || command.type === 'join') && team) {
-      // The class decides by itself whether the player is in the team already.
-      const before = team.names.join();
-      if (command.type === 'leave') team.remove(players[command.player]);
-      else team.add(players[command.player]);
-      changed = team.names.join() !== before;
-    }
-    return { changed, rooms: house?.roomNames ?? null, team: team?.names ?? null };
-  });
 }
 
 function pseudoRandomScenarios(count: number, length: number): AssemblyCommand[][] {

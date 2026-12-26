@@ -16,7 +16,8 @@
     "Explain why code that uses only a contract works with every class that keeps it, and code that calls the inside does not.",
     {
       "python": "Read a protocol in Python, and two classes that keep it.",
-      "typescript": "Read an interface in TypeScript, and two classes that keep it."
+      "typescript": "Read an interface in TypeScript, and two classes that keep it.",
+      "javascript": "Read a contract that a JavaScript program describes in a comment, and two classes that keep it."
     },
     "Tell abstraction and encapsulation apart."
   ],
@@ -35,7 +36,8 @@
       "developer": [
         {
           "python": "Two classes, `BeanMachine` and `CapsuleMachine`, keep the same contract: a read-only `water`, `brew()` and `fill()`. In Python the contract is the protocol `CoffeeMachine`.",
-          "typescript": "Two classes, `BeanMachine` and `CapsuleMachine`, keep the same contract: a read-only `water`, `brew()` and `fill()`. In TypeScript the contract is the interface `CoffeeMachine`, and both classes say `implements CoffeeMachine`."
+          "typescript": "Two classes, `BeanMachine` and `CapsuleMachine`, keep the same contract: a read-only `water`, `brew()` and `fill()`. In TypeScript the contract is the interface `CoffeeMachine`, and both classes say `implements CoffeeMachine`.",
+          "javascript": "Two classes, `BeanMachine` and `CapsuleMachine`, keep the same contract: a read-only `water`, `brew()` and `fill()`. JavaScript has no interfaces, so a comment describes the contract `CoffeeMachine`, and nothing checks it before the program runs."
         },
         "Call `brew()` on each object. It tells whether a cup came out. That is all a user of either class needs to know."
       ],
@@ -125,7 +127,8 @@
       "developer": [
         {
           "python": "The contract comes first: `CoffeeMachine` lists what every coffee machine offers. Each class then keeps it in its own way. `BeanMachine` shows its steps. `CapsuleMachine` keeps them private: by convention, their names start with an underscore, such as `_pierce`.",
-          "typescript": "The contract comes first: `CoffeeMachine` lists what every coffee machine offers. Each class then keeps it in its own way. `BeanMachine` shows its steps. `CapsuleMachine` keeps them private: their names start with `#`, such as `#pierce`."
+          "typescript": "The contract comes first: `CoffeeMachine` lists what every coffee machine offers. Each class then keeps it in its own way. `BeanMachine` shows its steps. `CapsuleMachine` keeps them private: their names start with `#`, such as `#pierce`.",
+          "javascript": "The contract comes first: the comment `CoffeeMachine` lists what every coffee machine offers. Each class then keeps it in its own way. `BeanMachine` shows its steps. `CapsuleMachine` keeps them private: their names start with `#`, such as `#pierce`."
         },
         "Switch the programming language whenever you like. Both machines stay as they are."
       ]
@@ -160,7 +163,11 @@
         "Press the switch, then change the bulb and press it again."
       ],
       "developer": [
-        "The switch is a client of the interface `Bulb`, which has one method: `light(power)`. It returns whether the bulb gives light.",
+        {
+          "python": "The switch is a client of the protocol `Bulb`, which has one method: `light(power)`. It returns whether the bulb gives light.",
+          "typescript": "The switch is a client of the interface `Bulb`, which has one method: `light(power)`. It returns whether the bulb gives light.",
+          "javascript": "The switch is a client of the contract `Bulb`, which a comment describes: one method, `light(power)`, that returns whether the bulb gives light."
+        },
         "`FilamentBulb` and `LedBulb` work differently inside and keep the same promise. Press the switch, then change the bulb."
       ]
     },
@@ -225,16 +232,19 @@
       "simple": "The part of a thing that its users touch: the buttons, not the pump.",
       "formal": {
         "python": "The operations through which other code uses an object. A class can promise to offer a named set of them, which Python calls a protocol.",
-        "typescript": "The operations through which other code uses an object. A class can promise to offer a named set of them, which TypeScript calls an interface."
+        "typescript": "The operations through which other code uses an object. A class can promise to offer a named set of them, which TypeScript calls an interface.",
+        "javascript": "The operations through which other code uses an object. JavaScript has no keyword that names a set of them. Any object that follows the agreed conventions can be used, just as any object can implement the iteration protocols of the language."
       },
       "here": "`CoffeeMachine`: `water`, `brew()` and `fill()`.",
       "mixUp": {
         "python": "A class does not need to name its protocol. A type checker compares the members, which is called structural typing. Python does not check type hints while the program runs.",
-        "typescript": "A class does not need to name its interface. The compiler compares the members, which is called structural typing. `implements` only asks the compiler to check the class."
+        "typescript": "A class does not need to name its interface. The compiler compares the members, which is called structural typing. `implements` only asks the compiler to check the class.",
+        "javascript": "A class does not name the interface it offers. JavaScript looks for a method only when a line calls it, so a missing method shows only while the program runs, as a `TypeError`."
       },
       "sources": {
         "python": ["java-interface", "python-protocols", "python-typing"],
-        "typescript": ["java-interface", "typescript-implements", "typescript-compatibility"]
+        "typescript": ["java-interface", "typescript-implements", "typescript-compatibility"],
+        "javascript": ["java-interface", "mdn-iteration-protocols", "mdn-not-a-function"]
       }
     },
     {
@@ -244,7 +254,11 @@
       "simple": "A promise between a thing and its users: what they may ask for, and what they get.",
       "formal": "What a class promises to the outside world: which operations it offers, what each one needs and what each one does. A class that keeps it has to behave as promised, not only offer the right names.",
       "here": "`brew()` makes a cup and returns true. When the tank is empty, it returns false and changes nothing.",
-      "mixUp": "A compiler checks names and types. Whether an operation does what it promises is up to the class, and only tests can show it.",
+      "mixUp": {
+        "python": "A type checker can check names and types before the program runs. Whether an operation does what it promises is up to the class, and only tests can show it.",
+        "typescript": "A compiler checks names and types. Whether an operation does what it promises is up to the class, and only tests can show it.",
+        "javascript": "JavaScript checks no names before the program runs: a missing method shows only when a line calls it. Whether an operation does what it promises is up to the class, and only tests can show it."
+      },
       "sources": ["java-interface", "eiffel-contracts", "liskov-1987"]
     },
     {
@@ -267,7 +281,8 @@
       "mixUp": "Hiding the steps is what lets the capsule machine change them later. The bean machine cannot rename `grind` any more without breaking the program that calls it.",
       "sources": {
         "python": ["parnas-1972", "python-private"],
-        "typescript": ["parnas-1972", "mdn-private"]
+        "typescript": ["parnas-1972", "mdn-private"],
+        "javascript": ["parnas-1972", "mdn-private"]
       }
     },
     {
@@ -297,7 +312,8 @@
       "One real machine has one inside. In code, one interface can have many implementations at the same time, written by people who never met.",
       {
         "python": "The housing of a real machine is hard to open. In Python nothing stops a program from calling `_pierce()` anyway, because the underscore is only a convention.",
-        "typescript": "The housing of a real machine is hard to open, and the `#pierce` of TypeScript cannot be reached from outside either. But the housing hides the steps from everyone, while anyone can read them in the code of the class."
+        "typescript": "The housing of a real machine is hard to open, and the `#pierce` of TypeScript cannot be reached from outside either. But the housing hides the steps from everyone, while anyone can read them in the code of the class.",
+        "javascript": "The housing of a real machine is hard to open, and the `#pierce` of JavaScript cannot be reached from outside either. But the housing hides the steps from everyone, while anyone can read them in the code of the class."
       },
       "The steps here only stand for real work. The classes grind, heat and pump nothing. They only count the water."
     ]
@@ -309,7 +325,8 @@
         "label": "Contract",
         "text": {
           "python": "What every coffee machine offers, and nothing else: the water, read-only, and the two buttons. It contains no code that runs. Python calls it a protocol.",
-          "typescript": "What every coffee machine offers, and nothing else: the water, read-only, and the two buttons. It contains no code that runs. TypeScript calls it an interface."
+          "typescript": "What every coffee machine offers, and nothing else: the water, read-only, and the two buttons. It contains no code that runs. TypeScript calls it an interface.",
+          "javascript": "What every coffee machine offers, and nothing else: the water, read-only, and the two buttons. JavaScript has no interfaces, so the contract is a comment, and nothing checks that a class keeps it."
         }
       },
       {
@@ -317,7 +334,8 @@
         "label": "Bean machine",
         "text": {
           "python": "Keeps its water private and shows it read-only, and `fill` fills the tank. The class does not name the protocol: having the same members is enough.",
-          "typescript": "Keeps its water private and shows it read-only, and `fill` fills the tank. `implements CoffeeMachine` asks the compiler to check that the class keeps the contract."
+          "typescript": "Keeps its water private and shows it read-only, and `fill` fills the tank. `implements CoffeeMachine` asks the compiler to check that the class keeps the contract.",
+          "javascript": "Keeps its water private and shows it read-only, and `fill` fills the tank. The class does not name the contract: having the same members is enough."
         }
       },
       {
@@ -345,7 +363,8 @@
         "label": "Private steps",
         "text": {
           "python": "The same kind of steps, out of reach. In Python `_pierce` is private by convention. The class can change its steps without breaking any program.",
-          "typescript": "The same kind of steps, out of reach. In TypeScript `#pierce` cannot be called from outside the class. The class can change its steps without breaking any program."
+          "typescript": "The same kind of steps, out of reach. In TypeScript `#pierce` cannot be called from outside the class. The class can change its steps without breaking any program.",
+          "javascript": "The same kind of steps, out of reach. In JavaScript `#pierce` cannot be called from outside the class. The class can change its steps without breaking any program."
         }
       }
     ],
@@ -542,7 +561,8 @@
           "label": "The call fails, the program prints the name of the error, and then 3",
           "feedback": {
             "python": "Correct. The capsule machine has no method `grind`. Python raises an `AttributeError` when the line runs. The program catches it, and the tank is still full.",
-            "typescript": "Correct. The capsule machine has no method `grind`. TypeScript reports an error before the program runs. Run anyway, as JavaScript, the line throws a `TypeError`. The program catches it, and the tank is still full."
+            "typescript": "Correct. The capsule machine has no method `grind`. TypeScript reports an error before the program runs. Run anyway, as JavaScript, the line throws a `TypeError`. The program catches it, and the tank is still full.",
+            "javascript": "Correct. The capsule machine has no method `grind`. JavaScript throws a `TypeError` when the line runs. The program catches it, and the tank is still full."
           }
         },
         {
@@ -639,7 +659,8 @@
       "question": "What is abstraction in object-oriented programming?",
       "answer": {
         "python": "Abstraction means that the users of a class depend on what it does, not on how it does it. The class offers a contract, its public operations and what they promise, and keeps the details behind it. In Python a protocol can name such a contract. Code written against the contract works with every class that keeps it.",
-        "typescript": "Abstraction means that the users of a class depend on what it does, not on how it does it. The class offers a contract, its public operations and what they promise, and keeps the details behind it. In TypeScript an interface can name such a contract. Code written against the contract works with every class that keeps it."
+        "typescript": "Abstraction means that the users of a class depend on what it does, not on how it does it. The class offers a contract, its public operations and what they promise, and keeps the details behind it. In TypeScript an interface can name such a contract. Code written against the contract works with every class that keeps it.",
+        "javascript": "Abstraction means that the users of a class depend on what it does, not on how it does it. The class offers a contract, its public operations and what they promise, and keeps the details behind it. JavaScript has no interfaces, so such a contract is written down in words. Code written against the contract works with every class that keeps it."
       }
     },
     {

@@ -2,17 +2,28 @@ import { spawnSync } from 'node:child_process';
 import { readFileSync, readdirSync } from 'node:fs';
 import { basename, dirname, resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { extractRegion, getLanguageAdapter, parseAnnotatedSource } from '../src/index.ts';
+import {
+  PROGRAMMING_LANGUAGE_IDS,
+  type ProgrammingLanguageId,
+  extractRegion,
+  getLanguageAdapter,
+  parseAnnotatedSource,
+} from '../src/index.ts';
 
 const content = resolve(import.meta.dirname, '../../../content');
-const interpreters = { python: 'python3', typescript: process.execPath } as const;
-const LANGUAGES = ['python', 'typescript'] as const;
+/** Node.js runs TypeScript by stripping its types, and JavaScript as it is. */
+const interpreters: Readonly<Record<ProgrammingLanguageId, string>> = {
+  python: 'python3',
+  typescript: process.execPath,
+  javascript: process.execPath,
+};
+const LANGUAGES = PROGRAMMING_LANGUAGE_IDS;
 
 /** The parts of the content files that these tests need. The content tests check their shape. */
 interface Manifest {
-  readonly class: Readonly<Record<(typeof LANGUAGES)[number], string>>;
+  readonly class: Readonly<Record<ProgrammingLanguageId, string>>;
   readonly programs: readonly ({ readonly id: string } & Readonly<
-    Record<(typeof LANGUAGES)[number], { readonly file: string; readonly output: string[] }>
+    Record<ProgrammingLanguageId, { readonly file: string; readonly output: string[] }>
   >)[];
 }
 interface LessonCode {
@@ -33,13 +44,16 @@ describe.each(lessons)('the code of %s', (lesson) => {
 
   // The code view colors one line at a time, so a comment over several lines would show the words
   // of its later lines as code.
-  it('opens and closes every block comment of its TypeScript files on one line', () => {
-    const files = readdirSync(resolve(content, folder, 'typescript')).filter((name) =>
-      name.endsWith('.ts'),
+  it.each([
+    ['typescript', '.ts'],
+    ['javascript', '.js'],
+  ])('opens and closes every block comment of its %s files on one line', (language, extension) => {
+    const files = readdirSync(resolve(content, folder, language)).filter((name) =>
+      name.endsWith(extension),
     );
     expect(files.length).toBeGreaterThan(0);
     for (const file of files) {
-      read(`${folder}/typescript/${file}`)
+      read(`${folder}/${language}/${file}`)
         .split('\n')
         .forEach((line, index) => {
           expect(line.split('/*').length, `${file}:${index + 1}`).toBe(line.split('*/').length);
