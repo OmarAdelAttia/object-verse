@@ -1,11 +1,9 @@
 import manifest from '@content/code-examples/encapsulation/manifest.json';
 import { createCodeExamples } from '@/features/code/createCodeExamples.ts';
 
-export const examples = createCodeExamples(
-  manifest,
-  import.meta.glob<string>('../../../../../../content/code-examples/encapsulation/*/*.{py,ts,js}', {
-    query: '?raw',
-    import: 'default',
-    eager: true,
-  }),
-);
+/** The code of the lesson. Only that of the chosen language is fetched. */
+export const examples = createCodeExamples(manifest, {
+  python: () => import('virtual:code-examples/encapsulation/python'),
+  typescript: () => import('virtual:code-examples/encapsulation/typescript'),
+  javascript: () => import('virtual:code-examples/encapsulation/javascript'),
+});

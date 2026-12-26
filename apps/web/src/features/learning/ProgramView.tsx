@@ -1,8 +1,9 @@
 import { useTranslation } from 'react-i18next';
+import { CodeArrival } from '@/features/code/CodeArrival.tsx';
 import { CodeView } from '@/features/code/CodeView.tsx';
 import { useLanguageAdapter } from '@/hooks/useLanguageAdapter.ts';
 import styles from './ProgramView.module.scss';
-import { useLesson } from './lessonContext.ts';
+import { useLessonCode } from './lessonContext.ts';
 
 interface ProgramViewProps {
   readonly id: string;
@@ -14,7 +15,9 @@ interface ProgramViewProps {
 export function ProgramView({ id, label, showOutput = true }: ProgramViewProps) {
   const { t } = useTranslation();
   const adapter = useLanguageAdapter();
-  const { source, output } = useLesson().examples.program(id, adapter.id);
+  const { code } = useLessonCode();
+  if (!code) return <CodeArrival />;
+  const { source, output } = code.program(id);
 
   return (
     <div className={styles.program}>

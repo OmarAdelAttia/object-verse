@@ -1,7 +1,12 @@
 import type { ExecutedCode, Timeline, TimelineStep } from '@objectverse/simulation-engine';
 import { useMemo, type ReactNode } from 'react';
 import { useStore } from 'zustand';
+import { CodeArrivalAnnouncer } from '@/features/code/CodeArrival.tsx';
+import type { CodeExamples } from '@/features/code/createCodeExamples.ts';
+import { ShownCodeContext, useCodeToShow } from '@/features/code/shownCode.ts';
+import { ShownLanguageContext } from '@/hooks/useLanguageAdapter.ts';
 import type { LessonSession } from '@/stores/createLessonSession.ts';
+import { usePreferences } from '@/stores/preferences.ts';
 import { LessonPage } from './LessonPage.tsx';
 import {
   LessonContext,
@@ -41,15 +46,40 @@ export function Lesson<State, Command, Outcome extends WithStatus>({
 }: LessonProps<State, Command, Outcome>) {
   return (
     <LessonContext value={parts}>
-      <RecordingProvider
-        session={parts.session}
-        codeOf={codeOf}
-        narrate={narrate}
-        {...(isLively && { isLively })}
-      >
-        <LessonPage />
-      </RecordingProvider>
+      <CodeProvider examples={parts.examples}>
+        <RecordingProvider
+          session={parts.session}
+          codeOf={codeOf}
+          narrate={narrate}
+          {...(isLively && { isLively })}
+        >
+          <LessonPage />
+        </RecordingProvider>
+      </CodeProvider>
     </LessonContext>
+  );
+}
+
+/**
+ * Shows a newly chosen programming language once its code has arrived, with the texts about it,
+ * and until then the language before. The route fetches the chosen language before the page opens.
+ */
+function CodeProvider({
+  examples,
+  children,
+}: {
+  readonly examples: CodeExamples;
+  readonly children: ReactNode;
+}) {
+  const chosen = usePreferences((state) => state.programmingLanguage);
+  const shown = useCodeToShow(examples, chosen);
+  return (
+    <ShownLanguageContext value={shown.language}>
+      <ShownCodeContext value={shown}>
+        {children}
+        <CodeArrivalAnnouncer />
+      </ShownCodeContext>
+    </ShownLanguageContext>
   );
 }
 

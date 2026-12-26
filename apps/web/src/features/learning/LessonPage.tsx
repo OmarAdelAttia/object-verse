@@ -6,12 +6,13 @@ import { ButtonLink } from '@/components/Button.tsx';
 import { RichText } from '@/components/RichText.tsx';
 import { SegmentedControl } from '@/components/SegmentedControl.tsx';
 import { isReadyToMoveOn } from '@/domain/lessonSteps.ts';
-import { LanguageSwitch } from '@/features/code/LanguageSwitch.tsx';
+import { useLanguageAdapter } from '@/hooks/useLanguageAdapter.ts';
 import { useIsWide } from '@/hooks/useMediaQuery.ts';
 import { usePageMeta } from '@/hooks/usePageMeta.ts';
 import { useLocale } from '@/i18n/useLocale.ts';
 import type { LessonData, LessonSource } from '@/services/content.ts';
 import { EXPLANATION_MODES, usePreferences } from '@/stores/preferences.ts';
+import { LessonLanguageSwitch } from './LessonLanguageSwitch.tsx';
 import styles from './LessonPage.module.scss';
 import { LessonRail } from './LessonRail.tsx';
 import { TaskList } from './TaskList.tsx';
@@ -50,7 +51,8 @@ const LAYOUTS: Readonly<Record<StepKind, StepLayout>> = {
 export function LessonPage() {
   const { t } = useTranslation();
   const source = useLoaderData<LessonSource>();
-  const programmingLanguage = usePreferences((state) => state.programmingLanguage);
+  // The texts change with the code, when the code of a newly chosen language has arrived.
+  const programmingLanguage = useLanguageAdapter().id;
   const data = useMemo(
     () => inProgrammingLanguage(source, programmingLanguage),
     [source, programmingLanguage],
@@ -93,7 +95,7 @@ export function LessonPage() {
               label: t(`lesson.modes.${value}`),
             }))}
           />
-          {(mode === 'developer' || kind === 'code') && <LanguageSwitch />}
+          {(mode === 'developer' || kind === 'code') && <LessonLanguageSwitch />}
         </div>
         {!isSaved && (
           <p role="status" className={styles.notSaved}>

@@ -1,10 +1,11 @@
 import { useTranslation } from 'react-i18next';
+import { CodeArrival } from '@/features/code/CodeArrival.tsx';
 import { CodeView } from '@/features/code/CodeView.tsx';
-import { LanguageSwitch } from '@/features/code/LanguageSwitch.tsx';
 import { collectStatements } from '@/features/code/collectStatements.ts';
 import { useLanguageAdapter } from '@/hooks/useLanguageAdapter.ts';
 import { usePreferences } from '@/stores/preferences.ts';
-import { useLesson, useRecording } from '../lessonContext.ts';
+import { LessonLanguageSwitch } from '../LessonLanguageSwitch.tsx';
+import { useLessonCode, useRecording } from '../lessonContext.ts';
 import styles from './CodePanel.module.scss';
 
 interface CodePanelProps {
@@ -17,7 +18,7 @@ export function CodePanel({ emptyProgram }: CodePanelProps) {
   const { t } = useTranslation();
   const mode = usePreferences((state) => state.mode);
   const adapter = useLanguageAdapter();
-  const { fileName, source } = useLesson().examples.classFile(adapter.id);
+  const { code } = useLessonCode();
   const { steps, current } = useRecording();
   const statements = steps.map(({ code }) => code.statements);
   const program = collectStatements(statements, current.index, adapter);
@@ -25,7 +26,7 @@ export function CodePanel({ emptyProgram }: CodePanelProps) {
   return (
     <div className={styles.panel}>
       {/* Developer mode has this switch next to the explanation already. */}
-      {mode === 'realLife' && <LanguageSwitch />}
+      {mode === 'realLife' && <LessonLanguageSwitch />}
       <section>
         <h3 className={styles.heading}>{t('workbench.program')}</h3>
         {program.lines.length === 0 ? (
@@ -42,15 +43,21 @@ export function CodePanel({ emptyProgram }: CodePanelProps) {
       </section>
       <section>
         <h3 className={styles.heading}>{t('workbench.class')}</h3>
-        <CodeView
-          adapter={adapter}
-          source={source}
-          label={`${t('workbench.class')}: ${fileName}`}
-          fileName={fileName}
-          highlight={source.regions.find(({ name }) => name === current.code.region)}
-          maxHeight="18rem"
-          canCopy
-        />
+        {code ? (
+          <CodeView
+            adapter={adapter}
+            source={code.classFile.source}
+            label={`${t('workbench.class')}: ${code.classFile.fileName}`}
+            fileName={code.classFile.fileName}
+            highlight={code.classFile.source.regions.find(
+              ({ name }) => name === current.code.region,
+            )}
+            maxHeight="18rem"
+            canCopy
+          />
+        ) : (
+          <CodeArrival />
+        )}
       </section>
       <p className={styles.note}>{t('workbench.simulated')}</p>
     </div>

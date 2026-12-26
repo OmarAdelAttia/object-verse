@@ -285,6 +285,37 @@ test.describe('states', () => {
     );
   });
 
+  test.describe('when the code of a language does not arrive', () => {
+    // Chromium reports the failed download in the console.
+    test.use({ expectsProblems: true });
+
+    test('the note under the list', async ({ page, lesson }) => {
+      await withPreferences(page, { theme: 'light', motion: 'off' });
+      await page.route('**/assets/*.js', async (route) => {
+        const response = await route.fetch();
+        const isTypeScriptCar = (await response.text()).includes('static readonly maxSpeed = 60;');
+        await (isTypeScriptCar ? route.abort() : route.fulfill({ response }));
+      });
+      await lesson.open('code');
+      await lesson.chooseLanguage('TypeScript');
+      const note = page.getByText(
+        'The code in TypeScript could not be loaded. The lesson still shows Python.',
+      );
+      await expect(note.first()).toBeVisible();
+      const list = await page.getByRole('combobox', { name: 'Programming language' }).boundingBox();
+      const box = await note.first().locator('..').boundingBox();
+      if (!list || !box) throw new Error('The list or the note has no place on the page');
+      const [left, top] = [Math.min(list.x, box.x) - 8, list.y - 8];
+      const clip = {
+        x: left,
+        y: top,
+        width: Math.max(list.x + list.width, box.x + box.width) + 8 - left,
+        height: box.y + box.height + 8 - top,
+      };
+      await expect(page).toHaveScreenshot('code-not-arrived.png', { clip });
+    });
+  });
+
   test('quiz feedback', async ({ page, lesson }) => {
     await setSize(page, 'phone');
     await withPreferences(page, { theme: 'light', motion: 'off' });

@@ -1,11 +1,12 @@
 import { Fragment, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { RichText } from '@/components/RichText.tsx';
+import { CodeArrival } from '@/features/code/CodeArrival.tsx';
 import { CodeView } from '@/features/code/CodeView.tsx';
 import { useLanguageAdapter } from '@/hooks/useLanguageAdapter.ts';
 import type { LessonData } from '@/services/content.ts';
 import { ProgramView } from '../ProgramView.tsx';
-import { useLesson, useRecording, type RecordedStep } from '../lessonContext.ts';
+import { useLessonCode, useRecording, type RecordedStep } from '../lessonContext.ts';
 import styles from './Steps.module.scss';
 
 const TRADE_OFFS = ['gains', 'costs', 'use', 'avoid'] as const;
@@ -66,7 +67,7 @@ export function CodeStep({ lesson: { code, whenToUse } }: Pick<LessonData, 'less
 function ClassParts({ parts }: Pick<LessonData['lesson']['code'], 'parts'>) {
   const { t } = useTranslation();
   const adapter = useLanguageAdapter();
-  const { fileName, source } = useLesson().examples.classFile(adapter.id);
+  const classFile = useLessonCode().code?.classFile;
   const { current } = useRecording();
 
   // A choice made by hand lasts until the next action in the workbench.
@@ -94,15 +95,19 @@ function ClassParts({ parts }: Pick<LessonData['lesson']['code'], 'parts'>) {
         <p>{part && <RichText>{part.text}</RichText>}</p>
         {part === executed && <p className={styles.muted}>{t('code.lastRun')}</p>}
       </div>
-      <CodeView
-        adapter={adapter}
-        source={source}
-        label={`${t('workbench.class')}: ${fileName}`}
-        fileName={fileName}
-        highlight={source.regions.find(({ name }) => name === part?.id)}
-        maxHeight="24rem"
-        canCopy
-      />
+      {classFile ? (
+        <CodeView
+          adapter={adapter}
+          source={classFile.source}
+          label={`${t('workbench.class')}: ${classFile.fileName}`}
+          fileName={classFile.fileName}
+          highlight={classFile.source.regions.find(({ name }) => name === part?.id)}
+          maxHeight="24rem"
+          canCopy
+        />
+      ) : (
+        <CodeArrival />
+      )}
     </section>
   );
 }

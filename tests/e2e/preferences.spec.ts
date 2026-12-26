@@ -94,6 +94,67 @@ test('changing language, theme or code language keeps the simulation', async ({ 
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
 });
 
+test('a lesson downloads the code of the chosen programming language only', async ({
+  page,
+  lesson,
+}) => {
+  const scripts: Promise<string>[] = [];
+  page.on('response', (response) => {
+    if (response.request().resourceType() === 'script') scripts.push(response.text());
+  });
+  const downloaded = async () => (await Promise.all(scripts)).join('\n');
+  // A line that only the class of each language has.
+  const classOf = {
+    python: 'MAX_SPEED = 60',
+    typescript: 'static readonly maxSpeed = 60;',
+    javascript: 'static maxSpeed = 60;',
+  };
+
+  await lesson.open('code');
+  await expect(page.getByRole('region', { name: 'The class: car.py' })).toBeVisible();
+  let code = await downloaded();
+  expect(code).toContain(classOf.python);
+  expect(code).not.toContain(classOf.typescript);
+  expect(code).not.toContain(classOf.javascript);
+
+  await lesson.chooseLanguage('JavaScript');
+  await expect(page.getByRole('region', { name: 'The class: car.js' })).toBeVisible();
+  code = await downloaded();
+  expect(code).toContain(classOf.javascript);
+  expect(code).not.toContain(classOf.typescript);
+});
+
+test.describe('when the connection drops', () => {
+  // Chromium reports the failed download in the console.
+  test.use({ expectsProblems: true });
+
+  test('code that does not arrive is reported, and arrives when the visitor asks again', async ({
+    page,
+    lesson,
+  }) => {
+    // The connection drops while the visitor chooses JavaScript.
+    let isOffline = true;
+    await page.route('**/assets/*.js', async (route) => {
+      const response = await route.fetch();
+      const isJavaScriptCar = (await response.text()).includes('static maxSpeed = 60;');
+      await (isOffline && isJavaScriptCar ? route.abort() : route.fulfill({ response }));
+    });
+    await lesson.open('code');
+    await lesson.chooseLanguage('JavaScript');
+    await expect(
+      page
+        .getByText('The code in JavaScript could not be loaded. The lesson still shows Python.')
+        .first(),
+    ).toBeVisible();
+    await expect(page.getByRole('region', { name: 'The class: car.py' })).toBeVisible();
+
+    isOffline = false;
+    await page.getByRole('button', { name: 'Try again' }).first().click();
+    await expect(page.getByRole('region', { name: 'The class: car.js' })).toBeVisible();
+    await expect(page.getByText(/could not be loaded/)).toHaveCount(0);
+  });
+});
+
 test('Arabic reads from right to left, and code from left to right', async ({ page, lesson }) => {
   await lesson.open('code', 'ar');
   await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');

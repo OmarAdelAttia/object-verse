@@ -205,7 +205,11 @@
     "gains": "What you gain",
     "costs": "What it costs",
     "use": "A good choice when",
-    "avoid": "Better avoided when"
+    "avoid": "Better avoided when",
+    "loading": "Loading the code in {language}…",
+    "notArrived": "The code in {language} could not be loaded.",
+    "notArrivedStillShown": "The code in {language} could not be loaded. The lesson still shows {shown}.",
+    "retry": "Try again"
   },
   "transfer": {
     "rule": "The rule",

@@ -5,6 +5,7 @@ import { describe, expect, it, vi } from 'vitest';
 import lesson from '@content/lessons/classes-and-objects/en.json';
 import references from '@content/references/classes-and-objects.json';
 import { AboutLesson } from '@/features/learning/steps/AboutLesson.tsx';
+import { examples } from '@/features/lessons/classes-and-objects/examples.ts';
 import { useCarSession } from '@/features/lessons/classes-and-objects/session.ts';
 import { activateLocale, createI18n } from '@/i18n/i18n.ts';
 import { usePreferences } from '@/stores/preferences.ts';
@@ -274,7 +275,9 @@ describe('two kinds of explanation', () => {
     expect(await screen.findByRole('button', { name: 'switchOff()' })).toBeInTheDocument();
     expect(stateOf('engineOn')).toEqual(['true', 'false']);
 
+    // JavaScript names everything as TypeScript does, so only its code tells that it has arrived.
     await user.selectOptions(languageList(), 'JavaScript');
+    await act(() => examples.load('javascript'));
     expect(button('switchOff()')).toBeInTheDocument();
     expect(stateOf('engineOn')).toEqual(['true', 'false']);
   });

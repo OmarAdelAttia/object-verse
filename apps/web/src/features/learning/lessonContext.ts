@@ -2,6 +2,7 @@ import type { ExecutedCode } from '@objectverse/simulation-engine';
 import { createContext, use, type ComponentType, type Context } from 'react';
 import { useStore, type StoreApi } from 'zustand';
 import type { CodeExamples } from '@/features/code/createCodeExamples.ts';
+import { ShownCodeContext, type ShownCode } from '@/features/code/shownCode.ts';
 import type { SharedSession } from '@/stores/createLessonSession.ts';
 
 export type ReadonlyStore<State> = Pick<
@@ -18,6 +19,7 @@ export interface TransferPictureProps {
 /** The parts that differ between lessons. The page around them is the same for all. */
 export interface LessonParts {
   readonly session: ReadonlyStore<SharedSession>;
+  /** The class and the programs of the lesson. The page fetches the chosen language only. */
   readonly examples: CodeExamples;
   /** The picture of the current step. */
   readonly Stage: ComponentType<{ readonly isPaused: boolean }>;
@@ -51,6 +53,8 @@ export const RecordingContext = createContext<Recording | null>(null);
 
 export const useLesson = (): LessonParts => useRequired(LessonContext);
 export const useRecording = (): Recording => useRequired(RecordingContext);
+/** The code in the language that the lesson shows, and what became of the chosen one. */
+export const useLessonCode = (): ShownCode => useRequired(ShownCodeContext);
 
 /** Reads the part of the session that every lesson has. */
 export const useSession = <Value>(select: (session: SharedSession) => Value): Value =>

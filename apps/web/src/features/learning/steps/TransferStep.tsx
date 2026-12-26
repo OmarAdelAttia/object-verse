@@ -1,8 +1,8 @@
 import { useTranslation } from 'react-i18next';
 import { RichText } from '@/components/RichText.tsx';
-import { LanguageSwitch } from '@/features/code/LanguageSwitch.tsx';
 import type { LessonData } from '@/services/content.ts';
 import { AnswerChoices } from '../AnswerChoices.tsx';
+import { LessonLanguageSwitch } from '../LessonLanguageSwitch.tsx';
 import { ProgramView } from '../ProgramView.tsx';
 import { useLesson, useSession } from '../lessonContext.ts';
 import styles from './Steps.module.scss';
@@ -50,7 +50,7 @@ export function TransferStep({ lesson: { transfer } }: Pick<LessonData, 'lesson'
             <RichText>{transfer.rule}</RichText>
           </p>
           <h3>{t('transfer.inCode')}</h3>
-          <LanguageSwitch />
+          <LessonLanguageSwitch />
           <ProgramView id={transfer.program} label={t('transfer.inCode')} />
         </section>
       )}

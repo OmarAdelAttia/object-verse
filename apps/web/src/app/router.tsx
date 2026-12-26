@@ -3,6 +3,7 @@ import type { i18n as I18n } from 'i18next';
 import type { ComponentType } from 'react';
 import { redirect, type LoaderFunctionArgs, type RouteObject } from 'react-router';
 import { lessonToOpen, stepToOpen } from '@/domain/lessonSteps.ts';
+import type { CodeExamples } from '@/features/code/createCodeExamples.ts';
 import { activateLocale, loadDictionary } from '@/i18n/i18n.ts';
 import {
   DEFAULT_LOCALE,
@@ -21,6 +22,22 @@ import { FatalErrorPage, LoadingPage, NotFoundPage, RouteErrorPage } from './Sta
 const lessonPages = import.meta.glob<{ default: ComponentType }>(
   '../features/lessons/*/*Lesson.tsx',
 );
+
+/** The code of each lesson, found the same way. */
+const lessonExamples = import.meta.glob<{ examples: CodeExamples }>(
+  '../features/lessons/*/examples.ts',
+);
+
+/**
+ * Fetches the code of a lesson in the chosen language, so that the page opens with it. If that
+ * fails, the lesson opens all the same, and says so where the code would stand.
+ */
+async function loadCode(lesson: string): Promise<void> {
+  const loadExamples = lessonExamples[`../features/lessons/${lesson}/examples.ts`];
+  if (!loadExamples) throw new Error(`The lesson "${lesson}" has no examples.ts`);
+  const { examples } = await loadExamples();
+  await examples.load(usePreferences.getState().programmingLanguage).catch(() => undefined);
+}
 
 const preferredLocale = () =>
   usePreferences.getState().locale ?? negotiateLocale(navigator.languages);
@@ -89,7 +106,10 @@ const curriculumLoader = ({ params }: LoaderFunctionArgs) => loadCurriculum(Stri
 const lessonAddress = (locale: string, outline: LessonOutline) =>
   `/${locale}/learn/${outline.id}/${stepToOpen(outline, progressRepository.load(outline.id))}`;
 
-/** Every lesson is a chunk of its own, with its simulation, its code examples and its words. */
+/**
+ * Every lesson is a chunk of its own, with its simulation and its words. Its code comes in one chunk
+ * for each programming language, and only the chosen one is fetched.
+ */
 const lessonRoutes = (i18n: I18n): RouteObject[] => [
   {
     // The lesson that was open last, or the first one for a new visitor.
@@ -122,6 +142,7 @@ const lessonRoutes = (i18n: I18n): RouteObject[] => [
           const [data] = await Promise.all([
             loadLesson(id, String(params.step), locale),
             loadDictionary(i18n, locale, id),
+            loadCode(id),
           ]);
           return data;
         },

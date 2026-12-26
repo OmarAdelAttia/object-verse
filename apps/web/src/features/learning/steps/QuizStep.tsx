@@ -4,11 +4,11 @@ import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 import { Button } from '@/components/Button.tsx';
 import { RichText } from '@/components/RichText.tsx';
-import { LanguageSwitch } from '@/features/code/LanguageSwitch.tsx';
 import { useContinueOnChange } from '@/hooks/useContinueAt.ts';
 import { formatList, useLocale } from '@/i18n/useLocale.ts';
 import type { LessonData } from '@/services/content.ts';
 import { AnswerChoices } from '../AnswerChoices.tsx';
+import { LessonLanguageSwitch } from '../LessonLanguageSwitch.tsx';
 import { ProgramView } from '../ProgramView.tsx';
 import { useLesson, useSession } from '../lessonContext.ts';
 import styles from './QuizStep.module.scss';
@@ -48,7 +48,7 @@ export function QuizStep({ lesson, steps }: Pick<LessonData, 'lesson' | 'steps'>
           >
             {question.program && (
               <div className={styles.program}>
-                <LanguageSwitch />
+                <LessonLanguageSwitch />
                 <ProgramView
                   id={question.program}
                   label={t('quiz.program', { number: index + 1 })}
