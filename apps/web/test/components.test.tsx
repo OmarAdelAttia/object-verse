@@ -8,6 +8,7 @@ import { BreakableCode } from '@/components/BreakableCode.tsx';
 import { IconButton } from '@/components/IconButton.tsx';
 import { InlineCode } from '@/components/InlineCode.tsx';
 import { RichText } from '@/components/RichText.tsx';
+import { Select } from '@/components/Select.tsx';
 import { Tabs } from '@/components/Tabs.tsx';
 import { Statement } from '@/features/code/CodeLine.tsx';
 import { resolveMotionLevel } from '@/hooks/useMotionLevel.ts';
@@ -145,6 +146,20 @@ describe('Tabs', () => {
     await user.tab();
     await user.keyboard('{ArrowLeft}');
     expect(screen.getByRole('tab', { name: 'Tab b' })).toHaveFocus();
+  });
+});
+
+describe('Select', () => {
+  const SPEEDS = [0.5, 1, 2].map((value) => ({ value, label: `${value}×` }));
+
+  it('has a name for screen readers and hands back the value of a choice, not its text', async () => {
+    const user = userEvent.setup();
+    const onChange = vi.fn<(value: number) => void>();
+    render(<Select label="Speed" options={SPEEDS} value={1} onChange={onChange} />);
+    const list = screen.getByRole('combobox', { name: 'Speed' });
+    expect(list).toHaveDisplayValue('1×');
+    await user.selectOptions(list, '2×');
+    expect(onChange).toHaveBeenCalledExactlyOnceWith(2);
   });
 });
 

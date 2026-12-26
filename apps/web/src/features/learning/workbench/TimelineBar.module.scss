@@ -100,12 +100,3 @@ $thumb: 1.25rem;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
-
-.rate select {
-  min-block-size: 2.375rem;
-  padding-inline: var(--space-2);
-  border: 1px solid var(--color-border-strong);
-  border-radius: var(--radius-md);
-  background: var(--color-surface);
-  font-size: var(--text-sm);
-}

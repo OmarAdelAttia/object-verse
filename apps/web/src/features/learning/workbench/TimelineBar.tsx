@@ -1,9 +1,10 @@
 import { Pause, Play, SkipBack, StepBack, StepForward } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { IconButton } from '@/components/IconButton.tsx';
+import { Select } from '@/components/Select.tsx';
 import { useLesson, useRecording } from '../lessonContext.ts';
 import styles from './TimelineBar.module.scss';
-import { PLAYBACK_RATES, usePlayback, type PlaybackRate } from './usePlayback.ts';
+import { PLAYBACK_RATES, usePlayback } from './usePlayback.ts';
 
 /** More marks than this would touch each other on a phone. */
 const MOST_MARKS = 24;
@@ -81,19 +82,15 @@ export function TimelineBar() {
       </div>
 
       <bdi className={styles.position}>{position}</bdi>
-      <label className={styles.rate}>
-        <span className="visuallyHidden">{t('timeline.speed')}</span>
-        <select
-          value={playback.rate}
-          onChange={(event) => playback.setRate(Number(event.target.value) as PlaybackRate)}
-        >
-          {PLAYBACK_RATES.map((rate) => (
-            <option key={rate} value={rate}>
-              {t('timeline.speedValue', { rate })}
-            </option>
-          ))}
-        </select>
-      </label>
+      <Select
+        label={t('timeline.speed')}
+        options={PLAYBACK_RATES.map((rate) => ({
+          value: rate,
+          label: t('timeline.speedValue', { rate }),
+        }))}
+        value={playback.rate}
+        onChange={playback.setRate}
+      />
     </div>
   );
 }
