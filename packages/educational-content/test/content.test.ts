@@ -135,6 +135,22 @@ describe.each(readdirSync(resolve(content, 'lessons')))('the lesson %s', (id) =>
     for (const { id: source, url } of references) expect(part, source).toContain(url);
   });
 
+  // ADR 0025: a cited source is shown where it is cited, so only one that no concept cites says
+  // which learners need it.
+  it('names languages only for a source that no concept cites, each once and not all', () => {
+    const cited = lessons.flatMap(([, lesson]) =>
+      PROGRAMMING_LANGUAGE_IDS.flatMap((language) =>
+        inLanguage(lesson, language).concepts.flatMap(({ sources }) => sources),
+      ),
+    );
+    for (const { id: source, languages } of references) {
+      if (!languages) continue;
+      expect(cited, source).not.toContain(source);
+      expect(new Set(languages).size, source).toBe(languages.length);
+      expect(languages.length, source).toBeLessThan(PROGRAMMING_LANGUAGE_IDS.length);
+    }
+  });
+
   describe.each(lessons)('in %s', (locale, lesson) => {
     it('declares its own id and locale', () => {
       expect([lesson.id, lesson.locale]).toEqual([id, locale]);

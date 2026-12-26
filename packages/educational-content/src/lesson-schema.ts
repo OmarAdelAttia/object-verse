@@ -1,3 +1,4 @@
+import { PROGRAMMING_LANGUAGE_IDS } from '@objectverse/language-adapters';
 import { z } from 'zod';
 import { id, languageParagraphs, languageText, paragraphs, text } from './fields.ts';
 import { byLanguage, type InLanguage } from './languages.ts';
@@ -152,5 +153,10 @@ export const referenceSchema = z.strictObject({
   check: z.enum(['confirmed', 'unconfirmed']),
   reviewer: text,
   status: z.enum(REVIEW_STATUSES),
+  /**
+   * For a source that no concept cites: the programming languages whose learners find it at the
+   * end of the concepts. Without it, all of them do. A cited source follows its citations.
+   */
+  languages: z.array(z.enum(PROGRAMMING_LANGUAGE_IDS)).min(1).optional(),
 });
 export type Reference = z.infer<typeof referenceSchema>;

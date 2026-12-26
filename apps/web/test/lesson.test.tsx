@@ -47,6 +47,7 @@ const TWO_CARS = ['Build a car', 'Build a car'] as const;
 
 const urlsOf = (check: string) =>
   references.filter((reference) => reference.check === check).map(({ url }) => url);
+const urlOf = (id: string) => references.find((reference) => reference.id === id)?.url;
 
 describe('the workshop', () => {
   it('shows the blueprint until the first car exists', async () => {
@@ -328,11 +329,26 @@ describe('the concepts', () => {
     expect(within(concept).getByText('Definition')).toBeInTheDocument();
   });
 
-  it('links to every source whose passage was confirmed, and to no other', async () => {
-    await openStep('concepts');
-    const links = screen.getAllByRole('link').map((link) => link.getAttribute('href'));
-    expect(links).toEqual(expect.arrayContaining(urlsOf('confirmed')));
-    for (const url of urlsOf('unconfirmed')) expect(links).not.toContain(url);
+  // ADR 0025: a learner finds the sources of the texts that they read.
+  it('links to the confirmed sources of the chosen programming language, and to no other', async () => {
+    usePreferences.setState({ mode: 'developer' });
+    const { user } = await openStep('concepts');
+    const links = () => screen.getAllByRole('link').map((link) => link.getAttribute('href'));
+    // Cited for every language, cited for JavaScript only, and cited by no concept but needed by
+    // the learners of JavaScript and TypeScript.
+    const [everybody, fields, memory] = [
+      'python-classes',
+      'mdn-public-class-fields',
+      'mdn-memory',
+    ].map(urlOf);
+    expect(links()).toContain(everybody);
+    expect(links()).not.toContain(fields);
+    expect(links()).not.toContain(memory);
+
+    await user.selectOptions(languageList(), 'JavaScript');
+    await act(() => examples.load('javascript'));
+    expect(links()).toEqual(expect.arrayContaining([everybody, fields, memory]));
+    for (const url of urlsOf('unconfirmed')) expect(links()).not.toContain(url);
   });
 });
 

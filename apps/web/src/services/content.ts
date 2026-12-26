@@ -59,6 +59,7 @@ export interface LessonLink {
 /** Everything that a page of a lesson shows in one programming language, except its simulation. */
 export interface LessonData {
   readonly lesson: Lesson;
+  /** The sources for a learner of the chosen programming language (ADR 0025). */
   readonly references: readonly Reference[];
   readonly moduleNumber: number;
   readonly steps: readonly LessonStep[];
@@ -75,8 +76,10 @@ type StepFile = NonNullable<LessonFile['steps'][string]>;
  * What the page of a lesson reads: its data with the texts for every programming language. The page
  * keeps those of the chosen language with `inProgrammingLanguage`.
  */
-export interface LessonSource extends Omit<LessonData, 'lesson' | 'steps' | 'step'> {
+export interface LessonSource extends Omit<LessonData, 'lesson' | 'references' | 'steps' | 'step'> {
   readonly lesson: LessonFile;
+  /** Every source of the lesson, for every programming language. */
+  readonly references: readonly Reference[];
   readonly steps: readonly LessonStep<StepFile>[];
   readonly step: LessonStep<StepFile>;
 }

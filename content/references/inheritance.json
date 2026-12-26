@@ -140,7 +140,8 @@
     "accessed": "2026-12-22",
     "check": "confirmed",
     "reviewer": "AI self-check, human review pending",
-    "status": "draft"
+    "status": "draft",
+    "languages": ["typescript"]
   },
   {
     "id": "mdn-extends",
