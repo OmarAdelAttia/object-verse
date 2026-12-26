@@ -96,13 +96,11 @@ jobs:
       - if: failure() && matrix.browser == 'chromium'
         run: |
           {
-            cat before.txt
-            echo "after the budget, $(date -u +%T), living processes:"
-            ps -eo pid,ppid,pgid,stat,etime,args | awk '$4 !~ /^Z/'
-            echo "listening ports:"
-            awk 'NR > 1 && $4 == "0A" { print $2 }' /proc/net/tcp /proc/net/tcp6
-            echo "web server:"
-            grep -a -i -e webserver -e rror budget.log | tail -n 60
+            echo "disk and memory:"
+            df -h . /tmp | awk '{ print $2, $3, $4, $5, $6 }'
+            free -m | awk 'NR <= 2 { print $1, $2, $3, $7 }'
+            echo "end of the budget, without the list of built files:"
+            grep -a -v -e 'dist/assets/' -e '^\s*$' budget.log | tail -n 30 | cut -c1-150
           } > diagnosis.txt 2>&1
           message=$(sed -e 's/%/%25/g' -e 's/\r/%0D/g' diagnosis.txt | awk 'BEGIN { ORS = "%0A" } { print }')
           echo "::warning title=Budget diagnosis::$message"
