@@ -8,7 +8,7 @@ import { AboutLesson } from '@/features/learning/steps/AboutLesson.tsx';
 import { useCarSession } from '@/features/lessons/classes-and-objects/session.ts';
 import { activateLocale, createI18n } from '@/i18n/i18n.ts';
 import { usePreferences } from '@/stores/preferences.ts';
-import { renderApp } from './renderApp.tsx';
+import { languageList, renderApp } from './renderApp.tsx';
 
 const LESSON = '/en/learn/classes-and-objects';
 
@@ -270,11 +270,11 @@ describe('two kinds of explanation', () => {
     expect(stateOf('Identity')).toEqual(['object #1', 'object #2']);
     expect(stateOf('engine_on')).toEqual(['True', 'False']);
 
-    await user.click(screen.getByRole('radio', { name: 'TypeScript' }));
-    expect(button('switchOff()')).toBeInTheDocument();
+    await user.selectOptions(languageList(), 'TypeScript');
+    expect(await screen.findByRole('button', { name: 'switchOff()' })).toBeInTheDocument();
     expect(stateOf('engineOn')).toEqual(['true', 'false']);
 
-    await user.click(screen.getByRole('radio', { name: 'JavaScript' }));
+    await user.selectOptions(languageList(), 'JavaScript');
     expect(button('switchOff()')).toBeInTheDocument();
     expect(stateOf('engineOn')).toEqual(['true', 'false']);
   });
@@ -375,10 +375,10 @@ describe('reading the code', () => {
       [...document.querySelectorAll('[data-active="true"]')].map((line) => line.textContent.trim());
     await user.click(button('Accelerate'));
     expect(highlighted()[0]).toBe('def accelerate(self):');
-    await user.click(screen.getByRole('radio', { name: 'TypeScript' }));
-    expect(highlighted()[0]).toBe('accelerate(): boolean {');
-    await user.click(screen.getByRole('radio', { name: 'JavaScript' }));
-    expect(highlighted()[0]).toBe('accelerate() {');
+    await user.selectOptions(languageList(), 'TypeScript');
+    await waitFor(() => expect(highlighted()[0]).toBe('accelerate(): boolean {'));
+    await user.selectOptions(languageList(), 'JavaScript');
+    await waitFor(() => expect(highlighted()[0]).toBe('accelerate() {'));
   });
 
   it('shows the output of the sharing mistake and of its repair', async () => {

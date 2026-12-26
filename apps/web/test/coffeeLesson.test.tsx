@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { useHousing } from '@/features/lessons/abstraction/housing.ts';
 import { useCoffeeSession } from '@/features/lessons/abstraction/session.ts';
 import { usePreferences } from '@/stores/preferences.ts';
-import { renderApp } from './renderApp.tsx';
+import { languageList, renderApp } from './renderApp.tsx';
 
 const LESSON = '/en/learn/abstraction';
 
@@ -193,12 +193,14 @@ describe('the coffee machines', () => {
     usePreferences.setState({ mode: 'developer', programmingLanguage: 'python' });
     const { user } = await openStep('machines');
     expect(screen.getByText(/In Python the contract is the protocol/)).toBeInTheDocument();
-    await user.click(screen.getByRole('radio', { name: 'TypeScript' }));
-    expect(screen.getByText(/In TypeScript the contract is the interface/)).toBeInTheDocument();
-    expect(screen.queryByText(/In Python/)).not.toBeInTheDocument();
-    await user.click(screen.getByRole('radio', { name: 'JavaScript' }));
+    await user.selectOptions(languageList(), 'TypeScript');
     expect(
-      screen.getByText(/JavaScript has no interfaces, so a comment describes the contract/),
+      await screen.findByText(/In TypeScript the contract is the interface/),
+    ).toBeInTheDocument();
+    expect(screen.queryByText(/In Python/)).not.toBeInTheDocument();
+    await user.selectOptions(languageList(), 'JavaScript');
+    expect(
+      await screen.findByText(/JavaScript has no interfaces, so a comment describes the contract/),
     ).toBeInTheDocument();
     expect(screen.queryByText(/In TypeScript/)).not.toBeInTheDocument();
   });

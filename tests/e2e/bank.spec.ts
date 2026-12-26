@@ -75,9 +75,9 @@ for (const motion of ['full', 'off'] as const) {
       await page.getByRole('tab', { name: 'State' }).click();
       await bank.next('Give the ideas their names');
       await bank.next('The same idea in code');
-      await bank.choose('TypeScript');
+      await bank.chooseLanguage('TypeScript');
       await expect(page.getByText('get balance(): number {').first()).toBeVisible();
-      await bank.choose('JavaScript');
+      await bank.chooseLanguage('JavaScript');
       await expect(page.getByText('get balance() {').first()).toBeVisible();
     });
 

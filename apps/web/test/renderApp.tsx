@@ -24,6 +24,13 @@ async function arriveAfter(open: () => unknown): Promise<void> {
   await waitFor(() => expect(document.title).not.toBe(''), { timeout: ARRIVAL_MS });
 }
 
+/** The first list of programming languages on the page. Every list shows the same choice. */
+export const languageList = (): HTMLElement => {
+  const [list] = screen.getAllByRole('combobox', { name: 'Programming language' });
+  if (!list) throw new Error('No list of programming languages on the page');
+  return list;
+};
+
 /** Opens an address in the whole application: real routes, dictionaries, content and stores. */
 export async function renderApp(address: string) {
   const i18n = await createI18n();

@@ -97,7 +97,7 @@ for (const motion of ['full', 'off'] as const) {
       await page.getByRole('tab', { name: 'State' }).click();
       await payments.next('Give the ideas their names');
       await payments.next('The same idea in code');
-      await payments.choose('TypeScript');
+      await payments.chooseLanguage('TypeScript');
       await expect(
         page.getByText('class InstantTransfer extends BankTransfer {').first(),
       ).toBeVisible();

@@ -116,9 +116,9 @@ for (const motion of ['full', 'off'] as const) {
       await page.getByRole('tab', { name: 'State' }).click();
       await vehicles.next('Give the ideas their names');
       await vehicles.next('The same idea in code');
-      await vehicles.choose('TypeScript');
+      await vehicles.chooseLanguage('TypeScript');
       await expect(page.getByText('class Truck extends Vehicle {').first()).toBeVisible();
-      await vehicles.choose('JavaScript');
+      await vehicles.chooseLanguage('JavaScript');
       await expect(page.getByText('_speedUp(by) {').first()).toBeVisible();
     });
 

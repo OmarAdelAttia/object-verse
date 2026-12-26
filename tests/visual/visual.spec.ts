@@ -272,6 +272,19 @@ test.describe('states', () => {
     await expect(page).toHaveScreenshot('code.png', { fullPage: true });
   });
 
+  test('the class in JavaScript', async ({ page, lesson }) => {
+    await withPreferences(page, {
+      theme: 'light',
+      motion: 'off',
+      programmingLanguage: 'javascript',
+    });
+    await lesson.open('code');
+    await lesson.press('Accelerate');
+    await expect(page.getByRole('region', { name: 'The class: car.js' })).toHaveScreenshot(
+      'code-javascript.png',
+    );
+  });
+
   test('quiz feedback', async ({ page, lesson }) => {
     await setSize(page, 'phone');
     await withPreferences(page, { theme: 'light', motion: 'off' });

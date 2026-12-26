@@ -124,7 +124,7 @@ for (const motion of ['full', 'off'] as const) {
       await page.getByRole('tab', { name: 'State' }).click();
       await memory.next('Give the ideas their names');
       await memory.next('The same idea in code');
-      await memory.choose('TypeScript');
+      await memory.chooseLanguage('TypeScript');
       await expect(page.getByText('export class Sample {').first()).toBeVisible();
     });
 

@@ -226,6 +226,14 @@ export class LessonDriver {
     await this.page.getByRole('radio', { name: option, exact: true }).check();
   }
 
+  /** Chooses in the first list of programming languages. Every list shows the same choice. */
+  async chooseLanguage(language: string): Promise<void> {
+    await this.page
+      .getByRole('combobox', { name: 'Programming language' })
+      .first()
+      .selectOption({ label: language });
+  }
+
   async next(title: string): Promise<void> {
     await this.page.getByRole('link', { name: /^Next: / }).click();
     await expect(this.page.getByRole('heading', { level: 1, name: title })).toBeFocused();

@@ -81,7 +81,7 @@ test('changing language, theme or code language keeps the simulation', async ({ 
   await lesson.choose('Dark');
   await lesson.press('Close');
   await lesson.choose('Developer');
-  await lesson.choose('JavaScript');
+  await lesson.chooseLanguage('JavaScript');
   await expect(lesson.stateOf('engineOn')).toContainText(['true', 'false']);
   await expect(page.getByText('Step 3 of 4')).toBeVisible();
 

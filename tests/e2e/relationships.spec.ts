@@ -108,9 +108,9 @@ for (const motion of ['full', 'off'] as const) {
       await page.getByRole('tab', { name: 'State' }).click();
       await assembly.next('Give the ideas their names');
       await assembly.next('The same idea in code');
-      await assembly.choose('TypeScript');
+      await assembly.chooseLanguage('TypeScript');
       await expect(page.getByText('export class House {').first()).toBeVisible();
-      await assembly.choose('JavaScript');
+      await assembly.chooseLanguage('JavaScript');
       await expect(page.getByText('constructor(players) {').first()).toBeVisible();
       await expect(page.getByText('readonly #rooms')).toHaveCount(0);
     });

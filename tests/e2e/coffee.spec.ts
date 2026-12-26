@@ -107,7 +107,7 @@ for (const motion of ['full', 'off'] as const) {
       await page.getByRole('tab', { name: 'State' }).click();
       await coffee.next('Give the ideas their names');
       await coffee.next('The same idea in code');
-      await coffee.choose('TypeScript');
+      await coffee.chooseLanguage('TypeScript');
       await expect(page.getByText('export interface CoffeeMachine {').first()).toBeVisible();
     });
 
