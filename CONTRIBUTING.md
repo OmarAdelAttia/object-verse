@@ -6,7 +6,7 @@ For everybody who changes code, texts or pictures of ObjectVerse.
 
 ## Set up
 
-You need [Node.js](https://nodejs.org) 24 or newer, [pnpm](https://pnpm.io) and `python3`. Python runs the example programs in the tests. Without the right to install pnpm, write `npx pnpm` instead of `pnpm` everywhere.
+You need [Node.js](https://nodejs.org) 24 or newer, [pnpm](https://pnpm.io), `python3` and the JDK 25, for example [Eclipse Temurin](https://adoptium.net) 25. Python and Java run the example programs in the tests, and the tests name the JDK that they need when `javac` is missing or older. Without the right to install pnpm, write `npx pnpm` instead of `pnpm` everywhere.
 
 ```sh
 pnpm install

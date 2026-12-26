@@ -54,7 +54,7 @@ _Classes and objects_ in English and Arabic, with the car workshop, time travel,
 
 - **Modules 1 to 8:** programming foundations, the rest of classes and objects, encapsulation, abstraction, inheritance, polymorphism, object relationships, memory
 - **Six experiments:** bank machine, coffee machine, vehicle family, checkout, assembly laboratory, memory visualizer
-- **Languages of the code:** JavaScript, offered since December 26, 2026, then Java, C# and C++, each example compiled or run in CI
+- **Languages of the code:** JavaScript and Java, offered since December 26, 2026, then C# and C++, each example compiled or run in CI
 - **Languages of the texts:** French, German, Spanish, Japanese, Simplified and Traditional Chinese, and a choice of terminology
 - **Practice:** exercises, flashcards, questions before and after a lesson, "Explain more simply"
 - **Appearance:** nine more themes and more reading options
@@ -163,7 +163,7 @@ The brief lists them without always naming a phase. Where it is silent, this is 
 | 15 learning modes | Real life, Developer | 2: Explain like I'm five, Student, Revision · 3: Laboratory, Debugging · 4: Architect · 6: Gamified · 7: Professor, Exam, Interview, Research, Bilingual · 8: AI tutor |
 | 15 reading options | Reduced motion, no motion, large text, full keyboard use | 2: settings for dyslexia, color vision, reading mode, focus mode, Zen mode, low performance, data saver, print · 7: presentation · 8: offline, simplified presentation for screen readers |
 | 12 appearances | Light, dark, system | 2: the other nine |
-| 28 programming languages | Python, TypeScript | 2: JavaScript (offered since December 26, 2026), Java, C#, C++ · 7: the other 22 |
+| 28 programming languages | Python, TypeScript | 2: JavaScript and Java (offered since December 26, 2026), C#, C++ · 7: the other 22 |
 | 15 languages for texts | English, Arabic | 2: the other six of the first eight · 7: Italian, Portuguese, Korean, Turkish, Hindi, Russian, Dutch |
 | 10 animated experiences | Class to object | 2: encapsulation, inheritance, polymorphism, abstraction, relationships, memory · 3: time travel through programs · 4: SOLID, patterns |
 | Motivation and repetition | Quiz with explanations | 2: flashcards, spaced repetition, knowledge by concept · 6: achievements, points, streaks, challenges, certificates, all optional |

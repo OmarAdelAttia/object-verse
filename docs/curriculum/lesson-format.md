@@ -256,6 +256,20 @@ Each of these cost time while JavaScript was added to the seven lessons.
 | JavaScript has no interface, so nothing would notice a comment that names a member the class does not have | Write the contract in the region `contract`, or in a short program in one line, `// Bulb, the contract: light(power) says …`. The parity test compares each with the interface of the same program in TypeScript |
 | With the largest text on a phone, the third choice of the switch moved to a row of its own and stood alone at its start | Every row of a [segmented control](../design/design-system.md) fills it now |
 
+### What the fourth programming language taught
+
+Each of these cost time while Java was added to the seven lessons ([ADR 0026](../decisions/0026-java-compact-files-and-watched-classes.md)).
+
+| Trap | What to do |
+| --- | --- |
+| Three texts said what happens while the program runs: the caption of the car that cannot load (5.1), the caption of the missing step (4.1), and the note that the balance "has a getter and no setter" (3.1). In Java the compiler refuses the program, so nothing runs, and the balance is a private field. The two captions were wrong for TypeScript as well, whose compiler refuses the same call: the concepts of both lessons said so, and the caption below the code said that the program stops | Give such a text a branch for each language in its `{language, select}`, and test the branch of the new language in the lesson test. Compare the branch of every language with the claims of the lesson, not only that of the new one |
+| Ten labels in six lessons wrote the name of an object before its type, `name: Type`, which is how Python, TypeScript and JavaScript write it, but not Java. Four of them, the books and the players of lesson 7.1 and both documents of lesson 8.1, showed only in the final check: they were plain strings, and no test of those lessons chose Java | Write a typed name with `syntax.typedName` of the adapter, as `Truck truck` in Java. A relation after such a label names its class again: `Truck extends Vehicle`. Search the labels that are written as text too, such as `'own: Document'` or `{player}: Player` |
+| Nine tables of tests listed the languages one by one and stopped at JavaScript. Five had a test of Java beside them. The other four, two in lesson 7.1, one in lesson 8.1 and the media player of lesson 6.1, never chose Java, nor did the narration of lesson 8.1, and the Java code of lesson 7.1 was the only one that no unit test loaded | Give every such table a row for the new language, or a test of its own beside it. Compare the coverage with that of the branch before: a loader that no test calls marks a lesson that no test opens in the new language |
+| A message of the Java compiler is longer than every output of the other languages. It ran under the panel beside the code, and beyond the edge of a phone | Outputs wrap below their label. The accessibility test measures `samp` too, and opens the code step of every lesson in Java at 320 pixels |
+| The classes of a transfer step sit in a compact source file, so their names are `Tickets$Ticket`, and reflection by the simple name finds nothing | Ask for the binary name. [`Watch.simpleName`](../../packages/language-adapters/test/java/Watch.java) turns it back for the answers |
+| Java 25 lets a constructor set its own fields before `super(…)`, so a test that only knows which constructor ran first misses a field set too early | Record one ordered list of the fields that were set and the constructors that returned, as `Watch.parts` does |
+| A JDK older than 25 refuses every compact source file with messages of its own | The tests name the JDK when a compilation fails. CI installs the build that the checks ran with |
+
 ## Translating a lesson
 
 1. Copy `en.json` to `<locale>.json`, change `locale` and set `review.translation` to `ai-translated`. It becomes `human-reviewed` only when a bilingual person has read the text.

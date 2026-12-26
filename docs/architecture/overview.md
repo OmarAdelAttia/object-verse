@@ -28,7 +28,7 @@ Versions 0.1 and 0.2 have no server of their own. Nothing that a learner does le
 ```mermaid
 flowchart TD
   web["apps/web<br>React interface"]
-  adapters["language-adapters<br>Python, TypeScript, JavaScript"]
+  adapters["language-adapters<br>Python, TypeScript, JavaScript, Java"]
   engine["simulation-engine<br>cars, phones, bank, coffee machines, vehicles, payments, assembly, memory, time travel, sentences"]
   education["educational-content<br>lesson schema, quiz grading"]
   tokens["design-tokens<br>themes, contrast rules"]
@@ -108,7 +108,7 @@ The bank of the lesson _Encapsulation_ takes the same path with its own parts: `
 
 On a slow connection the logo stands in for the first page, and a click that takes longer than 0.4 seconds is answered with "Loading the page…".
 
-A visitor who reads Arabic never downloads English lessons, and nobody downloads a lesson on the start page. A learner of Python never downloads the code of TypeScript or JavaScript.
+A visitor who reads Arabic never downloads English lessons, and nobody downloads a lesson on the start page. A learner of Python never downloads the code of TypeScript, JavaScript or Java.
 
 ## When something fails
 
@@ -168,7 +168,7 @@ The brief suggests ten abstractions and asks to create them only where they solv
 | Suggested | What we have | Why |
 | --- | --- | --- |
 | `SimulationEngine` | Interface with eight implementations | Cars, phones, the bank, the coffee machines, the vehicle family, the checkout, the assembly laboratory and the research laboratory share time travel |
-| `LanguageAdapter` | Interface with three implementations: Python, TypeScript and JavaScript | Java, C# and C++ follow in phase 2 |
+| `LanguageAdapter` | Interface with four implementations: Python, TypeScript, JavaScript and Java | C# and C++ follow in phase 2 |
 | `ProgressRepository` | Interface with one implementation, and another one in the tests | The API follows in phase 6 |
 | `AssessmentEngine` | The function `gradeQuiz` | Grading has one rule |
 | `LessonRepository`, `CodeExampleProvider` | The function `loadLesson`, and `createCodeExamples` for the code of each lesson | Content comes from one place, and code in the chosen language only |

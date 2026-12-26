@@ -19,7 +19,7 @@ ObjectVerse shows every event in four ways at once: as a picture, as a sentence,
 - **_Object relationships_** with an assembly laboratory: a house that makes its rooms and a team put together from players who were there before it. The rooms go with the house, and the players stay when the team goes. A book and a library are the new example
 - **_Names and objects_** with a research laboratory: labels that point to jars of samples, a second label on the same jar that shows every reading, a label that moves while its jar stays, a jar that no label reaches any more, and a measurement on a board of its own. In _Developer_ the boards are the call stack and the shelf is the heap. A shared document, through a link and as a copy, is the new example
 - **A timeline** in every lesson that goes back to every moment
-- **Two kinds of explanation,** _Real life_ and _Developer_, and code in Python, TypeScript and JavaScript, chosen from a list. A lesson downloads only the code of the chosen language and lists the sources of its texts in that language
+- **Two kinds of explanation,** _Real life_ and _Developer_, and code in Python, TypeScript, JavaScript and Java, chosen from a list. A lesson downloads only the code of the chosen language and lists the sources of its texts in that language
 - **English and Arabic,** including the layout from right to left
 - **Light and dark theme,** three text sizes, full, reduced or no animation
 - **Progress** that stays on the device, without an account and without tracking
@@ -80,7 +80,7 @@ pnpm test:visual               # compares pictures, on a Mac with Apple silicon
 pnpm test:visual:linux         # the same in the Linux container of CI, with Docker, Podman or nerdctl
 ```
 
-The tests also run the example programs of the lessons, so they need `python3`. Single commands are listed in the [testing strategy](docs/testing/strategy.md#commands).
+The tests also run the example programs of the lessons, so they need `python3` and the JDK 25. Single commands are listed in the [testing strategy](docs/testing/strategy.md#commands).
 
 ## How it is built
 
@@ -105,7 +105,7 @@ One simulation decides, and every view only shows the recorded step. The views c
 
 | Problem | Solution |
 | --- | --- |
-| An animation can look right and teach something false | The same actions run in the simulation and in the classes in Python, TypeScript and JavaScript. Tests for the [cars](packages/language-adapters/test/parity.test.ts), the [bank](packages/language-adapters/test/bank-parity.test.ts), the [coffee machines](packages/language-adapters/test/coffee-parity.test.ts), the [vehicles](packages/language-adapters/test/vehicle-parity.test.ts), the [checkout](packages/language-adapters/test/payment-parity.test.ts), the [house and the team](packages/language-adapters/test/assembly-parity.test.ts) and the [labels and jars](packages/language-adapters/test/memory-parity.test.ts) compare every result |
+| An animation can look right and teach something false | The same actions run in the simulation and in the classes in Python, TypeScript, JavaScript and Java. Tests for the [cars](packages/language-adapters/test/parity.test.ts), the [bank](packages/language-adapters/test/bank-parity.test.ts), the [coffee machines](packages/language-adapters/test/coffee-parity.test.ts), the [vehicles](packages/language-adapters/test/vehicle-parity.test.ts), the [checkout](packages/language-adapters/test/payment-parity.test.ts), the [house and the team](packages/language-adapters/test/assembly-parity.test.ts) and the [labels and jars](packages/language-adapters/test/memory-parity.test.ts) compare every result |
 | Time travel must show what really was, not a guess | Each step keeps a complete, frozen state. Saving stores only the actions and replays them ([decision](docs/decisions/0004-timeline.md)) |
 | A picture excludes people who cannot see it | Every step is also a sentence, a table and a transcript. The [keyboard test](tests/e2e/keyboard.spec.ts) completes the whole first lesson and uses the bank, the coffee machines, the vehicle family, the tickets, the checkout, the media player, the house and the team, and the labels with a measurement and the shared documents without a pointer |
 | Arabic runs from right to left, code from left to right | The layout follows the language, code and timeline keep their direction ([how](docs/architecture/internationalization.md)) |

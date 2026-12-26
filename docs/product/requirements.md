@@ -61,7 +61,7 @@ The 25 abilities that the first demonstration needs, and where each one is prove
 | R12 | see that objects are independent | After each action the app also says what did not change | Journey, lesson |
 | R13 | inspect identity and attributes | The state table shows every attribute, and the identity in Developer mode | Journey |
 | R14 | see the matching source code | The executed part lights up, and the program so far is written out | Journey, lesson |
-| R15 | switch between Python, TypeScript and JavaScript | The cars stay as they are | Journey, preferences |
+| R15 | switch between Python, TypeScript, JavaScript and Java | The cars stay as they are | Journey, preferences |
 | R16 | control the timeline | Play, pause, restart, speed and scrubbing work | Playback, lesson |
 | R17 | step backward and forward | Every position shows exactly the state that was recorded | Journey, `timeline.test.ts` |
 | R18 | switch between Real life and Developer mode | The text changes, the progress does not | Journey, lesson |

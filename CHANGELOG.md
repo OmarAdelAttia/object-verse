@@ -2,6 +2,39 @@
 
 What changes for learners, instructors and developers. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org).
 
+## 0.11.0 – not published yet
+
+Built on December 26, 2026, with Java as the fourth programming language. A date follows when the version goes online.
+
+### For learners
+
+- Every lesson offers its code in Java too: the list shows Python, TypeScript, JavaScript and Java, and the classes, the programs, the explanations of _Developer_ mode, the parts of the code, the questions, their answers and the interview questions follow the choice
+- The programs are compact source files of Java 25, `void main()` with `IO.println`, without a class around them. The classes of a lesson are in files of their own, and the code step shows the file that holds the part you chose
+- Where the compiler of Java refuses a line before the program runs, the code shows its message under "The compiler refuses it", and the captions say that the program never runs: the write of the balance in lesson 3.1, the missing step in lesson 4.1, and the bus that forgets `super` and the car that cannot load in lesson 5.1
+- _Developer_ mode writes each name as the language declares it, `Truck truck` in Java, in every lesson
+- In TypeScript, the captions of the missing step in lesson 4.1 and of the car that cannot load in lesson 5.1 now say that the compiler refuses the call before the program runs, as the concepts of both lessons say. Since December 22 and 24 they said that the program stops
+- A long output wraps below its label in every language, also on a phone, instead of running under the panel beside it
+
+### For instructors
+
+- [Claims and sources](docs/curriculum/claims-and-sources.md) for the Java texts of all seven lessons: 36 new statements and twelve that now name the check of Java too. The lists of sources grew from 108 to 166, with the Java Language Specification and the API of Java SE 25, read on December 26, 2026. Where the lessons say what the compiler does, `javac` 25.0.4 confirmed it. A learner of Java sees 100 of the 166 sources
+- [ADR 0026](docs/decisions/0026-java-compact-files-and-watched-classes.md) says why the programs are compact source files and how the tests watch the Java classes
+- The [compatibility matrix](docs/curriculum/language-compatibility.md) has a row and a column for Java
+- The [review package](docs/curriculum/review-academic.md) asks to read each lesson with Java too. The [translation review](docs/curriculum/review-translation-ar.md) asks about «المترجم» for the compiler, which can also mean a person who translates
+- In English and Arabic, 168 texts have a text for each language, 38 more than before. Java shares 27 of them with TypeScript, 20 of these with JavaScript as well and 3 with Python, and 141 are its own
+
+### For developers
+
+- `javaAdapter` in `packages/language-adapters`, with its grammar and its syntax. `ProgrammingLanguageId` names `java`. Every adapter spells a typed name (`typedName`) and the clause of a base class after it (`extendsClause`)
+- 63 files of Java in `content/code-examples`: the classes and 40 programs of the lessons. `examples.test.ts` compiles them with every warning as an error and runs each. A program that a lesson shows refused has `compilerError` in its manifest and must fail with exactly that message
+- Nine runners in Java and two shared classes let the seven parity tests compare the Java classes with the simulations. `Watch.java` watches the methods and constructors through the class-file API of the JDK. The code that a panel writes is compiled too
+- `LanguageCode.classFiles` holds one file for each class, and `classFileWith` finds the file of a part
+- The unit tests need the JDK 25 and name it when it is missing or older. CI installs Temurin 25.0.4+7 through `actions/setup-java`, pinned to its commit, and stops when the signature of the download does not verify
+- 140 more unit tests, 1,534 in all, and 6 more browser tests, 570 in all. The journeys of the checkout and of the research laboratory end in Java, and the code step of every lesson is checked in Java at 320 pixels in English and Arabic. Every table of tests that lists the languages has a row for Java, or a test of Java beside it
+- One new reference picture on each platform, the class of lesson 2.1 in Java. On macOS the assembly laboratory in developer mode differs in ten pixels, because the label of each player became one run of text. Its text and layout are the same
+- The start page grew by 0.5 KiB of script for the adapter of Java. Each lesson after the start page grew by 1.2 to 4.6 KiB in English and by 1.3 to 5.0 KiB in Arabic, for the texts and sources of Java, which every learner downloads. The code of Java comes only to a learner who chooses it ([sizes](docs/performance/budgets-and-results.md#downloads))
+- The backlog has B-67, the texts and sources of the chosen language only
+
 ## 0.10.0 – not published yet
 
 Built on December 26, 2026, with the sources of the chosen programming language (B-66). A date follows when the version goes online.
