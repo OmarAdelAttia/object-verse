@@ -84,7 +84,9 @@ export function LibraryLab({ part }: TransferPictureProps) {
             <Library size="1rem" aria-hidden="true" />
             {isDeveloper ? (
               <code dir="ltr">
-                {isClosed ? `library = ${adapter.syntax.nothing}` : 'library: Library'}
+                {isClosed
+                  ? `library = ${adapter.syntax.nothing}`
+                  : adapter.syntax.typedName('library', 'Library')}
               </code>
             ) : (
               t('library.library')
@@ -121,6 +123,7 @@ interface BooksProps {
 
 function Books({ books, stayed }: BooksProps) {
   const { t } = useTranslation('object-relationships', { lng: useLocale() });
+  const adapter = useLanguageAdapter();
   const isDeveloper = usePreferences((state) => state.mode === 'developer');
   return (
     <ul className={styles.books}>
@@ -128,7 +131,11 @@ function Books({ books, stayed }: BooksProps) {
         <li key={id} className={styles.book}>
           <BookOpen size="1.125rem" aria-hidden="true" />
           <span className={styles.title}>
-            {isDeveloper ? <code dir="ltr">{`${id}: Book`}</code> : t(`library.${id}`)}
+            {isDeveloper ? (
+              <code dir="ltr">{adapter.syntax.typedName(id, 'Book')}</code>
+            ) : (
+              t(`library.${id}`)
+            )}
           </span>{' '}
           <span className={styles.pages}>{t('library.pages', { count: pages })}</span>
           {stayed && ' '}

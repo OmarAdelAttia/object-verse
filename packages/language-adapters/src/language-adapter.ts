@@ -7,7 +7,7 @@ export type ProgrammingLanguageId = 'python' | 'typescript' | 'javascript';
  * Expresses simulation concepts in one programming language (the Adapter pattern).
  *
  * A simulation speaks of a method named `switch-off`. An adapter knows that calling it reads
- * `car_a.switch_off()` in Python and `carA.switchOff();` in TypeScript. It knows the conventions of
+ * `car_a.switch_off()` in Python and `carA.switchOff();` in TypeScript or Java. It knows the conventions of
  * its language and nothing about cars, so lessons and languages can be added independently.
  */
 export interface LanguageAdapter {
@@ -21,6 +21,15 @@ export interface LanguageAdapter {
   readonly tokenize: (line: string) => readonly Token[];
 }
 
+/** A kind of value that a parameter takes, named neutrally, because each language names it. */
+export type ValueKind = 'whole number';
+
+/** A parameter of a constructor or a method, such as the wheels of a vehicle. */
+export interface Parameter {
+  readonly name: string;
+  readonly kind: ValueKind;
+}
+
 /**
  * How a language spells the pieces of code that the pictures of the lessons show besides whole
  * statements, such as the first line of a class. A picture asks for a piece and never for the
@@ -32,18 +41,32 @@ export interface LanguageSyntax {
   readonly statementEnd: string;
   /** What a name refers to when it refers to no object: `None` in Python, `null` in TypeScript. */
   readonly nothing: string;
-  /** A field or method that only its own class uses: `_balance` in Python, `#balance` in TypeScript. */
+  /**
+   * A field or method that only its own class uses: `_balance` in Python, `#balance` in TypeScript.
+   * Java spells such a name as any other and declares it `private`, so it says so: `private balance`.
+   */
   readonly privateMember: (identifier: string) => string;
   /** The expression that makes an object: `Room("Hall")` in Python, `new Room("Hall")` in TypeScript. */
   readonly construct: (type: string, args: string) => string;
-  /** A name that the program declares once: `own = …` in Python, `const own = …` in TypeScript. */
-  readonly declare: (name: string, value: string) => string;
+  /**
+   * A name that the program declares once: `own = …` in Python, `const own = …` in TypeScript, and
+   * `Document own = …` in Java, which names the type of the name.
+   */
+  readonly declare: (name: string, type: string, value: string) => string;
+  /** A name with the type of what it refers to: `library: Library`, or `Library library` in Java. */
+  readonly typedName: (name: string, type: string) => string;
   /** The first line of a class: `class Truck(Vehicle):` in Python, `class Truck extends Vehicle {`. */
   readonly classHeader: (type: string, base: string | null) => string;
-  /** How a class names the class that it extends: `Truck(Vehicle)` in Python, `extends Vehicle`. */
+  /**
+   * How a class names the class that it extends: `Truck(Vehicle)` in Python, `extends Vehicle` in
+   * TypeScript, and `Truck extends Vehicle` in Java, which writes the type before a name.
+   */
   readonly extendsClause: (type: string, base: string) => string;
-  /** The constructor and its parameters: `__init__(self, wheels)` in Python, `constructor(wheels)`. */
-  readonly constructorHeader: (parameters: string) => string;
+  /**
+   * The constructor of a class and its parameters: `__init__(self, wheels)` in Python,
+   * `constructor(wheels)` in TypeScript, and `Vehicle(int wheels)` in Java, which names the class.
+   */
+  readonly constructorHeader: (type: string, parameters: readonly Parameter[]) => string;
   /** Hands values to the constructor of the base class: `super().__init__(4)` in Python, `super(4)`. */
   readonly superCall: (args: string) => string;
   /** A method that replaces one of its base class: `override pay(amount)` in TypeScript. */

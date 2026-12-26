@@ -124,7 +124,9 @@ export const classHeader = ({ syntax }: LanguageAdapter, owner: VehicleClass): s
  */
 export function constructorCode({ syntax }: LanguageAdapter, owner: VehicleClass): string {
   const object = objectOf(owner);
-  return object ? syntax.superCall(String(WHEELS[object])) : syntax.constructorHeader('wheels');
+  return object
+    ? syntax.superCall(String(WHEELS[object]))
+    : syntax.constructorHeader(owner, [{ name: 'wheels', kind: 'whole number' }]);
 }
 
 /** A private field as the code writes it, such as `_cargo` or `#cargo`. */

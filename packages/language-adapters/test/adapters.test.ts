@@ -153,7 +153,7 @@ describe('names that point to nothing, and objects handed over', () => {
         objects: ['mia'],
         isAssignment: true,
       },
-      { kind: 'alias', name: 'backup', sameAs: 'work-phone' },
+      { kind: 'alias', name: 'backup', sameAs: 'work-phone', type: 'Phone' },
       { kind: 'call', name: 'shelf', method: 'put', values: [2], objects: ['atlas'] },
     ] as const;
     for (const statement of statements) {
@@ -190,10 +190,8 @@ describe('names that point to nothing, and objects handed over', () => {
     expect(
       both({ kind: 'alias', name: 'backup', sameAs: 'work-phone', isAssignment: true }),
     ).toEqual(['backup = work_phone', 'backup = workPhone;']);
-    expect(both({ kind: 'alias', name: 'backup', sameAs: 'work-phone' })).toEqual([
-      'backup = work_phone',
-      'const backup = workPhone;',
-    ]);
+    const second = { kind: 'alias', name: 'backup', sameAs: 'work-phone', type: 'Phone' } as const;
+    expect(both(second)).toEqual(['backup = work_phone', 'const backup = workPhone;']);
   });
 
   it('hand objects to a method by name, before the values', () => {
@@ -235,12 +233,13 @@ describe('pieces of code that the pictures show', () => {
       syntax.nothing,
       syntax.privateMember('cargo'),
       syntax.construct('Room', '"Hall"'),
-      syntax.declare('own', 'shared'),
+      syntax.declare('own', 'Document', 'shared'),
+      syntax.typedName('library', 'Library'),
       syntax.classHeader('Vehicle', null),
       syntax.classHeader('Truck', 'Vehicle'),
       syntax.extendsClause('Truck', 'Vehicle'),
-      syntax.constructorHeader('wheels'),
-      syntax.constructorHeader(''),
+      syntax.constructorHeader('Vehicle', [{ name: 'wheels', kind: 'whole number' }]),
+      syntax.constructorHeader('Vehicle', []),
       syntax.superCall('6'),
       syntax.overriding('pay(amount)'),
       syntax.append('playlist', 'radio'),
@@ -253,6 +252,7 @@ describe('pieces of code that the pictures show', () => {
       '_cargo',
       'Room("Hall")',
       'own = shared',
+      'library: Library',
       'class Vehicle:',
       'class Truck(Vehicle):',
       'Truck(Vehicle)',
@@ -270,6 +270,7 @@ describe('pieces of code that the pictures show', () => {
       '#cargo',
       'new Room("Hall")',
       'const own = shared',
+      'library: Library',
       'class Vehicle {',
       'class Truck extends Vehicle {',
       'extends Vehicle',

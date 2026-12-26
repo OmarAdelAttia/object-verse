@@ -61,7 +61,7 @@ export function VehicleBay({ object, step, trace, isUnchanged }: VehicleBayProps
         <span id={name} className={styles.name}>
           {isDeveloper ? (
             <code dir="ltr">
-              {adapter.identifier(object)}: {CLASS_OF[object]}
+              {adapter.syntax.typedName(adapter.identifier(object), CLASS_OF[object])}
             </code>
           ) : (
             t(`objects.${object}`)

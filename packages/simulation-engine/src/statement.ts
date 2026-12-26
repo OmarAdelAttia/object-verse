@@ -31,14 +31,25 @@ export type Statement =
       readonly isMissing?: true;
     }
   /**
-   * Gives an object that exists already a second name. With `isAssignment` the name exists already,
-   * as after `empty`, so the program only points it to the object that `sameAs` points to.
+   * Gives an object that exists already a second name. A new name brings the type of its object,
+   * because some languages, such as Java, declare it: `Phone workPhone = phoneA;`.
    */
   | {
       readonly kind: 'alias';
       readonly name: string;
       readonly sameAs: string;
-      readonly isAssignment?: true;
+      readonly type: string;
+      readonly isAssignment?: undefined;
+    }
+  /**
+   * With `isAssignment` the name exists already, as after `empty`, so the program only points it to
+   * the object that `sameAs` points to.
+   */
+  | {
+      readonly kind: 'alias';
+      readonly name: string;
+      readonly sameAs: string;
+      readonly isAssignment: true;
     }
   /**
    * Assigns a field of an object from outside. `isReadOnly` marks a field without a setter, which

@@ -260,7 +260,7 @@ function PaymentTile({ object, money, payment, isNew, isUnchanged }: PaymentTile
           {isDeveloper ? (
             <>
               <code dir="ltr" className={styles.name}>
-                {adapter.identifier(object)}: {owner}
+                {adapter.syntax.typedName(adapter.identifier(object), owner)}
               </code>
               {relation && (
                 <>

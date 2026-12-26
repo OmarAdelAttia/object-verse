@@ -62,7 +62,7 @@ function Bay({ object, step, isUnchanged }: BayProps) {
         <span id={name} className={styles.name}>
           {isDeveloper ? (
             <code dir="ltr">
-              {adapter.identifier(object)}: {COFFEE_CLASSES[object]}
+              {adapter.syntax.typedName(adapter.identifier(object), COFFEE_CLASSES[object])}
             </code>
           ) : (
             t(`objects.${object}`)

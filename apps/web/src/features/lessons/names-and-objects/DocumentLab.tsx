@@ -28,7 +28,7 @@ function linesOf(
   return action === 'correct'
     ? [`link.text = ${text(CORRECTED)}${end}`]
     : [
-        `${syntax.declare('own', syntax.construct('Document', 'shared.text'))}${end}`,
+        `${syntax.declare('own', 'Document', syntax.construct('Document', 'shared.text'))}${end}`,
         `own.text = ${text(CHANGED)}${end}`,
       ];
 }
@@ -75,13 +75,15 @@ export function DocumentLab({ part }: TransferPictureProps) {
           <span className={styles.leads}>{t('documents.leadsTo')}</span>
         </div>
         <Page
-          title={isDeveloper ? 'shared: Document' : t('documents.shared')}
+          title={
+            isDeveloper ? adapter.syntax.typedName('shared', 'Document') : t('documents.shared')
+          }
           text={isCorrected ? CORRECTED : MISTAKE}
           isChanged={last === 'correct'}
         />
         {hasCopy && (
           <Page
-            title={isDeveloper ? 'own: Document' : t('documents.copy')}
+            title={isDeveloper ? adapter.syntax.typedName('own', 'Document') : t('documents.copy')}
             text={CHANGED}
             isChanged={last === 'copy'}
             isCopy

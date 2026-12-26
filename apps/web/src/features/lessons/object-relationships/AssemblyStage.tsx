@@ -109,8 +109,7 @@ function Name({ id, name, label, points }: NameProps) {
     <p id={id} className={styles.name}>
       {isDeveloper ? (
         <code dir="ltr">
-          {name}
-          {points ? `: ${type}` : ` = ${adapter.syntax.nothing}`}
+          {points ? adapter.syntax.typedName(name, type) : `${name} = ${adapter.syntax.nothing}`}
         </code>
       ) : (
         label
@@ -208,10 +207,11 @@ function Bench({ inTeam, stayed }: BenchProps) {
 
 function PlayerName({ player }: { readonly player: Player }) {
   const { t } = useTranslation('object-relationships', { lng: useLocale() });
+  const adapter = useLanguageAdapter();
   const isDeveloper = usePreferences((state) => state.mode === 'developer');
   return isDeveloper ? (
     <code dir="ltr" className={styles.playerName}>
-      {player}: Player
+      {adapter.syntax.typedName(player, 'Player')}
     </code>
   ) : (
     <span className={styles.playerName}>{t(`names.${player}`)}</span>

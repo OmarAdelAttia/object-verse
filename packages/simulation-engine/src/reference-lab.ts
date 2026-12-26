@@ -88,7 +88,7 @@ export function phoneStatement(command: ReferenceLabCommand): Statement | null {
     case 'call':
       return { kind: 'call', name: command.name, method: 'ring', values: [] };
     case 'bind':
-      return { kind: 'alias', name: command.name, sameAs: command.sameAs };
+      return { kind: 'alias', name: command.name, sameAs: command.sameAs, type: 'Phone' };
     case 'hang-up':
       return null;
   }

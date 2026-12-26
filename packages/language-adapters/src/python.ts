@@ -38,10 +38,12 @@ const syntax: LanguageSyntax = {
   nothing: 'None',
   privateMember: (identifier) => `_${identifier}`,
   construct: (type, args) => `${type}(${args})`,
-  declare: (name, value) => `${name} = ${value}`,
+  declare: (name, _type, value) => `${name} = ${value}`,
+  typedName: (name, type) => `${name}: ${type}`,
   classHeader: (type, base) => (base ? `class ${type}(${base}):` : `class ${type}:`),
   extendsClause: (type, base) => `${type}(${base})`,
-  constructorHeader: (parameters) => `__init__(${['self', parameters].filter(Boolean).join(', ')})`,
+  constructorHeader: (_type, parameters) =>
+    `__init__(${['self', ...parameters.map(({ name }) => name)].join(', ')})`,
   superCall: (args) => `super().__init__(${args})`,
   // Python has no word for it: a method of the same name replaces the one of the base class.
   overriding: (signature) => signature,

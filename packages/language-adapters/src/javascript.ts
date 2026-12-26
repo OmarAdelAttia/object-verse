@@ -99,10 +99,13 @@ export const javascriptSyntax: LanguageSyntax = {
   nothing: 'null',
   privateMember: (identifier) => `#${identifier}`,
   construct: (type, args) => `new ${type}(${args})`,
-  declare: (name, value) => `const ${name} = ${value}`,
+  declare: (name, _type, value) => `const ${name} = ${value}`,
+  // JavaScript writes no types. A picture names one as TypeScript and Python annotate it.
+  typedName: (name, type) => `${name}: ${type}`,
   classHeader: (type, base) => (base ? `class ${type} extends ${base} {` : `class ${type} {`),
   extendsClause: (_type, base) => `extends ${base}`,
-  constructorHeader: (parameters) => `constructor(${parameters})`,
+  constructorHeader: (_type, parameters) =>
+    `constructor(${parameters.map(({ name }) => name).join(', ')})`,
   superCall: (args) => `super(${args})`,
   // JavaScript has no word for it: a method with the same name replaces the inherited one.
   overriding: (signature) => signature,
