@@ -19,7 +19,7 @@
     "@objectverse/simulation-engine": "workspace:*",
     "i18next": "^27.2.15",
     "i18next-icu": "^2.7.1",
-    "intl-messageformat": "^12.2.2",
+    "intl-messageformat": "^13.0.0",
     "lucide-react": "^1.94.0",
     "motion": "^15.0.3",
     "react": "^19.3.1",
