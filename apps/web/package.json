@@ -17,7 +17,7 @@
     "@objectverse/educational-content": "workspace:*",
     "@objectverse/language-adapters": "workspace:*",
     "@objectverse/simulation-engine": "workspace:*",
-    "i18next": "^27.2.15",
+    "i18next": "^27.2.16",
     "i18next-icu": "^2.7.1",
     "intl-messageformat": "^12.2.2",
     "lucide-react": "^1.94.0",
