@@ -106,7 +106,9 @@ function ClassCard({ owner, trace, className }: ClassCardProps) {
   const tagOf = (method: VehicleMethod) => {
     if (!base) return undefined;
     const kind = methodKind(owner, method);
-    return isDeveloper ? t(`card.codeTag.${kind}`) : t(`card.tag.${kind}`);
+    return isDeveloper
+      ? t(`card.codeTag.${kind}`, { keyword: adapter.syntax.superWord })
+      : t(`card.tag.${kind}`);
   };
 
   return (

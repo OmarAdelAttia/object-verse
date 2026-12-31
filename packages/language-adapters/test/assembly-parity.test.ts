@@ -1,5 +1,5 @@
 import { spawnSync } from 'node:child_process';
-import { resolve } from 'node:path';
+import { dirname, resolve } from 'node:path';
 import { runInNewContext } from 'node:vm';
 import {
   AssemblyEngine,
@@ -29,6 +29,7 @@ import {
   removeJava,
   runScenarios,
 } from './java.ts';
+import * as cs from './csharp.ts';
 import { loadJavaScript, runJavaScript } from './javascript.ts';
 import { typeCheck } from './type-check.ts';
 
@@ -107,8 +108,11 @@ const observe = ({ state, outcome }: AssemblyStep): Observation => ({
 });
 const expected = scenarios.map((scenario) => replay(scenario).steps.slice(1).map(observe));
 
-/** The players as the Java runner gets them (`java/AssemblyParityRunner.java`): key and name. */
-const JAVA_PLAYERS = [PLAYERS.map((player) => `${player}:${PLAYER_NAMES[player]}`).join(',')];
+/**
+ * The players as the Java and C# runners get them (`java/AssemblyParityRunner.java`,
+ * `csharp/AssemblyParityRunner.cs`): key and name.
+ */
+const PLAYERS_OF_RUNNERS = [PLAYERS.map((player) => `${player}:${PLAYER_NAMES[player]}`).join(',')];
 
 /** The Java classes of the lesson and the runner of these tests, compiled once for all of them. */
 let javaClasses = '';
@@ -117,6 +121,15 @@ beforeAll(() => {
 }, JAVA_TIMEOUT);
 afterAll(() => {
   removeJava(javaClasses);
+});
+
+/** The C# classes of the lesson with the runner of these tests. */
+let csharpRunner = '';
+beforeAll(() => {
+  csharpRunner = cs.compileRunner('object-relationships', [], 'AssemblyParityRunner');
+}, cs.CSHARP_TIMEOUT);
+afterAll(() => {
+  if (csharpRunner) cs.removeCSharp(dirname(csharpRunner));
 });
 
 describe('the classes of the lesson Object relationships behave like the simulation', () => {
@@ -144,26 +157,36 @@ describe('the classes of the lesson Object relationships behave like the simulat
     expect(JSON.parse(result.stdout)).toEqual({ public: ['room_names'], observations: expected });
   });
 
-  /** The runner writes whether a step changed something, the rooms and the team, between tabs. */
+  /** The runners write whether a step changed something, the rooms and the team, between tabs. */
+  const input = scenarios.map((scenario) =>
+    scenario.map((command) => {
+      const argument =
+        'room' in command ? [command.room] : 'player' in command ? [command.player] : [];
+      return [command.type, ...argument].join('\t');
+    }),
+  );
+  const lines = expected.map((observations) =>
+    observations.map(({ changed, rooms, team }) =>
+      [changed, rooms?.join(',') ?? 'null', team?.join(',') ?? 'null'].join('\t'),
+    ),
+  );
+
   it(
     'in Java, with the same rooms and teams after every step',
     () => {
-      const input = scenarios.map((scenario) =>
-        scenario.map((command) => {
-          const argument =
-            'room' in command ? [command.room] : 'player' in command ? [command.player] : [];
-          return [command.type, ...argument].join('\t');
-        }),
-      );
-      expect(runScenarios(javaClasses, 'AssemblyParityRunner', input, JAVA_PLAYERS)).toEqual(
-        expected.map((observations) =>
-          observations.map(({ changed, rooms, team }) =>
-            [changed, rooms?.join(',') ?? 'null', team?.join(',') ?? 'null'].join('\t'),
-          ),
-        ),
+      expect(runScenarios(javaClasses, 'AssemblyParityRunner', input, PLAYERS_OF_RUNNERS)).toEqual(
+        lines,
       );
     },
     JAVA_TIMEOUT,
+  );
+
+  it(
+    'in C#, with the same rooms and teams after every step',
+    () => {
+      expect(cs.runScenarios(csharpRunner, input, PLAYERS_OF_RUNNERS)).toEqual(lines);
+    },
+    cs.CSHARP_TIMEOUT,
   );
 
   it(
@@ -174,11 +197,22 @@ describe('the classes of the lesson Object relationships behave like the simulat
           javaClasses,
           'AssemblyParityRunner',
           [['public\tassembly.House']],
-          JAVA_PLAYERS,
+          PLAYERS_OF_RUNNERS,
         ),
       ).toEqual([['getRoomNames']]);
     },
     JAVA_TIMEOUT,
+  );
+
+  /** A C# class makes its properties public too; the house has none, only the method. */
+  it(
+    'in C#, whose house offers nothing that hands a room out',
+    () => {
+      expect(
+        cs.runScenarios(csharpRunner, [['public\tRelationships.House']], PLAYERS_OF_RUNNERS),
+      ).toEqual([['GetRoomNames']]);
+    },
+    cs.CSHARP_TIMEOUT,
   );
 
   it.each(LANGUAGES)('in %s, with the same rooms and teams after every step', async (_, load) => {
@@ -336,6 +370,40 @@ describe('the program that the code panel shows', () => {
       expect(result.stdout.trimEnd().split('\n')).toEqual(['true true Mia Sam Lea']);
     },
     JAVA_TIMEOUT,
+  );
+
+  /** C# writes a truth value with a capital letter, as Python does. */
+  it(
+    'passes the C# compiler except for the one line that takes a room out',
+    () => {
+      const csharp = getLanguageAdapter('csharp');
+      const usings = ['Relationships'];
+      const lines = statements.map((statement) => csharp.write(statement));
+      const program = cs.csharpProgram(usings, lines);
+      const missing = program.findIndex((line) => line.includes('TakeRoom'));
+      expect(missing).toBeGreaterThan(0);
+      const checked = cs.compileProgram('object-relationships', program);
+      cs.removeCSharp(checked.folder);
+      expect(checked.errors).toHaveLength(1);
+      const [error] = checked.errors;
+      expect(error?.line).toBe(missing + 1);
+      const announced = cs.announcedError(program[missing]);
+      expect(error?.code).toBe(announced.code);
+      expect(error?.message).toContain(announced.text);
+
+      const report =
+        'Console.WriteLine($"{house == null} {team == null} {mia.Name} {sam.Name} {lea.Name}");';
+      const runnable = lines.filter((line) => !line.includes('TakeRoom'));
+      const compiled = cs.compileProgram(
+        'object-relationships',
+        cs.csharpProgram(usings, [...runnable, report]),
+      );
+      const result = compiled.run();
+      cs.removeCSharp(compiled.folder);
+      expect(result.stderr).toBe('');
+      expect(result.stdout.trimEnd().split('\n')).toEqual(['True True Mia Sam Lea']);
+    },
+    cs.CSHARP_TIMEOUT,
   );
 });
 

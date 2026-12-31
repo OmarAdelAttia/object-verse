@@ -60,9 +60,10 @@ const quizQuestionSchema = z
 
 const conceptSchema = z.strictObject({
   id,
-  term: text,
+  /** A term may depend on the language, as C# calls `super` `base`. */
+  term: languageText,
   /** The English technical term, shown beside a native one. Equal to `term` in English. */
-  englishTerm: text,
+  englishTerm: languageText,
   simple: text,
   formal: languageText,
   here: languageText,

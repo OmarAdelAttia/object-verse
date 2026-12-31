@@ -287,6 +287,12 @@ describe('two kinds of explanation', () => {
     await act(() => examples.load('java'));
     expect(button('switchOff()')).toBeInTheDocument();
     expect(stateOf('engineOn')).toEqual(['true', 'false']);
+
+    // C# starts the names of methods and properties with a capital.
+    await user.selectOptions(languageList(), 'C#');
+    await act(() => examples.load('csharp'));
+    expect(button('SwitchOff()')).toBeInTheDocument();
+    expect(stateOf('EngineOn')).toEqual(['true', 'false']);
   });
 
   it('labels the blueprint with the names from the code', async () => {
@@ -309,6 +315,13 @@ describe('two kinds of explanation', () => {
     await act(() => examples.load('java'));
     expect(program).toHaveTextContent(
       'Car carA = new Car("red"); Car carB = new Car("red"); carA.start();',
+    );
+
+    // C# lets `var` take the type of the new object, and starts a method with a capital.
+    await user.selectOptions(languageList(), 'C#');
+    await act(() => examples.load('csharp'));
+    expect(program).toHaveTextContent(
+      'var carA = new Car("red"); var carB = new Car("red"); carA.Start();',
     );
   });
 });

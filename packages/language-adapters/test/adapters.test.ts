@@ -80,6 +80,19 @@ describe('statements', () => {
     ]);
   });
 
+  it('reads like C#, which writes `var` for a new object and its methods with a capital letter', () => {
+    expect(statements('csharp')).toEqual([
+      'var carA = new Car("red");',
+      'var carB = new Car("blue");',
+      'carA.Start();',
+      'carA.Accelerate();',
+      'carB.Repaint("green");',
+      'carA.Brake();',
+      'carA.SwitchOff();',
+      '// carA is not used from here on',
+    ]);
+  });
+
   it('expresses calls and second names for the phone example', () => {
     const write = (language: ProgrammingLanguageId, command: ReferenceLabCommand) => {
       const statement = phoneStatement(command);
@@ -94,6 +107,9 @@ describe('statements', () => {
     expect(write('javascript', bind)).toBe('const workPhone = phoneA;');
     expect(write('java', bind)).toBe('Phone workPhone = phoneA;');
     expect(write('java', call)).toBe('workPhone.ring();');
+    // The second name shows no new object, so C# names its type instead of writing `var`.
+    expect(write('csharp', bind)).toBe('Phone workPhone = phoneA;');
+    expect(write('csharp', call)).toBe('workPhone.Ring();');
     expect(write('python', { type: 'hang-up' })).toBeNull();
   });
 });
@@ -107,6 +123,7 @@ describe('assignments', () => {
     expect(getLanguageAdapter('typescript').write(box)).toBe('box.balance = 1000;');
     expect(getLanguageAdapter('javascript').write(box)).toBe('box.balance = 1000;');
     expect(getLanguageAdapter('java').write(box)).toBe('box.balance = 1000;');
+    expect(getLanguageAdapter('csharp').write(box)).toBe('box.Balance = 1000;');
   });
 
   it('say how each language refuses a field without a setter', () => {
@@ -124,6 +141,10 @@ describe('assignments', () => {
     expect(getLanguageAdapter('java').write(account)).toBe(
       'account.balance = 1000; // error: balance has private access',
     );
+    // C# has properties: one whose set accessor is private can be read from outside, not written.
+    expect(getLanguageAdapter('csharp').write(account)).toBe(
+      'account.Balance = 1000; // error CS0272: the set accessor is inaccessible',
+    );
   });
 });
 
@@ -134,6 +155,7 @@ describe('calls of a function of the program', () => {
     expect(getLanguageAdapter('typescript').write(pay)).toBe('checkout(card, 18);');
     expect(getLanguageAdapter('javascript').write(pay)).toBe('checkout(card, 18);');
     expect(getLanguageAdapter('java').write(pay)).toBe('checkout(card, 18);');
+    expect(getLanguageAdapter('csharp').write(pay)).toBe('Checkout(card, 18);');
   });
 
   it('follow the naming of each language and may have no values', () => {
@@ -146,9 +168,11 @@ describe('calls of a function of the program', () => {
     expect(getLanguageAdapter('python').write(show)).toBe('show_all(work_phone)');
     expect(getLanguageAdapter('typescript').write(show)).toBe('showAll(workPhone);');
     expect(getLanguageAdapter('java').write(show)).toBe('showAll(workPhone);');
+    expect(getLanguageAdapter('csharp').write(show)).toBe('ShowAll(workPhone);');
     const nothing = { kind: 'function', name: 'start', objects: [], values: [] } as const;
     expect(getLanguageAdapter('python').write(nothing)).toBe('start()');
     expect(getLanguageAdapter('java').write(nothing)).toBe('start();');
+    expect(getLanguageAdapter('csharp').write(nothing)).toBe('Start();');
   });
 });
 
@@ -159,6 +183,7 @@ describe('names that point to nothing, and objects handed over', () => {
     getLanguageAdapter('typescript').write(statement),
   ];
   const java = (statement: Written) => getLanguageAdapter('java').write(statement);
+  const csharp = (statement: Written) => getLanguageAdapter('csharp').write(statement);
 
   it('declare a name that points to nothing yet, which TypeScript must not make constant', () => {
     expect(both({ kind: 'empty', name: 'house', type: 'House' })).toEqual([
@@ -169,6 +194,8 @@ describe('names that point to nothing, and objects handed over', () => {
       getLanguageAdapter('javascript').write({ kind: 'empty', name: 'house', type: 'House' }),
     ).toBe('let house = null;');
     expect(java({ kind: 'empty', name: 'house', type: 'House' })).toBe('House house = null;');
+    // With nullable reference types, which a new project of .NET switches on, `?` allows null.
+    expect(csharp({ kind: 'empty', name: 'house', type: 'House' })).toBe('House? house = null;');
   });
 
   it('are written in JavaScript as in TypeScript, apart from the types', () => {
@@ -198,6 +225,7 @@ describe('names that point to nothing, and objects handed over', () => {
       'workPhone = null;',
     ]);
     expect(java({ kind: 'release', name: 'work-phone' })).toBe('workPhone = null;');
+    expect(csharp({ kind: 'release', name: 'work-phone' })).toBe('workPhone = null;');
   });
 
   it('point a name that exists to a new object, with objects handed over as one list', () => {
@@ -227,6 +255,20 @@ describe('names that point to nothing, and objects handed over', () => {
     expect(java({ kind: 'create', name: 'house', type: 'House', values: [] })).toBe(
       'House house = new House();',
     );
+    // A collection expression of C# 12 makes the list that the constructor takes.
+    expect(
+      csharp({
+        kind: 'create',
+        name: 'team',
+        type: 'Team',
+        values: [],
+        objects: ['mia', 'work-phone'],
+        isAssignment: true,
+      }),
+    ).toBe('team = new Team([mia, workPhone]);');
+    expect(csharp({ kind: 'create', name: 'house', type: 'House', values: [] })).toBe(
+      'var house = new House();',
+    );
   });
 
   it('point a name that exists to the object of another name, without a second declaration', () => {
@@ -239,6 +281,10 @@ describe('names that point to nothing, and objects handed over', () => {
     const second = { kind: 'alias', name: 'backup', sameAs: 'work-phone', type: 'Phone' } as const;
     expect(both(second)).toEqual(['backup = work_phone', 'const backup = workPhone;']);
     expect(java(second)).toBe('Phone backup = workPhone;');
+    expect(
+      csharp({ kind: 'alias', name: 'backup', sameAs: 'work-phone', isAssignment: true }),
+    ).toBe('backup = workPhone;');
+    expect(csharp(second)).toBe('Phone backup = workPhone;');
   });
 
   it('hand objects to a method by name, before the values', () => {
@@ -251,6 +297,9 @@ describe('names that point to nothing, and objects handed over', () => {
     expect(
       java({ kind: 'call', name: 'team', method: 'remove', values: [], objects: ['sam'] }),
     ).toBe('team.remove(sam);');
+    expect(
+      csharp({ kind: 'call', name: 'shelf', method: 'put', values: [2], objects: ['atlas'] }),
+    ).toBe('shelf.Put(atlas, 2);');
   });
 });
 
@@ -260,6 +309,7 @@ describe('calls of a method that the object does not offer', () => {
   it('are written like any other call', () => {
     expect(getLanguageAdapter('python').write(call)).toBe('capsules.grind()');
     expect(getLanguageAdapter('typescript').write(call)).toBe('capsules.grind();');
+    expect(getLanguageAdapter('csharp').write(call)).toBe('capsules.Grind();');
   });
 
   it('say how each language refuses them', () => {
@@ -276,12 +326,17 @@ describe('calls of a method that the object does not offer', () => {
     expect(getLanguageAdapter('java').write(missing)).toBe(
       'capsules.grind(); // error: cannot find symbol',
     );
+    expect(getLanguageAdapter('csharp').write(missing)).toBe(
+      'capsules.Grind(); // error CS1061: does not contain a definition',
+    );
   });
 });
 
 describe('pieces of code that the pictures show', () => {
   const pieces = (language: ProgrammingLanguageId) => {
-    const { syntax } = getLanguageAdapter(language);
+    const { syntax, member } = getLanguageAdapter(language);
+    // The pictures spell the method as the language does, and then mark it.
+    const pay = `${member('pay')}(amount)`;
     return [
       syntax.nothing,
       syntax.construct('Room', '"Hall"'),
@@ -294,7 +349,8 @@ describe('pieces of code that the pictures show', () => {
       syntax.constructorHeader('Vehicle', []),
       syntax.superCall('6'),
       syntax.superWord,
-      syntax.overriding('pay(amount)'),
+      syntax.overriding(pay),
+      syntax.overridable(pay),
       syntax.append('playlist', 'radio'),
     ];
   };
@@ -312,6 +368,7 @@ describe('pieces of code that the pictures show', () => {
       '__init__(self)',
       'super().__init__(6)',
       'super',
+      'pay(amount)',
       'pay(amount)',
       'playlist.append(radio)',
     ]);
@@ -331,6 +388,7 @@ describe('pieces of code that the pictures show', () => {
       'super(6)',
       'super',
       'override pay(amount)',
+      'pay(amount)',
       'playlist.push(radio)',
     ]);
   });
@@ -359,8 +417,33 @@ describe('pieces of code that the pictures show', () => {
       'super(6)',
       'super',
       '@Override pay(amount)',
+      'pay(amount)',
       'playlist.add(radio)',
     ]);
+  });
+
+  it('are spelled as C# spells them, which hands values to the base class after a colon', () => {
+    expect(pieces('csharp')).toEqual([
+      'null',
+      'new Room("Hall")',
+      'Document own = shared',
+      'Library library',
+      'class Vehicle',
+      'class Truck : Vehicle',
+      'Truck : Vehicle',
+      'Vehicle(int wheels)',
+      'Vehicle()',
+      ': base(6)',
+      'base',
+      'override Pay(amount)',
+      'virtual Pay(amount)',
+      'playlist.Add(radio)',
+    ]);
+    // Where the new object shows the type, the conventions of .NET write `var`.
+    const { syntax } = getLanguageAdapter('csharp');
+    expect(syntax.declare('own', 'Document', syntax.construct('Document', 'shared.Text'))).toBe(
+      'var own = new Document(shared.Text)',
+    );
   });
 
   it('end the statements that the adapter writes, which a button shows without the end', () => {
@@ -410,6 +493,14 @@ describe('names of members', () => {
       'private pierce',
       'PaymentMethod',
     ]);
+    expect(names(getLanguageAdapter('csharp'))).toEqual([
+      'SwitchOff',
+      'Pay',
+      'private _cargo',
+      'private _topSpeed',
+      'private Pierce',
+      'IPaymentMethod',
+    ]);
   });
 });
 
@@ -428,6 +519,15 @@ describe('code in a text that all languages share', () => {
     expect(spellCode('car.switchOff()', shouting, names)).toBe('car.SWITCH-OFF()');
     expect(spellCode('PaymentMethod payment', shouting, names)).toBe('IPaymentMethod payment');
     expect(spellCode('super.pay(5)', shouting, names)).toBe('base.PAY(5)');
+  });
+
+  it('spells them in C#, with capital letters, an I before an interface and base for super', () => {
+    const csharp = getLanguageAdapter('csharp');
+    expect(spellCode('payment.pay(bill)', csharp, names)).toBe('payment.Pay(bill)');
+    expect(spellCode('car.switchOff()', csharp, names)).toBe('car.SwitchOff()');
+    expect(spellCode('PaymentMethod payment', csharp, names)).toBe('IPaymentMethod payment');
+    expect(spellCode('super.pay(5)', csharp, names)).toBe('base.Pay(5)');
+    expect(spellCode('paying(payment)', csharp, names)).toBe('paying(payment)');
   });
 
   it('leaves other words, parts of words and strings alone', () => {
@@ -692,6 +792,122 @@ describe('syntax coloring', () => {
     }
     for (const word of ['interface', 'implements', 'protected', 'final', 'static', 'var']) {
       expect(kinds('java', word), word).toEqual([`keyword:${word}`]);
+    }
+  });
+
+  /**
+   * C# writes types, methods and properties with a capital letter, so the colors follow the place
+   * of a word: after `new`, `class` or a colon it is a type, before `(` a method, before a name its
+   * type, and after a dot a member.
+   */
+  it('classifies C#, where a capital letter does not tell a type from a member', () => {
+    const words = (line: string) =>
+      kinds('csharp', line).filter((token) => !token.startsWith('plain:'));
+    expect(kinds('csharp', 'var carA = new Car("red");')).toEqual([
+      'keyword:var',
+      'plain:carA',
+      'plain: = ',
+      'keyword:new',
+      'type:Car',
+      'plain:(',
+      'string:"red"',
+      'plain:);',
+    ]);
+    expect(words('public class Truck : Vehicle')).toEqual([
+      'keyword:public',
+      'keyword:class',
+      'type:Truck',
+      'type:Vehicle',
+    ]);
+    expect(words('public Truck() : base(6)')).toEqual([
+      'keyword:public',
+      'type:Truck',
+      'constant:base',
+      'number:6',
+    ]);
+    expect(words('public override string Honk()')).toEqual([
+      'keyword:public',
+      'keyword:override',
+      'keyword:string',
+      'function:Honk',
+    ]);
+    expect(words('return base.Honk() + " toot";')).toEqual([
+      'keyword:return',
+      'constant:base',
+      'function:Honk',
+      'string:" toot"',
+    ]);
+    expect(words('private readonly List<int> _history = [];')).toEqual([
+      'keyword:private',
+      'keyword:readonly',
+      'type:List',
+      'keyword:int',
+    ]);
+    // A property is a member, and its accessors are keywords.
+    expect(words('public int Balance { get; private set; }')).toEqual([
+      'keyword:public',
+      'keyword:int',
+      'keyword:get',
+      'keyword:private',
+      'keyword:set',
+    ]);
+    expect(words('if (payment is Card card) return null;')).toEqual([
+      'keyword:if',
+      'keyword:is',
+      'type:Card',
+      'keyword:return',
+      'constant:null',
+    ]);
+    expect(words('Sample? backup = null;')).toEqual(['type:Sample', 'constant:null']);
+    expect(words('foreach (Media item in playlist)')).toEqual([
+      'keyword:foreach',
+      'type:Media',
+      'keyword:in',
+    ]);
+    expect(words('using static Payments.Cashier;')).toEqual([
+      'keyword:using',
+      'keyword:static',
+      'type:Payments',
+      'type:Cashier',
+    ]);
+    expect(kinds('csharp', 'Ticket.Fare = 12;').slice(0, 3)).toEqual([
+      'plain:Ticket',
+      'plain:.',
+      'plain:Fare',
+    ]);
+    // A name in lower case is a variable, but before `(` it is called, as a delegate is.
+    expect(words('report(5);')).toEqual(['function:report', 'number:5']);
+  });
+
+  it('colors an interpolated string of C# as one string, with its values', () => {
+    expect(kinds('csharp', 'Console.WriteLine($"{shared.Text} {own.Text}");')).toEqual([
+      'plain:Console',
+      'plain:.',
+      'function:WriteLine',
+      'plain:(',
+      'string:$"{shared.Text} {own.Text}"',
+      'plain:);',
+    ]);
+    expect(kinds('csharp', '/// <summary>A sample.</summary>')).toEqual([
+      'comment:/// <summary>A sample.</summary>',
+    ]);
+    // The other languages have no such string: the dollar stays a sign of its own.
+    expect(kinds('typescript', 'x = $"a";')).toEqual([
+      'plain:x',
+      'plain: = ',
+      'plain:$',
+      'string:"a"',
+      'plain:;',
+    ]);
+  });
+
+  it('leaves the words of other languages that C# lacks as plain names', () => {
+    for (const word of ['def', 'self', 'let', 'function', 'extends', 'implements', 'super']) {
+      expect(kinds('csharp', word), word).toEqual([`plain:${word}`]);
+    }
+    expect(kinds('csharp', '@Override')).toEqual(['plain:@', 'plain:Override']);
+    for (const word of ['virtual', 'override', 'namespace', 'sealed', 'internal', 'var']) {
+      expect(kinds('csharp', word), word).toEqual([`keyword:${word}`]);
     }
   });
 

@@ -7,7 +7,8 @@
     "python": "python/bank.py",
     "typescript": "typescript/bank.ts",
     "javascript": "javascript/bank.js",
-    "java": ["java/bank/CashBox.java", "java/bank/BankAccount.java"]
+    "java": ["java/bank/CashBox.java", "java/bank/BankAccount.java"],
+    "csharp": ["csharp/Bank/CashBox.cs", "csharp/Bank/BankAccount.cs"]
   },
   "programs": [
     {
@@ -27,6 +28,16 @@
       "java": {
         "file": "java/AccountRules.java",
         "output": ["true", "false", "true", "120", "[100, 50, -30]"]
+      },
+      "csharp": {
+        "file": "csharp/AccountRules.cs",
+        "output": [
+          "True",
+          "False",
+          "True",
+          "120",
+          "[100, 50, -30]"
+        ]
       }
     },
     {
@@ -37,6 +48,12 @@
       "java": {
         "file": "java/WriteRefused.java",
         "compilerError": ["error: balance has private access in BankAccount"]
+      },
+      "csharp": {
+        "file": "csharp/WriteRefused.cs",
+        "compilerError": [
+          "error CS0272: The property or indexer 'BankAccount.Balance' cannot be used in this context because the set accessor is inaccessible"
+        ]
       }
     },
     {
@@ -44,28 +61,32 @@
       "python": { "file": "python/history_leak_wrong.py", "output": ["100", "[100, 1000]"] },
       "typescript": { "file": "typescript/history-leak-wrong.ts", "output": ["100", "[ 100, 1000 ]"] },
       "javascript": { "file": "javascript/history-leak-wrong.js", "output": ["100", "[ 100, 1000 ]"] },
-      "java": { "file": "java/HistoryLeakWrong.java", "output": ["100", "[100, 1000]"] }
+      "java": { "file": "java/HistoryLeakWrong.java", "output": ["100", "[100, 1000]"] },
+      "csharp": { "file": "csharp/HistoryLeakWrong.cs", "output": ["100", "[100, 1000]"] }
     },
     {
       "id": "history-leak-right",
       "python": { "file": "python/history_leak_right.py", "output": ["100", "[100]"] },
       "typescript": { "file": "typescript/history-leak-right.ts", "output": ["100", "[ 100 ]"] },
       "javascript": { "file": "javascript/history-leak-right.js", "output": ["100", "[ 100 ]"] },
-      "java": { "file": "java/HistoryLeakRight.java", "output": ["100", "[100]"] }
+      "java": { "file": "java/HistoryLeakRight.java", "output": ["100", "[100]"] },
+      "csharp": { "file": "csharp/HistoryLeakRight.cs", "output": ["100", "[100]"] }
     },
     {
       "id": "quiz-refused-withdrawal",
       "python": { "file": "python/quiz_refused_withdrawal.py", "output": ["False", "70"] },
       "typescript": { "file": "typescript/quiz-refused-withdrawal.ts", "output": ["false", "70"] },
       "javascript": { "file": "javascript/quiz-refused-withdrawal.js", "output": ["false", "70"] },
-      "java": { "file": "java/QuizRefusedWithdrawal.java", "output": ["false", "70"] }
+      "java": { "file": "java/QuizRefusedWithdrawal.java", "output": ["false", "70"] },
+      "csharp": { "file": "csharp/QuizRefusedWithdrawal.cs", "output": ["False", "70"] }
     },
     {
       "id": "prepaid-meter",
       "python": { "file": "python/prepaid_meter.py", "output": ["False", "True", "True", "5 5"] },
       "typescript": { "file": "typescript/prepaid-meter.ts", "output": ["false", "true", "true", "5 5"] },
       "javascript": { "file": "javascript/prepaid-meter.js", "output": ["false", "true", "true", "5 5"] },
-      "java": { "file": "java/MeterTopUp.java", "output": ["false", "true", "true", "5 5"] }
+      "java": { "file": "java/MeterTopUp.java", "output": ["false", "true", "true", "5 5"] },
+      "csharp": { "file": "csharp/MeterTopUp.cs", "output": ["False", "True", "True", "5 5"] }
     }
   ]
 }

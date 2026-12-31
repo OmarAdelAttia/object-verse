@@ -27,12 +27,27 @@ import englishCoffeeLesson from '../../content/lessons/abstraction/en.json' with
 import englishBankLesson from '../../content/lessons/encapsulation/en.json' with { type: 'json' };
 import englishVehicleLesson from '../../content/lessons/inheritance/en.json' with { type: 'json' };
 import englishPaymentLesson from '../../content/lessons/polymorphism/en.json' with { type: 'json' };
+import { inLanguage } from '../../packages/educational-content/src/languages.ts';
+import {
+  spellCodeInText,
+  type CodeNames,
+} from '../../packages/language-adapters/src/code-names.ts';
 import type { ProgrammingLanguageId } from '../../packages/language-adapters/src/language-adapter.ts';
+import { getLanguageAdapter } from '../../packages/language-adapters/src/registry.ts';
 
 export { expect };
 
 /** Keeps the texts of one programming language, as the page of a lesson does (ADR 0022). */
-export { inLanguage } from '../../packages/educational-content/src/languages.ts';
+export { inLanguage };
+
+/**
+ * What a learner who chose a language reads: its own texts, and the shared texts with the names in
+ * their code spelled as that language writes them, `Balance` and `base` in C# (ADR 0027).
+ */
+export function readIn<Value>(value: Value, language: ProgrammingLanguageId, names: CodeNames) {
+  const adapter = getLanguageAdapter(language);
+  return inLanguage(value, language, (text) => spellCodeInText(text, adapter, names));
+}
 
 export const LESSON = 'learn/classes-and-objects';
 export const BANK_LESSON = 'learn/encapsulation';

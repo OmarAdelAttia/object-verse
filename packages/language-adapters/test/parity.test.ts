@@ -1,5 +1,5 @@
 import { spawnSync } from 'node:child_process';
-import { resolve } from 'node:path';
+import { dirname, resolve } from 'node:path';
 import {
   CAR_OPERATIONS,
   CarFactoryEngine,
@@ -12,6 +12,7 @@ import {
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { Car } from '../../../content/code-examples/classes-and-objects/typescript/car.ts';
 import { getLanguageAdapter } from '../src/index.ts';
+import * as cs from './csharp.ts';
 import { JAVA_TIMEOUT, compileJava, removeJava, runScenarios } from './java.ts';
 import { loadJavaScript } from './javascript.ts';
 
@@ -115,6 +116,39 @@ describe('the lesson code behaves like the simulation', () => {
         );
       },
       JAVA_TIMEOUT,
+    );
+  });
+
+  describe('in C#', () => {
+    let runner = '';
+    beforeAll(() => {
+      runner = cs.compileRunner('classes-and-objects', [], 'CarParityRunner');
+    }, cs.CSHARP_TIMEOUT);
+    afterAll(() => {
+      cs.removeCSharp(dirname(runner));
+    });
+
+    /** The runner writes what each method returned and the properties of the car, between tabs. */
+    it(
+      'with the same answers and properties',
+      () => {
+        const csharp = getLanguageAdapter('csharp');
+        const input = scenarios.map((scenario) =>
+          scenario.map((action) =>
+            [csharp.member(action.type), ...(action.type === 'repaint' ? [action.color] : [])].join(
+              '\t',
+            ),
+          ),
+        );
+        expect(cs.runScenarios(runner, input)).toEqual(
+          expected.map((states) =>
+            states.map(({ accepted, color, engineOn, speed, fuel }) =>
+              [accepted, color, engineOn, speed, fuel].join('\t'),
+            ),
+          ),
+        );
+      },
+      cs.CSHARP_TIMEOUT,
     );
   });
 

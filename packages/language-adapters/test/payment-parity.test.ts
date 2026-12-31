@@ -1,6 +1,6 @@
 import { spawnSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
-import { resolve } from 'node:path';
+import { dirname, resolve } from 'node:path';
 import { runInNewContext } from 'node:vm';
 import {
   MEDIA_CLASSES,
@@ -46,6 +46,7 @@ import {
   removeJava,
   runScenarios,
 } from './java.ts';
+import * as cs from './csharp.ts';
 import { contractOf, loadJavaScript, runJavaScript } from './javascript.ts';
 import { typeCheck } from './type-check.ts';
 
@@ -125,10 +126,11 @@ const structure = Object.fromEntries(
 );
 
 /**
- * The rules of the page as the Java runner gets them (`java/PaymentParityRunner.java`): the bill,
- * every object with its class and its starting money, and the objects that exist from the start.
+ * The rules of the page as the Java and C# runners get them (`java/PaymentParityRunner.java`,
+ * `csharp/PaymentParityRunner.cs`): the bill, every object with its class and its starting money,
+ * and the objects that exist from the start.
  */
-const JAVA_RULES = [
+const RULES = [
   String(bill),
   PAYMENT_OBJECTS.map(
     (target) => `${target}:${PAYMENT_CLASS_OF[target]}:${STARTING_MONEY[target]}`,
@@ -151,7 +153,32 @@ afterAll(() => {
 
 /** Asks the Java runner of the payments, with the rules of the page. */
 const askJava = (scenarios: readonly (readonly string[])[]) =>
-  runScenarios(javaClasses, 'PaymentParityRunner', scenarios, JAVA_RULES);
+  runScenarios(javaClasses, 'PaymentParityRunner', scenarios, RULES);
+
+/**
+ * The C# classes of the lesson with the runners of these tests, which watch `Pay` and `Play`, the
+ * names of C#, and compile the classes of the program `Player.cs` without its statements.
+ */
+const csharp = getLanguageAdapter('csharp');
+let csharpPayments = '';
+let csharpMedia = '';
+beforeAll(() => {
+  csharpPayments = cs.compileRunner('polymorphism', [], 'PaymentParityRunner', {
+    methods: [csharp.member('pay')],
+  });
+}, cs.CSHARP_TIMEOUT);
+beforeAll(() => {
+  csharpMedia = cs.compileRunner('polymorphism', ['Player.cs'], 'MediaParityRunner', {
+    methods: [csharp.member('play')],
+  });
+}, cs.CSHARP_TIMEOUT);
+afterAll(() => {
+  for (const runner of [csharpPayments, csharpMedia]) if (runner) cs.removeCSharp(dirname(runner));
+});
+
+/** Asks the C# runner of the payments, with the rules of the page. */
+const askCSharp = (scenarios: readonly (readonly string[])[]) =>
+  cs.runScenarios(csharpPayments, scenarios, RULES);
 
 describe('the classes of the polymorphism lesson behave like the simulation', () => {
   it('in Python, with the same answers, money and methods', () => {
@@ -179,29 +206,41 @@ describe('the classes of the polymorphism lesson behave like the simulation', ()
   });
 
   /**
-   * The runner writes whether the request was accepted, the classes whose `pay` ran, what the
+   * The runners write whether the request was accepted, the classes whose `pay` ran, what the
    * checkout returned and the money of every object, between tabs.
    */
+  const input = scenarios.map((scenario) =>
+    scenario.map(({ target, type }) => `${target}\t${type}`),
+  );
+  const lines = expected.map((observations) =>
+    observations.map(({ accepted, ran, returned, money }) =>
+      [
+        accepted,
+        ran.join(','),
+        returned ?? 'null',
+        PAYMENT_OBJECTS.map((target) => money[target] ?? 'null').join(','),
+      ].join('\t'),
+    ),
+  );
+
   it(
     'in Java, with the same answers, money and methods',
     () => {
-      const input = scenarios.map((scenario) =>
-        scenario.map(({ target, type }) => `${target}\t${type}`),
-      );
-      expect(askJava(input)).toEqual(
-        expected.map((observations) =>
-          observations.map(({ accepted, ran, returned, money }) =>
-            [
-              accepted,
-              ran.join(','),
-              returned ?? 'null',
-              PAYMENT_OBJECTS.map((target) => money[target] ?? 'null').join(','),
-            ].join('\t'),
-          ),
-        ),
-      );
+      expect(askJava(input)).toEqual(lines);
     },
     JAVA_TIMEOUT,
+  );
+
+  /**
+   * In C# the checkout reaches `Pay` of the class of the object because the interface declares it,
+   * and the transfer replaces it only because `BankTransfer` makes it `virtual`.
+   */
+  it(
+    'in C#, with the same answers, money and methods',
+    () => {
+      expect(askCSharp(input)).toEqual(lines);
+    },
+    cs.CSHARP_TIMEOUT,
   );
 
   /**
@@ -220,6 +259,26 @@ describe('the classes of the polymorphism lesson behave like the simulation', ()
       );
     },
     JAVA_TIMEOUT,
+  );
+
+  /**
+   * C# keeps the interfaces in the compiled classes too, and names them with a capital I, as
+   * `IPaymentMethod`.
+   */
+  it(
+    'in C#, whose classes implement IPaymentMethod or extend the class above',
+    () => {
+      const [answers] = askCSharp([PAYMENT_CLASSES.map((name) => `structure\t${name}`)]);
+      expect(answers).toEqual(
+        PAYMENT_CLASSES.map((name) => {
+          const base = PAYMENT_BASE_OF[name];
+          return [base ?? 'null', true, base ? '' : csharp.interfaceName('PaymentMethod')].join(
+            '\t',
+          );
+        }),
+      );
+    },
+    cs.CSHARP_TIMEOUT,
   );
 
   describe.each([
@@ -402,6 +461,18 @@ describe('every way to pay treats the edge of its money like the simulation', ()
     JAVA_TIMEOUT,
   );
 
+  /** C# divides whole numbers without the rest, so the cash counts its notes with a `double`. */
+  it(
+    'in C#',
+    () => {
+      const [lines] = askCSharp([
+        cases.map(([target, money]) => `edge\t${PAYMENT_CLASS_OF[target]}\t${money}`),
+      ]);
+      expect(lines).toEqual(answers.map(([returned, money]) => `${returned}\t${money}`));
+    },
+    cs.CSHARP_TIMEOUT,
+  );
+
   it.each([
     ['TypeScript', (): Promise<PaymentModule> => Promise.resolve(TYPESCRIPT)],
     ['JavaScript', loadJavaScriptPayments],
@@ -507,6 +578,31 @@ describe('the program that the code panel shows', () => {
     },
     JAVA_TIMEOUT,
   );
+
+  /** The program reaches the checkout with `using static`, as the program of the lesson does. */
+  it(
+    'passes the C# compiler and returns the receipts of the simulation',
+    () => {
+      const usings = ['static Payments.Cashier', 'Payments'];
+      const lines = statements.map((statement) => csharp.write(statement));
+      const checked = cs.compileProgram('polymorphism', cs.csharpProgram(usings, lines));
+      cs.removeCSharp(checked.folder);
+      expect([...checked.errors, ...checked.warnings]).toEqual([]);
+
+      const printed = statements.map((statement, index) => {
+        const line = lines[index] ?? '';
+        return statement.kind === 'function'
+          ? `Console.WriteLine(${line.replace(/;$/, '')});`
+          : line;
+      });
+      const program = cs.compileProgram('polymorphism', cs.csharpProgram(usings, printed));
+      const result = program.run();
+      cs.removeCSharp(program.folder);
+      expect(result.stderr).toBe('');
+      expect(result.stdout.trimEnd().split('\n')).toEqual(receipts);
+    },
+    cs.CSHARP_TIMEOUT,
+  );
 });
 
 /**
@@ -529,6 +625,15 @@ describe('the media classes of the transfer behave like the player lab', () => {
     return { ran: [MEDIA_CLASSES[call.ran]], returned: PLAY_RETURNS[call.way] };
   });
   const itemClasses = MEDIA_ITEMS.map((item) => MEDIA_CLASSES[item]);
+  /** The requests of the Java and C# runners, and their answers: one line for each request. */
+  const requests = [
+    ...names.map((name) => `structure\t${name}`),
+    ...itemClasses.map((name) => `play\t${name}`),
+  ];
+  const answers = [
+    ...names.map((name) => (mediaStructure[name] ?? []).map(String).join('\t')),
+    ...calls.map(({ ran, returned }) => `${ran.join(',')}\t${returned}`),
+  ];
 
   it('in Python', () => {
     const source = [
@@ -567,18 +672,17 @@ describe('the media classes of the transfer behave like the player lab', () => {
   it(
     'in Java',
     () => {
-      const requests = [
-        ...names.map((name) => `structure\t${name}`),
-        ...itemClasses.map((name) => `play\t${name}`),
-      ];
-      expect(runScenarios(javaClasses, 'MediaParityRunner', [requests])).toEqual([
-        [
-          ...names.map((name) => (mediaStructure[name] ?? []).map(String).join('\t')),
-          ...calls.map(({ ran, returned }) => `${ran.join(',')}\t${returned}`),
-        ],
-      ]);
+      expect(runScenarios(javaClasses, 'MediaParityRunner', [requests])).toEqual([answers]);
     },
     JAVA_TIMEOUT,
+  );
+
+  it(
+    'in C#',
+    () => {
+      expect(cs.runScenarios(csharpMedia, [requests])).toEqual([answers]);
+    },
+    cs.CSHARP_TIMEOUT,
   );
 
   const programs = {

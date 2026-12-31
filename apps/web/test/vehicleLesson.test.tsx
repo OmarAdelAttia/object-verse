@@ -252,6 +252,30 @@ describe('the vehicle family', () => {
     );
   });
 
+  // C# names the base class after a colon, hands the wheels to it with `base`, and starts the names
+  // of methods and properties with a capital.
+  it('names everything as C# does in Developer mode, whose compiler refuses the load of the car', async () => {
+    usePreferences.setState({ mode: 'developer', programmingLanguage: 'csharp' });
+    const { user } = await openStep('experiment');
+    await user.click(screen.getByRole('tab', { name: 'State' }));
+    expect(blueprint('Class Truck')).toHaveTextContent('class Truck : Vehicle');
+    expect(blueprint('Class Truck')).toHaveTextContent(': base(6)');
+    await user.click(screen.getByRole('button', { name: 'new Truck()' }));
+    await user.click(screen.getByRole('button', { name: 'new Car()' }));
+    await user.click(screen.getByRole('button', { name: 'truck.Honk()' }));
+    expect(caption()).toHaveTextContent(
+      'Truck writes Honk itself. Its Honk first called the Honk of Vehicle with base.',
+    );
+    expect(within(blueprint('Class Truck')).getByText('calls base')).toBeInTheDocument();
+    expect(screen.getByText('Truck truck')).toBeInTheDocument();
+    expect(stateOf('Cargo')).toEqual(['no such field', '0']);
+    await user.click(screen.getByRole('button', { name: 'car.Load()' }));
+    expect(screen.getByText(/error CS1061: does not contain a definition/)).toBeInTheDocument();
+    expect(caption()).toHaveTextContent(
+      'The call looked in Car and then in Vehicle, and neither writes Load. The compiler refuses the program, so it never runs. Nothing changed.',
+    );
+  });
+
   it('starts again with an empty garage', async () => {
     const { user, press } = await openStep('experiment');
     await press('The truck', 'Build');
@@ -271,11 +295,13 @@ describe('the code of the vehicle family', () => {
     return { label: output.previousElementSibling?.textContent, text: output.textContent };
   }
 
+  // C# calls the constructor of the class above with `base`, so its programs are named after it.
   it.each([
-    ['python', 'Prints', '40\nAttributeError'],
-    ['typescript', 'Prints', 'ReferenceError'],
+    ['python', 'super', 'Prints', '40\nAttributeError'],
+    ['typescript', 'super', 'Prints', 'ReferenceError'],
     [
       'java',
+      'super',
       'The compiler refuses it',
       [
         'error: constructor Vehicle in class Vehicle cannot be applied to given types;',
@@ -284,13 +310,19 @@ describe('the code of the vehicle family', () => {
         '  reason: actual and formal argument lists differ in length',
       ].join('\n'),
     ],
+    [
+      'csharp',
+      'base',
+      'The compiler refuses it',
+      "error CS7036: There is no argument given that corresponds to the required parameter 'wheels' of 'Vehicle.Vehicle(int)'",
+    ],
   ] as const)(
-    'shows in %s what becomes of the bus that forgets super, and of its repair',
-    async (programmingLanguage, label, text) => {
+    'shows in %s what becomes of the bus that forgets %s, and of its repair',
+    async (programmingLanguage, keyword, label, text) => {
       usePreferences.setState({ programmingLanguage });
       await openStep('code');
-      expect(await outputOf('Forgets super')).toEqual({ label, text });
-      expect(await outputOf('Calls super first')).toEqual({ label: 'Prints', text: '40\n0' });
+      expect(await outputOf(`Forgets ${keyword}`)).toEqual({ label, text });
+      expect(await outputOf(`Calls ${keyword} first`)).toEqual({ label: 'Prints', text: '40\n0' });
     },
   );
 });
@@ -364,6 +396,22 @@ describe('the tickets of a bus company', () => {
     expect(sentences()).toContain('Free ticket writes price itself: 0.');
   });
 
+  // C# names the property and the method with a capital, and calls the class above with `base`.
+  it('name the property, the method and the call of the class above as C# does', async () => {
+    usePreferences.setState({ mode: 'developer', programmingLanguage: 'csharp' });
+    const { user } = await openStep('transfer');
+    const fares = screen.getByRole('group', { name: 'Fare in Ticket' });
+    expect(fares).toHaveTextContent('Ticket.Fare =');
+    await user.click(within(fares).getByRole('button', { name: '12' }));
+    expect(statement('Ticket.Fare = 12;')).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'student.Price()' }));
+    expect(
+      screen.getByText(
+        'StudentTicket writes no Price, so the call moved up to ReducedTicket. It called the Price of Ticket with base and halved it: 6.',
+      ),
+    ).toBeInTheDocument();
+  });
+
   it('name the classes as the code does in Developer mode', async () => {
     usePreferences.setState({ mode: 'developer' });
     const { user } = await openStep('transfer');
@@ -404,6 +452,14 @@ describe('the quiz of the vehicle family', () => {
     expect(code.map(({ textContent }) => textContent)).toEqual(['brake', 'car.brake()']);
     expect(code[1]).toHaveAttribute('dir', 'ltr');
     expect(screen.queryByText(/`/)).toBeNull();
+  });
+
+  it('spells the method of its question for C#', async () => {
+    usePreferences.setState({ programmingLanguage: 'csharp' });
+    await renderApp(`${LESSON}/quiz`);
+    const question = screen.getByRole('group', { name: /^Question 4 of 7/ });
+    const code = [...question.querySelectorAll('legend code')];
+    expect(code.map(({ textContent }) => textContent)).toEqual(['Brake', 'car.Brake()']);
   });
 
   it('writes the code in its answers as code', async () => {

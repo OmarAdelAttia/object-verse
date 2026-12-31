@@ -198,6 +198,22 @@ describe('the bank', () => {
     ).toBeInTheDocument();
   });
 
+  // In C# the balance is a property, whose set accessor the account keeps private.
+  it('names everything as C# does in Developer mode, whose compiler refuses writing the balance', async () => {
+    usePreferences.setState({ mode: 'developer', programmingLanguage: 'csharp' });
+    const { user, ask } = await openStep('experiment');
+    await user.click(screen.getByRole('tab', { name: 'State' }));
+    expect(screen.getByText('CashBox box')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'account.Withdraw(50)' })).toBeInTheDocument();
+    await ask('Cash machine', 'account.Balance = 75', '75');
+    expect(stateOf('Balance')).toEqual(['100', '100']);
+    expect(stateOf('History')).toEqual(['[100]', '[100]']);
+    expect(screen.getByText(/error CS0272: the set accessor is inaccessible/)).toBeInTheDocument();
+    expect(
+      within(bank()).getByText('is a property whose set accessor is private'),
+    ).toBeInTheDocument();
+  });
+
   it('starts again with 100 each', async () => {
     const { user, ask } = await openStep('experiment');
     await ask('Cash box', 'Pay in', '50');

@@ -12,11 +12,15 @@ import {
   parseAnnotatedSource,
   spellCode,
 } from '../src/index.ts';
-import { JAVAC, JAVA_TIMEOUT, expectCompiled } from './java.ts';
+import * as cs from './csharp.ts';
+import { JAVAC, expectCompiled } from './java.ts';
 
 const content = resolve(import.meta.dirname, '../../../content');
-/** Node.js runs TypeScript by stripping its types, and JavaScript as it is. Java is compiled first. */
-const interpreters: Readonly<Record<Exclude<ProgrammingLanguageId, 'java'>, string>> = {
+/**
+ * Node.js runs TypeScript by stripping its types, and JavaScript as it is. Java and C# are compiled
+ * first.
+ */
+const interpreters: Readonly<Record<Exclude<ProgrammingLanguageId, 'java' | 'csharp'>, string>> = {
   python: 'python3',
   typescript: process.execPath,
   javascript: process.execPath,
@@ -27,6 +31,7 @@ const EXTENSIONS: Readonly<Record<ProgrammingLanguageId, string>> = {
   typescript: '.ts',
   javascript: '.js',
   java: '.java',
+  csharp: '.cs',
 };
 
 /** The first line of an error, such as `WriteRefused.java:7: error: …`. */
@@ -96,6 +101,42 @@ function sharedTexts(lesson: string): string[] {
   return texts;
 }
 
+/** A text of a lesson by its path, with the language that a variant is written for. */
+interface PlacedText {
+  readonly path: string;
+  readonly text: string;
+  readonly language: ProgrammingLanguageId | undefined;
+}
+
+/** Fields that hold ids, sources or an English term in every locale, not sentences of the lesson. */
+const NOT_SENTENCES = /\/(?:id|program|concept|correct|locale|englishTerm)$|\/(?:sources|review)\//;
+
+/** The sentences of a lesson in one locale, variants included. */
+function sentencesOf(lesson: string, locale: string): PlacedText[] {
+  const texts: PlacedText[] = [];
+  const walk = (node: unknown, path: string, language?: ProgrammingLanguageId): void => {
+    if (typeof node === 'string') {
+      if (!NOT_SENTENCES.test(path)) texts.push({ path, text: node, language });
+    } else if (Array.isArray(node)) {
+      node.forEach((child, index) => walk(child, `${path}/${index}`, language));
+    } else if (typeof node === 'object' && node !== null) {
+      const variant = Object.keys(node).sort().join() === VARIANT_KEYS;
+      for (const [key, child] of Object.entries(node)) {
+        walk(child, `${path}/${key}`, variant ? (key as ProgrammingLanguageId) : language);
+      }
+    }
+  };
+  walk(JSON.parse(read(`lessons/${lesson}/${locale}.json`)), '');
+  return texts;
+}
+
+/** The words of a text that stand between backticks, or with `outside`, outside them. */
+const wordsIn = (text: string, outside = false): string[] =>
+  (outside
+    ? text.replace(/`[^`]*`/g, ' ')
+    : [...text.matchAll(/`([^`]+)`/g)].map(([, code = '']) => code).join(' ')
+  ).match(/[A-Za-z_]\w*/g) ?? [];
+
 /** A name that code reaches through an object or calls, as `pay` in `payment.pay(bill)`. */
 const REACHED = /\.([A-Za-z_]\w*)|\b([A-Za-z_]\w*)(?=\()/g;
 
@@ -121,7 +162,7 @@ describe.each(lessons)('the code of %s', (lesson) => {
 
   // The code view colors one line at a time, so a comment over several lines would show the words
   // of its later lines as code.
-  it.each(['typescript', 'javascript', 'java'] as const)(
+  it.each(['typescript', 'javascript', 'java', 'csharp'] as const)(
     'opens and closes every block comment of its %s files on one line',
     (language) => {
       const files = filesOf(folder, language);
@@ -185,6 +226,32 @@ describe.each(lessons)('the code of %s', (lesson) => {
     );
   });
 
+  /**
+   * Compiles each C# program with the classes of the lesson, as a console project of .NET 10 does,
+   * with every warning as an error (ADR 0028), and runs it. A program that the compiler has to
+   * refuse is compiled too, and its errors are the ones that the lesson shows.
+   */
+  describe('C# programs, compiled with every warning as an error', () => {
+    it.each(manifest.programs.map((program) => [program.id, program.csharp] as const))(
+      '%s prints the output the lesson claims, or the compiler refuses it as the lesson says',
+      (_id, { file, output, compilerError }) => {
+        const compiled = cs.compileCSharp(lesson, resolve(content, folder, file));
+        try {
+          if (compilerError) {
+            expect(cs.compilerMessage(compiled.errors)).toEqual(compilerError);
+            return;
+          }
+          const result = compiled.run();
+          expect(result.stderr).toBe('');
+          expect(result.stdout.trimEnd().split('\n')).toEqual(output);
+        } finally {
+          cs.removeCSharp(compiled.folder);
+        }
+      },
+      cs.CSHARP_TIMEOUT,
+    );
+  });
+
   /** Runs every program shown in the lesson and compares what it prints with the printed answer. */
   describe.each(['python', 'typescript', 'javascript'] as const)('%s programs', (language) => {
     it.each(manifest.programs.map((program) => [program.id, program[language]] as const))(
@@ -235,6 +302,45 @@ describe.each(lessons)('the code of %s', (lesson) => {
     });
   });
 
+  /**
+   * The page spells only code (ADR 0027), so a name of the manifest written as a word stays as it is
+   * in every language, such as pay in a sentence about the `Pay` of C#. An Arabic sentence writes
+   * code in Latin letters, so there every such word is a name. English writes the same names as
+   * code as Arabic does, which also finds a name that English writes as a word.
+   */
+  describe('names of its manifest in the sentences of the lesson', () => {
+    const spellings = (languages: readonly ProgrammingLanguageId[]): Set<string> =>
+      new Set(
+        languages.flatMap((language) => {
+          const adapter = getLanguageAdapter(language);
+          return [
+            ...manifest.names.members.map((name) => adapter.member(name)),
+            ...manifest.names.interfaces.map((name) => adapter.interfaceName(name)),
+          ];
+        }),
+      );
+    const everySpelling = spellings(LANGUAGES);
+
+    it('are code in every Arabic sentence', () => {
+      for (const { path, text, language } of sentencesOf(lesson, 'ar')) {
+        const names = language ? spellings([language]) : everySpelling;
+        const words = wordsIn(text, true).filter((word) => names.has(word));
+        expect(words, `${path}: ${text}`).toEqual([]);
+      }
+    });
+
+    it('are the same code in English as in Arabic', () => {
+      const named = (text: string) =>
+        wordsIn(text)
+          .filter((word) => everySpelling.has(word))
+          .sort();
+      const arabic = new Map(sentencesOf(lesson, 'ar').map(({ path, text }) => [path, text]));
+      for (const { path, text } of sentencesOf(lesson, 'en')) {
+        expect(named(arabic.get(path) ?? ''), `${path}: ${text}`).toEqual(named(text));
+      }
+    });
+  });
+
   describe.each(LANGUAGES)('%s code', (language) => {
     it.each(manifest.programs.map((program) => [program.id, program[language].file] as const))(
       '%s has a snippet that can be displayed and colored without losing a character',
@@ -263,9 +369,9 @@ describe.each(lessons)('the code of %s', (lesson) => {
 /**
  * The laboratory of lesson 6.1 adds a radio station to the playlist with the line that `addCode` in
  * `PlayerLab.tsx` writes. The playlist that the program declares has to take that line in every
- * language: the list of Java's `List.of` refuses `add` while the program runs. The test writes the
- * line before the loop, as the laboratory adds the station before the learner presses Play, and the
- * program plays the station a second time.
+ * language: an array of C# has no `Add`, and the list of Java's `List.of` refuses `add` while the
+ * program runs. The test writes the line before the loop, as the laboratory adds the station before
+ * the learner presses Play, and the program plays the station a second time.
  */
 describe.each(LANGUAGES)('the radio station that lesson 6.1 adds, in %s', (language) => {
   it(
@@ -277,7 +383,7 @@ describe.each(LANGUAGES)('the radio station that lesson 6.1 adds, in %s', (langu
       const player = manifest.programs.find(({ id }) => id === 'player')?.[language];
       if (!player?.output) throw new Error('Lesson 6.1 has a program player that prints');
       const lines = read(`code-examples/polymorphism/${player.file}`).split('\n');
-      const loop = lines.findIndex((line) => /^\s*for\b/.test(line));
+      const loop = lines.findIndex((line) => /^\s*(?:for|foreach)\b/.test(line));
       expect(loop).toBeGreaterThan(0);
       lines.splice(loop, 0, `${/^\s*/.exec(lines[loop] ?? '')?.[0] ?? ''}${added}`);
       const folder = mkdtempSync(join(tmpdir(), 'objectverse-radio-'));
@@ -294,7 +400,7 @@ describe.each(LANGUAGES)('the radio station that lesson 6.1 adds, in %s', (langu
         rmSync(folder, { recursive: true, force: true });
       }
     },
-    JAVA_TIMEOUT,
+    cs.CSHARP_TIMEOUT,
   );
 });
 
@@ -304,6 +410,7 @@ function runAdded(
   program: string,
 ): { readonly stdout: string; readonly stderr: string } {
   const folder = dirname(program);
+  if (language === 'csharp') return cs.compileCSharp('polymorphism', program, { folder }).run();
   if (language === 'java') {
     const compiled = spawnSync('javac', [...JAVAC, '-d', folder, basename(program)], {
       cwd: folder,

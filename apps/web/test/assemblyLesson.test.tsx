@@ -109,7 +109,8 @@ describe('the assembly laboratory', () => {
     expect(row('Name')[0]).toBe('does not apply');
   });
 
-  // Java writes the type before the name, and hands the players over as one list.
+  // Java writes the type before the name, and hands the players over as one list. C# does so too,
+  // with a collection expression, and starts a method with a capital and a private field with `_`.
   it.each([
     [
       'python',
@@ -119,6 +120,7 @@ describe('the assembly laboratory', () => {
       '_rooms',
       'house: House',
       'sam: Player',
+      ['team.remove(sam)', 'team.add(sam)', 'house.take_room("kitchen")'],
     ],
     [
       'typescript',
@@ -128,6 +130,7 @@ describe('the assembly laboratory', () => {
       '#rooms',
       'house: House',
       'sam: Player',
+      ['team.remove(sam)', 'team.add(sam)', 'house.takeRoom("kitchen")'],
     ],
     [
       'javascript',
@@ -137,6 +140,7 @@ describe('the assembly laboratory', () => {
       '#rooms',
       'house: House',
       'sam: Player',
+      ['team.remove(sam)', 'team.add(sam)', 'house.takeRoom("kitchen")'],
     ],
     [
       'java',
@@ -146,24 +150,29 @@ describe('the assembly laboratory', () => {
       'private rooms',
       'House house',
       'Player sam',
+      ['team.remove(sam)', 'team.add(sam)', 'house.takeRoom("kitchen")'],
+    ],
+    [
+      'csharp',
+      'house = new House()',
+      'team = new Team([mia, sam, lea])',
+      'null',
+      'private _rooms',
+      'House house',
+      'Player sam',
+      ['team.Remove(sam)', 'team.Add(sam)', 'house.TakeRoom("kitchen")'],
     ],
   ] as const)(
     'writes the requests and the objects as %s writes them in Developer',
-    async (programmingLanguage, build, form, nothing, field, house, sam) => {
+    async (programmingLanguage, build, form, nothing, field, house, sam, [remove, add, take]) => {
       usePreferences.setState({ programmingLanguage });
       const { press, user } = await openStep('experiment', 'developer');
       expect(within(workbench()).getByText(`house = ${nothing}`)).toBeInTheDocument();
-      await press(build, form, 'team.remove(sam)');
+      await press(build, form, remove);
       expect(part(house)).toBeInTheDocument();
       expect(within(workbench()).getByText(sam, { selector: 'li code' })).toBeInTheDocument();
-      expect(button('team.add(sam)')).toBeInTheDocument();
-      expect(
-        button(
-          programmingLanguage === 'python'
-            ? 'house.take_room("kitchen")'
-            : 'house.takeRoom("kitchen")',
-        ),
-      ).toBeInTheDocument();
+      expect(button(add)).toBeInTheDocument();
+      expect(button(take)).toBeInTheDocument();
       // Developer mode opens the code first.
       await user.click(screen.getByRole('tab', { name: 'State' }));
       const rooms = within(screen.getByRole('row', { name: new RegExp(`^${field}`) })).getAllByRole(
@@ -283,6 +292,7 @@ describe('the library of the transfer step', () => {
     ['typescript', 'null', ';', 'library: Library', 'novel: Book', 'atlas: Book'],
     ['javascript', 'null', ';', 'library: Library', 'novel: Book', 'atlas: Book'],
     ['java', 'null', ';', 'Library library', 'Book novel', 'Book atlas'],
+    ['csharp', 'null', ';', 'Library library', 'Book novel', 'Book atlas'],
   ] as const)(
     'shows the lines of the program in %s in Developer',
     async (programmingLanguage, nothing, end, library, novel, atlas) => {

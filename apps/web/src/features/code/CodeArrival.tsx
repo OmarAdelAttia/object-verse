@@ -2,15 +2,17 @@ import { getLanguageAdapter, type ProgrammingLanguageId } from '@objectverse/lan
 import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/Button.tsx';
 import { Late } from '@/components/Late.tsx';
+import { useLeftToRight } from '@/i18n/bidi.ts';
 import styles from './CodeArrival.module.scss';
 import { useShownCode, type ShownCode } from './shownCode.ts';
-
-const nameOf = (language: ProgrammingLanguageId): string =>
-  getLanguageAdapter(language).displayName;
 
 /** What became of the chosen language, in words, or `null` while it is shown. */
 function useArrivalText(shown: ShownCode | null): string | null {
   const { t } = useTranslation();
+  // A name such as `C#` keeps its sign after its letter in a sentence from right to left.
+  const leftToRight = useLeftToRight();
+  const nameOf = (language: ProgrammingLanguageId): string =>
+    leftToRight(getLanguageAdapter(language).displayName);
   if (!shown || shown.state === 'shown') return null;
   const language = nameOf(shown.chosen);
   if (shown.state === 'loading') return t('code.loading', { language });

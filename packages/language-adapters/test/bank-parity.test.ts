@@ -1,5 +1,5 @@
 import { spawnSync } from 'node:child_process';
-import { resolve } from 'node:path';
+import { dirname, resolve } from 'node:path';
 import {
   BANK_OBJECTS,
   BANK_OPERATIONS,
@@ -20,6 +20,7 @@ import {
   CashBox,
 } from '../../../content/code-examples/encapsulation/typescript/bank.ts';
 import { getLanguageAdapter } from '../src/index.ts';
+import * as cs from './csharp.ts';
 import {
   JAVA_TIMEOUT,
   announcedError,
@@ -152,6 +153,41 @@ describe('the classes of the encapsulation lesson behave like the simulation', (
     JAVA_TIMEOUT,
   );
 
+  /**
+   * The same answers in C#. Writing the balance of the account is refused because its set
+   * accessor is private, which is why the compiler refuses such a program with CS0272.
+   */
+  describe('in C#', () => {
+    let runner = '';
+    beforeAll(() => {
+      runner = cs.compileRunner('encapsulation', [], 'BankParityRunner');
+    }, cs.CSHARP_TIMEOUT);
+    afterAll(() => {
+      cs.removeCSharp(dirname(runner));
+    });
+
+    it(
+      'with the same answers and states',
+      () => {
+        const csharp = getLanguageAdapter('csharp');
+        const input = scenarios.map((scenario) =>
+          scenario.map(({ target, type, amount }) =>
+            [target, type === 'write' ? type : csharp.member(type), amount].join('\t'),
+          ),
+        );
+        const states = scenarios
+          .map(runEngine)
+          .map((observations) =>
+            observations.map(({ accepted, box, account }) =>
+              [accepted, box.balance, box.history, account.balance, account.history].join('\t'),
+            ),
+          );
+        expect(cs.runScenarios(runner, input, [String(BANK_RULES.openingBalance)])).toEqual(states);
+      },
+      cs.CSHARP_TIMEOUT,
+    );
+  });
+
   it('with scenarios that reach every refusal and break every rule of the cash box', () => {
     const steps = scenarios.flatMap((scenario) => replay(scenario).steps);
     const reasons = new Set(
@@ -256,6 +292,26 @@ describe('what the code panel says about writing a balance', () => {
       expect(error?.message.slice(0, announced.length)).toBe(announced);
     },
     JAVA_TIMEOUT,
+  );
+
+  it(
+    'is what the C# compiler reports before the program runs',
+    () => {
+      const csharp = getLanguageAdapter('csharp');
+      const lines = cs.csharpProgram(
+        ['Bank'],
+        [...opening, writes('box'), writes('account')].map((statement) => csharp.write(statement)),
+      );
+      const { errors, folder } = cs.compileProgram('encapsulation', lines);
+      cs.removeCSharp(folder);
+      expect(errors).toHaveLength(1);
+      const [error] = errors;
+      expect(error?.line).toBe(lines.length);
+      const announced = cs.announcedError(lines.at(-1));
+      expect(error?.code).toBe(announced.code);
+      expect(error?.message).toContain(announced.text);
+    },
+    cs.CSHARP_TIMEOUT,
   );
 });
 

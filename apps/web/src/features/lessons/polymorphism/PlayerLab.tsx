@@ -164,7 +164,9 @@ function MediaCard({ kind, call, isPlayed, isNew }: MediaCardProps) {
   const rule = () => {
     if (isDeveloper) {
       const play = `${adapter.member('play')}()`;
-      const code = !isBase && way ? adapter.syntax.overriding(play) : play;
+      // The classes below replace the play of Media, which C# allows only for a `virtual` one.
+      const overridable = isBase ? adapter.syntax.overridable(play) : play;
+      const code = !isBase && way ? adapter.syntax.overriding(play) : overridable;
       return <code dir="ltr">{code}</code>;
     }
     return way ? t(`player.ways.${way}`) : t('player.inherits');

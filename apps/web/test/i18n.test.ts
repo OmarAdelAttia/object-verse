@@ -29,6 +29,19 @@ const messagesIn = (locale: string): ReadonlyMap<string, string> =>
     }),
   );
 
+/** The lessons and the curriculum in every language, as their files give them. */
+const contentFiles = import.meta.glob<unknown>(
+  ['@content/lessons/*/*.json', '@content/curriculum/*.json'],
+  { eager: true, import: 'default' },
+);
+
+/** Every text of a file of the content, wherever it stands. */
+function textsOf(value: unknown): string[] {
+  if (typeof value === 'string') return [value];
+  if (typeof value !== 'object' || value === null) return [];
+  return Object.values(value).flatMap(textsOf);
+}
+
 function messages(dictionary: Dictionary, prefix = ''): [key: string, message: string][] {
   return Object.entries(dictionary).flatMap(([key, value]) =>
     typeof value === 'string'
@@ -146,6 +159,25 @@ describe('dictionaries', () => {
     expect(missing('2', '3', '5')).toContain('بقيت الأسئلة 2 و3 و5 دون إجابة');
   });
 });
+
+// A name that ends in signs, like C# or C++, needs a mark from left to right after it in a text from
+// right to left. Without the mark, the page shows the signs before the letter: #C.
+describe.each(AVAILABLE_LOCALES.filter((locale) => LOCALES[locale].direction === 'rtl'))(
+  'texts from right to left in %s',
+  (locale) => {
+    it('keep the signs of C# and C++ after their letter, outside the code', () => {
+      const content = Object.entries(contentFiles).flatMap(([path, file]) =>
+        path.endsWith(`/${locale}.json`) ? textsOf(file) : [],
+      );
+      const texts = [...messagesIn(locale).values(), ...content];
+      const unmarked = texts.filter((text) =>
+        /C(?:#|\+\+)(?!\u200E)/.test(text.replaceAll(/`[^`]*`/g, '')),
+      );
+      expect(content.length).toBeGreaterThan(1000);
+      expect(unmarked).toEqual([]);
+    });
+  },
+);
 
 describe('locales', () => {
   it('lists the eight languages of the plan, two of them available', () => {

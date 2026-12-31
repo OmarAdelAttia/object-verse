@@ -2,8 +2,9 @@ import english from '../../content/lessons/names-and-objects/en.json' with { typ
 import { MemoryDriver, expect, inLanguage, plain, test, withPreferences } from '../support/app.ts';
 
 /**
- * The journey reads the code in TypeScript and then in Java, so the quiz explains Java. The journeys
- * of lessons 2.1 and 4.1 end in TypeScript, those of lessons 3.1, 5.1 and 7.1 in JavaScript.
+ * The journey reads the code in TypeScript and then in Java, so the quiz explains Java. The
+ * journeys of lessons 2.1 and 4.1 end in TypeScript, those of lessons 3.1 and 5.1 in C#, and that
+ * of lesson 7.1 in JavaScript.
  */
 const quiz = inLanguage(english.quiz, 'java');
 

@@ -46,6 +46,7 @@ const syntax: LanguageSyntax = {
   superWord: 'super',
   // Python has no word for it: a method of the same name replaces the one of the base class.
   overriding: (signature) => signature,
+  overridable: (signature) => signature,
   append: (list, item) => `${list}.append(${item})`,
 };
 

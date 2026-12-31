@@ -149,7 +149,12 @@ function Checkout({ step, payment }: CheckoutProps) {
         <p className={styles.tillHead}>
           <Store className={styles.tillIcon} size="1.25rem" aria-hidden="true" />
           <span id={label} className={styles.tillName}>
-            {isDeveloper ? t('checkout.codeLabel', { language: adapter.id }) : t('checkout.label')}
+            {isDeveloper
+              ? t('checkout.codeLabel', {
+                  checkout: adapter.member('checkout'),
+                  language: adapter.id,
+                })
+              : t('checkout.label')}
           </span>{' '}
           <span className={styles.bill}>
             {t('checkout.bill')} <strong className={styles.billValue}>{bill}</strong>

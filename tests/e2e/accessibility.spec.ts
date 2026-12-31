@@ -466,21 +466,28 @@ test.describe('the page adapts', () => {
     }
   }
 
-  // The messages of the Java compiler are the longest outputs that a program shows, and the other
-  // tests read the code in Python. Lesson 5.1 shows one on its code step, before any answer.
-  for (const locale of ['en', 'ar'] as const) {
-    test(`to 320 pixels with the code of every lesson in Java, ${locale}`, async ({ page }) => {
-      await page.setViewportSize({ width: 320, height: 640 });
-      await withPreferences(page, { motion: 'off', programmingLanguage: 'java' });
-      for (const { pages } of LESSON_GROUPS) {
-        for (const path of pages.filter((step) => step.endsWith('/code'))) {
-          await openPage(page, `/${locale}/${path}`);
-          // The code of a language arrives after the page.
-          await expect(page.locator('samp').first()).toBeVisible();
-          expect.soft(await cutOffContent(page), path).toEqual([]);
+  // The messages of the compilers of Java and C# are the longest outputs that a program shows, and
+  // the other tests read the code in Python. Lesson 5.1 shows one on its code step, before any answer.
+  for (const [language, name] of [
+    ['java', 'Java'],
+    ['csharp', 'C#'],
+  ] as const) {
+    for (const locale of ['en', 'ar'] as const) {
+      test(`to 320 pixels with the code of every lesson in ${name}, ${locale}`, async ({
+        page,
+      }) => {
+        await page.setViewportSize({ width: 320, height: 640 });
+        await withPreferences(page, { motion: 'off', programmingLanguage: language });
+        for (const { pages } of LESSON_GROUPS) {
+          for (const path of pages.filter((step) => step.endsWith('/code'))) {
+            await openPage(page, `/${locale}/${path}`);
+            // The code of a language arrives after the page.
+            await expect(page.locator('samp').first()).toBeVisible();
+            expect.soft(await cutOffContent(page), path).toEqual([]);
+          }
         }
-      }
-    });
+      });
+    }
   }
 
   // Content in an area that can be scrolled counts as fine above. Three objects side by side did

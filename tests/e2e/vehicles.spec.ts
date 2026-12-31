@@ -1,11 +1,14 @@
+import manifest from '../../content/code-examples/inheritance/manifest.json' with { type: 'json' };
 import english from '../../content/lessons/inheritance/en.json' with { type: 'json' };
-import { expect, inLanguage, plain, test, withPreferences } from '../support/app.ts';
+import { expect, plain, readIn, test, withPreferences } from '../support/app.ts';
 
 /**
- * The journey reads the code in TypeScript and then in JavaScript, so the quiz explains JavaScript.
- * The journeys of lessons 2.1 and 4.1 end in TypeScript, those of lessons 6.1 and 8.1 in Java.
+ * The journey reads the code in TypeScript and then in C#, so the quiz and the tickets explain C#,
+ * which writes `base` for `super` and its methods with a capital letter. The journeys of lessons
+ * 2.1 and 4.1 end in TypeScript, that of lesson 3.1 in C# as well, those of lessons 6.1 and 8.1 in
+ * Java, and that of lesson 7.1 in JavaScript.
  */
-const quiz = inLanguage(english.quiz, 'javascript');
+const quiz = readIn(english.quiz, 'csharp', manifest.names);
 
 for (const motion of ['full', 'off'] as const) {
   test(`a student builds a vehicle family, follows each call and finds everything again after a reload, animation ${motion}`, async ({
@@ -118,8 +121,9 @@ for (const motion of ['full', 'off'] as const) {
       await vehicles.next('The same idea in code');
       await vehicles.chooseLanguage('TypeScript');
       await expect(page.getByText('class Truck extends Vehicle {').first()).toBeVisible();
-      await vehicles.chooseLanguage('JavaScript');
-      await expect(page.getByText('_speedUp(by) {').first()).toBeVisible();
+      await vehicles.chooseLanguage('C#');
+      // C# shows one class at a time, Vehicle first, with its properties that only read.
+      await expect(page.getByText('public int Wheels => _wheels;').first()).toBeVisible();
     });
 
     await test.step('go back in time and forward again', async () => {
@@ -150,18 +154,18 @@ for (const motion of ['full', 'off'] as const) {
         })
         .check();
       await expect(
-        fare.getByText(/^Right\. The reduced ticket asks Ticket with super/).first(),
+        fare.getByText(/^Right\. The reduced ticket asks Ticket with base/).first(),
       ).toBeVisible();
 
       const levels = part('Two levels up');
       await levels.getByRole('button', { name: 'Student ticket', exact: true }).click();
       await expect(
-        sentence(levels, 'Student ticket writes no price, so the call moved up to Reduced ticket.'),
+        sentence(levels, 'Student ticket writes no Price, so the call moved up to Reduced ticket.'),
       ).toBeVisible();
       await expect(levels.getByText('Not here')).toBeVisible();
       await levels
         .getByRole('radio', {
-          name: 'The price of the reduced ticket, which asks Ticket for the fare with super',
+          name: 'The price of the reduced ticket, which asks Ticket for the fare with base',
         })
         .check();
     });

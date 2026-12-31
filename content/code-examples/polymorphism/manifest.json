@@ -15,6 +15,15 @@
       "java/payments/Wallet.java",
       "java/payments/BankTransfer.java",
       "java/payments/InstantTransfer.java"
+    ],
+    "csharp": [
+      "csharp/Payments/IPaymentMethod.cs",
+      "csharp/Payments/Cashier.cs",
+      "csharp/Payments/Card.cs",
+      "csharp/Payments/Cash.cs",
+      "csharp/Payments/Wallet.cs",
+      "csharp/Payments/BankTransfer.cs",
+      "csharp/Payments/InstantTransfer.cs"
     ]
   },
   "programs": [
@@ -35,6 +44,16 @@
       "java": {
         "file": "java/Shop.java",
         "output": ["approved", "handed 20, change 2", "paid by phone", "pending", "arrived"]
+      },
+      "csharp": {
+        "file": "csharp/Shop.cs",
+        "output": [
+          "approved",
+          "handed 20, change 2",
+          "paid by phone",
+          "pending",
+          "arrived"
+        ]
       }
     },
     {
@@ -54,6 +73,14 @@
       "java": {
         "file": "java/AskTypeWrong.java",
         "output": ["approved 18", "pending 18", "IllegalArgumentException: unknown way to pay"]
+      },
+      "csharp": {
+        "file": "csharp/AskTypeWrong.cs",
+        "output": [
+          "approved 18",
+          "pending 18",
+          "ArgumentException: unknown way to pay"
+        ]
       }
     },
     {
@@ -73,6 +100,14 @@
       "java": {
         "file": "java/AskTypeRight.java",
         "output": ["approved 18", "arrived 18", "paid 18"]
+      },
+      "csharp": {
+        "file": "csharp/AskTypeRight.cs",
+        "output": [
+          "approved 18",
+          "arrived 18",
+          "paid 18"
+        ]
       }
     },
     {
@@ -80,14 +115,16 @@
       "python": { "file": "python/quiz_declared.py", "output": ["arrived 18"] },
       "typescript": { "file": "typescript/quiz-declared.ts", "output": ["arrived 18"] },
       "javascript": { "file": "javascript/quiz-declared.js", "output": ["arrived 18"] },
-      "java": { "file": "java/QuizDeclared.java", "output": ["arrived 18"] }
+      "java": { "file": "java/QuizDeclared.java", "output": ["arrived 18"] },
+      "csharp": { "file": "csharp/QuizDeclared.cs", "output": ["arrived 18"] }
     },
     {
       "id": "quiz-loop",
       "python": { "file": "python/quiz_loop.py", "output": ["cash 5", "card 5", "card 5"] },
       "typescript": { "file": "typescript/quiz-loop.ts", "output": ["cash 5", "card 5", "card 5"] },
       "javascript": { "file": "javascript/quiz-loop.js", "output": ["cash 5", "card 5", "card 5"] },
-      "java": { "file": "java/QuizLoop.java", "output": ["cash 5", "card 5", "card 5"] }
+      "java": { "file": "java/QuizLoop.java", "output": ["cash 5", "card 5", "card 5"] },
+      "csharp": { "file": "csharp/QuizLoop.cs", "output": ["cash 5", "card 5", "card 5"] }
     },
     {
       "id": "player",
@@ -120,6 +157,15 @@
       },
       "java": {
         "file": "java/Player.java",
+        "output": [
+          "plays from the start",
+          "plays with subtitles",
+          "continues where you stopped",
+          "joins the live broadcast"
+        ]
+      },
+      "csharp": {
+        "file": "csharp/Player.cs",
         "output": [
           "plays from the start",
           "plays with subtitles",

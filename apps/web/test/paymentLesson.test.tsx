@@ -270,6 +270,26 @@ describe('the instant transfer', () => {
     expect(spoken(till('The method checkout'))).toContain('Returned "arrived"');
   });
 
+  // C# lets a subclass replace only a `virtual` method, and the method that replaces it says
+  // `override`. A member cannot have the name of its class, so `Checkout` is a method of `Cashier`.
+  it('writes the objects and the methods as C# declares them', async () => {
+    usePreferences.setState({ mode: 'developer', programmingLanguage: 'csharp' });
+    const { user } = await openStep('experiment');
+    await user.click(screen.getByRole('tab', { name: 'State' }));
+    expect(spoken(till('The method Checkout'))).toContain('return payment.Pay(bill);');
+    expect(spoken(wayTo('Class Card'))).toBe('Card card Money 40 Pays Pay(amount)');
+    expect(spoken(wayTo('Class BankTransfer'))).toBe(
+      'BankTransfer transfer Money 60 Pays virtual Pay(amount)',
+    );
+    await user.click(screen.getByRole('button', { name: 'new InstantTransfer(60)' }));
+    expect(spoken(wayTo('Class InstantTransfer'))).toBe(
+      'InstantTransfer instant InstantTransfer : BankTransfer Money 60 Pays override Pay(amount) overrides From the bank transfer virtual Pay(amount) New',
+    );
+    await user.click(screen.getByRole('button', { name: 'Checkout(instant, 18)' }));
+    expect(spoken(till('The method Checkout'))).toContain('Returned "arrived"');
+    expect(money('Money')).toEqual(['40', '30', '25', '60', '42']);
+  });
+
   it('writes the subclass as Python does', async () => {
     usePreferences.setState({ mode: 'developer', programmingLanguage: 'python' });
     const { user } = await openStep('experiment');
@@ -399,7 +419,10 @@ describe('the media player', () => {
 
   // The part asks which method runs, so its heading writes the method as code, as each language
   // spells it.
-  it.each([['typescript', 'Whose play?', 'play']] as const)(
+  it.each([
+    ['typescript', 'Whose play?', 'play'],
+    ['csharp', 'Whose Play?', 'Play'],
+  ] as const)(
     'writes the method in its heading as code in %s',
     async (programmingLanguage, heading, code) => {
       usePreferences.setState({ programmingLanguage });
@@ -410,18 +433,20 @@ describe('the media player', () => {
   );
 
   // Java marks a method that replaces another one with the annotation that the compiler checks.
+  // C# lets a subclass replace only a method that says `virtual`, and names methods with a capital.
   it.each([
-    ['typescript', 'override play()'],
-    ['javascript', 'play()'],
-    ['java', '@Override play()'],
+    ['typescript', 'override play()', 'film.play()', 'play()'],
+    ['javascript', 'play()', 'film.play()', 'play()'],
+    ['java', '@Override play()', 'film.play()', 'play()'],
+    ['csharp', 'override Play()', 'film.Play()', 'virtual Play()'],
   ] as const)(
     'names the classes and the calls as %s does in Developer mode',
-    async (programmingLanguage, plays) => {
+    async (programmingLanguage, plays, call, base) => {
       usePreferences.setState({ mode: 'developer', programmingLanguage });
       const { user } = await openStep('transfer');
       const [first] = screen.getAllByRole('group', { name: 'Play' });
       if (!first) throw new Error('A part with Play buttons');
-      await user.click(within(first).getByRole('button', { name: 'film.play()' }));
+      await user.click(within(first).getByRole('button', { name: call }));
       expect(sentences()[0]).toBe(
         'The film ran its own play: it plays with subtitles. The player did not ask what it is.',
       );
@@ -432,7 +457,7 @@ describe('the media player', () => {
       );
       const [media] = screen.getAllByRole('group', { name: 'Class Media' });
       if (!media) throw new Error('A class Media');
-      expect(spoken(media)).toContain('play() Did not run');
+      expect(spoken(media)).toContain(`${base} Did not run`);
     },
   );
 });

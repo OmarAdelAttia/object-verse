@@ -42,7 +42,12 @@ export function MemoryControls() {
           [{ type: 'release', name }, t('controls.release')],
           [{ type: 'add', name }, t('controls.add')],
           isMeasuring
-            ? [{ type: 'return' }, t(isDeveloper ? 'controls.returnCode' : 'controls.return')]
+            ? [
+                { type: 'return' },
+                isDeveloper
+                  ? t('controls.returnCode', { measure: adapter.member('measure') })
+                  : t('controls.return'),
+              ]
             : [{ type: 'call', name }, t('controls.call')],
         ];
         return (

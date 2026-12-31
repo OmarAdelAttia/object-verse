@@ -117,6 +117,13 @@ The lesson shows the English term beside the Arabic one. Please confirm the term
 | call stack, heap | مكدّس الاستدعاءات، الكومة |  |  |
 | label, jar, shelf, sample, reading | البطاقة، القارورة، الرفّ، العيّنة، القراءة |  |  |
 | board, measurement, shared document, link, copy | اللوحة، القياس، المستند المشترك، الرابط، النسخة |  |  |
+| value type, reference type (C#) | نوع قيمة، نوع مرجعي |  |  |
+| boxing (C#) | يُعلَّب، العلبة | التغليف، وهو هنا اسم encapsulation |  |
+| managed heap (C#) | الكومة المُدارة |  |  |
+| backing field (C#) | الحقل الداعم |  |  |
+| unsafe code (C#) | الشيفرة غير الآمنة |  |  |
+| modifier (C#), such as `ref` | مُعدِّل |  |  |
+| property, `set` accessor (C#) | خاصية، دالة الكتابة `set` |  |  |
 
 ## Points we are unsure about
 
@@ -156,6 +163,7 @@ The lesson shows the English term beside the Arabic one. Please confirm the term
 34. Since December 25, 2026, every text that depends on the programming language exists once for each language, and the switch shows one of them. These texts replaced sentences that compared Python and TypeScript, and AI wrote them in both languages. Please read _Developer_ mode, the code, the quiz and the interview questions of each lesson once with Python and once with TypeScript. Does each text read naturally on its own?
 35. Since December 26, 2026, these texts also exist for JavaScript, and AI wrote them in both languages. JavaScript lacks some words that the lessons teach, so several texts name what stands in for them: a comment, «تعليق», for an interface, and the underscore, «الشرطة السفلية», for `protected`. Please read the lessons once more with JavaScript. Do these sentences read naturally, and is «الشرطة السفلية» the word that your students use?
 36. Since December 26, 2026, these texts also exist for Java, and AI wrote them in both languages. Java refuses some lines before the program runs, so several texts say so with «المترجم», as in «يرفض المترجم البرنامج، فلا يعمل أبدًا», and the captions of lessons 4.1 and 5.1 now say the same for TypeScript. Lesson 8.1 names «جامع المهملات في آلة Java الافتراضية». Please read the lessons once more with Java. Can «المترجم» be mistaken for a person who translates, so that «المُصرِّف» would be clearer, and do the sentences read naturally?
+37. Since December 31, 2026, these texts also exist for C#, and AI wrote them in both languages. C# writes `base` where the other languages write `super`, so the lessons show the word as code, and lesson 8.1 adds the terms of C# marked (C#) in the table above, with the English term in brackets beside several of them. After the plain name C#, an invisible left-to-right mark keeps the sign # beside the C in Arabic text. Please read the lessons once more with C#. Is «يُعلَّب» clear for boxing, given that «التغليف» means encapsulation here? Is «دالة الكتابة `set`» clear for the `set` accessor of a property, which is no method of its own, and do the sentences read naturally?
 
 ## Checks
 

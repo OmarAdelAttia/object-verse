@@ -6,12 +6,13 @@ const PREFIX = 'virtual:code-examples/';
 /** The zero byte keeps other plugins away from a virtual module, by a convention of Rollup. */
 const RESOLVED = `\0${PREFIX}`;
 const NAME = /^[a-z]+(?:-[a-z]+)*$/;
-const CODE_FILE = /\.(?:py|ts|js|java)$/;
+const CODE_FILE = /\.(?:py|ts|js|java|cs)$/;
 
 /**
  * The module with the code of one lesson in one programming language: the text of each file, by
  * its path in the folder of the lesson, such as `python/car.py`, as the manifest names it. Java keeps
- * the classes of a lesson in the folder of their package, such as `java/cars/Car.java`.
+ * the classes of a lesson in the folder of their package, such as `java/cars/Car.java`, and C# in
+ * the folder of their namespace, such as `csharp/Cars/Car.cs`.
  */
 export function codeModule(
   folder: string,

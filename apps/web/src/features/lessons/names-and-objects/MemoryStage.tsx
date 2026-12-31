@@ -167,7 +167,9 @@ function Board({ kind, rows, change, isNew, isWaiting = false, isGone = false }:
   const title =
     kind === 'program'
       ? t(isDeveloper ? 'stage.programFrameCode' : 'stage.programFrame')
-      : t(isDeveloper ? 'stage.measureFrameCode' : 'stage.measureFrame');
+      : t(isDeveloper ? 'stage.measureFrameCode' : 'stage.measureFrame', {
+          measure: adapter.member('measure'),
+        });
 
   return (
     <div
@@ -184,7 +186,9 @@ function Board({ kind, rows, change, isNew, isWaiting = false, isGone = false }:
         <span id={heading}>{title}</span>
         {isWaiting && (
           <span className={styles.mark}>
-            {isDeveloper ? t('stage.waitsCode') : t('stage.waits')}
+            {isDeveloper
+              ? t('stage.waitsCode', { measure: adapter.member('measure') })
+              : t('stage.waits')}
           </span>
         )}
       </p>
@@ -246,6 +250,7 @@ function Jar({ sample, change, isGone = false }: JarProps) {
   const locale = useLocale();
   const { t } = useTranslation('names-and-objects', { lng: locale });
   const isDeveloper = usePreferences((state) => state.mode === 'developer');
+  const adapter = useLanguageAdapter();
   const number = numberFormat(locale);
   const name = useId();
   const added = change.added?.sample === sample.id ? change.added.index : null;
@@ -270,7 +275,7 @@ function Jar({ sample, change, isGone = false }: JarProps) {
       </p>
       {isDeveloper ? (
         <code dir="ltr" className={styles.readingsCode}>
-          readings: [
+          {adapter.member('readings')}: [
           {sample.readings.map((reading, index) => (
             <span key={index} data-added={index === added || undefined}>
               {index > 0 && ', '}

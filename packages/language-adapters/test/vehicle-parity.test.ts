@@ -1,6 +1,6 @@
 import { spawnSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
-import { resolve } from 'node:path';
+import { dirname, resolve } from 'node:path';
 import { runInNewContext } from 'node:vm';
 import {
   CLASS_OF,
@@ -43,13 +43,14 @@ import {
   runScenarios,
 } from './java.ts';
 import { loadJavaScript, runJavaScript } from './javascript.ts';
+import * as cs from './csharp.ts';
 import { typeCheck } from './type-check.ts';
 
 /**
  * The inheritance lesson shows the vehicle family in the engine of the animation and in every
  * language. These tests give all of them the same requests and compare what each answered, every
  * field of every vehicle, and the classes whose methods ran, in order, because the picture shows
- * the call travelling to them. In Python and in Java they also compare which constructor set which
+ * the call travelling to them. In Python, Java and C# they also compare which constructor set which
  * field, and in which order the constructors returned.
  */
 interface Snapshot {
@@ -126,6 +127,30 @@ afterAll(() => {
   removeJava(javaClasses);
 });
 
+/**
+ * The C# classes of the lesson with the runners of these tests, which reach them through the names
+ * of C#: methods with a capital letter, such as `Accelerate`, and private fields with an
+ * underscore, such as `_cargo`.
+ */
+const csharp = getLanguageAdapter('csharp');
+let csharpVehicles = '';
+let csharpTickets = '';
+beforeAll(() => {
+  csharpVehicles = cs.compileRunner('inheritance', [], 'VehicleParityRunner', {
+    methods: METHODS.map((method) => csharp.member(method)),
+    constructors: true,
+  });
+}, cs.CSHARP_TIMEOUT);
+beforeAll(() => {
+  csharpTickets = cs.compileRunner('inheritance', ['Tickets.cs'], 'TicketParityRunner', {
+    methods: [csharp.member('price')],
+  });
+}, cs.CSHARP_TIMEOUT);
+afterAll(() => {
+  for (const runner of [csharpVehicles, csharpTickets])
+    if (runner) cs.removeCSharp(dirname(runner));
+});
+
 describe('the classes of the inheritance lesson behave like the simulation', () => {
   it('in Python, with the same methods and constructors in the same order', () => {
     const python = getLanguageAdapter('python');
@@ -159,7 +184,7 @@ describe('the classes of the inheritance lesson behave like the simulation', () 
         scenario.map(({ target, type }) => `${target}\t${java.identifier(type)}`),
       );
       expect(runScenarios(javaClasses, 'VehicleParityRunner', input)).toEqual(
-        expected.map((observations) => observations.map(javaLine)),
+        expected.map((observations) => observations.map((observation) => runnerLine(observation))),
       );
     },
     JAVA_TIMEOUT,
@@ -180,6 +205,48 @@ describe('the classes of the inheritance lesson behave like the simulation', () 
       );
     },
     JAVA_TIMEOUT,
+  );
+
+  /**
+   * C# reports the same as Java. A tool writes the calls of the reports into copies of the files of
+   * the lesson (`csharp/Instrument.cs`), and the runner reaches the classes as a program does.
+   */
+  it(
+    'in C#, with the same methods and constructors in the same order',
+    () => {
+      const input = scenarios.map((scenario) =>
+        scenario.map(
+          ({ target, type }) => `${target}\t${type === 'build' ? type : csharp.member(type)}`,
+        ),
+      );
+      const field = (name: string) => csharp.privateMember(name, 'field').replace(/^private /, '');
+      expect(cs.runScenarios(csharpVehicles, input)).toEqual(
+        expected.map((observations) =>
+          observations.map((observation) => runnerLine(observation, field)),
+        ),
+      );
+    },
+    cs.CSHARP_TIMEOUT,
+  );
+
+  /**
+   * In C# a method replaces the one of the class above only when that one is `virtual` and the new
+   * one says `override`. These are the methods that each class writes itself.
+   */
+  it(
+    'in C#, with methods in the same classes as in the simulation',
+    () => {
+      const methods = METHODS.map((method) => csharp.member(method)).join(',');
+      const [answers] = cs.runScenarios(csharpVehicles, [
+        VEHICLE_CLASSES.map((name) => `declares\t${name}\t${methods}`),
+      ]);
+      expect(answers).toEqual(
+        VEHICLE_CLASSES.map((name) =>
+          OWN_METHODS[name].map((method) => csharp.member(method)).join(','),
+        ),
+      );
+    },
+    cs.CSHARP_TIMEOUT,
   );
 
   describe.each([
@@ -358,6 +425,26 @@ describe('what the code panel says about loading the car', () => {
     },
     JAVA_TIMEOUT,
   );
+
+  it(
+    'is what the C# compiler reports before the program runs',
+    () => {
+      const statements = program(request('truck', 'build'), request('truck', 'load'), ...load);
+      const lines = cs.csharpProgram(
+        ['Vehicles'],
+        statements.map((statement) => csharp.write(statement)),
+      );
+      const { errors, folder } = cs.compileProgram('inheritance', lines);
+      cs.removeCSharp(folder);
+      expect(errors).toHaveLength(1);
+      const [error] = errors;
+      expect(error?.line).toBe(lines.length);
+      const announced = cs.announcedError(lines.at(-1));
+      expect(error?.code).toBe(announced.code);
+      expect(error?.message).toContain(announced.text);
+    },
+    cs.CSHARP_TIMEOUT,
+  );
 });
 
 /**
@@ -383,6 +470,7 @@ describe('what the pitfall says about a constructor without super', () => {
       expect(explanation.python, locale).not.toContain('TS');
       expect(explanation.javascript, locale).not.toContain('TS');
       expect(explanation.java, locale).not.toContain('TS');
+      expect(explanation.csharp, locale).not.toContain('TS');
     }
   });
 
@@ -407,6 +495,33 @@ describe('what the pitfall says about a constructor without super', () => {
       }
     },
     JAVA_TIMEOUT,
+  );
+
+  /**
+   * C# also gives a constructor without an initializer the initializer `base()`, and Vehicle has
+   * no constructor without arguments, so the compiler reports the constructor of the bus.
+   */
+  it(
+    'is the error that the C# compiler reports at the constructor without base',
+    () => {
+      const wrong = resolve(examples, 'csharp', 'ForgotSuperWrong.cs');
+      const { errors, folder } = cs.compileCSharp('inheritance', wrong);
+      cs.removeCSharp(folder);
+      expect(errors).toHaveLength(1);
+      const [error] = errors;
+      const lines = readFileSync(wrong, 'utf8').split('\n');
+      expect(lines[(error?.line ?? 0) - 1]).toContain('public Bus()');
+      expect(error?.code).toBe('CS7036');
+      expect(error?.message).toBe(
+        "There is no argument given that corresponds to the required parameter 'wheels' of 'Vehicle.Vehicle(int)'",
+      );
+      for (const locale of ['en', 'ar']) {
+        const { explanation } = lessonCode(locale).pitfall;
+        expect(explanation.csharp, locale).toContain('`base()`');
+        expect(explanation.csharp, locale).toContain(error?.code);
+      }
+    },
+    cs.CSHARP_TIMEOUT,
   );
 
   it('is the error that JavaScript throws while the program runs', () => {
@@ -492,21 +607,30 @@ describe('the ticket classes of the transfer behave like the ticket lab', () => 
     JavaScript: () => readFileSync(resolve(examples, 'javascript', 'tickets.js'), 'utf8'),
   };
 
+  /** The requests of the Java and C# runners, and their answers: one line for each request. */
+  const requests = [
+    ...names.map((name) => `structure\t${name}`),
+    ...FARES.flatMap((fare) => names.map((name) => `price\t${fare}\t${name}`)),
+  ];
+  const answers = [
+    ...names.map((name) => (structure[name] ?? []).map(String).join('\t')),
+    ...calls.map(({ ran, price }) => `${ran.join(',')}\t${price}`),
+  ];
+
   it(
     'in Java',
     () => {
-      const requests = [
-        ...names.map((name) => `structure\t${name}`),
-        ...FARES.flatMap((fare) => names.map((name) => `price\t${fare}\t${name}`)),
-      ];
-      expect(runScenarios(javaClasses, 'TicketParityRunner', [requests])).toEqual([
-        [
-          ...names.map((name) => (structure[name] ?? []).map(String).join('\t')),
-          ...calls.map(({ ran, price }) => `${ran.join(',')}\t${price}`),
-        ],
-      ]);
+      expect(runScenarios(javaClasses, 'TicketParityRunner', [requests])).toEqual([answers]);
     },
     JAVA_TIMEOUT,
+  );
+
+  it(
+    'in C#',
+    () => {
+      expect(cs.runScenarios(csharpTickets, [requests])).toEqual([answers]);
+    },
+    cs.CSHARP_TIMEOUT,
   );
 
   it.each(Object.entries(programs))('in %s', (_language, program) => {
@@ -561,6 +685,7 @@ interface LessonCode {
         readonly typescript: string;
         readonly javascript: string;
         readonly java: string;
+        readonly csharp: string;
       };
     };
   };
@@ -616,15 +741,21 @@ function runEngine(scenario: VehicleCommand[]): Observation[] {
 }
 
 /**
- * An observation as the Java runner writes it (`java/VehicleParityRunner.java`): its fields between
- * tabs, lists with commas, each constructor as its class and the fields it set, and `null` for none.
+ * An observation as the Java and C# runners write it (`java/VehicleParityRunner.java`,
+ * `csharp/VehicleParityRunner.cs`): its fields between tabs, lists with commas, each constructor as
+ * its class and the fields it set, by the names of the language, and `null` for none.
  */
-function javaLine({ accepted, ran, built, said, car, motorcycle, truck }: Observation): string {
+function runnerLine(
+  { accepted, ran, built, said, car, motorcycle, truck }: Observation,
+  field: (name: string) => string = (name) => name,
+): string {
   const vehicle = (snapshot: Snapshot | null) =>
     snapshot
       ? [snapshot.wheels, snapshot.speed, ...(snapshot.cargo === undefined ? [] : [snapshot.cargo])]
       : null;
-  const parts = built?.map(([owner, fields]) => `${owner}:${fields.join(',')}`).join(' ');
+  const parts = built
+    ?.map(([owner, fields]) => `${owner}:${fields.map((name) => field(name)).join(',')}`)
+    .join(' ');
   return [accepted, ran.join(','), parts, said, vehicle(car), vehicle(motorcycle), vehicle(truck)]
     .map((field) => (Array.isArray(field) ? field.join(',') : String(field ?? null)))
     .join('\t');

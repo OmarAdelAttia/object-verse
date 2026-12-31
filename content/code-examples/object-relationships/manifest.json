@@ -12,6 +12,12 @@
       "java/assembly/House.java",
       "java/assembly/Player.java",
       "java/assembly/Team.java"
+    ],
+    "csharp": [
+      "csharp/Relationships/Room.cs",
+      "csharp/Relationships/House.cs",
+      "csharp/Relationships/Player.cs",
+      "csharp/Relationships/Team.cs"
     ]
   },
   "programs": [
@@ -43,6 +49,14 @@
       },
       "java": {
         "file": "java/Street.java",
+        "output": [
+          "kitchen, living room, bedroom",
+          "Mia, Sam, Lea",
+          "Mia Sam Lea"
+        ]
+      },
+      "csharp": {
+        "file": "csharp/Street.cs",
         "output": [
           "kitchen, living room, bedroom",
           "Mia, Sam, Lea",
@@ -83,6 +97,14 @@
           "Novel 3",
           "Atlas 2"
         ]
+      },
+      "csharp": {
+        "file": "csharp/LibraryClosing.cs",
+        "output": [
+          "Novel, Atlas",
+          "Novel 3",
+          "Atlas 2"
+        ]
       }
     },
     {
@@ -114,7 +136,8 @@
           "Sam Sam",
           "false"
         ]
-      }
+      },
+      "csharp": { "file": "csharp/OwnPlayersWrong.cs", "output": ["Sam Sam", "False"] }
     },
     {
       "id": "shared-players-right",
@@ -145,6 +168,13 @@
           "Mia, Sam / Sam, Lea",
           "true true"
         ]
+      },
+      "csharp": {
+        "file": "csharp/SharedPlayersRight.cs",
+        "output": [
+          "Mia, Sam / Sam, Lea",
+          "True True"
+        ]
       }
     },
     {
@@ -172,7 +202,8 @@
         "output": [
           "Sam"
         ]
-      }
+      },
+      "csharp": { "file": "csharp/QuizLeft.cs", "output": ["Sam"] }
     }
   ]
 }

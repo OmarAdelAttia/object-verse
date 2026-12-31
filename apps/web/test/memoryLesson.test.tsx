@@ -191,50 +191,66 @@ describe('the research laboratory', () => {
     expect(readings).toEqual(['12', '7 (changed)']);
   });
 
+  // C# spells methods and properties with a capital letter: `Add`, `Measure` and `Readings`.
   it.each([
-    ['python', 'today = Sample()', 'None', 'Python would stop with an AttributeError.'],
-    ['typescript', 'today = new Sample()', 'null', 'TypeScript would not compile the line.'],
-    ['javascript', 'today = new Sample()', 'null', 'JavaScript would stop with a TypeError.'],
-    ['java', 'today = new Sample()', 'null', 'Java would stop with a NullPointerException.'],
+    ['python', 'today = Sample()', 'None', 'Python would stop with an AttributeError.', 'add'],
+    ['typescript', 'today = new Sample()', 'null', 'TypeScript would not compile the line.', 'add'],
+    [
+      'javascript',
+      'today = new Sample()',
+      'null',
+      'JavaScript would stop with a TypeError.',
+      'add',
+    ],
+    ['java', 'today = new Sample()', 'null', 'Java would stop with a NullPointerException.', 'add'],
+    [
+      'csharp',
+      'today = new Sample()',
+      'null',
+      'The C# compiler would warn about the line, and the program would stop with a NullReferenceException.',
+      'Add',
+    ],
   ] as const)(
     'writes the requests, the names and the objects as %s writes them in Developer',
-    async (programmingLanguage, make, nothing, refusal) => {
+    async (programmingLanguage, make, nothing, refusal, add) => {
+      const [measure, readings] = add === 'Add' ? ['Measure', 'Readings'] : ['measure', 'readings'];
       usePreferences.setState({ programmingLanguage });
       const { press } = await openStep('experiment', 'developer');
       expect(caption()).toHaveTextContent(
         `today and backup refer to ${nothing}. There is no Sample object yet.`,
       );
-      await press('today>today.add(12)');
+      await press(`today>today.${add}(12)`);
       expect(caption()).toHaveTextContent(
         `today refers to ${nothing}, so there is no Sample to work with. ${refusal} Nothing changed.`,
       );
-      await press(`today>${make}`, 'backup>backup = today', 'today>measure(today)');
-      expect(labelsOn('Frame of measure')).toEqual(['sample points to object #1']);
+      await press(`today>${make}`, 'backup>backup = today', `today>${measure}(today)`);
+      expect(labelsOn(`Frame of ${measure}`)).toEqual(['sample points to object #1']);
       expect(labelsOn('Frame of the program')).toEqual([
         'today points to object #1',
         'backup points to object #1',
       ]);
-      expect(group('Frame of the program')).toHaveTextContent('Waits until measure returns');
+      expect(group('Frame of the program')).toHaveTextContent(`Waits until ${measure} returns`);
       expect(shelf('Heap')).toEqual([['object #1 Sample']]);
-      expect(group('object #1 Sample')).toHaveTextContent('readings: [7]');
-      await press('today>Return from measure');
+      expect(group('object #1 Sample')).toHaveTextContent(`${readings}: [7]`);
+      await press(`today>Return from ${measure}`);
       expect(caption()).toHaveTextContent(
-        'measure returned, and its frame went with the name sample. Object #1 keeps the reading, because today and backup still refer to it.',
+        `${measure} returned, and its frame went with the name sample. Object #1 keeps the reading, because today and backup still refer to it.`,
       );
     },
   );
 
   it.each([
-    ['python', 'today = Sample()', 'None'],
-    ['typescript', 'today = new Sample()', 'null'],
-    ['javascript', 'today = new Sample()', 'null'],
-    ['java', 'today = new Sample()', 'null'],
+    ['python', 'today = Sample()', 'None', 'measure', 'readings'],
+    ['typescript', 'today = new Sample()', 'null', 'measure', 'readings'],
+    ['javascript', 'today = new Sample()', 'null', 'measure', 'readings'],
+    ['java', 'today = new Sample()', 'null', 'measure', 'readings'],
+    ['csharp', 'today = new Sample()', 'null', 'Measure', 'Readings'],
   ] as const)(
     'lists the frames, the names and the objects in the state as %s writes them in Developer',
-    async (programmingLanguage, make, nothing) => {
+    async (programmingLanguage, make, nothing, measure, readings) => {
       usePreferences.setState({ programmingLanguage });
       const { press, user } = await openStep('experiment', 'developer');
-      await press(`today>${make}`, 'today>measure(today)');
+      await press(`today>${make}`, `today>${measure}(today)`);
       await user.click(screen.getByRole('tab', { name: 'State' }));
       const names = screen.getByRole('table', { name: 'The names at this step' });
       const rows = within(names)
@@ -242,17 +258,17 @@ describe('the research laboratory', () => {
         .map((row) => [...row.querySelectorAll('th, td')].map((cell) => cell.textContent));
       expect(rows).toEqual([
         ['Frame', 'Name', 'Points to'],
-        ['measure', 'sample', 'object #1 (changed)'],
+        [measure, 'sample', 'object #1 (changed)'],
         ['program', 'today', 'object #1'],
         ['program', 'backup', nothing],
       ]);
-      for (const code of ['measure', 'sample', 'today', nothing]) {
+      for (const code of [measure, 'sample', 'today', nothing]) {
         expect(within(names).getAllByText(code)[0]?.tagName).toBe('CODE');
       }
-      const readings = within(screen.getByRole('row', { name: /^readings/ }))
+      const values = within(screen.getByRole('row', { name: new RegExp(`^${readings}`) }))
         .getAllByRole('cell')
         .map((cell) => cell.textContent);
-      expect(readings).toEqual(['[7] (changed)']);
+      expect(values).toEqual(['[7] (changed)']);
     },
   );
 });
@@ -404,6 +420,15 @@ describe('the documents of the transfer step', () => {
       'Document shared',
       'Document own',
     ],
+    // C# writes `var` where the new object shows the type, and the property `Text`.
+    [
+      'csharp',
+      'link.Text = "Hello";',
+      'var own = new Document(shared.Text);',
+      'own.Text = "Hi";',
+      'Document shared',
+      'Document own',
+    ],
   ])(
     'shows the lines of the program in %s in Developer',
     async (programmingLanguage, correct, copy, change, shared, own) => {
@@ -537,6 +562,7 @@ describe('the sentences of the laboratory', () => {
     const typescript = await narratorIn('en', 'developer', 'typescript');
     const javascript = await narratorIn('en', 'developer', 'javascript');
     const java = await narratorIn('en', 'developer', 'java');
+    const csharp = await narratorIn('en', 'developer', 'csharp');
     expect(python[2]).toBe(
       'today refers to None, so there is no Sample to work with. Python would stop with an AttributeError. Nothing changed.',
     );
@@ -548,6 +574,9 @@ describe('the sentences of the laboratory', () => {
     );
     expect(java[2]).toBe(
       'today refers to null, so there is no Sample to work with. Java would stop with a NullPointerException. Nothing changed.',
+    );
+    expect(csharp[2]).toBe(
+      'today refers to null, so there is no Sample to work with. The C# compiler would warn about the line, and the program would stop with a NullReferenceException. Nothing changed.',
     );
     // The sign of an object stays a sign, also where the sentence counts names.
     expect(python[9]).toBe(
@@ -563,8 +592,19 @@ describe('the sentences of the laboratory', () => {
     expect(java[10]).toBe(
       'backup refers to null now. No name refers to object #1 any more. It is unreachable, and the language may free it: the garbage collector of the Java Virtual Machine does so when it runs.',
     );
+    expect(csharp[10]).toBe(
+      'backup refers to null now. No name refers to object #1 any more. It is unreachable, and the language may free it: the garbage collector of .NET does so when it runs.',
+    );
     expect(python[14]).toBe(
       'measure returned, and its frame went with the name sample. Object #2 keeps the reading, because today and backup still refer to it.',
+    );
+    // C# spells the function with a capital letter, also where the sentence names it.
+    expect(csharp[12]).toMatch(/^Measure runs in a frame of its own\. /);
+    expect(csharp[13]).toBe(
+      'The program waits in its frame until Measure returns. Nothing changed.',
+    );
+    expect(csharp[14]).toBe(
+      'Measure returned, and its frame went with the name sample. Object #2 keeps the reading, because today and backup still refer to it.',
     );
     expect(python[15]).toBe(
       'backup refers to None now. Object #2 stays, because today still refers to it.',
@@ -600,6 +640,11 @@ describe('the sentences of the laboratory', () => {
     expect(java[10]).toContain(
       'لا يمكن الوصول إليه، وقد تحرّره اللغة: يفعل جامع المهملات في آلة Java الافتراضية ذلك حين يعمل.',
     );
+    const csharp = await narratorIn('ar', 'developer', 'csharp');
+    expect(csharp[2]).toBe(
+      'today يشير إلى null، فلا يوجد Sample يُعمل عليه. سيحذّر مترجم C#\u200e من هذا السطر، ثم يتوقّف البرنامج بخطأ NullReferenceException. لم يتغيّر شيء.',
+    );
+    expect(csharp[14]).toMatch(/^عادت Measure، وذهب إطارها ومعه الاسم sample\./);
     expect(developer[9]).toBe(
       'صار today يشير إلى الكائن الجديد رقم 2. ولم يتغيّر الكائن رقم 1. يبقى الكائن رقم 1، لأن backup ما زال يشير إليه.',
     );

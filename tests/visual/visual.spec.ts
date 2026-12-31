@@ -299,6 +299,21 @@ test.describe('states', () => {
     );
   });
 
+  // C# writes its methods and properties with a capital letter, and the class in the folder of its
+  // namespace.
+  test('the class in C#', async ({ page, lesson }) => {
+    await withPreferences(page, {
+      theme: 'light',
+      motion: 'off',
+      programmingLanguage: 'csharp',
+    });
+    await lesson.open('code');
+    await lesson.press('Accelerate');
+    await expect(page.getByRole('region', { name: 'The class: Car.cs' })).toHaveScreenshot(
+      'code-csharp.png',
+    );
+  });
+
   test.describe('when the code of a language does not arrive', () => {
     // Chromium reports the failed download in the console.
     test.use({ expectsProblems: true });

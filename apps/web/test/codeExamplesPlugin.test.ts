@@ -45,6 +45,20 @@ describe('the code of a lesson in one language, as the build offers it', () => {
     expect(files['java/lab/Sample.java']).toContain('public class Sample {');
   });
 
+  it('holds the classes of C# by the path of their namespace', () => {
+    const files = filesIn(codeModule(FOLDER, 'names-and-objects', 'csharp', () => undefined));
+    expect(Object.keys(files)).toEqual([
+      'csharp/BackupRight.cs',
+      'csharp/BackupWrong.cs',
+      'csharp/Documents.cs',
+      'csharp/LabDay.cs',
+      'csharp/Laboratory/Lab.cs',
+      'csharp/Laboratory/Sample.cs',
+      'csharp/QuizAlias.cs',
+    ]);
+    expect(files['csharp/Laboratory/Sample.cs']).toContain('public class Sample');
+  });
+
   it('is what a lesson imports under the names of its folder and its language', async () => {
     const { default: files } = await import('virtual:code-examples/names-and-objects/typescript');
     expect(files['typescript/sample.ts']).toContain('class Sample {');

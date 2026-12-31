@@ -111,6 +111,7 @@ export const javascriptSyntax: LanguageSyntax = {
   superWord: 'super',
   // JavaScript has no word for it: a method with the same name replaces the inherited one.
   overriding: (signature) => signature,
+  overridable: (signature) => signature,
   append: (list, item) => `${list}.push(${item})`,
 };
 

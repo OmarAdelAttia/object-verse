@@ -1,6 +1,6 @@
 import { spawnSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
-import { resolve } from 'node:path';
+import { dirname, resolve } from 'node:path';
 import {
   BY_HAND_STEPS,
   COFFEE_OBJECTS,
@@ -21,6 +21,7 @@ import {
   CapsuleMachine,
 } from '../../../content/code-examples/abstraction/typescript/coffee.ts';
 import { getLanguageAdapter } from '../src/index.ts';
+import * as cs from './csharp.ts';
 import {
   JAVA_TIMEOUT,
   announcedError,
@@ -80,6 +81,20 @@ beforeAll(() => {
 }, JAVA_TIMEOUT);
 afterAll(() => {
   removeJava(javaClasses);
+});
+
+/**
+ * The C# classes of the lesson, with a report written into the start of every method, the private
+ * steps too (`csharp/Instrument.cs`), and the runner of these tests, compiled once for all of them.
+ */
+let csharpRunner = '';
+beforeAll(() => {
+  csharpRunner = cs.compileRunner('abstraction', ['Bulbs.cs'], 'CoffeeParityRunner', {
+    methods: '*',
+  });
+}, cs.CSHARP_TIMEOUT);
+afterAll(() => {
+  cs.removeCSharp(dirname(csharpRunner));
 });
 
 describe('the classes of the abstraction lesson behave like the simulation', () => {
@@ -153,6 +168,53 @@ describe('the classes of the abstraction lesson behave like the simulation', () 
       expect(answers).toEqual([inJava(coffee?.typescript ?? []), inJava(bulbs?.typescript ?? [])]);
     },
     JAVA_TIMEOUT,
+  );
+
+  it(
+    'in C#, with the same steps in the same order',
+    () => {
+      const csharp = getLanguageAdapter('csharp');
+      const input = scenarios.map((scenario) =>
+        scenario.map(({ target, type }) => `${target}\t${csharp.member(type)}`),
+      );
+      const steps = BY_HAND_STEPS.map((step) => csharp.member(step)).join(',');
+      expect(cs.runScenarios(csharpRunner, input, [steps])).toEqual(
+        expected.map((observations) =>
+          observations.map(({ accepted, called, beans, capsules }) =>
+            [accepted, called.map((step) => csharp.member(step)).join(','), beans, capsules].join(
+              '\t',
+            ),
+          ),
+        ),
+      );
+    },
+    cs.CSHARP_TIMEOUT,
+  );
+
+  /**
+   * C# has interfaces with properties, as TypeScript has: where the contract of TypeScript names
+   * the property `water`, the interface of C# names the property `Water`, and Java a getter.
+   */
+  it(
+    'in C#, whose interfaces name the members of the contracts of TypeScript',
+    () => {
+      const csharp = getLanguageAdapter('csharp');
+      const inCSharp = (members: readonly string[]) =>
+        members
+          .map((member) => csharp.member(member.split('(')[0] ?? ''))
+          .sort()
+          .join(',');
+      const { coffee } = contractOf('abstraction', 'CoffeeMachine');
+      const { bulbs } = contractOf('abstraction', 'Bulb');
+      const [answers] = cs.runScenarios(csharpRunner, [
+        ['contract\tCoffee.ICoffeeMachine', 'contract\tIBulb'],
+      ]);
+      expect(answers).toEqual([
+        inCSharp(coffee?.typescript ?? []),
+        inCSharp(bulbs?.typescript ?? []),
+      ]);
+    },
+    cs.CSHARP_TIMEOUT,
   );
 
   it('in TypeScript', () => {
@@ -302,6 +364,28 @@ describe('what the code panel says about calling a step of the capsule machine',
       expect(error?.message.slice(0, announced.length)).toBe(announced);
     },
     JAVA_TIMEOUT,
+  );
+
+  it(
+    'is what the C# compiler reports before the program runs',
+    () => {
+      const csharp = getLanguageAdapter('csharp');
+      const lines = cs.csharpProgram(
+        ['Coffee'],
+        [...opening, ...byHand('beans'), ...byHand('capsules')].map((statement) =>
+          csharp.write(statement),
+        ),
+      );
+      const { errors, folder } = cs.compileProgram('abstraction', lines);
+      cs.removeCSharp(folder);
+      expect(errors).toHaveLength(1);
+      const [error] = errors;
+      expect(error?.line).toBe(lines.length);
+      const announced = cs.announcedError(lines.at(-1));
+      expect(error?.code).toBe(announced.code);
+      expect(error?.message).toContain(announced.text);
+    },
+    cs.CSHARP_TIMEOUT,
   );
 });
 

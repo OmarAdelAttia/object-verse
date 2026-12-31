@@ -36,7 +36,9 @@ export function MemoryState() {
   const frameName = (frame: 'program' | 'measure') =>
     frame === 'program'
       ? t(isDeveloper ? 'state.programFrameCode' : 'state.programFrame')
-      : t(isDeveloper ? 'state.measureFrameCode' : 'state.measureFrame');
+      : t(isDeveloper ? 'state.measureFrameCode' : 'state.measureFrame', {
+          measure: adapter.member('measure'),
+        });
   const target = (sample: number | null) => {
     if (sample === null) return isDeveloper ? adapter.syntax.nothing : t('stage.noJar');
     return isDeveloper
@@ -104,7 +106,7 @@ export function MemoryState() {
         caption={t('state.samplesCaption')}
         emptyNote={t('state.empty')}
         asCode={isDeveloper}
-        fields={[isDeveloper ? 'readings' : t('state.readings')]}
+        fields={[isDeveloper ? adapter.member('readings') : t('state.readings')]}
         objects={samples}
       />
     </div>

@@ -29,6 +29,7 @@ const LANGUAGES: Languages = {
   typescript: () => import('virtual:code-examples/names-and-objects/typescript'),
   javascript: () => import('virtual:code-examples/names-and-objects/javascript'),
   java: () => import('virtual:code-examples/names-and-objects/java'),
+  csharp: () => import('virtual:code-examples/names-and-objects/csharp'),
 };
 
 /** The same languages, each fetched through `wrap`. */
@@ -39,6 +40,7 @@ const eachLanguage = (
   typescript: wrap('typescript', LANGUAGES.typescript),
   javascript: wrap('javascript', LANGUAGES.javascript),
   java: wrap('java', LANGUAGES.java),
+  csharp: wrap('csharp', LANGUAGES.csharp),
 });
 
 /** Counts which languages were fetched. */
@@ -359,7 +361,7 @@ describe('what the page says about the chosen language', () => {
       within(list)
         .getAllByRole('option')
         .map((option) => option.textContent),
-    ).toEqual(['Python', 'TypeScript', 'JavaScript', 'Java']);
+    ).toEqual(['Python', 'TypeScript', 'JavaScript', 'Java', 'C#']);
     await userEvent.selectOptions(list, 'JavaScript');
     expect(usePreferences.getState().programmingLanguage).toBe('javascript');
     expect(screen.queryByRole('button')).not.toBeInTheDocument();
@@ -402,5 +404,24 @@ describe('a lesson and the code of the chosen language', () => {
     await user.click(tryAgain);
     await waitFor(() => expect(classCode()).toHaveTextContent('readonly readings: number[];'));
     expect(screen.queryByText(/could not be loaded/)).not.toBeInTheDocument();
+  });
+
+  it('keeps the sign of C# after its letter in Arabic, in the list and in what the page says', async () => {
+    usePreferences.setState({ programmingLanguage: 'csharp' });
+    vi.spyOn(examples, 'load').mockRejectedValue(new Error('offline'));
+    await renderApp('/ar/learn/names-and-objects/code');
+    // Without an isolate the page from right to left would show the sign before the letter: #C.
+    await waitFor(() =>
+      expect(screen.getAllByText('تعذّر تحميل الشيفرة بلغة \u2066C#\u2069.')[0]).toBeVisible(),
+    );
+    const [list] = screen.getAllByRole('combobox', { name: 'لغة البرمجة' });
+    if (!list) throw new Error('No list of programming languages on the page');
+    expect(
+      within(list)
+        .getAllByRole('option')
+        .map((option) => option.textContent),
+    ).toEqual(
+      ['Python', 'TypeScript', 'JavaScript', 'Java', 'C#'].map((name) => `\u2066${name}\u2069`),
+    );
   });
 });

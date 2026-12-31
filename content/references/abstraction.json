@@ -248,5 +248,72 @@
     "reviewer": "AI self-check, human review pending",
     "status": "draft",
     "languages": ["java"]
+  },
+  {
+    "id": "csharp-interfaces",
+    "claim": "An interface defines a contract: a group of related methods, properties, events, and indexers that a class or struct must implement.",
+    "organization": "Microsoft",
+    "title": "C# fundamentals: Interfaces",
+    "version": "Current documentation, updated April 10, 2026",
+    "section": "Introduction",
+    "url": "https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/types/interfaces",
+    "accessed": "2026-12-26",
+    "check": "confirmed",
+    "reviewer": "AI self-check, human review pending",
+    "status": "draft"
+  },
+  {
+    "id": "csharp-interface-implementations",
+    "claim": "Interfaces may be implemented by classes and structs. To indicate that a class or struct directly implements an interface, the interface is included in the base class list of the class or struct. A class or struct C that implements an interface I must provide or inherit an implementation for every member declared in I that C can access.",
+    "organization": "Microsoft",
+    "title": "C# language specification (ECMA draft): Interfaces",
+    "version": "ECMA C# draft specification, page updated December 14, 2026",
+    "section": "19.6.1 General",
+    "url": "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/language-specification/interfaces#1961-general",
+    "accessed": "2026-12-26",
+    "check": "confirmed",
+    "reviewer": "AI self-check, human review pending",
+    "status": "draft"
+  },
+  {
+    "id": "csharp-private",
+    "claim": "Private access is the least permissive access level. You can access private members only within the body of the class or the struct where you declare them",
+    "organization": "Microsoft",
+    "title": "C# reference: private",
+    "version": "Current documentation, updated January 22, 2026",
+    "section": "Introduction",
+    "url": "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/private",
+    "accessed": "2026-12-26",
+    "check": "confirmed",
+    "reviewer": "AI self-check, human review pending",
+    "status": "draft"
+  },
+  {
+    "id": "csharp-interface-names",
+    "claim": "When naming an interface, use pascal casing in addition to prefixing the name with an I. This prefix clearly indicates to consumers that it's an interface.",
+    "organization": "Microsoft",
+    "title": "C# fundamentals: Identifier names, rules and conventions",
+    "version": "Current documentation, updated October 10, 2025",
+    "section": "Pascal case",
+    "url": "https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/coding-style/identifier-names#pascal-case",
+    "accessed": "2026-12-26",
+    "check": "confirmed",
+    "reviewer": "AI self-check, human review pending",
+    "status": "draft",
+    "languages": ["csharp"]
+  },
+  {
+    "id": "csharp-static-binding",
+    "claim": "In C# the binding of an operation is usually determined at compile-time, based on the compile-time type of its subexpressions. Likewise, if an expression contains an error, the error is detected and reported at compile time.",
+    "organization": "Microsoft",
+    "title": "C# language specification (ECMA draft): Expressions",
+    "version": "ECMA C# draft specification, page updated December 14, 2026",
+    "section": "12.3.1 Static and dynamic binding, General",
+    "url": "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/language-specification/expressions#1231-general",
+    "accessed": "2026-12-26",
+    "check": "confirmed",
+    "reviewer": "AI self-check, human review pending",
+    "status": "draft",
+    "languages": ["csharp"]
   }
 ]

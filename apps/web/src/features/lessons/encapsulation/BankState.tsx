@@ -2,6 +2,7 @@ import { BANK_OBJECTS, total } from '@objectverse/simulation-engine';
 import { useTranslation } from 'react-i18next';
 import { StateTable } from '@/features/visualizer/StateTable.tsx';
 import { useLanguageAdapter } from '@/hooks/useLanguageAdapter.ts';
+import { useLeftToRight } from '@/i18n/bidi.ts';
 import { LOCALES } from '@/i18n/locales.ts';
 import { useLocale } from '@/i18n/useLocale.ts';
 import { usePreferences } from '@/stores/preferences.ts';
@@ -15,13 +16,6 @@ import { useBankSession } from './session.ts';
 const RIGHT_TO_LEFT_MARK = '\u200f';
 
 /**
- * Keeps a number such as `-30` in one piece, so that a list of them keeps its order from right to
- * left. Left to right needs no marks, and without them a search in the page finds the list.
- */
-const isolate = (text: string): string => `\u2066${text}\u2069`;
-const asIs = (text: string): string => text;
-
-/**
  * The state of both objects at the current step. For learners a third row adds up the list, so that
  * a cash box that contradicts itself shows it. Developers read the values as the code writes them.
  */
@@ -31,7 +25,8 @@ export function BankState() {
   const { t: tUi } = useTranslation();
   const isRightToLeft = LOCALES[locale].direction === 'rtl';
   const lead = isRightToLeft ? RIGHT_TO_LEFT_MARK : '';
-  const piece = isRightToLeft ? isolate : asIs;
+  // Keeps a number such as `-30` in one piece, so that a list of them keeps its order.
+  const piece = useLeftToRight();
   const { plain, signed } = useAmountFormat();
   const isDeveloper = usePreferences((state) => state.mode === 'developer');
   const adapter = useLanguageAdapter();

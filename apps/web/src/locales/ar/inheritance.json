@@ -35,8 +35,8 @@
     },
     "codeTag": {
       "replaces": "تعيد التعريف",
-      "extends": "تستدعي super",
-      "new": "جديدة"
+      "extends": "تستدعي {keyword}",
+      "new": "مضافة"
     },
     "mark": {
       "miss": "ليست هنا",
@@ -78,7 +78,7 @@
     "built": "{target, select, car {بُنيت السيارة} motorcycle {بُنيت الدرّاجة النارية} other {بُنيت الشاحنة}}. سلّم {owner} {count, plural, one {عجلة واحدة} two {عجلتين} few {{shown} عجلات} many {{shown} عجلة} other {{shown} عجلة}} إلى Vehicle، فضبطها Vehicle وضبط سرعةً قدرها 0.{bed, select, yes { ثم أضاف Truck صندوق حمولة فارغًا.} other {}}",
     "inherited": "لا يكتب {owner} الطريقة {method}، فصعد الاستدعاء إلى {found} ونفّذ {method} التي فيه.",
     "own": "يكتب {owner} الطريقة {method} بنفسه، فنُفّذت نسخته هو.{replaces, select, none {} other { ولم تُنفَّذ {method} التي في {replaces}.}}",
-    "super": "يكتب {owner} الطريقة {method} بنفسه. واستدعت {method} الخاصة به أولًا {method} التي في {base} بـsuper.",
+    "super": "يكتب {owner} الطريقة {method} بنفسه. واستدعت {method} الخاصة به أولًا {method} التي في {base} بـ{keyword}.",
     "faster": "{target, select, car {زادت سرعة السيارة} motorcycle {زادت سرعة الدرّاجة النارية} other {زادت سرعة الشاحنة}} من {from} إلى {to} كم/س.",
     "top-speed": "{target, select, car {تبقى السيارة} motorcycle {تبقى الدرّاجة النارية} other {تبقى الشاحنة}} عند سرعتها القصوى {speed} كم/س. لم يتغيّر شيء.",
     "stopped": "{target, select, car {توقّفت السيارة} motorcycle {توقّفت الدرّاجة النارية} other {توقّفت الشاحنة}} بعد أن كانت سرعتها {from} كم/س.",
@@ -86,7 +86,7 @@
     "honked": "{horn, select, beep {{target, select, car {أطلقت السيارة} motorcycle {أطلقت الدرّاجة النارية} other {أطلقت الشاحنة}} البوق: beep.} other {أطلقت الشاحنة البوق: beep ثم toot.}}",
     "loaded": "صار على الشاحنة صندوق آخر: {count} من {capacity}.",
     "full": "صندوق حمولة الشاحنة ممتلئ: {count} من {capacity} صناديق. لم يتغيّر شيء.",
-    "no-such-method": "بحث الاستدعاء في {owner} ثم في Vehicle، ولا يكتب أيٌّ منهما {method}. {language, select, python {يتوقّف البرنامج بخطأ.} typescript {يرفض المترجم الاستدعاء قبل أن يعمل البرنامج.} javascript {يتوقّف البرنامج بخطأ.} java {يرفض المترجم البرنامج، فلا يعمل أبدًا.} other {يتوقّف البرنامج بخطأ.}} لم يتغيّر شيء.",
+    "no-such-method": "بحث الاستدعاء في {owner} ثم في Vehicle، ولا يكتب أيٌّ منهما {method}. {language, select, python {يتوقّف البرنامج بخطأ.} typescript {يرفض المترجم الاستدعاء قبل أن يعمل البرنامج.} javascript {يتوقّف البرنامج بخطأ.} java {يرفض المترجم البرنامج، فلا يعمل أبدًا.} csharp {يرفض المترجم البرنامج، فلا يعمل أبدًا.} other {يتوقّف البرنامج بخطأ.}} لم يتغيّر شيء.",
     "not-built": "{target, select, car {السيارة} motorcycle {الدرّاجة النارية} other {الشاحنة}} لم تُبنَ بعد. لم يتغيّر شيء.",
     "built-already": "{target, select, car {السيارة} motorcycle {الدرّاجة النارية} other {الشاحنة}} مبنية بالفعل. لم يتغيّر شيء."
   },
@@ -112,8 +112,8 @@
       "ask": "اسأل تذكرة عن سعرها وتتبّع الاستدعاء."
     },
     "fareSet": "صارت الأجرة في Ticket {fare}. الأسعار: Ticket {ticket}، والتذكرة المخفّضة {reduced}، وتذكرة الطالب {student}، والتذكرة المجانية {free}.",
-    "own": "وجد الاستدعاء الطريقة price في {owner} مباشرة: {price}.",
-    "half": "وجد الاستدعاء الطريقة price في {owner} مباشرة. استدعت هذه الطريقة price التي في {base} بـsuper ونصّفت نتيجتها: {price}.",
-    "inheritedHalf": "لم يجد الاستدعاء الطريقة price في {owner}، فصعد إلى {found}. استدعت price هناك price التي في {base} بـsuper ونصّفت نتيجتها: {price}."
+    "own": "وجد الاستدعاء الطريقة {method} في {owner} مباشرة: {price}.",
+    "half": "وجد الاستدعاء الطريقة {method} في {owner} مباشرة. استدعت هذه الطريقة {method} التي في {base} بـ{keyword} ونصّفت نتيجتها: {price}.",
+    "inheritedHalf": "لم يجد الاستدعاء الطريقة {method} في {owner}، فصعد إلى {found}. استدعت {method} هناك {method} التي في {base} بـ{keyword} ونصّفت نتيجتها: {price}."
   }
 }

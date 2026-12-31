@@ -1,5 +1,5 @@
 import { spawnSync } from 'node:child_process';
-import { resolve } from 'node:path';
+import { dirname, resolve } from 'node:path';
 import { runInNewContext } from 'node:vm';
 import {
   MEMORY_OPENING,
@@ -28,6 +28,7 @@ import {
   removeJava,
   runScenarios,
 } from './java.ts';
+import * as cs from './csharp.ts';
 import { loadJavaScript, runJavaScript } from './javascript.ts';
 import { typeCheck } from './type-check.ts';
 
@@ -38,9 +39,9 @@ import { typeCheck } from './type-check.ts';
  *
  * In Python they also compare the moment at which a sample goes: the runner holds only weak
  * references, so a sample is gone in the step in which CPython freed it. And they compare which
- * sample the name of `measure` leads to, read from the frame of the running function. In Java they
- * compare that sample too, which the runner sees when `measure` starts. TypeScript and JavaScript
- * offer neither, so there the tests compare names and readings only.
+ * sample the name of `measure` leads to, read from the frame of the running function. In Java and
+ * C# they compare that sample too, which the runner sees when `measure` starts. TypeScript and
+ * JavaScript offer neither, so there the tests compare names and readings only.
  */
 interface Observation {
   readonly changed: boolean;
@@ -115,8 +116,11 @@ const observe = ({ state, outcome }: MemoryStep): Observation => ({
 });
 const expected = scenarios.map((scenario) => replay(scenario).steps.slice(1).map(observe));
 
-/** The names as the Java runner gets them (`java/MemoryParityRunner.java`), with their readings. */
-const JAVA_NAMES = [NAMES.map((name) => `${name}:${READINGS[name]}`).join(',')];
+/**
+ * The names as the Java and C# runners get them (`java/MemoryParityRunner.java`,
+ * `csharp/MemoryParityRunner.cs`), with their readings.
+ */
+const RUNNER_NAMES = [NAMES.map((name) => `${name}:${READINGS[name]}`).join(',')];
 /** What a program of the code panel imports: the class, and the function as a static method. */
 const JAVA_IMPORTS = ['lab.Sample', 'static lab.Lab.measure'];
 
@@ -127,6 +131,20 @@ beforeAll(() => {
 }, JAVA_TIMEOUT);
 afterAll(() => {
   removeJava(javaClasses);
+});
+
+/** What a program of the code panel uses in C#: the namespace, and the function of `Lab`. */
+const CSHARP_USINGS = ['Laboratory', 'static Laboratory.Lab'];
+
+/** The C# class of the lesson with the runner of these tests, which watches `Measure`. */
+let csharpRunner = '';
+beforeAll(() => {
+  csharpRunner = cs.compileRunner('names-and-objects', [], 'MemoryParityRunner', {
+    methods: [getLanguageAdapter('csharp').member('measure')],
+  });
+}, cs.CSHARP_TIMEOUT);
+afterAll(() => {
+  if (csharpRunner) cs.removeCSharp(dirname(csharpRunner));
 });
 
 describe('the class of the lesson Names and objects behaves like the simulation', () => {
@@ -162,23 +180,38 @@ describe('the class of the lesson Names and objects behaves like the simulation'
    * Java does not say when its garbage collector frees an object, so a sample counts as there while
    * a name or `measure` reaches it, as in TypeScript and JavaScript.
    */
+  const input = scenarios.map((scenario) =>
+    scenario.map((command) =>
+      [
+        command.type,
+        ...('name' in command ? [command.name] : []),
+        ...('sameAs' in command ? [command.sameAs] : []),
+      ].join('\t'),
+    ),
+  );
+
   it(
     'in Java, with the same names, readings and the sample that measure received',
     () => {
-      const input = scenarios.map((scenario) =>
-        scenario.map((command) =>
-          [
-            command.type,
-            ...('name' in command ? [command.name] : []),
-            ...('sameAs' in command ? [command.sameAs] : []),
-          ].join('\t'),
-        ),
-      );
-      expect(runScenarios(javaClasses, 'MemoryParityRunner', input, JAVA_NAMES)).toEqual(
-        expected.map((steps) => steps.map(javaLine)),
+      expect(runScenarios(javaClasses, 'MemoryParityRunner', input, RUNNER_NAMES)).toEqual(
+        expected.map((steps) => steps.map(runnerLine)),
       );
     },
     JAVA_TIMEOUT,
+  );
+
+  /**
+   * .NET does not say either when its garbage collector frees an object, so here too a sample
+   * counts as there while a name or `Measure` reaches it.
+   */
+  it(
+    'in C#, with the same names, readings and the sample that Measure received',
+    () => {
+      expect(cs.runScenarios(csharpRunner, input, RUNNER_NAMES)).toEqual(
+        expected.map((steps) => steps.map(runnerLine)),
+      );
+    },
+    cs.CSHARP_TIMEOUT,
   );
 
   it.each(LANGUAGES)(
@@ -297,6 +330,24 @@ describe('the program that the code panel shows', () => {
     },
     JAVA_TIMEOUT,
   );
+
+  /** C# writes a truth value with a capital letter, and a list only as its type, so it joins it. */
+  it(
+    'passes the C# compiler and ends with the same readings',
+    () => {
+      const csharp = getLanguageAdapter('csharp');
+      const lines = cs.csharpProgram(CSHARP_USINGS, [
+        ...statements.map((statement) => csharp.write(statement)),
+        'Console.WriteLine($"[{string.Join(", ", today.Readings)}] {backup == null}");',
+      ]);
+      const program = cs.compileProgram('names-and-objects', lines);
+      const result = program.run();
+      cs.removeCSharp(program.folder);
+      expect(result.stderr).toBe('');
+      expect(result.stdout.trimEnd()).toBe('[7] True');
+    },
+    cs.CSHARP_TIMEOUT,
+  );
 });
 
 /**
@@ -371,6 +422,46 @@ describe('a request through a name that leads to no sample', () => {
     JAVA_TIMEOUT,
   );
 
+  /**
+   * The compiler of C# warns that the name may lead to no sample: CS8602 at a call through it, and
+   * CS8604 when it hands the name to `Measure`. The lessons treat every warning as an error (ADR
+   * 0028). A project that only warns runs the program, which stops with a NullReferenceException at
+   * that line, or in `Measure`. .NET then ends the process with a signal, so it has no exit code.
+   * The other name, which this short program never uses, adds the warning CS0219 at its line.
+   */
+  it.each([
+    [refused[0], 'CS8602', 'Program.<Main>$'],
+    [refused[1], 'CS8604', 'Laboratory.Lab.Measure'],
+  ] as const)(
+    'is a warning of the C# compiler, and then a NullReferenceException: %o',
+    (command, code, where) => {
+      const csharp = getLanguageAdapter('csharp');
+      const lines = cs.csharpProgram(CSHARP_USINGS, [
+        ...MEMORY_OPENING.map((statement) => csharp.write(statement)),
+        lineOf(csharp, command),
+      ]);
+      const atLine = (diagnostics: readonly cs.CSharpDiagnostic[], isLast: boolean) =>
+        diagnostics
+          .filter(({ line }) => (line === lines.length) === isLast)
+          .map((diagnostic) => diagnostic.code);
+      const strict = cs.compileProgram('names-and-objects', lines);
+      cs.removeCSharp(strict.folder);
+      expect(atLine(strict.errors, true)).toEqual([code]);
+      expect(atLine(strict.errors, false)).toEqual(['CS0219']);
+
+      const lenient = cs.compileProgram('names-and-objects', lines, { strict: false });
+      expect(lenient.errors).toEqual([]);
+      expect(atLine(lenient.warnings, true)).toEqual([code]);
+      const result = lenient.run();
+      cs.removeCSharp(lenient.folder);
+      expect(result.status, 'the program does not end normally').not.toBe(0);
+      expect(result.stdout).toBe('');
+      expect(result.stderr).toMatch(/^Unhandled exception\. System\.NullReferenceException:/);
+      expect(result.stderr.split('\n')[1]).toContain(`at ${where}(`);
+    },
+    cs.CSHARP_TIMEOUT,
+  );
+
   // TS18047: the name is possibly `null`. TS2345: `null` is no `Sample` for the parameter.
   it.each([
     [refused[0], 18047],
@@ -389,10 +480,10 @@ describe('a request through a name that leads to no sample', () => {
 });
 
 /**
- * An observation as the Java runner writes it: whether it changed something, the sample of each
- * name, the sample that `measure` received, and each sample with its readings, between tabs.
+ * An observation as the Java and C# runners write it: whether it changed something, the sample of
+ * each name, the sample that `measure` received, and each sample with its readings, between tabs.
  */
-function javaLine({ changed, names, measuring, samples }: Observation): string {
+function runnerLine({ changed, names, measuring, samples }: Observation): string {
   return [
     changed,
     ...NAMES.map((name) => names[name] ?? 'null'),

@@ -29,7 +29,12 @@ export function useMemoryNarration(): (step: MemoryStep) => readonly string[] {
       const name = (each: MemoryName) =>
         isDeveloper ? adapter.identifier(each) : t(`names.${each}`);
       const names = (list: readonly MemoryName[]) => formatList(locale, list.map(name));
-      const common = { nothing: adapter.syntax.nothing, language: adapter.id };
+      // The name of the function as the language spells it, `Measure` in C#.
+      const common = {
+        nothing: adapter.syntax.nothing,
+        language: adapter.id,
+        measure: adapter.member('measure'),
+      };
 
       const phrase = (message: MemoryNarration): string => {
         switch (message.id) {
@@ -80,6 +85,7 @@ export function useMemoryNarration(): (step: MemoryStep) => readonly string[] {
           }
           case 'called':
             return t(`narration.${view}.called`, {
+              ...common,
               name: name(message.name),
               jar: number(message.sample),
               reading: number(message.reading),
@@ -87,6 +93,7 @@ export function useMemoryNarration(): (step: MemoryStep) => readonly string[] {
           case 'returned':
           case 'kept':
             return t(`narration.${view}.${message.id}`, {
+              ...common,
               count: message.names.length,
               names: names(message.names),
               jar: number(message.sample),

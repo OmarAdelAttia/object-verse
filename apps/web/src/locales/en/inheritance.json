@@ -35,8 +35,8 @@
     },
     "codeTag": {
       "replaces": "overrides",
-      "extends": "calls super",
-      "new": "new"
+      "extends": "calls {keyword}",
+      "new": "added"
     },
     "mark": {
       "miss": "Not here",
@@ -78,7 +78,7 @@
     "built": "The {target, select, car {car} motorcycle {motorcycle} other {truck}} was built. {owner} handed {count, plural, one {{shown} wheel} other {{shown} wheels}} to Vehicle, and Vehicle set them and a speed of 0.{bed, select, yes { Then Truck added an empty cargo bed.} other {}}",
     "inherited": "{owner} writes no {method}, so the call moved up to {found} and ran its {method}.",
     "own": "{owner} writes {method} itself, so its own {method} ran.{replaces, select, none {} other { The {method} of {replaces} did not run.}}",
-    "super": "{owner} writes {method} itself. Its {method} first called the {method} of {base} with super.",
+    "super": "{owner} writes {method} itself. Its {method} first called the {method} of {base} with {keyword}.",
     "faster": "The {target, select, car {car} motorcycle {motorcycle} other {truck}} went from {from} to {to} km/h.",
     "top-speed": "The {target, select, car {car} motorcycle {motorcycle} other {truck}} stays at its top speed of {speed} km/h. Nothing changed.",
     "stopped": "The {target, select, car {car} motorcycle {motorcycle} other {truck}} stopped from {from} km/h.",
@@ -86,7 +86,7 @@
     "honked": "{horn, select, beep {The {target, select, car {car} motorcycle {motorcycle} other {truck}} honked: beep.} other {The truck honked: beep, then toot.}}",
     "loaded": "The truck has one more crate: {count} of {capacity}.",
     "full": "The bed of the truck is full: {count} of {capacity} crates. Nothing changed.",
-    "no-such-method": "The call looked in {owner} and then in Vehicle, and neither writes {method}. {language, select, python {The program stops with an error.} typescript {The compiler refuses the call before the program runs.} javascript {The program stops with an error.} java {The compiler refuses the program, so it never runs.} other {The program stops with an error.}} Nothing changed.",
+    "no-such-method": "The call looked in {owner} and then in Vehicle, and neither writes {method}. {language, select, python {The program stops with an error.} typescript {The compiler refuses the call before the program runs.} javascript {The program stops with an error.} java {The compiler refuses the program, so it never runs.} csharp {The compiler refuses the program, so it never runs.} other {The program stops with an error.}} Nothing changed.",
     "not-built": "The {target, select, car {car} motorcycle {motorcycle} other {truck}} is not built yet. Nothing changed.",
     "built-already": "The {target, select, car {car} motorcycle {motorcycle} other {truck}} is built already. Nothing changed."
   },
@@ -112,8 +112,8 @@
       "ask": "Ask a ticket for its price and follow the call."
     },
     "fareSet": "The fare in Ticket is now {fare}. Prices: Ticket {ticket}, reduced ticket {reduced}, student ticket {student}, free ticket {free}.",
-    "own": "{owner} writes price itself: {price}.",
-    "half": "{owner} writes price itself. It called the price of {base} with super and halved it: {price}.",
-    "inheritedHalf": "{owner} writes no price, so the call moved up to {found}. It called the price of {base} with super and halved it: {price}."
+    "own": "{owner} writes {method} itself: {price}.",
+    "half": "{owner} writes {method} itself. It called the {method} of {base} with {keyword} and halved it: {price}.",
+    "inheritedHalf": "{owner} writes no {method}, so the call moved up to {found}. It called the {method} of {base} with {keyword} and halved it: {price}."
   }
 }

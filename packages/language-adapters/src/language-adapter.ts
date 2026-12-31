@@ -1,7 +1,7 @@
 import type { Literal, Statement } from '@objectverse/simulation-engine';
 import type { Token } from './tokenizer.ts';
 
-export type ProgrammingLanguageId = 'python' | 'typescript' | 'javascript' | 'java';
+export type ProgrammingLanguageId = 'python' | 'typescript' | 'javascript' | 'java' | 'csharp';
 
 /**
  * Expresses simulation concepts in one programming language (the Adapter pattern).
@@ -17,17 +17,22 @@ export interface LanguageAdapter {
   readonly identifier: (name: string) => string;
   /**
    * Turns a neutral name such as `switch-off` into the name of a method, a field or a property that
-   * code reaches through an object, or of a function of the program: `switch_off` in Python and
-   * `switchOff` in TypeScript and Java, which spell members as they spell variables.
+   * code reaches through an object, or of a function of the program: `switch_off` in Python,
+   * `switchOff` in TypeScript and Java, which spell members as they spell variables, and `SwitchOff`
+   * in C#, which writes its methods and properties with a capital letter.
    */
   readonly member: (name: string) => string;
   /**
    * A field or a method that only its own class uses, from its neutral name: `_cargo` in Python and
    * `#cargo` in TypeScript. Java spells such a name as any other and declares it `private`, so it
-   * says so: `private cargo`. The kind matters to a language that spells private fields apart.
+   * says so: `private cargo`. The kind matters to a language that spells private fields apart, as C#
+   * does: `private _cargo` for a field, `private Pierce` for a method.
    */
   readonly privateMember: (name: string, kind: MemberKind) => string;
-  /** The name of an interface that a lesson calls `CoffeeMachine`, as the language's convention writes it. */
+  /**
+   * The name of an interface that a lesson calls `CoffeeMachine`, as the language's convention writes
+   * it: `ICoffeeMachine` in C#.
+   */
   readonly interfaceName: (name: string) => string;
   readonly literal: (value: Literal) => string;
   readonly write: (statement: Statement) => string;
@@ -62,7 +67,8 @@ export interface LanguageSyntax {
   readonly construct: (type: string, args: string) => string;
   /**
    * A name that the program declares once: `own = …` in Python, `const own = …` in TypeScript, and
-   * `Document own = …` in Java, which names the type of the name.
+   * `Document own = …` in Java, which names the type of the name. C# writes `var` where the new
+   * object shows the type, as in `var own = new Document(…)`.
    */
   readonly declare: (name: string, type: string, value: string) => string;
   /** A name with the type of what it refers to: `library: Library`, or `Library library` in Java. */
@@ -81,10 +87,15 @@ export interface LanguageSyntax {
   readonly constructorHeader: (type: string, parameters: readonly Parameter[]) => string;
   /** Hands values to the constructor of the base class: `super().__init__(4)` in Python, `super(4)`. */
   readonly superCall: (args: string) => string;
-  /** The word with which a subclass reaches the methods of its base class: `super`. */
+  /** The word with which a subclass reaches the methods of its base class: `super`, or `base` in C#. */
   readonly superWord: string;
   /** A method that replaces one of its base class: `override pay(amount)` in TypeScript. */
   readonly overriding: (signature: string) => string;
+  /**
+   * A method that a class below may replace: `virtual Pay(amount)` in C#, which replaces only such
+   * a method. In the other languages a class below can replace any method, so they write it as it is.
+   */
+  readonly overridable: (signature: string) => string;
   /** Adds an item at the end of a list: `playlist.append(…)` in Python, `playlist.push(…)`. */
   readonly append: (list: string, item: string) => string;
 }

@@ -1,11 +1,14 @@
+import manifest from '../../content/code-examples/encapsulation/manifest.json' with { type: 'json' };
 import english from '../../content/lessons/encapsulation/en.json' with { type: 'json' };
-import { expect, inLanguage, plain, test, withPreferences } from '../support/app.ts';
+import { expect, plain, readIn, test, withPreferences } from '../support/app.ts';
 
 /**
- * The journey reads the code in TypeScript and then in JavaScript, so the quiz explains JavaScript.
- * The journeys of lessons 2.1 and 4.1 end in TypeScript, those of lessons 6.1 and 8.1 in Java.
+ * The journey reads the code in TypeScript and then in C#, so the quiz explains C#, with the names
+ * of the code spelled as C# writes them. The journeys of lessons 2.1 and 4.1 end in TypeScript,
+ * that of lesson 5.1 in C# as well, those of lessons 6.1 and 8.1 in Java, and that of lesson 7.1 in
+ * JavaScript.
  */
-const quiz = inLanguage(english.quiz, 'javascript');
+const quiz = readIn(english.quiz, 'csharp', manifest.names);
 
 for (const motion of ['full', 'off'] as const) {
   test(`a student tries to break the rules of the bank and finds everything again after a reload, animation ${motion}`, async ({
@@ -77,8 +80,10 @@ for (const motion of ['full', 'off'] as const) {
       await bank.next('The same idea in code');
       await bank.chooseLanguage('TypeScript');
       await expect(page.getByText('get balance(): number {').first()).toBeVisible();
-      await bank.chooseLanguage('JavaScript');
-      await expect(page.getByText('get balance() {').first()).toBeVisible();
+      await bank.chooseLanguage('C#');
+      await expect(
+        page.getByText('public int Balance { get; private set; }').first(),
+      ).toBeVisible();
     });
 
     await test.step('go back in time and forward again', async () => {

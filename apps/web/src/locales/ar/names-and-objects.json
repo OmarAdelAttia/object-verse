@@ -12,9 +12,9 @@
     "programFrame": "لوحة المختبر",
     "programFrameCode": "إطار البرنامج",
     "measureFrame": "لوحة القياس",
-    "measureFrameCode": "إطار measure",
+    "measureFrameCode": "إطار {measure}",
     "waits": "تنتظر انتهاء القياس",
-    "waitsCode": "ينتظر حتى تعود measure",
+    "waitsCode": "ينتظر حتى تعود {measure}",
     "pointsTo": "تشير إلى",
     "jar": "القارورة {number}",
     "noJar": "لا قارورة",
@@ -32,7 +32,7 @@
     "add": "أضف قراءة",
     "call": "قِسها",
     "return": "أنهِ القياس",
-    "returnCode": "عُد من measure"
+    "returnCode": "عُد من {measure}"
   },
   "state": {
     "namesCaption": "البطاقات في هذه الخطوة",
@@ -45,7 +45,7 @@
     "programFrame": "المختبر",
     "programFrameCode": "program",
     "measureFrame": "القياس",
-    "measureFrameCode": "measure",
+    "measureFrameCode": "{measure}",
     "samplesCaption": "العيّنات في هذه الخطوة",
     "empty": "لا عيّنة بعد.",
     "readings": "القراءات",
@@ -80,12 +80,12 @@
       "empty-already": "{name} يشير إلى {nothing} من قبل. لم يتغيّر شيء.",
       "added": "أُلحقت {reading} بقراءات الكائن رقم {jar} من خلال {name}.",
       "seen": "{count, plural, one {{others} يشير إلى الكائن نفسه، فيرى القراءة أيضًا.} other {{others} يشيران إلى الكائن نفسه، فيريان القراءة أيضًا.}}",
-      "called": "تعمل measure في إطار خاص بها. يشير مُعامِلها sample إلى الكائن رقم {jar}، كائن {name}، وقد ألحقت {reading}.",
-      "returned": "{count, plural, =0 {عادت measure، وذهب إطارها ومعه الاسم sample.} one {عادت measure، وذهب إطارها ومعه الاسم sample. ويحتفظ الكائن رقم {jar} بالقراءة، لأن {names} ما زال يشير إليه.} other {عادت measure، وذهب إطارها ومعه الاسم sample. ويحتفظ الكائن رقم {jar} بالقراءة، لأن {names} ما زالا يشيران إليه.}}",
+      "called": "تعمل {measure} في إطار خاص بها. يشير مُعامِلها sample إلى الكائن رقم {jar}، كائن {name}، وقد ألحقت {reading}.",
+      "returned": "{count, plural, =0 {عادت {measure}، وذهب إطارها ومعه الاسم sample.} one {عادت {measure}، وذهب إطارها ومعه الاسم sample. ويحتفظ الكائن رقم {jar} بالقراءة، لأن {names} ما زال يشير إليه.} other {عادت {measure}، وذهب إطارها ومعه الاسم sample. ويحتفظ الكائن رقم {jar} بالقراءة، لأن {names} ما زالا يشيران إليه.}}",
       "kept": "{count, plural, one {يبقى الكائن رقم {jar}، لأن {names} ما زال يشير إليه.} other {يبقى الكائن رقم {jar}، لأن {names} ما زالا يشيران إليه.}}",
-      "unreachable": "{count, plural, one {لم يعد أي اسم يشير إلى الكائن رقم {jars}. لا يمكن الوصول إليه، وقد تحرّره اللغة{language, select, python {: تفعل CPython ذلك في الحال.} typescript {: يفعل محرّك JavaScript ذلك حين يعمل جامعه.} javascript {: يفعل محرّك JavaScript ذلك حين يعمل جامعه.} java {: يفعل جامع المهملات في آلة Java الافتراضية ذلك حين يعمل.} other {.}}} other {لم يعد أي اسم يشير إلى الكائنات رقم {jars}. لا يمكن الوصول إليها، وقد تحرّرها اللغة{language, select, python {: تفعل CPython ذلك في الحال.} typescript {: يفعل محرّك JavaScript ذلك حين يعمل جامعه.} javascript {: يفعل محرّك JavaScript ذلك حين يعمل جامعه.} java {: يفعل جامع المهملات في آلة Java الافتراضية ذلك حين يعمل.} other {.}}}}",
-      "no-object": "{name} يشير إلى {nothing}، فلا يوجد Sample يُعمل عليه. {language, select, python {ستتوقّف Python بخطأ AttributeError.} typescript {لن يقبل مترجم TypeScript هذا السطر.} javascript {ستتوقّف JavaScript بخطأ TypeError.} java {ستتوقّف Java بخطأ NullPointerException.} other {لا يمكن أن يعمل السطر بلا كائن.}} لم يتغيّر شيء.",
-      "measuring": "ينتظر البرنامج في إطاره حتى تعود measure. لم يتغيّر شيء.",
+      "unreachable": "{count, plural, one {لم يعد أي اسم يشير إلى الكائن رقم {jars}. لا يمكن الوصول إليه، وقد تحرّره اللغة{language, select, python {: تفعل CPython ذلك في الحال.} typescript {: يفعل محرّك JavaScript ذلك حين يعمل جامعه.} javascript {: يفعل محرّك JavaScript ذلك حين يعمل جامعه.} java {: يفعل جامع المهملات في آلة Java الافتراضية ذلك حين يعمل.} csharp {: يفعل جامع المهملات في ‎.NET ذلك حين يعمل.} other {.}}} other {لم يعد أي اسم يشير إلى الكائنات رقم {jars}. لا يمكن الوصول إليها، وقد تحرّرها اللغة{language, select, python {: تفعل CPython ذلك في الحال.} typescript {: يفعل محرّك JavaScript ذلك حين يعمل جامعه.} javascript {: يفعل محرّك JavaScript ذلك حين يعمل جامعه.} java {: يفعل جامع المهملات في آلة Java الافتراضية ذلك حين يعمل.} csharp {: يفعل جامع المهملات في ‎.NET ذلك حين يعمل.} other {.}}}}",
+      "no-object": "{name} يشير إلى {nothing}، فلا يوجد Sample يُعمل عليه. {language, select, python {ستتوقّف Python بخطأ AttributeError.} typescript {لن يقبل مترجم TypeScript هذا السطر.} javascript {ستتوقّف JavaScript بخطأ TypeError.} java {ستتوقّف Java بخطأ NullPointerException.} csharp {سيحذّر مترجم C#‎ من هذا السطر، ثم يتوقّف البرنامج بخطأ NullReferenceException.} other {لا يمكن أن يعمل السطر بلا كائن.}} لم يتغيّر شيء.",
+      "measuring": "ينتظر البرنامج في إطاره حتى تعود {measure}. لم يتغيّر شيء.",
       "not-measuring": "لا تعمل أي دالة. لم يتغيّر شيء."
     }
   },

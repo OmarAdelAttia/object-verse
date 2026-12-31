@@ -7,4 +7,5 @@ export const examples = createCodeExamples(manifest, {
   typescript: () => import('virtual:code-examples/polymorphism/typescript'),
   javascript: () => import('virtual:code-examples/polymorphism/javascript'),
   java: () => import('virtual:code-examples/polymorphism/java'),
+  csharp: () => import('virtual:code-examples/polymorphism/csharp'),
 });

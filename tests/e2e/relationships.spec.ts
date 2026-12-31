@@ -3,7 +3,8 @@ import { expect, inLanguage, plain, test, withPreferences } from '../support/app
 
 /**
  * The journey reads the code in TypeScript and then in JavaScript, so the quiz explains JavaScript.
- * The journeys of lessons 2.1 and 4.1 end in TypeScript, those of lessons 6.1 and 8.1 in Java.
+ * The journeys of lessons 2.1 and 4.1 end in TypeScript, those of lessons 3.1 and 5.1 in C#, and
+ * those of lessons 6.1 and 8.1 in Java.
  */
 const quiz = inLanguage(english.quiz, 'javascript');
 

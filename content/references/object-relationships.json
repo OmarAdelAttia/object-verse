@@ -155,5 +155,44 @@
     "reviewer": "AI self-check, human review pending",
     "status": "draft",
     "languages": ["java"]
+  },
+  {
+    "id": "csharp-gc",
+    "claim": "In the common language runtime (CLR), the garbage collector (GC) serves as an automatic memory manager. The garbage collector manages the allocation and release of memory for an application. […] Objects that aren't in the graph are unreachable from the application's roots. The garbage collector considers unreachable objects garbage and releases the memory allocated for them.",
+    "organization": "Microsoft",
+    "title": ".NET fundamentals: Fundamentals of garbage collection",
+    "version": "Current documentation, updated October 22, 2025",
+    "section": "Introduction, Memory release",
+    "url": "https://learn.microsoft.com/en-us/dotnet/standard/garbage-collection/fundamentals",
+    "accessed": "2026-12-26",
+    "check": "confirmed",
+    "reviewer": "AI self-check, human review pending",
+    "status": "draft"
+  },
+  {
+    "id": "csharp-gc-conditions",
+    "claim": "Garbage collection occurs when one of the following conditions is true: The system has low physical memory. […] The memory that's used by allocated objects on the managed heap surpasses an acceptable threshold. This threshold is continuously adjusted as the process runs. The GC.Collect method is called. In almost all cases, you don't have to call this method because the garbage collector runs continuously.",
+    "organization": "Microsoft",
+    "title": ".NET fundamentals: Fundamentals of garbage collection",
+    "version": "Current documentation, updated October 22, 2025",
+    "section": "Conditions for a garbage collection",
+    "url": "https://learn.microsoft.com/en-us/dotnet/standard/garbage-collection/fundamentals#conditions-for-a-garbage-collection",
+    "accessed": "2026-12-26",
+    "check": "confirmed",
+    "reviewer": "AI self-check, human review pending",
+    "status": "draft"
+  },
+  {
+    "id": "csharp-memory-management",
+    "claim": "C# employs automatic memory management, which frees developers from manually allocating and freeing the memory occupied by objects. Automatic memory management policies are implemented by a garbage collector. […] Finally, at some time after the object becomes eligible for collection, the garbage collector frees the memory associated with that object. […] C# specifies neither a time constraint within that span, nor an order in which finalizers are run.",
+    "organization": "Microsoft",
+    "title": "C# language specification (ECMA draft): Basic concepts",
+    "version": "ECMA C# draft specification, page updated December 14, 2026",
+    "section": "7.8 Automatic memory management",
+    "url": "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/language-specification/basic-concepts#78-automatic-memory-management",
+    "accessed": "2026-12-26",
+    "check": "confirmed",
+    "reviewer": "AI self-check, human review pending",
+    "status": "draft"
   }
 ]

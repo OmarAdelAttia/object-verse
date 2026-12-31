@@ -14,12 +14,15 @@ import { useLocale } from '@/i18n/useLocale.ts';
 /**
  * Phrases a recorded step of the vehicle family in the language of the page, one sentence each. A
  * method that no class of the family writes stops a program in some languages and is refused by the
- * compiler in others, so that sentence follows the chosen programming language.
+ * compiler in others, so that sentence follows the chosen programming language. Methods and the
+ * word that calls the class above are named as that language writes them: `accelerate` and `super`
+ * in Java, `Accelerate` and `base` in C#.
  */
 export function useVehicleNarration(): (step: VehicleStep) => readonly string[] {
   const locale = useLocale();
   const { t } = useTranslation('inheritance', { lng: locale });
-  const language = useLanguageAdapter().id;
+  const adapter = useLanguageAdapter();
+  const language = adapter.id;
 
   return useCallback(
     (step) => {
@@ -40,20 +43,21 @@ export function useVehicleNarration(): (step: VehicleStep) => readonly string[] 
           case 'inherited':
             return t('narration.inherited', {
               owner: CLASS_OF[message.target],
-              method: message.method,
+              method: adapter.member(message.method),
               found: message.owner,
             });
           case 'own':
             return t('narration.own', {
               owner: CLASS_OF[message.target],
-              method: message.method,
+              method: adapter.member(message.method),
               replaces: message.replaces ?? 'none',
             });
           case 'super':
             return t('narration.super', {
               owner: CLASS_OF[message.target],
-              method: message.method,
+              method: adapter.member(message.method),
               base: message.base,
+              keyword: adapter.syntax.superWord,
             });
           case 'faster':
             return t('narration.faster', {
@@ -81,7 +85,7 @@ export function useVehicleNarration(): (step: VehicleStep) => readonly string[] 
           case 'no-such-method':
             return t('narration.no-such-method', {
               owner: CLASS_OF[message.target],
-              method: message.method,
+              method: adapter.member(message.method),
               language,
             });
           case 'not-built':
@@ -91,6 +95,6 @@ export function useVehicleNarration(): (step: VehicleStep) => readonly string[] 
       };
       return narrateVehicles(step).map(phrase);
     },
-    [t, locale, language],
+    [t, locale, adapter, language],
   );
 }

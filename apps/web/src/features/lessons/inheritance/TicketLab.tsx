@@ -57,7 +57,11 @@ export function TicketLab({ part }: TransferPictureProps) {
         {part === 'fare' ? (
           <div role="group" aria-label={t('tickets.fare')} className={styles.buttons}>
             <span className={styles.groupName} aria-hidden="true">
-              {isDeveloper ? <code dir="ltr">Ticket.fare =</code> : t('tickets.fare')}
+              {isDeveloper ? (
+                <code dir="ltr">{`Ticket.${adapter.member('fare')} =`}</code>
+              ) : (
+                t('tickets.fare')
+              )}
             </span>
             {FARES.map((value) => (
               <Button
@@ -188,6 +192,7 @@ interface SentenceProps {
 
 function Sentence({ fare, last, part }: SentenceProps) {
   const { t } = useTranslation('inheritance', { lng: useLocale() });
+  const adapter = useLanguageAdapter();
   const number = useNumberFormat();
   const isDeveloper = usePreferences((state) => state.mode === 'developer');
   const price = (kind: TicketKind) => number(priceCall(kind, fare).price);
@@ -210,7 +215,13 @@ function Sentence({ fare, last, part }: SentenceProps) {
     }
     const { searched, ran } = priceCall(last.kind, fare);
     const [found, base] = ran;
-    const names = { owner: nameOf(last.kind), price: price(last.kind) };
+    // The method and the word that calls the class above, as the chosen language writes them.
+    const names = {
+      owner: nameOf(last.kind),
+      price: price(last.kind),
+      method: adapter.member('price'),
+      keyword: adapter.syntax.superWord,
+    };
     if (!found || !base) return t('tickets.own', names);
     const below = { ...names, base: nameOf(base) };
     return searched.length > 1

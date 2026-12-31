@@ -1,6 +1,7 @@
 import type { LanguageAdapter } from '@objectverse/language-adapters';
 import {
   PAYMENT_BASE_OF,
+  PAYMENT_CLASSES,
   PAYMENT_CLASS_OF,
   PAYMENT_RULES,
   STARTING_MONEY,
@@ -37,11 +38,15 @@ export function baseCode({ syntax }: LanguageAdapter, owner: PaymentClass): stri
 
 /**
  * A `pay` method as its class writes it. A language may mark the one that replaces a method of the
- * class above, as TypeScript does with `override`.
+ * class above, as TypeScript does with `override`, and the one that a class below replaces, as C#
+ * does with `virtual`.
  */
 export function payCode(adapter: LanguageAdapter, owner: PaymentClass | null): string {
   const pay = `${adapter.member('pay')}(amount)`;
-  return owner && PAYMENT_BASE_OF[owner] ? adapter.syntax.overriding(pay) : pay;
+  if (!owner) return pay;
+  if (PAYMENT_BASE_OF[owner]) return adapter.syntax.overriding(pay);
+  const isReplaced = PAYMENT_CLASSES.some((other) => PAYMENT_BASE_OF[other] === owner);
+  return isReplaced ? adapter.syntax.overridable(pay) : pay;
 }
 
 /** The one line in the checkout, the same for every way to pay. */

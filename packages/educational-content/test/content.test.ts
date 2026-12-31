@@ -44,8 +44,10 @@ function skeleton(lesson: LessonFile): unknown {
   const reduce = (value: unknown, key = ''): unknown => {
     if (Array.isArray(value)) return value.map((item) => reduce(item, key));
     if (typeof value === 'object' && value !== null) {
+      // A text for each language keeps the name of its field, so that `englishTerm` stays compared.
+      const field = isByLanguage(value) ? key : null;
       return Object.fromEntries(
-        Object.entries(value).map(([name, item]) => [name, reduce(item, name)]),
+        Object.entries(value).map(([name, item]) => [name, reduce(item, field ?? name)]),
       );
     }
     return keep.has(key) ? value : typeof value;
@@ -66,6 +68,7 @@ const MAY_NAME: Readonly<Record<ProgrammingLanguageId, readonly string[]>> = {
   typescript: ['TypeScript', 'JavaScript'],
   javascript: ['JavaScript'],
   java: ['Java'],
+  csharp: ['C#'],
 };
 const NAME = new RegExp(
   `(?<![\\w.])(?:${LANGUAGE_NAMES.map((name) => name.replaceAll('+', '\\+')).join('|')})(?![\\w+#])`,

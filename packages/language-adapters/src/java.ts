@@ -49,6 +49,8 @@ const syntax: LanguageSyntax = {
   superWord: 'super',
   // The annotation asks the compiler to check that the class above has such a method.
   overriding: (signature) => `@Override ${signature}`,
+  // A method that is neither final, private nor static can be replaced.
+  overridable: (signature) => signature,
   append: (list, item) => `${list}.add(${item})`,
 };
 

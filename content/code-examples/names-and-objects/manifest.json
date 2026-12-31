@@ -7,7 +7,8 @@
     "python": "python/sample.py",
     "typescript": "typescript/sample.ts",
     "javascript": "javascript/sample.js",
-    "java": ["java/lab/Sample.java", "java/lab/Lab.java"]
+    "java": ["java/lab/Sample.java", "java/lab/Lab.java"],
+    "csharp": ["csharp/Laboratory/Sample.cs", "csharp/Laboratory/Lab.cs"]
   },
   "programs": [
     {
@@ -43,7 +44,8 @@
           "[] [12]",
           "[7]"
         ]
-      }
+      },
+      "csharp": { "file": "csharp/LabDay.cs", "output": ["[12]", "[] [12]", "[7]"] }
     },
     {
       "id": "documents",
@@ -74,7 +76,8 @@
           "Hello",
           "Hello Hi"
         ]
-      }
+      },
+      "csharp": { "file": "csharp/Documents.cs", "output": ["Hello", "Hello Hi"] }
     },
     {
       "id": "backup-wrong",
@@ -105,7 +108,8 @@
           "[12, 15]",
           "true"
         ]
-      }
+      },
+      "csharp": { "file": "csharp/BackupWrong.cs", "output": ["[12, 15]", "True"] }
     },
     {
       "id": "backup-right",
@@ -136,7 +140,8 @@
           "[12]",
           "false"
         ]
-      }
+      },
+      "csharp": { "file": "csharp/BackupRight.cs", "output": ["[12]", "False"] }
     },
     {
       "id": "quiz-alias",
@@ -163,7 +168,8 @@
         "output": [
           "[4]"
         ]
-      }
+      },
+      "csharp": { "file": "csharp/QuizAlias.cs", "output": ["[4]"] }
     }
   ]
 }
