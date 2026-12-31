@@ -416,7 +416,12 @@
       "Other people's code uses your class, and you want to be free to change its inside later."
     ],
     "avoid": [
-      "Data without rules, such as the two coordinates of a point, can stay a simple record with public fields.",
+      {
+        "python": "Data without rules, such as the two coordinates of a point, can stay a simple record with public fields.",
+        "typescript": "Data without rules, such as the two coordinates of a point, can stay a simple record with public fields.",
+        "javascript": "Data without rules, such as the two coordinates of a point, can stay a simple record with public fields.",
+        "java": "Data without rules, such as the two coordinates of a point, can stay a simple `record`, like `record Point(int x, int y)`, whose values any code can read."
+      },
       "A getter and a setter for every field, without checks, add code and protect nothing."
     ]
   },
@@ -664,10 +669,10 @@
           "id": "thousand",
           "label": "The balance becomes 1000",
           "feedback": {
-            "python": "Only a setter could change the balance from outside, and there is none.",
-            "typescript": "Only a setter could change the balance from outside, and there is none.",
-            "javascript": "Only a setter could change the balance from outside, and there is none.",
-            "java": "Only a method such as `setBalance` could change the balance from outside, and `BankAccount` has none."
+            "python": "Assigning to `balance` needs a setter, and the property has none.",
+            "typescript": "Assigning to `balance` needs a setter, and the property has none.",
+            "javascript": "Assigning to `balance` needs a setter, and the property has none.",
+            "java": "The field `balance` is private, so code outside `BankAccount` cannot assign it, and the class has no method such as `setBalance` that would."
           }
         },
         {

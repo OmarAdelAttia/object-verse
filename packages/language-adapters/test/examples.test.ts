@@ -1,5 +1,5 @@
 import { spawnSync } from 'node:child_process';
-import { mkdtempSync, readFileSync, readdirSync, rmSync } from 'node:fs';
+import { mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { basename, dirname, join, resolve } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
@@ -12,7 +12,7 @@ import {
   parseAnnotatedSource,
   spellCode,
 } from '../src/index.ts';
-import { JAVAC, expectCompiled } from './java.ts';
+import { JAVAC, JAVA_TIMEOUT, expectCompiled } from './java.ts';
 
 const content = resolve(import.meta.dirname, '../../../content');
 /** Node.js runs TypeScript by stripping its types, and JavaScript as it is. Java is compiled first. */
@@ -259,3 +259,65 @@ describe.each(lessons)('the code of %s', (lesson) => {
     });
   });
 });
+
+/**
+ * The laboratory of lesson 6.1 adds a radio station to the playlist with the line that `addCode` in
+ * `PlayerLab.tsx` writes. The playlist that the program declares has to take that line in every
+ * language: the list of Java's `List.of` refuses `add` while the program runs. The test writes the
+ * line before the loop, as the laboratory adds the station before the learner presses Play, and the
+ * program plays the station a second time.
+ */
+describe.each(LANGUAGES)('the radio station that lesson 6.1 adds, in %s', (language) => {
+  it(
+    'joins the playlist of the program, which plays it too',
+    () => {
+      const { syntax } = getLanguageAdapter(language);
+      const added = `${syntax.append('playlist', syntax.construct('Radio', ''))}${syntax.statementEnd}`;
+      const manifest = JSON.parse(read('code-examples/polymorphism/manifest.json')) as Manifest;
+      const player = manifest.programs.find(({ id }) => id === 'player')?.[language];
+      if (!player?.output) throw new Error('Lesson 6.1 has a program player that prints');
+      const lines = read(`code-examples/polymorphism/${player.file}`).split('\n');
+      const loop = lines.findIndex((line) => /^\s*for\b/.test(line));
+      expect(loop).toBeGreaterThan(0);
+      lines.splice(loop, 0, `${/^\s*/.exec(lines[loop] ?? '')?.[0] ?? ''}${added}`);
+      const folder = mkdtempSync(join(tmpdir(), 'objectverse-radio-'));
+      try {
+        const program = join(folder, basename(player.file));
+        writeFileSync(program, lines.join('\n'));
+        const result = runAdded(language, program);
+        expect(result.stderr).toBe('');
+        expect(result.stdout.trimEnd().split('\n')).toEqual([
+          ...player.output,
+          'joins the live broadcast',
+        ]);
+      } finally {
+        rmSync(folder, { recursive: true, force: true });
+      }
+    },
+    JAVA_TIMEOUT,
+  );
+});
+
+/** Compiles a program of lesson 6.1 as its own test does, and runs it. */
+function runAdded(
+  language: ProgrammingLanguageId,
+  program: string,
+): { readonly stdout: string; readonly stderr: string } {
+  const folder = dirname(program);
+  if (language === 'java') {
+    const compiled = spawnSync('javac', [...JAVAC, '-d', folder, basename(program)], {
+      cwd: folder,
+      encoding: 'utf8',
+    });
+    expectCompiled(compiled);
+    return spawnSync('java', ['-cp', folder, basename(program, '.java')], {
+      cwd: folder,
+      encoding: 'utf8',
+    });
+  }
+  return spawnSync(interpreters[language], [basename(program)], {
+    cwd: folder,
+    encoding: 'utf8',
+    env: { ...process.env, PYTHONDONTWRITEBYTECODE: '1', NO_COLOR: '1' },
+  });
+}

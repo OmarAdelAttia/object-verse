@@ -260,7 +260,7 @@
         "python": "A class does not need to name its protocol. A type checker compares the members, which is called structural typing. Python does not check type hints while the program runs.",
         "typescript": "A class does not need to name its interface. The compiler compares the members, which is called structural typing. `implements` only asks the compiler to check the class.",
         "javascript": "A class does not name the interface it offers. JavaScript looks for a method only when a line calls it, so a missing method shows only while the program runs, as a `TypeError`.",
-        "java": "A class has to name its interface. Only a class that says `implements CoffeeMachine` counts as a coffee machine, even when another class has exactly the same methods."
+        "java": "A class has to name its interface, or extend a class that does. Only a class that says `implements CoffeeMachine`, or extends such a class, counts as a coffee machine, even when another class has exactly the same methods."
       },
       "sources": {
         "python": ["java-interface", "python-protocols", "python-typing"],

@@ -127,7 +127,7 @@
     "executed": "Statement at this step",
     "program": "The program so far",
     "class": "The class",
-    "simulated": "This is a simulation of the code, not a live run. Our tests run both versions of the class and compare them with this animation."
+    "simulated": "This is a simulation of the code, not a live run. Our tests run the code of every programming language and compare it with this animation."
   },
   "timeline": {
     "title": "Timeline",

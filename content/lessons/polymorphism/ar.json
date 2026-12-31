@@ -238,7 +238,7 @@
         "python": "في Python يوافق الصنف البروتوكول بطرقه، حتى لو لم يذكره، وأصناف هذا الدرس لا تذكر `PaymentMethod` أصلًا.",
         "typescript": "في TypeScript يوافق الصنف الواجهة بطرقه، حتى لو لم يذكرها. فـ`implements PaymentMethod` لا تفعل إلا أن تطلب من المترجم فحص الصنف.",
         "javascript": "في JavaScript يوافق الكائن الواجهة بطرقه وحدها. وأصناف هذا الدرس لا تذكر `PaymentMethod` أصلًا: فهي موجودة في تعليق فقط.",
-        "java": "في Java لا يوافق الصنف واجهة إلا إذا ذكرها: فكلٌّ من `Card` و`Cash` و`Wallet` و`BankTransfer` يقول `implements PaymentMethod`. والصنف الذي له `pay` نفسها دون أن يقول ذلك لا يمكن تسليمه إلى صندوق الدفع."
+        "java": "في Java لا يوافق الصنف واجهة إلا إذا ذكرها، أو ورث من صنف يذكرها. فكلٌّ من `Card` و`Cash` و`Wallet` و`BankTransfer` يقول `implements PaymentMethod`، و`InstantTransfer` يرث من `BankTransfer`. والصنف الذي له `pay` نفسها ولا يفعل أيًّا من الأمرين لا يمكن تسليمه إلى صندوق الدفع: يرفضه المترجم."
       },
       "sources": {
         "python": ["python-protocols", "python-duck-typing"],

@@ -269,7 +269,7 @@
       "englishTerm": "Composition",
       "simple": "A whole has parts that belong to it alone and come and go with it, like the rooms of a house.",
       "formal": "An association that represents a relationship between a whole and its parts. In a UML class diagram, the end of the owner is marked as composite.",
-      "here": "`House` makes its rooms in its constructor and offers no way to hand one out. When `house` points to nothing, nothing reaches the rooms any more.",
+      "here": "`House` makes its rooms when it is built and offers no way to hand one out. When `house` points to nothing, nothing reaches the rooms any more.",
       "mixUp": {
         "python": "Composition does not mean that the program destroys the parts on command. In Python no object is destroyed that way: the parts become unreachable together with the whole, and the language may remove them later.",
         "typescript": "Composition does not mean that the program destroys the parts on command. In TypeScript no object is destroyed that way: the parts become unreachable together with the whole, and the JavaScript engine may remove them later.",
@@ -314,7 +314,12 @@
       "englishTerm": "Realization",
       "simple": "A class keeps the promise of an interface: it writes the methods that the interface names, as in lesson 6.1.",
       "formal": "The class implements the operations and attributes defined by the interface.",
-      "here": "In lesson 6.1, `Card` realizes `PaymentMethod`, because it writes `pay`. No class of this lesson realizes an interface.",
+      "here": {
+        "python": "In lesson 6.1, `Card` realizes `PaymentMethod`, because it writes `pay`. No class of this lesson realizes an interface.",
+        "typescript": "In lesson 6.1, `Card` realizes `PaymentMethod`, because it writes `pay`. No class of this lesson realizes an interface.",
+        "javascript": "In lesson 6.1, `Card` realizes `PaymentMethod`, because it writes `pay`. No class of this lesson realizes an interface.",
+        "java": "In lesson 6.1, `Card` realizes `PaymentMethod`: it says `implements PaymentMethod` and writes `pay`. No class of this lesson realizes an interface."
+      },
       "mixUp": "Realization is not inheritance of code. The interface of lesson 6.1 contains no code that a class could inherit. It only names what each class has to write.",
       "sources": ["ms-uml-realization"]
     },
@@ -689,7 +694,12 @@
         {
           "id": "aggregation",
           "label": "Aggregation",
-          "feedback": "Card holds no PaymentMethod objects. It is one, by writing pay."
+          "feedback": {
+            "python": "Card holds no `PaymentMethod` objects. It is one, by writing `pay`.",
+            "typescript": "Card holds no `PaymentMethod` objects. It is one, by writing `pay`.",
+            "javascript": "Card holds no `PaymentMethod` objects. It is one, by writing `pay`.",
+            "java": "Card holds no `PaymentMethod` objects. It is one, because it says `implements PaymentMethod` and writes `pay`."
+          }
         },
         {
           "id": "dependency",

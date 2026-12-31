@@ -15,7 +15,7 @@
   },
   "checkout": {
     "label": "صندوق الدفع",
-    "codeLabel": "الدالة checkout",
+    "codeLabel": "{language, select, python {الدالة checkout} typescript {الدالة checkout} javascript {الدالة checkout} java {الطريقة checkout} other {الدالة checkout}}",
     "bill": "الفاتورة",
     "asks": "ادفع {bill} من فضلك.",
     "nobody": "لم يدفع أحد بعد.",

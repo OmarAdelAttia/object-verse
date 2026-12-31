@@ -29,7 +29,8 @@ class Radio extends Media {
 }
 
 void main() {
-    List<Media> playlist = List.of(new Song(), new Film(), new Podcast(), new Radio());
+    List<Media> playlist = new ArrayList<>(
+            List.of(new Song(), new Film(), new Podcast(), new Radio()));
     for (Media item : playlist) {
         IO.println(item.play());
     }

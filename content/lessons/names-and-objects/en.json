@@ -11,7 +11,7 @@
   "summary": "Hang labels on jars in a research laboratory, give one jar a second label, move and unhook labels, and watch a measurement bring a label of its own for as long as it runs.",
   "minutes": 20,
   "objectives": [
-    "Explain that a variable is a name that refers to an object, and that assigning one name to another copies no object.",
+    "Explain that a variable that stands for an object is a name that refers to it, and that assigning one name to another copies no object.",
     "Predict what a second name shows after a change made through the first, and tell a second name from a copy.",
     "Describe how a call gets a frame of its own with the names of its parameters, and what is left of the frame when the call returns.",
     "Use the model of a call stack and a heap to tell which objects a program can still reach, and say where the model stops being exact."
@@ -242,7 +242,7 @@
       "id": "reference",
       "term": "Reference",
       "englishTerm": "Reference",
-      "simple": "What connects a name to an object, like the arrow from a label to its jar. A variable holds a reference to an object, not the object itself.",
+      "simple": "What connects a name to an object, like the arrow from a label to its jar. A variable that stands for an object holds a reference to it, not the object itself.",
       "formal": {
         "python": "Names refer to objects. A variable is simply a name that refers to an object, and assigning one name to another copies no object.",
         "typescript": "Names refer to objects. A variable is simply a name that refers to an object, and assigning one name to another copies no object. In JavaScript, which runs the program, objects are a reference type.",
@@ -896,9 +896,14 @@
     }
   ],
   "recap": [
-    "A variable is a name that refers to an object. Assigning it to another name makes a second name for the same object, not a copy.",
+    "A variable that stands for an object is a name that refers to it. Assigning it to another name makes a second name for the same object, not a copy.",
     "A change made through one name is visible through every name that refers to the same object. To keep a separate state, make a new object.",
     "A call gets a frame with names of its own. When it returns, the frame is taken off the stack, and the objects that other names reach stay.",
-    "An object that nothing reaches any more may be freed by the language. Numbers and strings cannot change, so it is safe for names to share them."
+    {
+      "python": "An object that nothing reaches any more may be freed by the language. Numbers and strings cannot change, so it is safe for names to share them.",
+      "typescript": "An object that nothing reaches any more may be freed by the language. Numbers and strings cannot change, so it is safe for names to share them.",
+      "javascript": "An object that nothing reaches any more may be freed by the language. Numbers and strings cannot change, so it is safe for names to share them.",
+      "java": "An object that nothing reaches any more may be freed by the garbage collector. A `String` cannot change, so it is safe for names to share one, and each `int` variable holds a number of its own."
+    }
   ]
 }

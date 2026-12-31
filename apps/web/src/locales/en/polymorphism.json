@@ -15,7 +15,7 @@
   },
   "checkout": {
     "label": "The checkout",
-    "codeLabel": "The function checkout",
+    "codeLabel": "{language, select, python {The function checkout} typescript {The function checkout} javascript {The function checkout} java {The method checkout} other {The function checkout}}",
     "bill": "Bill",
     "asks": "Pay {bill}, please.",
     "nobody": "Nobody has paid yet.",

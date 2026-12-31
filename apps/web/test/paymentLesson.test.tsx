@@ -267,7 +267,7 @@ describe('the instant transfer', () => {
       /^InstantTransfer instant InstantTransfer extends BankTransfer money 60 /,
     );
     await user.click(screen.getByRole('button', { name: 'checkout(instant, 18)' }));
-    expect(spoken(till('The function checkout'))).toContain('Returned "arrived"');
+    expect(spoken(till('The method checkout'))).toContain('Returned "arrived"');
   });
 
   it('writes the subclass as Python does', async () => {
