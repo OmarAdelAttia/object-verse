@@ -2,6 +2,43 @@
 
 What changes for learners, instructors and developers. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org).
 
+## 0.12.0 – not published yet
+
+Built on December 31, 2026, with C# as the fifth programming language. A date follows when the version goes online.
+
+### For learners
+
+- Every lesson offers its code in C# too: the list shows Python, TypeScript, JavaScript, Java and C#, and the classes, the programs, the explanations of _Developer_ mode, the parts of the code, the questions, their answers and the interview questions follow the choice
+- The programs are top-level statements of C# 14, without a `Main` method. The classes of a lesson are in files of their own, in a namespace of their own, and the code step shows the file that holds the part you chose
+- In C#, the code in every sentence is spelled as C# writes it: methods and properties with a capital letter, `IPaymentMethod` for an interface, and `base` where the other languages write `super`. Names of the code are written as code in the sentences of lessons 4.1 to 7.1 in every language, and the verb _to pay_ stays a word
+- Where C# behaves differently, the texts say what C# does: a method replaces an inherited one only when it is `virtual` above and `override` below, the balance and the money are properties whose `set` accessor is private, an `int` variable holds its own number, every class derives from `object`, a class names its interface after a colon, and the initial values of the fields of a subclass are set before the constructor of its base class runs
+- Where the compiler of C# refuses a line, the code shows its message under "The compiler refuses it", as for Java
+- In Arabic, the name `C#` keeps its sign after the letter, in the list of languages, in the message about code that could not be loaded and in every text
+- Texts that were wrong before C# came are repaired. In Java the checkout of lesson 6.1 is "The method checkout", lesson 7.1 says that a class realizes the interface with `implements`, lessons 4.1 and 6.1 say that a subclass of a coffee machine or of a way to pay is one too, the simple record of lesson 3.1 is a `record`, and the recap of lesson 8.1 says that each `int` variable holds a number of its own. In Python, TypeScript and JavaScript an answer of lesson 3.1 says that assigning to the balance needs a setter. In every language, lesson 8.1 says that a variable that stands for an object refers to it, lesson 7.1 that the house makes its rooms when it is built, and the note under the code that the tests run the code of every language
+- The radio station that the laboratory of lesson 6.1 adds now joins the playlist of the program in Java too, whose playlist could not grow before, and in C#
+- A heading within a step shows code, as "Whose `play`?" in lesson 6.1 does. The tag of a method that the truck adds reads "added" instead of "new"
+
+### For instructors
+
+- [Claims and sources](docs/curriculum/claims-and-sources.md) for the C# texts of all seven lessons: 45 new statements, 215 in all, 57 of which name C#. The lists of sources grew from 166 to 243, with the C# language reference and the C# specification, read from December 26 to 31, 2026. Where the lessons say what the compiler does, the SDK 10.0.405 confirmed it. A learner of C# sees 118 of the 243 sources, and a learner of another language two fewer than before, because two pages about C# that no text cited are now shown to C# learners only
+- [ADR 0027](docs/decisions/0027-names-spelled-for-the-language.md) says how the page spells the names of shared code for each language, and [ADR 0028](docs/decisions/0028-csharp-top-level-programs-and-roslyn-watch.md) why the programs are top-level statements and how the tests watch the C# classes
+- The [compatibility matrix](docs/curriculum/language-compatibility.md) has a row and a column for C#
+- The [review package](docs/curriculum/review-academic.md) asks to read each lesson with C# too. The [translation review](docs/curriculum/review-translation-ar.md) lists the terms of C# and asks about «يُعلَّب» for boxing and «دالة الكتابة `set`» for a `set` accessor
+- In English and Arabic, 188 texts have a text for each language, 20 more than before
+- The [review](docs/reviews/phase-2-csharp-review.md) is a self-review by AI, with a second reading of every C# text by three more AI agents, whose 21 findings a fourth tried to refute. No person has reviewed it. Two low findings stay open: each lesson downloads the texts and sources of every language (B-67), and eight statements of the claims cite pages that the sources of their lessons lack (CS32), which the next fix adds
+
+### For developers
+
+- `csharpAdapter` in `packages/language-adapters`, with its grammar, which tells a type from a member by its place, and its spelling of members, private fields and interfaces. `ProgrammingLanguageId` names `csharp`. `spellCodeInText` spells the code between backticks of a shared text for each language
+- 63 files of C# in `content/code-examples`: the classes and 40 programs of the lessons. `examples.test.ts` compiles them with the compiler of the SDK, C# 14, nullable reference types and every warning wave as errors, without a project, and runs each. The 3 that a lesson shows refused must fail with exactly that message
+- Nine runners in C# and two shared classes let the seven parity tests compare the C# classes with the simulations. `Instrument.cs` writes watched copies of the classes with Roslyn, and the tools are built once in a folder named after a hash of their sources
+- Two tests of `examples.test.ts` refuse a name of the manifest written as a word in a sentence, and a new test puts the line of the laboratory of lesson 6.1 into the program of every language
+- `isolate` and `useLeftToRight` in `apps/web/src/i18n/bidi.ts` keep text that runs from left to right in one piece in Arabic, and the test of the dictionaries refuses a `C#` or `C++` without U+200E in an Arabic text
+- The unit tests need the .NET SDK 10 and name it when it is missing. CI downloads the SDK 10.0.405 from Microsoft and stops unless the SHA-512 is the one that Microsoft lists for the archive
+- 238 more unit tests, 1,772 in all, and 6 more browser tests, 576 in all. The journeys of the bank and of the vehicles end in C#, and the code step of every lesson is checked in C# at 320 pixels in English and Arabic
+- One new reference picture on each platform, the class of lesson 2.1 in C#. Eight changed on each platform: the note under the code in the six pictures of _Developer_ mode, the tag of the vehicles, `super` as code in the tickets, `play` as code in the media player, and keywords of TypeScript that were colored on December 25
+- The start page grew by 0.9 KiB of script, for the adapter of C# and for keeping the names of the languages in one piece in Arabic. Each lesson after the start page grew by 1.7 to 6.6 KiB in English and by 1.6 to 7.0 KiB in Arabic, most of it for the texts and sources of C#, which every learner downloads, and 0.4 to 0.5 KiB for the manifests of the code and the shared code that spells the names. The code of C# comes only to a learner who chooses it ([sizes](docs/performance/budgets-and-results.md#downloads))
+
 ## 0.11.1 – not published yet
 
 Built on December 31, 2026, to clear three advisories that were published after 0.11.0. A date follows when the version goes online.
