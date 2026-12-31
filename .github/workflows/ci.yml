@@ -29,6 +29,10 @@ jobs:
     name: Format, documents, lint, types, tests, translations
     runs-on: ubuntu-24.04
     timeout-minutes: 10
+    env:
+      DOTNET_CLI_TELEMETRY_OPTOUT: '1'
+      DOTNET_NOLOGO: '1'
+      DOTNET_SKIP_FIRST_TIME_EXPERIENCE: '1'
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -41,12 +45,29 @@ jobs:
           distribution: temurin
           java-version: '25.0.4+7'
           verify-signature: true
+      # The SDK of .NET that the C# examples were checked with (ADR 0028), from the security release
+      # 10.0.16 of 2026-12-08. The checksum is the one that Microsoft lists for this archive in the
+      # releases.json of .NET 10, and a different download stops the job. The runner may bring other
+      # versions of .NET, so this one goes first on the path.
+      - name: Set up .NET SDK 10.0.405
+        run: |
+          curl --fail --silent --show-error --location --retry 3 --output "$RUNNER_TEMP/dotnet.tar.gz" \
+            https://builds.dotnet.microsoft.com/dotnet/Sdk/10.0.405/dotnet-sdk-10.0.405-linux-x64.tar.gz
+          echo "$CHECKSUM  $RUNNER_TEMP/dotnet.tar.gz" | sha512sum --check --strict
+          mkdir "$RUNNER_TEMP/dotnet"
+          tar --extract --gzip --file "$RUNNER_TEMP/dotnet.tar.gz" --directory "$RUNNER_TEMP/dotnet"
+          rm "$RUNNER_TEMP/dotnet.tar.gz"
+          echo "$RUNNER_TEMP/dotnet" >> "$GITHUB_PATH"
+        env:
+          CHECKSUM: 04194d97c08e371b9a91fa0617ad23dc6b228d3f7c776201c01af1433d569f95f3f30c88c6617c3bbc70f54eb8b4c4333a8b02bdb3ec80fb684dce54e2a37da5
+      - run: dotnet --list-sdks
       - run: pnpm format:check
       - run: pnpm docs:check
       - run: pnpm lint
       - run: pnpm lint:styles
       - run: pnpm typecheck
-      # Also runs every code example of the lessons, with the python3 of the runner and the JDK above.
+      # Also runs every code example of the lessons, with the python3 of the runner, the JDK and the
+      # SDK of .NET above.
       - run: pnpm test:coverage
       - run: pnpm --silent i18n:report >> "$GITHUB_STEP_SUMMARY"
       - run: pnpm --silent bundle:report >> "$GITHUB_STEP_SUMMARY"
