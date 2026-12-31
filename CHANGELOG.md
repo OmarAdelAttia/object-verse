@@ -2,6 +2,14 @@
 
 What changes for learners, instructors and developers. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org).
 
+## 0.11.1 – not published yet
+
+Built on December 31, 2026, to clear three advisories that were published after 0.11.0. A date follows when the version goes online.
+
+### For developers
+
+- minimatch 11.0.31 and @isaacs/nonrecursive-glob-match 1.1.14 replace 11.0.18 and 1.1.9, which have three moderate advisories: [GHSA-p9q2-3w37-w9wr](https://github.com/advisories/GHSA-p9q2-3w37-w9wr), and [GHSA-69rp-mmxg-f33g](https://github.com/advisories/GHSA-69rp-mmxg-f33g) for both packages. Only ESLint and typescript-eslint use them, so the app does not change. Both versions are more than two days old and were published with provenance by a trusted publisher, so the lockfile passes the supply-chain rules of pnpm, and `pnpm audit` finds no known vulnerability again
+
 ## 0.11.0 – not published yet
 
 Built on December 26, 2026, with Java as the fourth programming language. A date follows when the version goes online.
