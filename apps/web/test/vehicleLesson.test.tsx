@@ -399,9 +399,10 @@ describe('the quiz of the vehicle family', () => {
     const question = screen.getByRole('group', {
       name: /^Question 4 of 7\s*The class Car writes no method brake\. What happens when the program calls car\.brake\(\)\?$/,
     });
-    const code = question.querySelector('legend code');
-    expect(code).toHaveTextContent('car.brake()');
-    expect(code).toHaveAttribute('dir', 'ltr');
+    // The name of the method is code too, so that C# can spell it `Brake` (ADR 0027).
+    const code = [...question.querySelectorAll('legend code')];
+    expect(code.map(({ textContent }) => textContent)).toEqual(['brake', 'car.brake()']);
+    expect(code[1]).toHaveAttribute('dir', 'ltr');
     expect(screen.queryByText(/`/)).toBeNull();
   });
 

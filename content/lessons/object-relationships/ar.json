@@ -675,7 +675,7 @@
         {
           "id": "realization",
           "label": "التحقيق",
-          "feedback": "صحيح. يفي Card بوعد الواجهة حين يكتب pay."
+          "feedback": "صحيح. يفي Card بوعد الواجهة حين يكتب `pay`."
         },
         {
           "id": "composition",

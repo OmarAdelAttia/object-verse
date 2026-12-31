@@ -26,7 +26,9 @@ export function TransferStep({ lesson: { transfer } }: Pick<LessonData, 'lesson'
         const answer = answers[part.id] ?? null;
         return (
           <section key={part.id} className={styles.section}>
-            <h2>{part.title}</h2>
+            <h2>
+              <RichText>{part.title}</RichText>
+            </h2>
             {part.intro && (
               <p>
                 <RichText>{part.intro}</RichText>

@@ -397,6 +397,18 @@ describe('the media player', () => {
     }
   });
 
+  // The part asks which method runs, so its heading writes the method as code, as each language
+  // spells it.
+  it.each([['typescript', 'Whose play?', 'play']] as const)(
+    'writes the method in its heading as code in %s',
+    async (programmingLanguage, heading, code) => {
+      usePreferences.setState({ programmingLanguage });
+      await openStep('transfer');
+      const title = screen.getByRole('heading', { level: 2, name: heading });
+      expect(within(title).getByText(code).tagName).toBe('CODE');
+    },
+  );
+
   // Java marks a method that replaces another one with the annotation that the compiler checks.
   it.each([
     ['typescript', 'override play()'],

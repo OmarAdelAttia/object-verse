@@ -679,7 +679,7 @@
         {
           "id": "realization",
           "label": "Realization",
-          "feedback": "Correct. Card keeps the promise of the interface by writing pay."
+          "feedback": "Correct. Card keeps the promise of the interface by writing `pay`."
         },
         {
           "id": "composition",

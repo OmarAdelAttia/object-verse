@@ -28,7 +28,9 @@ export function CodeStep({ lesson: { code, whenToUse } }: Pick<LessonData, 'less
       </section>
 
       <section className={styles.section}>
-        <h2>{pitfall.title}</h2>
+        <h2>
+          <RichText>{pitfall.title}</RichText>
+        </h2>
         <p>
           <RichText>{pitfall.intro}</RichText>
         </p>
@@ -44,7 +46,9 @@ export function CodeStep({ lesson: { code, whenToUse } }: Pick<LessonData, 'less
       </section>
 
       <section className={styles.section}>
-        <h2>{whenToUse.title}</h2>
+        <h2>
+          <RichText>{whenToUse.title}</RichText>
+        </h2>
         <div className={styles.tradeOffs}>
           {TRADE_OFFS.map((side) => (
             <div key={side}>

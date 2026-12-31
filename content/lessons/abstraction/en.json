@@ -553,7 +553,7 @@
         },
         {
           "id": "every-brew",
-          "label": "Every line that calls brew()",
+          "label": "Every line that calls `brew()`",
           "feedback": "Both machines offer `brew()` with the same promise, so those lines stay as they are."
         },
         {
@@ -582,7 +582,7 @@
         },
         {
           "id": "error",
-          "label": "2, then an error, because cups does not know the capsule machine",
+          "label": "2, then an error, because `cups` does not know the capsule machine",
           "feedback": "`cups` only uses `brew()`, which the capsule machine offers too. It works with both."
         },
         {
