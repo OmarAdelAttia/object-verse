@@ -293,8 +293,8 @@
       },
       "sources": {
         "python": ["python-names-objects", "python-faq-list"],
-        "typescript": ["python-names-objects", "python-faq-list"],
-        "javascript": ["python-names-objects", "python-faq-list"],
+        "typescript": ["mdn-compare-objects"],
+        "javascript": ["mdn-compare-objects"],
         "java": ["jls-objects", "jls-fresh-object"],
         "csharp": ["csharp-value-and-reference-types", "csharp-object-creation"]
       }

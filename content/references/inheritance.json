@@ -40,13 +40,13 @@
   },
   {
     "id": "python-super",
-    "claim": "Return a proxy object that delegates method calls to a parent or sibling class of type. This is useful for accessing inherited methods that have been overridden in a class.",
+    "claim": "Return a proxy object that delegates method calls to a parent or sibling class of type. This is useful for accessing inherited methods that have been overridden in a class. The object_or_type determines the method resolution order to be searched. The search starts from the class right after the type.",
     "organization": "Python Software Foundation",
     "title": "Built-in functions",
     "version": "Python 3.15.3 documentation. The address docs.python.org/3/library/functions.html now redirects here",
     "section": "class super",
     "url": "https://docs.python.org/3/builtins/functions.html#super",
-    "accessed": "2026-12-22",
+    "accessed": "2027-01-01",
     "check": "confirmed",
     "reviewer": "AI self-check, human review pending",
     "status": "draft"
@@ -183,6 +183,20 @@
     "status": "draft"
   },
   {
+    "id": "mdn-private-underscore",
+    "claim": "The hash prefix is an inherent part of the property name — you can draw relationship with the old underscore prefix convention _privateField — but it's not an ordinary string property, so you can't dynamically access it with the bracket notation.",
+    "organization": "Mozilla",
+    "title": "MDN Web Docs: Private elements",
+    "version": "Current documentation, last modified July 8, 2025",
+    "section": "Description",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes/Private_elements",
+    "accessed": "2027-01-01",
+    "check": "confirmed",
+    "reviewer": "AI self-check, human review pending",
+    "status": "draft",
+    "languages": ["javascript"]
+  },
+  {
     "id": "mdn-super",
     "claim": "In the constructor body of a derived class (with extends), the super keyword may appear as a \"function call\" (super(...args)), which must be called before the this keyword is used, and before the constructor returns. It calls the parent class's constructor and binds the parent class's public fields, after which the derived class's constructor can further access and modify this.",
     "organization": "Mozilla",
@@ -191,6 +205,19 @@
     "section": "Description",
     "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/super",
     "accessed": "2026-12-22",
+    "check": "confirmed",
+    "reviewer": "AI self-check, human review pending",
+    "status": "draft"
+  },
+  {
+    "id": "mdn-super-property-lookup",
+    "claim": "The super keyword can be used in two ways: as a \"function call\" (super(...args)), or as a \"property lookup\" (super.prop and super[expr]). […] The \"property lookup\" form can be used to access methods and properties of an object literal's or class's [[Prototype]].",
+    "organization": "Mozilla",
+    "title": "MDN Web Docs: super",
+    "version": "Current documentation, last modified November 23, 2026",
+    "section": "Description",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/super",
+    "accessed": "2027-01-01",
     "check": "confirmed",
     "reviewer": "AI self-check, human review pending",
     "status": "draft"
@@ -288,13 +315,13 @@
   },
   {
     "id": "csharp-base",
-    "claim": "Use the base keyword to access members of the base class from within a derived class.",
+    "claim": "Use the base keyword to access members of the base class from within a derived class. Use it if you want to: Call a method on the base class that's overridden by another method. Specify which base-class constructor to call when creating instances of the derived class.",
     "organization": "Microsoft",
     "title": "C# reference: The base keyword",
     "version": "Current documentation, updated January 26, 2026",
     "section": "The base keyword",
     "url": "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/base",
-    "accessed": "2026-12-22",
+    "accessed": "2027-01-01",
     "check": "confirmed",
     "reviewer": "AI self-check, human review pending",
     "status": "draft"
@@ -446,13 +473,13 @@
   },
   {
     "id": "jls-overriding",
-    "claim": "An instance method mC declared in or inherited by class C, overrides from C another method mA declared in class A, iff all of the following are true: C is a subclass of A. C does not inherit mA. The signature of mC is a subsignature (§8.4.2) of the signature of mA as a member of the supertype of C that names A.",
+    "claim": "An instance method mC declared in or inherited by class C, overrides from C another method mA declared in class A, iff all of the following are true: C is a subclass of A. C does not inherit mA. The signature of mC is a subsignature (§8.4.2) of the signature of mA as a member of the supertype of C that names A. […] It is a compile-time error if the overridden method, mA, is a static method.",
     "organization": "Oracle",
     "title": "The Java Language Specification, Java SE 25 Edition",
     "version": "Java SE 25 Edition",
     "section": "8.4.8.1 Overriding (by Instance Methods)",
     "url": "https://docs.oracle.com/javase/specs/jls/se25/html/jls-8.html#jls-8.4.8.1",
-    "accessed": "2026-12-26",
+    "accessed": "2027-01-01",
     "check": "confirmed",
     "reviewer": "AI self-check, human review pending",
     "status": "draft"
@@ -500,17 +527,16 @@
   },
   {
     "id": "jls-method-lookup",
-    "claim": "The lookup procedure starts from class R, the actual run-time class of the target object.",
+    "claim": "The lookup procedure starts from class R, the actual run-time class of the target object. […] If class S contains a declaration for a method that overrides method m of class or interface C from R (§8.4.8.1), then that overriding method is the method to be invoked, and the procedure terminates. Otherwise, if S has a superclass, then steps 1 and 2 of this lookup procedure are performed recursively using the direct superclass of S in place of S",
     "organization": "Oracle",
     "title": "The Java Language Specification, Java SE 25 Edition",
     "version": "Java SE 25 Edition",
     "section": "15.12.4.4 Locate Method to Invoke",
     "url": "https://docs.oracle.com/javase/specs/jls/se25/html/jls-15.html#jls-15.12.4.4",
-    "accessed": "2026-12-26",
+    "accessed": "2027-01-01",
     "check": "confirmed",
     "reviewer": "AI self-check, human review pending",
-    "status": "draft",
-    "languages": ["java"]
+    "status": "draft"
   },
   {
     "id": "csharp-derived-classes",
@@ -566,13 +592,13 @@
   },
   {
     "id": "csharp-virtual",
-    "claim": "Use the virtual keyword to modify a method, property, indexer, or event declaration and allow a derived class to override it. […] By default, methods are non-virtual. You can't override a non-virtual method.",
+    "claim": "Use the virtual keyword to modify a method, property, indexer, or event declaration and allow a derived class to override it. […] When you invoke a virtual method, the runtime checks the type of the object for an overriding member. It calls the overriding member in the most derived class. If no derived class overrides the member, the original member is called. By default, methods are non-virtual. You can't override a non-virtual method.",
     "organization": "Microsoft",
     "title": "C# reference: virtual",
     "version": "Current documentation, updated January 22, 2026",
     "section": "Introduction",
     "url": "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/virtual",
-    "accessed": "2026-12-26",
+    "accessed": "2027-01-01",
     "check": "confirmed",
     "reviewer": "AI self-check, human review pending",
     "status": "draft"
@@ -644,13 +670,13 @@
   },
   {
     "id": "csharp-default-constructors",
-    "claim": "If a class contains no instance constructor declarations, a default instance constructor is automatically provided. That default constructor simply invokes a constructor of the direct base class, as if it had a constructor initializer of the form base().",
+    "claim": "If a class contains no instance constructor declarations, a default instance constructor is automatically provided. That default constructor simply invokes a constructor of the direct base class, as if it had a constructor initializer of the form base(). […] If overload resolution is unable to determine a unique best candidate for the base-class constructor initializer then a compile-time error occurs.",
     "organization": "Microsoft",
     "title": "C# language specification (ECMA draft): Classes",
     "version": "ECMA C# draft specification, page updated December 14, 2026",
     "section": "15.11.5 Default constructors",
     "url": "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/language-specification/classes#15115-default-constructors",
-    "accessed": "2026-12-26",
+    "accessed": "2027-01-01",
     "check": "confirmed",
     "reviewer": "AI self-check, human review pending",
     "status": "draft"

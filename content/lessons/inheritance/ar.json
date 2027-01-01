@@ -290,9 +290,9 @@
       "mixUp": "البحث يصعد فقط. Vehicle لا يستطيع أن يستعمل `load` الخاصة بـTruck، ولا تستطيع ذلك السيارة ولا الدرّاجة النارية، فهما تقفان بجانب الشاحنة لا تحتها.",
       "sources": {
         "python": ["python-inheritance"],
-        "typescript": ["python-inheritance"],
-        "javascript": ["python-inheritance"],
-        "java": ["python-inheritance"],
+        "typescript": ["mdn-prototype-chain"],
+        "javascript": ["mdn-prototype-chain"],
+        "java": ["jls-method-lookup"],
         "csharp": [
           "csharp-virtual-methods",
           "csharp-virtual",
@@ -316,9 +316,9 @@
       "here": "Motorcycle يعيد تعريف `accelerate` فيضيف 20 كم/س بدلًا من 10. وTruck يعيد تعريف `honk` ويوسّعها.",
       "mixUp": "إعادة التعريف ليست التحميل الزائد. التحميل الزائد يعني عدّة طرق بالاسم نفسه ومعاملات مختلفة في صنف واحد. والدرس 6.3 عنه.",
       "sources": {
-        "python": ["python-overriding", "typescript-overriding", "typescript-override-keyword"],
-        "typescript": ["python-overriding", "typescript-overriding", "typescript-override-keyword"],
-        "javascript": ["python-overriding", "typescript-overriding", "typescript-override-keyword"],
+        "python": ["python-overriding"],
+        "typescript": ["typescript-overriding", "typescript-override-keyword"],
+        "javascript": ["mdn-prototype-chain"],
         "java": ["jls-overriding", "jls-signature", "jls-override-annotation"],
         "csharp": ["csharp-override", "csharp-virtual"]
       }
@@ -351,8 +351,8 @@
       "mixUp": "`super` ليست كائنًا ثانيًا. إنها الشاحنة نفسها، يُطلب منها أن تنفّذ طريقة الصنف الذي فوقها. ومثل أي استدعاء، تصعد أكثر إن لم يكتب ذلك الصنف الطريقة.",
       "sources": {
         "python": ["python-super"],
-        "typescript": ["mdn-super"],
-        "javascript": ["mdn-super"],
+        "typescript": ["mdn-super", "mdn-super-property-lookup"],
+        "javascript": ["mdn-super", "mdn-super-property-lookup"],
         "java": ["jls-method-search", "jls-super-constructor"],
         "csharp": ["csharp-base", "csharp-base-access"]
       }

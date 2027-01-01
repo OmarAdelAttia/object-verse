@@ -294,9 +294,9 @@
       "mixUp": "The search only goes upwards. Vehicle cannot use the `load` of Truck, and neither can the car or the motorcycle, which stand beside the truck, not below it.",
       "sources": {
         "python": ["python-inheritance"],
-        "typescript": ["python-inheritance"],
-        "javascript": ["python-inheritance"],
-        "java": ["python-inheritance"],
+        "typescript": ["mdn-prototype-chain"],
+        "javascript": ["mdn-prototype-chain"],
+        "java": ["jls-method-lookup"],
         "csharp": [
           "csharp-virtual-methods",
           "csharp-virtual",
@@ -320,9 +320,9 @@
       "here": "Motorcycle overrides `accelerate` and adds 20 km/h instead of 10. Truck overrides `honk` and extends it.",
       "mixUp": "Overriding is not overloading. Overloading means several methods with the same name and different parameters, in one class. Lesson 6.3 is about it.",
       "sources": {
-        "python": ["python-overriding", "typescript-overriding", "typescript-override-keyword"],
-        "typescript": ["python-overriding", "typescript-overriding", "typescript-override-keyword"],
-        "javascript": ["python-overriding", "typescript-overriding", "typescript-override-keyword"],
+        "python": ["python-overriding"],
+        "typescript": ["typescript-overriding", "typescript-override-keyword"],
+        "javascript": ["mdn-prototype-chain"],
         "java": ["jls-overriding", "jls-signature", "jls-override-annotation"],
         "csharp": ["csharp-override", "csharp-virtual"]
       }
@@ -355,8 +355,8 @@
       "mixUp": "`super` is not a second object. It is the same truck, asked to run the method of the class above. Like any call, it climbs further if that class does not write the method.",
       "sources": {
         "python": ["python-super"],
-        "typescript": ["mdn-super"],
-        "javascript": ["mdn-super"],
+        "typescript": ["mdn-super", "mdn-super-property-lookup"],
+        "javascript": ["mdn-super", "mdn-super-property-lookup"],
         "java": ["jls-method-search", "jls-super-constructor"],
         "csharp": ["csharp-base", "csharp-base-access"]
       }

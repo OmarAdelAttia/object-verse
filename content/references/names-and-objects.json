@@ -274,13 +274,13 @@
   },
   {
     "id": "jls-objects",
-    "claim": "The reference values (often just references) are pointers to these objects, and a special null reference, which refers to no object. […] The operators on references to objects are: […] There may be many references to the same object. Most objects have state, stored in the fields of objects that are instances of classes or in the variables that are the components of an array object. If two variables contain references to the same object, the state of the object can be modified using one variable's reference to the object, and then the altered state can be observed through the reference in the other variable.",
+    "claim": "The reference values (often just references) are pointers to these objects, and a special null reference, which refers to no object. […] The operators on references to objects are: Field access, using either a qualified name (§6.6) or a field access expression (§15.11) Method invocation (§15.12) The cast operator (§5.5, §15.16) The string concatenation operator + (§15.18.1), which, when given a String operand and a reference, will convert the reference to a String by invoking the toString method of the referenced object […] The instanceof operator (§15.20.2) The reference equality operators == and != (§15.21.3) The conditional operator ? : (§15.25). There may be many references to the same object. Most objects have state, stored in the fields of objects that are instances of classes or in the variables that are the components of an array object. If two variables contain references to the same object, the state of the object can be modified using one variable's reference to the object, and then the altered state can be observed through the reference in the other variable.",
     "organization": "Oracle",
     "title": "The Java Language Specification, Java SE 25 Edition",
     "version": "Java SE 25 Edition",
     "section": "4.3.1 Objects",
     "url": "https://docs.oracle.com/javase/specs/jls/se25/html/jls-4.html#jls-4.3.1",
-    "accessed": "2026-12-26",
+    "accessed": "2027-01-01",
     "check": "confirmed",
     "reviewer": "AI self-check, human review pending",
     "status": "draft"

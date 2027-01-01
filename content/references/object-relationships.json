@@ -14,13 +14,13 @@
   },
   {
     "id": "mdn-reachability",
-    "claim": "This algorithm reduces the definition of \"an object is no longer needed\" to \"an object is unreachable\". […] Starting from the roots, the garbage collector will thus find all reachable objects and collect all non-reachable objects.",
+    "claim": "This algorithm reduces the definition of \"an object is no longer needed\" to \"an object is unreachable\". […] Starting from the roots, the garbage collector will thus find all reachable objects and collect all non-reachable objects. […] In order to release the memory of an object, it needs to be made explicitly unreachable. It is also not possible to programmatically trigger garbage collection in JavaScript — and will likely never be within the core language, although engines may expose APIs behind opt-in flags.",
     "organization": "Mozilla",
     "title": "MDN Web Docs: Memory management",
     "version": "Current page, no date shown",
     "section": "Garbage collection, Mark-and-sweep algorithm",
     "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Memory_management",
-    "accessed": "2026-12-25",
+    "accessed": "2027-01-01",
     "check": "confirmed",
     "reviewer": "AI self-check, human review pending",
     "status": "draft"
