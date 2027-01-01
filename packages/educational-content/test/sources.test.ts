@@ -1,6 +1,6 @@
 import type { ProgrammingLanguageId } from '@objectverse/language-adapters';
 import { describe, expect, it } from 'vitest';
-import { sourcesFor, type Reference } from '../src/index.ts';
+import { sourceLinks, sourcesFor, type Reference } from '../src/index.ts';
 
 type Source = Pick<Reference, 'id' | 'languages'>;
 
@@ -59,5 +59,50 @@ describe('the sources of the chosen programming language', () => {
     const named: Source[] = [{ id: 'python-reference', languages: ['javascript'] }];
     expect(idsFor('javascript', named)).toEqual([]);
     expect(idsFor('python', named)).toEqual(['python-reference']);
+  });
+});
+
+describe('the links of the sources', () => {
+  const source = (
+    section: string,
+    url: string,
+    check: Reference['check'] = 'confirmed',
+  ): Pick<Reference, 'organization' | 'title' | 'section' | 'url' | 'check'> => ({
+    organization: 'Python Software Foundation',
+    title: 'The Python Tutorial: Classes',
+    section,
+    url,
+    check,
+  });
+  const TUTORIAL = 'https://docs.python.org/3/tutorial/classes.html';
+
+  it('names each link by its page and its section, in the order of the sources', () => {
+    const links = sourceLinks([
+      source('9.3.3 Instance Objects', `${TUTORIAL}#instance-objects`),
+      source('9.3.2 Class Objects', `${TUTORIAL}#class-objects`),
+    ]);
+    expect(links).toEqual([
+      {
+        organization: 'Python Software Foundation',
+        name: 'The Python Tutorial: Classes, 9.3.3 Instance Objects',
+        url: `${TUTORIAL}#instance-objects`,
+      },
+      {
+        organization: 'Python Software Foundation',
+        name: 'The Python Tutorial: Classes, 9.3.2 Class Objects',
+        url: `${TUTORIAL}#class-objects`,
+      },
+    ]);
+  });
+
+  it('gives two passages of one section one link', () => {
+    const inheritance = source('9.5 Inheritance', `${TUTORIAL}#inheritance`);
+    expect(sourceLinks([inheritance, inheritance])).toHaveLength(1);
+    const elsewhere = source('9.5 Inheritance', `${TUTORIAL}#multiple-inheritance`);
+    expect(sourceLinks([inheritance, elsewhere])).toHaveLength(2);
+  });
+
+  it('gives no link to a source whose passage nobody has opened yet', () => {
+    expect(sourceLinks([source('9.4 Random Remarks', TUTORIAL, 'unconfirmed')])).toEqual([]);
   });
 });

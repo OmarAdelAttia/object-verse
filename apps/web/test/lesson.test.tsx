@@ -1,4 +1,4 @@
-import { inLanguage, type LessonFile } from '@objectverse/educational-content';
+import { inLanguage, sourceName, type LessonFile } from '@objectverse/educational-content';
 import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { I18nextProvider } from 'react-i18next';
 import { describe, expect, it, vi } from 'vitest';
@@ -375,6 +375,23 @@ describe('the concepts', () => {
     await act(() => examples.load('javascript'));
     expect(links()).toEqual(expect.arrayContaining([everybody, fields, memory]));
     for (const url of urlsOf('unconfirmed')) expect(links()).not.toContain(url);
+  });
+
+  // Several sections of one page are sources of this lesson. A link names its section too, so
+  // that a list of the links tells them apart (WCAG 2.4.4).
+  it('names each source by its page and its section', async () => {
+    await openStep('concepts');
+    const heading = screen.getByRole('heading', { name: 'Sources' });
+    const list = within(heading.closest('section') ?? document.body).getByRole('list');
+    const source = references.find(({ id }) => id === 'python-classes');
+    if (!source) throw new Error('The lesson has no source python-classes');
+    const link = within(list).getByRole('link', { name: sourceName(source) });
+    expect(link).toHaveAttribute('href', source.url);
+    expect(link.closest('li')).toHaveTextContent(`${source.organization}, ${sourceName(source)}`);
+    const names = within(list)
+      .getAllByRole('link')
+      .map((item) => item.textContent);
+    expect(new Set(names).size).toBe(names.length);
   });
 });
 

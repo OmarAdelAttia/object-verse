@@ -53,7 +53,7 @@ WCAG 2.2 has 55 criteria at Levels A and AA.
 | 2.2.2 Pause, stop, hide | Cars can be paused on the start page and in the lesson. Other movement ends within five seconds | Test, three browsers |
 | 2.3.1 Flashes | Nothing flashes | Code |
 | 2.4.1, 2.4.2, 2.4.5 Skip, titles, several ways | Skip link, a title for each step, navigation and roadmap | Test |
-| 2.4.4, 2.4.6 Links, headings, labels | Links name their target, headings name their content | **Open:** Are they clear to a newcomer? |
+| 2.4.4, 2.4.6 Links, headings, labels | Links name their target, headings name their content. A source names its section too, so that two links of the list never share a name | Test for the sources. **Open:** Are they clear to a newcomer? |
 | 2.4.3, 2.4.7 Focus order and visibility | The focus follows the action. Every stop shows an outline of 3 pixels | Test, three browsers |
 | 2.4.11 Focus not covered | 2,274 stops in four widths and two languages. None was covered or out of view | Script |
 | 2.5.1, 2.5.2, 2.5.4 Gestures, cancelling, motion | One finger is enough, buttons act on release, the device never has to be moved | Code |

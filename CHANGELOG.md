@@ -2,6 +2,19 @@
 
 What changes for learners, instructors and developers. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org).
 
+## 0.12.1 – not published yet
+
+Built on January 1, 2027. A date follows when the version goes online.
+
+### For learners
+
+- The list of sources at the end of the concepts names the section of each page too, as in "The Python Tutorial: Classes, 9.3.2 Class Objects", so that two links of the list never share a name. Several passages of one section share its link: lesson 7.1 lists the table of UML shapes once instead of six times, and lessons 5.1 and 8.1 no longer show a section twice
+
+### For developers
+
+- `sourceName` and `sourceLinks` in `packages/educational-content` name the links of the list and give each section one. A test of the content refuses two links of one name in the list that a learner of any programming language sees
+- Two reference pictures changed on each platform: the sources in dark Arabic on a phone and on a desktop
+
 ## 0.12.0 – not published yet
 
 Built on December 31, 2026, with C# as the fifth programming language. A date follows when the version goes online.

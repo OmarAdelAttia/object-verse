@@ -14,6 +14,8 @@ import {
   lessonSchema,
   outlineSchema,
   referenceSchema,
+  sourceLinks,
+  sourcesFor,
   type LessonFile,
   type StepOutline,
 } from '../src/index.ts';
@@ -152,6 +154,17 @@ describe.each(readdirSync(resolve(content, 'lessons')))('the lesson %s', (id) =>
       expect(cited, source).not.toContain(source);
       expect(new Set(languages).size, source).toBe(languages.length);
       expect(languages.length, source).toBeLessThan(PROGRAMMING_LANGUAGE_IDS.length);
+    }
+  });
+
+  // The list at the end of the concepts names each link by its page and its section, and no two
+  // links that a learner sees there may share a name (WCAG 2.4.4).
+  it('gives each link to a source that a learner of one language sees a name of its own', () => {
+    const concepts = lessons.find(([locale]) => locale === 'en')?.[1].concepts ?? [];
+    for (const language of PROGRAMMING_LANGUAGE_IDS) {
+      const names = sourceLinks(sourcesFor(concepts, references, language)).map(({ name }) => name);
+      expect(names.length, language).toBeGreaterThan(0);
+      expect(new Set(names).size, `${language}: ${names.join(' | ')}`).toBe(names.length);
     }
   });
 

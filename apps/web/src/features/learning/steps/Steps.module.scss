@@ -66,6 +66,12 @@
   }
 }
 
+// The names of sections hold long words such as `@typing.runtime_checkable`. One of them would
+// widen the grid of the list, and with it every item, beyond a phone with large text.
+.sources {
+  overflow-wrap: anywhere;
+}
+
 .tradeOffs {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));

@@ -1,4 +1,4 @@
-import type { LessonConcept } from '@objectverse/educational-content';
+import { sourceLinks, type LessonConcept } from '@objectverse/educational-content';
 import { useTranslation } from 'react-i18next';
 import { RichText } from '@/components/RichText.tsx';
 import type { LessonData } from '@/services/content.ts';
@@ -32,15 +32,12 @@ export function ConceptsStep({
       </section>
       <section className={styles.section}>
         <h2>{t('concepts.sources')}</h2>
-        <ul className={styles.bullets} lang="en" dir="ltr">
-          {/* A source whose passage nobody has opened yet proves nothing, so it is not shown. */}
-          {references
-            .filter(({ check }) => check === 'confirmed')
-            .map(({ id, organization, title, url }) => (
-              <li key={id}>
-                {organization}, <a href={url}>{title}</a>
-              </li>
-            ))}
+        <ul className={`${styles.bullets} ${styles.sources}`} lang="en" dir="ltr">
+          {sourceLinks(references).map(({ organization, name, url }) => (
+            <li key={`${url} ${name}`}>
+              {organization}, <a href={url}>{name}</a>
+            </li>
+          ))}
         </ul>
       </section>
     </>
