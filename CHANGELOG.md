@@ -4,15 +4,21 @@ What changes for learners, instructors and developers. The format follows [Keep 
 
 ## 0.12.1 – not published yet
 
-Built on January 1, 2027. A date follows when the version goes online.
+Built on January 1, 2027, so that the sources of each lesson hold every page and section that its claims cite, each with a passage quoted word for word, and so that the list of sources in a lesson names each section. A date follows when the version goes online.
 
 ### For learners
 
+- All seven lessons list the sections that their statements rest on: 41 sources are new and 14 are corrected, and two give way to others. 23 of the new ones are sections about C#, Java and Python that the claims cited but the sources of their lessons lacked, eleven of them with their whole page (B-68, CS32 of the [review of C#](docs/reviews/phase-2-csharp-review.md))
+- Lesson 2.1 names the section of the Python tutorial, the Python data model and the TypeScript handbook that each statement rests on, in 14 new sources and in place of one that stood for the whole handbook page. Its passages of the Python tutorial, the data model, the Java tutorials and MDN had summed up their pages in our own words, and now quote them
+- Passages now say what their statements need: that the implicit accessor of a Java record returns the value of its field, that a Java class that is not abstract writes the methods of its interfaces, that a C# class also implements the base interfaces of its interface, that a member lookup in C# includes inherited members, and that C# binds at compile time when no `dynamic` is involved
+- The claims of lesson 7.1 no longer say that a subclass of a class realizes its interface too, which the lesson does not say. The claims of lessons 5.1 and 6.1 link JLS 6.6.2, and lesson 6.1 quotes JLS 8.1.5 in the edition for Java SE 25, as the other lessons do, instead of that for Java SE 21
+- The claims give the section of the C# page about records its current name, "Positional syntax for property and field definition"
 - The list of sources at the end of the concepts names the section of each page too, as in "The Python Tutorial: Classes, 9.3.2 Class Objects", so that two links of the list never share a name. Several passages of one section share its link: lesson 7.1 lists the table of UML shapes once instead of six times, and lessons 5.1 and 8.1 no longer show a section twice
 
 ### For developers
 
 - `sourceName` and `sourceLinks` in `packages/educational-content` name the links of the list and give each section one. A test of the content refuses two links of one name in the list that a learner of any programming language sees
+- A test of the content refuses a link of the claims for which no source of its lesson has exactly that address, also when another section of the same page has one. Until now the tests checked only the other direction, that every source has its row in the claims
 - Two reference pictures changed on each platform: the sources in dark Arabic on a phone and on a desktop
 
 ## 0.12.0 – not published yet

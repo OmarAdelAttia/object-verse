@@ -293,7 +293,12 @@
         "typescript": ["python-inheritance"],
         "javascript": ["python-inheritance"],
         "java": ["python-inheritance"],
-        "csharp": ["csharp-virtual-methods", "csharp-virtual"]
+        "csharp": [
+          "csharp-virtual-methods",
+          "csharp-virtual",
+          "csharp-member-lookup",
+          "csharp-overload-candidates"
+        ]
       }
     },
     {

@@ -331,7 +331,13 @@
         "csharp": "في الدرس 6.1 يحقّق `Card` الواجهة `IPaymentMethod`: فهو يذكرها بعد نقطتين ويكتب `Pay`. ولا يحقّق أي صنف في هذا الدرس واجهة."
       },
       "mixUp": "التحقيق ليس وراثة للشيفرة. فواجهة الدرس 6.1 لا تحتوي على شيفرة يمكن أن يرثها صنف، بل تسمّي فقط ما على كل صنف أن يكتبه.",
-      "sources": ["ms-uml-realization"]
+      "sources": {
+        "python": ["ms-uml-realization"],
+        "typescript": ["ms-uml-realization"],
+        "javascript": ["ms-uml-realization"],
+        "java": ["ms-uml-realization", "jls-implements"],
+        "csharp": ["ms-uml-realization", "csharp-interface-implementations"]
+      }
     },
     {
       "id": "unreachable-object",

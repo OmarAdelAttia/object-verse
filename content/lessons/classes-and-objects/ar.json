@@ -239,11 +239,17 @@
       "here": "الصفوف في تبويب الحالة.",
       "mixUp": "يقول الصنف إن لكل سيارة لونًا. أما اللون نفسه فيخصّ كل سيارة على حدة.",
       "sources": {
-        "python": ["python-classes"],
-        "typescript": ["typescript-classes"],
+        "python": ["python-instance-objects"],
+        "typescript": ["typescript-fields"],
         "javascript": ["mdn-public-class-fields"],
         "java": ["jls-fields"],
-        "csharp": ["csharp-fields", "csharp-properties", "csharp-constants", "csharp-attributes"]
+        "csharp": [
+          "csharp-fields",
+          "csharp-properties",
+          "csharp-static-instance-fields",
+          "csharp-constants",
+          "csharp-attributes"
+        ]
       }
     },
     {
@@ -254,7 +260,7 @@
       "formal": "عملية معرّفة داخل الصنف، وتُستدعى على كائن واحد.",
       "here": "كل من زرّ التشغيل وزرّ زيادة السرعة يستدعي طريقة.",
       "mixUp": "تُكتب الطريقة مرة واحدة داخل الصنف، لكن كل استدعاء يعمل على كائن واحد فقط.",
-      "sources": ["python-classes", "typescript-classes"]
+      "sources": ["python-method-objects", "typescript-methods"]
     },
     {
       "id": "identity",
@@ -301,8 +307,8 @@
         "csharp": "في C#‎ يحمل المُنشئ اسم صنفه ولا يُعلن عن نوع لما يُرجعه. ويمكن أن يكون للصنف عدة مُنشئات، مثل `Car()` و`Car(string color)`. والمُنشئ بالمعنى الدقيق يجهّز كائنًا أنشأته `new` للتو."
       },
       "sources": {
-        "python": ["python-classes"],
-        "typescript": ["typescript-classes"],
+        "python": ["python-class-objects", "python-init"],
+        "typescript": ["typescript-constructors", "mdn-constructor"],
         "javascript": ["mdn-constructor"],
         "java": ["jls-constructors", "jls-instance-creation"],
         "csharp": ["csharp-constructors", "csharp-object-creation"]

@@ -276,7 +276,11 @@
         "typescript": ["java-interface", "typescript-implements", "typescript-compatibility"],
         "javascript": ["java-interface", "mdn-iteration-protocols", "mdn-not-a-function"],
         "java": ["java-interface", "jls-implements", "jls-subtyping"],
-        "csharp": ["csharp-interfaces", "csharp-interface-implementations"]
+        "csharp": [
+          "csharp-interfaces",
+          "csharp-interface-implementations",
+          "csharp-interface-inheritance"
+        ]
       }
     },
     {
@@ -318,7 +322,7 @@
         "typescript": ["parnas-1972", "mdn-private"],
         "javascript": ["parnas-1972", "mdn-private"],
         "java": ["parnas-1972", "jls-private"],
-        "csharp": ["parnas-1972", "csharp-private"]
+        "csharp": ["parnas-1972", "csharp-private", "csharp-accessibility-domains"]
       }
     },
     {

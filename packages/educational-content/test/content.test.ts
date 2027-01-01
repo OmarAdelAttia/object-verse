@@ -33,6 +33,11 @@ const CLAIMS = readFileSync(resolve(content, '../docs/curriculum/claims-and-sour
   .slice(1);
 const claimsOf = (title: string): string =>
   CLAIMS.find((part) => part.startsWith(`${title}\n`)) ?? '';
+/**
+ * A web link of the table, with an optional title. One in angle brackets may contain any parentheses,
+ * and one without them pairs of parentheses, as links to the Java API do.
+ */
+const WEB_LINK = /\]\((?:<(https?:[^>\s]+)>|(https?:(?:[^()\s]|\([^()\s]*\))+))(?:\s+"[^"]*")?\)/g;
 
 /** Every language of the curriculum. English comes first, because it is the original. */
 const LOCALES = readdirSync(resolve(content, 'curriculum'))
@@ -139,6 +144,22 @@ describe.each(readdirSync(resolve(content, 'lessons')))('the lesson %s', (id) =>
     const part = claimsOf(lessons.find(([locale]) => locale === 'en')?.[1].title ?? '');
     expect(part).not.toBe('');
     for (const { id: source, url } of references) expect(part, source).toContain(url);
+  });
+
+  // B-68: the other way round. Every page and section that the part links has a source with
+  // exactly its address, because the list of sources is what a learner sees.
+  it('has a source for every page and section that its part of the table links', () => {
+    const part = claimsOf(lessons.find(([locale]) => locale === 'en')?.[1].title ?? '');
+    const urls = new Set(references.map(({ url }) => url));
+    const links = [...part.matchAll(WEB_LINK)].map((link) => link[1] ?? link[2] ?? '');
+    // The pattern reads every link to the web, so none escapes the check.
+    expect(links).toHaveLength(part.split(/\]\(<?https?:/).length - 1);
+    expect(links.length).toBeGreaterThan(0);
+    for (const url of links) expect(urls.has(url), url).toBe(true);
+    // Number, claim, place, source, check and review. A `|` inside a cell is escaped.
+    for (const row of part.split('\n').filter((line) => /^\| \d+ \|/.test(line))) {
+      expect(row.split(/(?<!\\)\|/).slice(1, -1), row.slice(0, 40)).toHaveLength(6);
+    }
   });
 
   // ADR 0025: a cited source is shown where it is cited, so only one that no concept cites says

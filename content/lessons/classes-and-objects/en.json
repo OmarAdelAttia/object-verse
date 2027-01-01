@@ -241,11 +241,17 @@
       "here": "The rows of the State tab.",
       "mixUp": "The class says that every car has a color. Which color is up to each car.",
       "sources": {
-        "python": ["python-classes"],
-        "typescript": ["typescript-classes"],
+        "python": ["python-instance-objects"],
+        "typescript": ["typescript-fields"],
         "javascript": ["mdn-public-class-fields"],
         "java": ["jls-fields"],
-        "csharp": ["csharp-fields", "csharp-properties", "csharp-constants", "csharp-attributes"]
+        "csharp": [
+          "csharp-fields",
+          "csharp-properties",
+          "csharp-static-instance-fields",
+          "csharp-constants",
+          "csharp-attributes"
+        ]
       }
     },
     {
@@ -256,7 +262,7 @@
       "formal": "An operation that is defined in a class and called on one object.",
       "here": "The Start and Accelerate buttons each call a method.",
       "mixUp": "A method is written once, in the class. Each call still works on one object only.",
-      "sources": ["python-classes", "typescript-classes"]
+      "sources": ["python-method-objects", "typescript-methods"]
     },
     {
       "id": "identity",
@@ -303,8 +309,8 @@
         "csharp": "In C# a constructor has the name of its class and declares no return type. A class can have several, such as `Car()` and `Car(string color)`. Strictly speaking, a constructor sets up an object that `new` has just created."
       },
       "sources": {
-        "python": ["python-classes"],
-        "typescript": ["typescript-classes"],
+        "python": ["python-class-objects", "python-init"],
+        "typescript": ["typescript-constructors", "mdn-constructor"],
         "javascript": ["mdn-constructor"],
         "java": ["jls-constructors", "jls-instance-creation"],
         "csharp": ["csharp-constructors", "csharp-object-creation"]

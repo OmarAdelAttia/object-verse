@@ -65,6 +65,20 @@
     "status": "draft"
   },
   {
+    "id": "python-aliasing",
+    "claim": "Objects have individuality, and multiple names (in multiple scopes) can be bound to the same object. This is known as aliasing in other languages. […] However, aliasing has a possibly surprising effect on the semantics of Python code involving mutable objects such as lists, dictionaries, and most other types. This is usually used to the benefit of the program, since aliases behave like pointers in some respects. For example, passing an object is cheap since only a pointer is passed by the implementation; and if a function modifies an object passed as an argument, the caller will see the change",
+    "organization": "Python Software Foundation",
+    "title": "The Python Tutorial: Classes",
+    "version": "Python 3 (current documentation)",
+    "section": "9.1 A Word About Names and Objects",
+    "url": "https://docs.python.org/3/tutorial/classes.html#a-word-about-names-and-objects",
+    "accessed": "2027-01-01",
+    "check": "confirmed",
+    "reviewer": "AI self-check, human review pending",
+    "status": "draft",
+    "languages": ["python"]
+  },
+  {
     "id": "typescript-classes",
     "claim": "If a get accessor exists but no set accessor, the property is automatically readonly. A field-backed get/set pair with no extra logic is very rarely useful, and public fields are fine when no additional logic is needed. private and protected are only enforced during type checking (soft private), while JavaScript's # private fields remain private after compilation (hard private).",
     "organization": "Microsoft",
@@ -209,6 +223,20 @@
     "languages": ["java"]
   },
   {
+    "id": "jls-records",
+    "claim": "For each record component, a record class has a field with the same name as the record component and the same type as the declared type of the record component. This field, which is declared implicitly, is known as a component field. A component field is private, final, and non-static. […] Furthermore, for each record component, a record class has a method with the same name as the record component and an empty formal parameter list. This method, which is declared explicitly or implicitly, is known as an accessor method. […] The accessor method must be a public instance method with no formal parameters and no throws clause. If a record class has a record component for which an accessor method is not declared explicitly, then an accessor method for that record component is declared implicitly, with the following properties: […] It is a public instance method with no formal parameters and no throws clause. […] Its body returns the value of the corresponding component field.",
+    "organization": "Oracle",
+    "title": "The Java Language Specification, Java SE 25 Edition",
+    "version": "Java SE 25 Edition",
+    "section": "8.10.3 Record Members",
+    "url": "https://docs.oracle.com/javase/specs/jls/se25/html/jls-8.html#jls-8.10.3",
+    "accessed": "2027-01-01",
+    "check": "confirmed",
+    "reviewer": "AI self-check, human review pending",
+    "status": "draft",
+    "languages": ["java"]
+  },
+  {
     "id": "csharp-private",
     "claim": "Private access is the least permissive access level. You can access private members only within the body of the class or the struct where you declare them",
     "organization": "Microsoft",
@@ -259,6 +287,20 @@
     "check": "confirmed",
     "reviewer": "AI self-check, human review pending",
     "status": "draft"
+  },
+  {
+    "id": "csharp-records",
+    "claim": "When you use the positional syntax for property definition, the compiler creates: A public automatically implemented property for each positional parameter provided in the record declaration. For record types and readonly record struct types: An init-only property.",
+    "organization": "Microsoft",
+    "title": "C# reference: Records",
+    "version": "Current documentation, updated June 5, 2026",
+    "section": "Positional syntax for property and field definition",
+    "url": "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/record",
+    "accessed": "2027-01-01",
+    "check": "confirmed",
+    "reviewer": "AI self-check, human review pending",
+    "status": "draft",
+    "languages": ["csharp"]
   },
   {
     "id": "csharp-argument-out-of-range",

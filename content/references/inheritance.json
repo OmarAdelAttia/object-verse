@@ -352,6 +352,34 @@
     "status": "draft"
   },
   {
+    "id": "jls-type-to-search",
+    "claim": "If the form is ExpressionName . [TypeArguments] Identifier, then the type to search is the declared type T of the variable denoted by ExpressionName if T is a class or interface type, or the upper bound of T if T is a type variable.",
+    "organization": "Oracle",
+    "title": "The Java Language Specification, Java SE 25 Edition",
+    "version": "Java SE 25 Edition",
+    "section": "15.12.1 Compile-Time Step 1: Determine Type to Search",
+    "url": "https://docs.oracle.com/javase/specs/jls/se25/html/jls-15.html#jls-15.12.1",
+    "accessed": "2027-01-01",
+    "check": "confirmed",
+    "reviewer": "AI self-check, human review pending",
+    "status": "draft",
+    "languages": ["java"]
+  },
+  {
+    "id": "jls-applicable-methods",
+    "claim": "The type determined by compile-time step 1 (§15.12.1) is searched for all member methods that are potentially applicable to this method invocation; members inherited from superclasses and superinterfaces are included in this search. […] A member method is potentially applicable to a method invocation if and only if all of the following are true: The name of the member is identical to the name of the method in the method invocation. […] If the search does not yield at least one method that is potentially applicable, then a compile-time error occurs.",
+    "organization": "Oracle",
+    "title": "The Java Language Specification, Java SE 25 Edition",
+    "version": "Java SE 25 Edition",
+    "section": "15.12.2.1 Identify Potentially Applicable Methods",
+    "url": "https://docs.oracle.com/javase/specs/jls/se25/html/jls-15.html#jls-15.12.2.1",
+    "accessed": "2027-01-01",
+    "check": "confirmed",
+    "reviewer": "AI self-check, human review pending",
+    "status": "draft",
+    "languages": ["java"]
+  },
+  {
     "id": "jls-super-constructor",
     "claim": "Superclass constructor invocations begin with either the keyword super (possibly prefaced with explicit type arguments) or a Primary expression or an ExpressionName. They are used to invoke a constructor of the direct superclass.",
     "organization": "Oracle",
@@ -457,6 +485,20 @@
     "languages": ["java"]
   },
   {
+    "id": "jls-protected-details",
+    "claim": "A protected member or constructor of an object may be accessed from outside the package in which it is declared only by code that is responsible for the implementation of that object. […] Let C be the class in which a protected member is declared. Access is permitted only within the body of a subclass S of C.",
+    "organization": "Oracle",
+    "title": "The Java Language Specification, Java SE 25 Edition",
+    "version": "Java SE 25 Edition",
+    "section": "6.6.2 Details on protected Access, 6.6.2.1 Access to a protected Member",
+    "url": "https://docs.oracle.com/javase/specs/jls/se25/html/jls-6.html#jls-6.6.2",
+    "accessed": "2027-01-01",
+    "check": "confirmed",
+    "reviewer": "AI self-check, human review pending",
+    "status": "draft",
+    "languages": ["java"]
+  },
+  {
     "id": "jls-method-lookup",
     "claim": "The lookup procedure starts from class R, the actual run-time class of the target object.",
     "organization": "Oracle",
@@ -549,6 +591,19 @@
     "status": "draft"
   },
   {
+    "id": "csharp-overload-candidates",
+    "claim": "Each of these contexts defines the set of candidate function members and the list of arguments in its own unique way. For instance, the set of candidates for a method invocation does not include methods marked override (§12.5), and methods in a base class are not candidates if any method in a derived class is applicable (§12.8.10.2).",
+    "organization": "Microsoft",
+    "title": "C# language specification (ECMA draft): Expressions",
+    "version": "ECMA C# draft specification, page updated December 14, 2026",
+    "section": "12.6.4.1 Overload resolution, General",
+    "url": "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/language-specification/expressions#12641-general",
+    "accessed": "2027-01-01",
+    "check": "confirmed",
+    "reviewer": "AI self-check, human review pending",
+    "status": "draft"
+  },
+  {
     "id": "csharp-base-access",
     "claim": "A base_access is used to access base class members that are hidden by similarly named members in the current class or struct. […] Thus, within an override of a virtual function member, a base_access can be used to invoke the inherited implementation of the function member.",
     "organization": "Microsoft",
@@ -623,6 +678,47 @@
     "section": "Introduction",
     "url": "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/new-modifier",
     "accessed": "2026-12-26",
+    "check": "confirmed",
+    "reviewer": "AI self-check, human review pending",
+    "status": "draft",
+    "languages": ["csharp"]
+  },
+  {
+    "id": "csharp-member-access",
+    "claim": "If E is a property access, indexer access, variable, or value, the type of which is T, and a member lookup (§12.5) of I in T with K type arguments produces a match, then E.I is evaluated and classified as follows: […] Otherwise, if E is a type other than a type parameter, or is a property access, indexer access, variable, or value, extension member lookup (§15.14.3) is performed for E.I, including any type arguments. The result is a method group or a property access, as specified there. If lookup fails, E.I is an invalid member reference, and a binding-time error occurs.",
+    "organization": "Microsoft",
+    "title": "C# language specification (ECMA draft): Expressions",
+    "version": "ECMA C# draft specification, page updated December 14, 2026",
+    "section": "12.8.7.1 Member access, General",
+    "url": "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/language-specification/expressions#12871-general",
+    "accessed": "2027-01-01",
+    "check": "confirmed",
+    "reviewer": "AI self-check, human review pending",
+    "status": "draft",
+    "languages": ["csharp"]
+  },
+  {
+    "id": "csharp-member-lookup",
+    "claim": "A member lookup is the process whereby the meaning of a name in the context of a type is determined. […] Otherwise, the set consists of all accessible (§7.4) members named N in T, including inherited members and the accessible members named N in object.",
+    "organization": "Microsoft",
+    "title": "C# language specification (ECMA draft): Expressions",
+    "version": "ECMA C# draft specification, page updated December 14, 2026",
+    "section": "12.5.1 Member lookup, General",
+    "url": "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/language-specification/expressions#1251-general",
+    "accessed": "2027-01-01",
+    "check": "confirmed",
+    "reviewer": "AI self-check, human review pending",
+    "status": "draft"
+  },
+  {
+    "id": "csharp-static-binding",
+    "claim": "In C# the binding of an operation is usually determined at compile-time, based on the compile-time type of its subexpressions. Likewise, if an expression contains an error, the error is detected and reported at compile time. […] When no dynamic expressions are involved, C# defaults to static binding, which means that the compile-time types of subexpressions are used in the selection process.",
+    "organization": "Microsoft",
+    "title": "C# language specification (ECMA draft): Expressions",
+    "version": "ECMA C# draft specification, page updated December 14, 2026",
+    "section": "12.3.1 Static and Dynamic Binding, General",
+    "url": "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/language-specification/expressions#1231-general",
+    "accessed": "2027-01-01",
     "check": "confirmed",
     "reviewer": "AI self-check, human review pending",
     "status": "draft",

@@ -157,6 +157,33 @@
     "languages": ["java"]
   },
   {
+    "id": "jls-implements",
+    "claim": "The optional implements clause in a class declaration specifies the direct superinterface types of the class being declared. […] An interface is a direct superinterface of a class if the interface is named by one of the direct superinterface types of the class. An interface I is a superinterface of class C if any of the following is true: I is a direct superinterface of C. C has some direct superinterface J for which I is a superinterface, using the definition of \"superinterface of an interface\" given in §9.1.3. I is a superinterface of the direct superclass of C. […] A class is said to directly implement its direct superinterfaces, and to implement all of its superinterfaces. […] Unless the class being declared is abstract, all the abstract member methods of each direct superinterface must be implemented (§8.4.8.1) either by a declaration in this class or by an existing method declaration inherited from the direct superclass or a direct superinterface, because a class that is not abstract is not permitted to have abstract methods (§8.1.1.1).",
+    "organization": "Oracle",
+    "title": "The Java Language Specification, Java SE 25 Edition",
+    "version": "Java SE 25 Edition",
+    "section": "8.1.5 Superinterfaces",
+    "url": "https://docs.oracle.com/javase/specs/jls/se25/html/jls-8.html#jls-8.1.5",
+    "accessed": "2027-01-01",
+    "check": "confirmed",
+    "reviewer": "AI self-check, human review pending",
+    "status": "draft"
+  },
+  {
+    "id": "jls-applicable-methods",
+    "claim": "The type determined by compile-time step 1 (§15.12.1) is searched for all member methods that are potentially applicable to this method invocation; members inherited from superclasses and superinterfaces are included in this search. […] A member method is potentially applicable to a method invocation if and only if all of the following are true: The name of the member is identical to the name of the method in the method invocation. […] If the search does not yield at least one method that is potentially applicable, then a compile-time error occurs.",
+    "organization": "Oracle",
+    "title": "The Java Language Specification, Java SE 25 Edition",
+    "version": "Java SE 25 Edition",
+    "section": "15.12.2.1 Identify Potentially Applicable Methods",
+    "url": "https://docs.oracle.com/javase/specs/jls/se25/html/jls-15.html#jls-15.12.2.1",
+    "accessed": "2027-01-01",
+    "check": "confirmed",
+    "reviewer": "AI self-check, human review pending",
+    "status": "draft",
+    "languages": ["java"]
+  },
+  {
     "id": "csharp-gc",
     "claim": "In the common language runtime (CLR), the garbage collector (GC) serves as an automatic memory manager. The garbage collector manages the allocation and release of memory for an application. […] Objects that aren't in the graph are unreachable from the application's roots. The garbage collector considers unreachable objects garbage and releases the memory allocated for them.",
     "organization": "Microsoft",
@@ -194,5 +221,60 @@
     "check": "confirmed",
     "reviewer": "AI self-check, human review pending",
     "status": "draft"
+  },
+  {
+    "id": "csharp-interface-implementations",
+    "claim": "Interfaces may be implemented by classes and structs. To indicate that a class or struct directly implements an interface, the interface is included in the base class list of the class or struct. A class or struct C that implements an interface I must provide or inherit an implementation for every member declared in I that C can access. […] A class or struct that directly implements an interface also implicitly implements all of the interface’s base interfaces. This is true even if the class or struct does not explicitly list all base interfaces in the base class list.",
+    "organization": "Microsoft",
+    "title": "C# language specification (ECMA draft): Interfaces",
+    "version": "ECMA C# draft specification, page updated December 14, 2026",
+    "section": "19.6.1 General",
+    "url": "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/language-specification/interfaces#1961-general",
+    "accessed": "2027-01-01",
+    "check": "confirmed",
+    "reviewer": "AI self-check, human review pending",
+    "status": "draft"
+  },
+  {
+    "id": "csharp-variable-initializers",
+    "claim": "When a non-extern class instance constructor has no constructor initializer, or it has a constructor initializer of the form base(...), that constructor implicitly performs the initializations specified by the variable_initializers of the instance fields declared in its class. This corresponds to a sequence of assignments that are executed immediately upon entry to the constructor and before the implicit invocation of the direct base class constructor.",
+    "organization": "Microsoft",
+    "title": "C# language specification (ECMA draft): Classes",
+    "version": "ECMA C# draft specification, page updated December 14, 2026",
+    "section": "15.11.3 Instance variable initializers",
+    "url": "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/language-specification/classes#15113-instance-variable-initializers",
+    "accessed": "2027-01-01",
+    "check": "confirmed",
+    "reviewer": "AI self-check, human review pending",
+    "status": "draft",
+    "languages": ["csharp"]
+  },
+  {
+    "id": "csharp-member-access",
+    "claim": "If E is a property access, indexer access, variable, or value, the type of which is T, and a member lookup (§12.5) of I in T with K type arguments produces a match, then E.I is evaluated and classified as follows: […] Otherwise, if E is a type other than a type parameter, or is a property access, indexer access, variable, or value, extension member lookup (§15.14.3) is performed for E.I, including any type arguments. The result is a method group or a property access, as specified there. If lookup fails, E.I is an invalid member reference, and a binding-time error occurs.",
+    "organization": "Microsoft",
+    "title": "C# language specification (ECMA draft): Expressions",
+    "version": "ECMA C# draft specification, page updated December 14, 2026",
+    "section": "12.8.7.1 Member access, General",
+    "url": "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/language-specification/expressions#12871-general",
+    "accessed": "2027-01-01",
+    "check": "confirmed",
+    "reviewer": "AI self-check, human review pending",
+    "status": "draft",
+    "languages": ["csharp"]
+  },
+  {
+    "id": "csharp-static-binding",
+    "claim": "In C# the binding of an operation is usually determined at compile-time, based on the compile-time type of its subexpressions. Likewise, if an expression contains an error, the error is detected and reported at compile time. […] When no dynamic expressions are involved, C# defaults to static binding, which means that the compile-time types of subexpressions are used in the selection process.",
+    "organization": "Microsoft",
+    "title": "C# language specification (ECMA draft): Expressions",
+    "version": "ECMA C# draft specification, page updated December 14, 2026",
+    "section": "12.3.1 Static and Dynamic Binding, General",
+    "url": "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/language-specification/expressions#1231-general",
+    "accessed": "2027-01-01",
+    "check": "confirmed",
+    "reviewer": "AI self-check, human review pending",
+    "status": "draft",
+    "languages": ["csharp"]
   }
 ]

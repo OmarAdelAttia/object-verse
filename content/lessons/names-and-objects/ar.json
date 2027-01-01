@@ -390,7 +390,12 @@
         "python": ["python-faq-list", "python-faq-numbers", "python-mutable"],
         "typescript": ["mdn-primitive"],
         "javascript": ["mdn-primitive"],
-        "java": ["jls-primitive-values", "jls-boxing", "java-api-integer"],
+        "java": [
+          "jls-primitive-values",
+          "jls-primitive-variables",
+          "jls-boxing",
+          "java-api-integer"
+        ],
         "csharp": [
           "csharp-value-types",
           "csharp-value-and-reference-types",
