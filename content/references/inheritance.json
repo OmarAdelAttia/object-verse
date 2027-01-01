@@ -145,26 +145,26 @@
   },
   {
     "id": "mdn-extends",
-    "claim": "The extends keyword is used in class declarations or class expressions to create a class that is a child of another class. […] extends sets the prototype for both ChildClass and ChildClass.prototype.",
+    "claim": "The extends keyword is used in class declarations or class expressions to create a class that is a child of another class. […] extends sets the prototype for both ChildClass and ChildClass.prototype. […] Object.getPrototypeOf(ChildClass.prototype) === ParentClass.prototype;",
     "organization": "Mozilla",
     "title": "MDN Web Docs: extends",
     "version": "Current documentation, last modified July 8, 2025",
     "section": "Introduction, Description",
     "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes/extends",
-    "accessed": "2026-12-26",
+    "accessed": "2027-01-01",
     "check": "confirmed",
     "reviewer": "AI self-check, human review pending",
     "status": "draft"
   },
   {
     "id": "mdn-prototype-chain",
-    "claim": "When trying to access a property of an object, the property will not only be sought on the object, but also on the prototype of the object, the prototype of the prototype, and so on, until either a property with a matching name is found or the end of the prototype chain is reached. […] An inherited function acts just as any other property, including property shadowing as shown above (in this case, a form of method overriding).",
+    "claim": "When trying to access a property of an object, the property will not only be sought on the object, but also on the prototype of the object, the prototype of the prototype, and so on, until either a property with a matching name is found or the end of the prototype chain is reached. […] An inherited function acts just as any other property, including property shadowing as shown above (in this case, a form of method overriding). […] Every instance created from a constructor function will automatically have the constructor's prototype property as its [[Prototype]] — that is, Object.getPrototypeOf(new Box()) === Box.prototype. […] Classes are syntax sugar over constructor functions, which means you can still manipulate Box.prototype to change the behavior of all instances.",
     "organization": "Mozilla",
     "title": "MDN Web Docs: Inheritance and the prototype chain",
     "version": "Current page, no date shown",
-    "section": "Inheriting properties, Inheriting \"methods\"",
+    "section": "Inheriting properties, Inheriting \"methods\", Constructors",
     "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Inheritance_and_the_prototype_chain",
-    "accessed": "2026-12-25",
+    "accessed": "2027-01-01",
     "check": "confirmed",
     "reviewer": "AI self-check, human review pending",
     "status": "draft"
@@ -389,12 +389,11 @@
     "accessed": "2027-01-01",
     "check": "confirmed",
     "reviewer": "AI self-check, human review pending",
-    "status": "draft",
-    "languages": ["java"]
+    "status": "draft"
   },
   {
     "id": "jls-applicable-methods",
-    "claim": "The type determined by compile-time step 1 (§15.12.1) is searched for all member methods that are potentially applicable to this method invocation; members inherited from superclasses and superinterfaces are included in this search. […] A member method is potentially applicable to a method invocation if and only if all of the following are true: The name of the member is identical to the name of the method in the method invocation. […] If the search does not yield at least one method that is potentially applicable, then a compile-time error occurs.",
+    "claim": "The type determined by compile-time step 1 (§15.12.1) is searched for all member methods that are potentially applicable to this method invocation; members inherited from superclasses and superinterfaces are included in this search. […] A member method is potentially applicable to a method invocation if and only if all of the following are true: The name of the member is identical to the name of the method in the method invocation. […] If the member is a fixed arity method with arity n, the arity of the method invocation is equal to n, and for all i (1 ≤ i ≤ n), the i'th argument of the method invocation is potentially compatible, as defined below, with the type of the i'th parameter of the method. […] If the search does not yield at least one method that is potentially applicable, then a compile-time error occurs.",
     "organization": "Oracle",
     "title": "The Java Language Specification, Java SE 25 Edition",
     "version": "Java SE 25 Edition",
@@ -403,8 +402,7 @@
     "accessed": "2027-01-01",
     "check": "confirmed",
     "reviewer": "AI self-check, human review pending",
-    "status": "draft",
-    "languages": ["java"]
+    "status": "draft"
   },
   {
     "id": "jls-super-constructor",

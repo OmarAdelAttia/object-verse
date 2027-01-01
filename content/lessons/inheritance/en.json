@@ -285,18 +285,18 @@
       "simple": "A call looks for its method in the class of the object first. If the method is not there, the search continues one class higher, until a class has it.",
       "formal": {
         "python": "If a requested attribute is not found in the class of an object, the search proceeds to its base class, and recursively to the base classes of that class. The first definition that is found is used.",
-        "typescript": "If a requested attribute is not found in the class of an object, the search proceeds to its base class, and recursively to the base classes of that class. The first definition that is found is used.",
-        "javascript": "If a requested attribute is not found in the class of an object, the search proceeds to its base class, and recursively to the base classes of that class. The first definition that is found is used.",
-        "java": "If a requested attribute is not found in the class of an object, the search proceeds to its base class, and recursively to the base classes of that class. The first definition that is found is used.",
+        "typescript": "A requested property that is not found on an object is looked up in the prototype of its class, then in the prototype of the base class, and so on up the prototype chain. The first definition that is found is used.",
+        "javascript": "A requested property that is not found on an object is looked up in the prototype of its class, then in the prototype of the base class, and so on up the prototype chain. The first definition that is found is used.",
+        "java": "In Java the compiler looks a method up in the type of the variable and in its superclasses, and chooses it by its name and parameter types. While the program runs, the search starts in the class of the object and climbs: the nearest class that overrides the chosen method supplies the code, or else the class that declares it.",
         "csharp": "In C# the compiler looks a method up in the type of the variable and then in its base classes, and uses the nearest declaration that fits the call. If that method is `virtual`, the class of the object decides at run time which implementation runs: the nearest `override` from that class upward, or else the `virtual` method itself."
       },
       "here": "A call of `honk` on the car finds nothing in Car and continues in Vehicle. A call of `accelerate` on the motorcycle stops in Motorcycle.",
       "mixUp": "The search only goes upwards. Vehicle cannot use the `load` of Truck, and neither can the car or the motorcycle, which stand beside the truck, not below it.",
       "sources": {
         "python": ["python-inheritance"],
-        "typescript": ["mdn-prototype-chain"],
-        "javascript": ["mdn-prototype-chain"],
-        "java": ["jls-method-lookup"],
+        "typescript": ["mdn-prototype-chain", "mdn-extends"],
+        "javascript": ["mdn-prototype-chain", "mdn-extends"],
+        "java": ["jls-type-to-search", "jls-applicable-methods", "jls-method-lookup"],
         "csharp": [
           "csharp-virtual-methods",
           "csharp-virtual",

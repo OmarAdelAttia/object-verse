@@ -92,6 +92,20 @@
     "status": "draft"
   },
   {
+    "id": "typescript-interface-public-side",
+    "claim": "Interfaces describe the public side of the class, rather than both the public and private side. This prohibits you from using them to check that a class also has particular types for the private side of the class instance.",
+    "organization": "Microsoft",
+    "title": "The TypeScript Handbook: Interfaces",
+    "version": "Earlier handbook, a page that calls itself deprecated",
+    "section": "Class Types, Implementing an interface",
+    "url": "https://www.typescriptlang.org/docs/handbook/interfaces.html",
+    "accessed": "2027-01-01",
+    "check": "confirmed",
+    "reviewer": "AI self-check, human review pending",
+    "status": "draft",
+    "languages": ["typescript"]
+  },
+  {
     "id": "liskov-1987",
     "claim": "Data abstraction is a valuable method for organizing programs to make them easier to modify and maintain. The substitution property: if for each object o1 of type S there is an object o2 of type T such that for all programs P defined in terms of T, the behavior of P is unchanged when o1 is substituted for o2, then S is a subtype of T. Simply having operations of the right names and signatures is not enough: the operations must also do the same things.",
     "organization": "OOPSLA '87 Addendum to the Proceedings",

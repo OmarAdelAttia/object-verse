@@ -120,7 +120,7 @@
           "typescript": "The class is written once. Every call runs the same lines. `this` stands for the one object that was called.",
           "javascript": "The class is written once. Every call runs the same lines. `this` stands for the one object that was called.",
           "java": "The class is written once. Every call runs the same lines. `this` stands for the one object that was called. Inside the class, a field such as `speed` can be written without `this`. `this.color` tells the field apart from the parameter `color`.",
-          "csharp": "The class is written once. Every call runs the same lines. `this` stands for the one object that was called. Inside the class, a property such as `Speed` can be written without `this`, because `Speed` alone means `this.Speed`. The property `Color` and the parameter `color` differ in their first letter, so they are two names, and `Color = color` needs no `this`."
+          "csharp": "The class is written once. Every call runs the same lines. `this` stands for the one object that was called. Inside its methods and constructors, a property such as `Speed` can be written without `this`, because there `Speed` alone means `this.Speed`. The property `Color` and the parameter `color` differ in their first letter, so they are two names, and `Color = color` needs no `this`."
         },
         "Switch the programming language whenever you like. Your cars stay as they are."
       ]

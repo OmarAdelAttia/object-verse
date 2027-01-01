@@ -268,8 +268,8 @@
         "python": "A class does not need to name its protocol. A type checker compares the members, which is called structural typing. Python does not check type hints while the program runs.",
         "typescript": "A class does not need to name its interface. The compiler compares the members, which is called structural typing. `implements` only asks the compiler to check the class.",
         "javascript": "A class does not name the interface it offers. JavaScript looks for a method only when a line calls it, so a missing method shows only while the program runs, as a `TypeError`.",
-        "java": "A class has to name its interface, or extend a class that does. Only a class that says `implements CoffeeMachine`, or extends such a class, counts as a coffee machine, even when another class has exactly the same methods.",
-        "csharp": "A class has to name its interface, or derive from a class that does. Only a class that lists `ICoffeeMachine` after a colon, as `BeanMachine : ICoffeeMachine` does, or derives from such a class, counts as a coffee machine, even when another class has exactly the same members."
+        "java": "A class has to name its interface, as `BeanMachine` does with `implements CoffeeMachine`, or name an interface that extends it, or extend a class that does. No other class counts as a coffee machine, even when it has exactly the same methods.",
+        "csharp": "A class has to name its interface after a colon, as `BeanMachine : ICoffeeMachine` does, or name an interface derived from it, or derive from a class that does. No other class counts as a coffee machine, even when it has exactly the same members."
       },
       "sources": {
         "python": ["java-interface", "python-protocols", "python-typing"],
@@ -689,11 +689,11 @@
           "id": "private",
           "label": "The methods should be private",
           "feedback": {
-            "python": "Nobody could call private methods of an interface. The problem is the level: these are steps, not what a user wants.",
-            "typescript": "Nobody could call private methods of an interface. The problem is the level: these are steps, not what a user wants.",
-            "javascript": "Nobody could call private methods of an interface. The problem is the level: these are steps, not what a user wants.",
-            "java": "No class and no client could call private methods of an interface. The problem is the level: these are steps, not what a user wants.",
-            "csharp": "No class and no client could call private methods of an interface. The problem is the level: these are steps, not what a user wants."
+            "python": "In Python a leading underscore would only ask other code not to call these methods, while a protocol lists the methods that other code calls. The problem is the level: these are steps, not what a user wants.",
+            "typescript": "An interface of TypeScript cannot even declare a private member, because it describes what other code may use. The problem is the level: these are steps, not what a user wants.",
+            "javascript": "A method whose name starts with `#` can be called only inside its own class, so no user could call it. The problem is the level: these are steps, not what a user wants.",
+            "java": "No class that implements the interface and no client could call its private methods: only code inside the interface can. The problem is the level: these are steps, not what a user wants.",
+            "csharp": "No class that implements the interface and no client could call its private methods: only code inside the interface can. The problem is the level: these are steps, not what a user wants."
           }
         }
       ],

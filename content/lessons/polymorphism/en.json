@@ -250,8 +250,8 @@
         "python": "In Python a class fits a protocol by its methods, even without naming it, and the classes here do not name `PaymentMethod` at all.",
         "typescript": "In TypeScript a class fits an interface by its methods, even without naming it. `implements PaymentMethod` only asks the compiler to check the class.",
         "javascript": "In JavaScript an object fits an interface by its methods alone. The classes here do not name `PaymentMethod` at all: it exists only as a comment.",
-        "java": "In Java a class fits an interface only if it names it, or extends a class that does. `Card`, `Cash`, `Wallet` and `BankTransfer` each say `implements PaymentMethod`, and `InstantTransfer` extends `BankTransfer`. A class with the same `pay` that does neither cannot be handed to the checkout: the compiler refuses it.",
-        "csharp": "In C# a class fits an interface only if it names it after a colon, or derives from a class that does. `Card`, `Cash`, `Wallet` and `BankTransfer` each say `: IPaymentMethod`, and `InstantTransfer` derives from `BankTransfer`. A class with the same `Pay` that does neither cannot be handed to the checkout: the compiler refuses it."
+        "java": "In Java a class fits an interface only if it names it or an interface that extends it, or extends a class that does. `Card`, `Cash`, `Wallet` and `BankTransfer` each say `implements PaymentMethod`, and `InstantTransfer` extends `BankTransfer`. A class with the same `pay` that does none of this cannot be handed to the checkout: the compiler refuses it.",
+        "csharp": "In C# a class fits an interface only if it names it or an interface derived from it after a colon, or derives from a class that does. `Card`, `Cash`, `Wallet` and `BankTransfer` each say `: IPaymentMethod`, and `InstantTransfer` derives from `BankTransfer`. A class with the same `Pay` that does none of this cannot be handed to the checkout: the compiler refuses it."
       },
       "sources": {
         "python": ["python-protocols", "python-duck-typing"],
