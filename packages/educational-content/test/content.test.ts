@@ -158,7 +158,14 @@ describe.each(readdirSync(resolve(content, 'lessons')))('the lesson %s', (id) =>
     for (const url of links) expect(urls.has(url), url).toBe(true);
     // Number, claim, place, source, check and review. A `|` inside a cell is escaped.
     for (const row of part.split('\n').filter((line) => /^\| \d+ \|/.test(line))) {
-      expect(row.split(/(?<!\\)\|/).slice(1, -1), row.slice(0, 40)).toHaveLength(6);
+      const cells = row.split(/(?<!\\)\|/).slice(1, -1);
+      expect(cells, row.slice(0, 40)).toHaveLength(6);
+      // A row that rests on the source of a claim of another lesson links that source as well, so
+      // that the check above finds it among the sources of this lesson. Claim 13 of lesson 6.1
+      // named it in words only, and lesson 6.1 lacked it.
+      if (/\bsources? of claims? [^|]*\bof lesson \d/i.test(cells[3] ?? '')) {
+        expect(cells[3], row.slice(0, 40)).toMatch(/\]\(<?https?:/);
+      }
     }
   });
 

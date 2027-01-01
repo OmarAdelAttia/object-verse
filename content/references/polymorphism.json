@@ -222,6 +222,20 @@
     "status": "draft"
   },
   {
+    "id": "typescript-protected",
+    "claim": "protected members are only visible to subclasses of the class they’re declared in.",
+    "organization": "Microsoft",
+    "title": "The TypeScript Handbook: Classes",
+    "version": "Current handbook, last updated December 28, 2026",
+    "section": "Member Visibility: protected",
+    "url": "https://www.typescriptlang.org/docs/handbook/2/classes.html#protected",
+    "accessed": "2027-01-01",
+    "check": "confirmed",
+    "reviewer": "AI self-check, human review pending",
+    "status": "draft",
+    "languages": ["typescript"]
+  },
+  {
     "id": "csharp-interface-inheritance",
     "claim": "When a class C directly implements an interface, all classes derived from C also implement the interface implicitly. […] A class inherits all interface implementations provided by its base classes.",
     "organization": "Microsoft",
