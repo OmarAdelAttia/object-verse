@@ -8,7 +8,7 @@ How a lesson is stored, what the app does with it, and how to write or translate
 | --- | --- | --- |
 | `content/lessons/<lesson>/outline.json` | The steps in their order, their kinds and their tasks. The same in every language | [`outlineSchema`](../../packages/educational-content/src/outline.ts) |
 | `content/lessons/<lesson>/<locale>.json` | All texts of the lesson in one language | [`lessonSchema`](../../packages/educational-content/src/lesson-schema.ts) |
-| `content/references/<lesson>.json` | Sources, one per page that was opened | `referenceSchema` in the same file |
+| `content/references/<lesson>.json` | Sources, at least one for each page or section that a claim or a text cites, one for each passage that backs it | `referenceSchema` in the same file |
 | `content/code-examples/<lesson>/` | Example programs in each programming language, with their expected output in `manifest.json` | Tests run every program |
 | `content/curriculum/modules.json` | Position, prerequisites and lessons of each module | [`curriculumSchema`](../../packages/educational-content/src/curriculum.ts) |
 | `apps/web/src/locales/<locale>/<lesson>.json` | Words that only the pictures of this lesson need, such as the labels of a machine | The tests of the dictionaries |
@@ -287,6 +287,19 @@ Each of these cost time while C# was added to the seven lessons ([ADR 0028](../d
 | The helper of the tests built the compiler's tools again for every test file, in a new folder each time: 41 folders and 451 MB, until the disk was full | Build shared tools once, in a folder named after a hash of their sources, as `sharedFolder` in [`csharp.ts`](../../packages/language-adapters/test/csharp.ts) does |
 | No journey and no test at 320 pixels chose the new language | Let two journeys end in it, and add it to the test of the code step at 320 pixels. Where a language shows one class at a time, check a line of the first file |
 | The laboratory of lesson 6.1 adds a radio station with `playlist.add(new Radio())`, but the playlist of the program was an array in C# and the unchangeable `List.of` in Java, which throws on `add` | When a laboratory changes the data of a program, write the data so that the change works in every language: `List<Media>` in C#, `new ArrayList<>(List.of(…))` in Java |
+
+### What the sources of B-68 taught
+
+Each of these cost time while every page and section that the claims cite joined the sources of its lesson.
+
+| Trap | What to do |
+| --- | --- |
+| A passage that sums up its page in our own words, or joins sentences from different places, cannot be found by a reader who opens the page. 35 older passages in six of the seven lessons still do not quote their pages word for word (B-69) | Copy every passage from its section, with `[…]` where words are left out, and compare it with the page as downloaded before the commit |
+| A draft of the test, before the first commit of B-68, accepted a link to a section whenever a source held the whole page, and lesson 2.1 cited 15 sections of the Python tutorial, the data model and the TypeScript handbook, and one of MDN, through sources that stood for whole pages | Give each section that a row links a source with exactly its address. The content test refuses a link without one |
+| A row that rested on the source of a claim of another lesson named that source only in words, as claim 13 of lesson 6.1 did, so a test that reads links could not see that lesson 6.1 lacked it | Link the section in every row that rests on it. The content test refuses a row that names the source of a claim of another lesson without a link |
+| A passage that quotes one form of a construct does not back another: a constructor called through `super` says nothing about a method called through `super` | Read the passage against every part of its row, and quote the sentence that says each part |
+| Texts gave several languages one rule, or left out part of the rule of their own. Lesson 5.1 explained the method lookup of TypeScript, JavaScript and Java in the words of the Python tutorial, and lesson 4.1 gave learners of Python, TypeScript and JavaScript one reason why private methods are no answer. The texts for Java and C# missed that a class also fits an interface through an interface that extends it, and that code inside an interface can call its private methods. The C# text of 2.1 said that `Speed` alone means `this.Speed` anywhere in the class, but C# gives it that meaning only where `this` is allowed, such as in methods, constructors and accessors | Try each rule in every language that a text is written for, with its compiler or interpreter, also for a text of one language, and give a language its own text where the rule differs |
+| Names of sections hold long words, such as `@typing.runtime_checkable`, which widened the list of sources beyond a phone with large text | A list that shows names from the sources lets a word break that does not fit on a line by itself. The journeys of the page that adapts check it in three browsers |
 
 ## Translating a lesson
 
