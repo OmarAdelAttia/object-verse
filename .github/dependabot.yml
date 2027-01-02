@@ -24,6 +24,12 @@ updates:
       # typescript-eslint accepts TypeScript below 6.1 only (ADR 0018). Remove this when it accepts more.
       - dependency-name: typescript
         versions: ['>=6.1.0']
+      # Vite 8.4 declares Sass 1.70 or a later 1.x (ADR 0018). Remove this when it accepts Sass 2.
+      - dependency-name: sass
+        versions: ['>=2.0.0']
+      # i18next-icu 2.7 requires a version below 13 (ADR 0018). Remove this when it accepts 13.
+      - dependency-name: intl-messageformat
+        versions: ['>=13.0.0']
 
   # The workflow and the setup action that it uses. Updates keep the pin to a commit.
   - package-ecosystem: github-actions

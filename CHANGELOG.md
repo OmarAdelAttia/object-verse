@@ -2,6 +2,17 @@
 
 What changes for learners, instructors and developers. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org).
 
+## 0.12.2 – not published yet
+
+Built on January 2, 2027, with the updates of Dependabot's pull requests #4 and #7. A date follows when the version goes online.
+
+### For developers
+
+- i18next 27.2.16 replaces 27.2.15 (#4). A nested `$t()` now reads the values of its options `defaultValue` and `joinArrays` as text, which closes a way to inject placeholders. The app uses neither option and no nesting
+- The tools of #7: Vite 8.4.6 with Rolldown 1.6.0, `@vitejs/plugin-react` 6.4.0, stylelint 18.3.0, typescript-eslint 8.77.0, lint-staged 17.7.1 and globals 17.15.1. They fix bugs, and stylelint finds redundant longhand properties for `border` too, of which the styles have none
+- With the new Vite and Rolldown the start page needs 0.2 KiB more script, in English and in Arabic, and six lessons need 0.1 to 0.2 KiB less after it, in one language or both. The code of the app did not change ([sizes](docs/performance/budgets-and-results.md#downloads))
+- Dependabot no longer offers Sass 2 and intl-messageformat 13, which Vite 8.4 and `i18next-icu` 2.7 do not accept ([ADR 0018](docs/decisions/0018-versions-and-supply-chain.md)). Its pull requests #5 and #6 for them stay open until the owner closes them, because that needs a sign-in on GitHub
+
 ## 0.12.1 – not published yet
 
 Built on January 1, 2027, so that the sources of each lesson hold every page and section that its claims cite, and so that the list of sources in a lesson names each section. Every passage that it adds or completes quotes its page word for word. A date follows when the version goes online.
